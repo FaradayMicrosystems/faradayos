@@ -12,9 +12,9 @@
 #   type root     what = a FaradayOS add-on script /usr/libexec/faraday/addon-* (runs as root; give a check)
 #   check         shell test that succeeds when already installed. Leave empty for dnf and flatpak.
 # Not listed because the ISO already has them: LibreOffice, Steam (Performance), the NVIDIA driver.
+# Not listed: Proton Drive (no Flathub id confirmed yet; add it once known).
 [Office and notes]
 protonmail  | flatpak | me.proton.Mail                  | Proton Mail
-protondrive | flatpak | me.proton.drive                 | Proton Drive
 obsidian    | flatpak | md.obsidian.Obsidian            | Obsidian
 planify     | flatpak | io.github.alainm23.planify      | Planify
 onepassword | root    | /usr/libexec/faraday/addon-1password | 1Password | rpm -q 1password
