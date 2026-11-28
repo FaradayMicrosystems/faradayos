@@ -1,12 +1,12 @@
 name: Edition package probe
 
 # Quick check (2-5 min, no ISO build): resolves each edition's whole package list with its repos, like the ISO
-# build does, and checks that every app in the software catalog (addons.list) exists.
+# build does, and checks that every app in the software catalog (quickstart.list) exists.
 on:
   workflow_dispatch:
   push:
     branches: ['claude/**', 'experimental/**']
-    paths: ['.github/workflows/edition-probe.yml', 'fedora/faradayos.ks', 'fedora/editions.list', 'fedora/edition-ks.sh', 'fedora/overlay/usr/share/faraday/addons.list']
+    paths: ['.github/workflows/edition-probe.yml', 'fedora/faradayos.ks', 'fedora/editions.list', 'fedora/edition-ks.sh', 'fedora/overlay/usr/share/faraday/quickstart.list']
 
 jobs:
   probe:
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Every dnf app is in Fedora or RPM Fusion, every Flathub app is on Flathub
         run: |
-          L=fedora/overlay/usr/share/faraday/addons.list
+          L=fedora/overlay/usr/share/faraday/quickstart.list
           field() { grep -v '^[[:space:]]*#' $L | grep -E "^[^|[]*[|][[:space:]]*$1[[:space:]]*[|]" | cut -d'|' -f3 | xargs -n1 | sort -u; }
           dnf -y -q install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-44.noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-44.noarch.rpm >/dev/null
           bad=0

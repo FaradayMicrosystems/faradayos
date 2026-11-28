@@ -1,5 +1,5 @@
 #!/bin/bash
-# FaradayOS add-on (runs as root from install-addons-system): Claude Code, Anthropic's AI coding assistant,
+# FaradayOS add-on (runs as root from quickstart-system): Claude Code, Anthropic's AI coding assistant,
 # from Anthropic's official signed dnf repository (stable channel; updates come with normal system updates).
 # Also installs tools Claude Code and its MCP servers commonly use: git, GitHub CLI, ripgrep, jq, Node.js/npm, uv.
 set -euo pipefail

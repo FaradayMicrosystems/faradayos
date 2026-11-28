@@ -40,7 +40,7 @@ No open PRs at handover.
 - **Version:** format `vX.YY`, in `fedora/VERSION` as `0.88`. Experimental releases add `e`: `vX.YYe` (e.g. `0.89e`). **Bump it in every PR.** Never three-part (`v0.0.x`). Update README version mentions too.
   - Next free number: **0.95** (or **0.95e** if experimental).
 - **Editions.** One kickstart for all editions (`#@if <edition>` blocks); see FARADAYOS.md section 1. New editions: a line in `fedora/editions.list` plus tagged blocks; the Builder app shows it without changes.
-- **Lean ISO.** Large optional software goes in the add-ons list (`fedora/overlay/usr/share/faraday/addons.list`), never in `%packages`. Ask Aurora before adding anything large to the ISO.
+- **Lean ISO.** Large optional software goes in the Faraday Quick Start list (`fedora/overlay/usr/share/faraday/quickstart.list`), never in `%packages`. Ask Aurora before adding anything large to the ISO.
 - **Auto-merge.** Claude merges its own PRs once CI passes; do not ask Aurora to merge. If CI fails, fix it. Re-run once for RPM Fusion outages.
 - **PR body:** start with the project attribution lines, credit Aurora, assign `FaradayMicrosystems` and request her review.
 - **Branches:** work on `claude/project-thread-*`; PR to `main` only. Experimental work goes to `main` too, with an `e` version (Aurora, 25 Nov 2026), so the build command never changes.

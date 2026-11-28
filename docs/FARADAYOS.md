@@ -19,7 +19,7 @@ Contents:
 8. [Branding: boot splash, GRUB, desktop, installer](#8-branding-boot-splash-grub-desktop-installer)
 9. [Graphics: NVIDIA and AMD](#9-graphics-nvidia-and-amd)
 10. [Gaming](#10-gaming)
-11. [Add-ons installer](#11-add-ons-installer)
+11. [Faraday Quick Start](#11-faraday-quick-start)
 12. [VR](#12-vr)
 13. [Installer and first boot](#13-installer-and-first-boot)
 14. [Experimental Quickshell edition](#14-experimental-quickshell-edition)
@@ -78,7 +78,7 @@ Key overlay files (`fedora/overlay/`):
 | `usr/share/faraday/nvidia-boot-setup.sh` + `usr/share/anaconda/post-scripts/91-faraday-nvidia.ks` | Installed systems boot with the NVIDIA driver, not nouveau |
 | `usr/lib/modprobe.d/faraday-nvidia.conf`, `usr/lib/dracut/dracut.conf.d/90-faraday-nvidia.conf` | Blacklist nouveau; nvidia-drm modeset |
 | `usr/share/faraday/remove-liveuser.sh` + `faraday-remove-liveuser.service` + `post-scripts/90-faraday-remove-liveuser.ks` | Removes the live user and autologin from installed systems |
-| `usr/share/faraday/addons.list`, `usr/bin/faraday-addons`, `usr/libexec/faraday/*` | Add-ons checklist installer |
+| `usr/share/faraday/quickstart.list`, `usr/bin/faraday-quickstart`, `etc/xdg/autostart/faraday-quickstart-pin.desktop`, `usr/libexec/faraday/*` | Faraday Quick Start |
 | `usr/bin/faraday-install-vr`, `faraday-steamvr-setup`, `faraday-vr-check`, `faraday-vr-setup.service` | VR installer and checks |
 | `usr/lib/firewalld/services/faradayos-vr.xml`, `usr/lib/udev/rules.d/70-faradayos-vr.rules` | VR firewall ports, headset USB access |
 | `usr/share/glib-2.0/schemas/90_faradayos-keyboard.gschema.override` | Installer keyboard default (stops the installer keyboard loop) |
@@ -139,7 +139,7 @@ All in `.github/workflows/`. Builds need Fedora mirrors, so they only run on Git
 | `fedora-size-report.yml` | Manual (`run_id`), or push to `claude/**` touching it | Lists largest packages and folders in an ISO. |
 | `fedora-installer-test.yml` | Manual; push touching `fedora/test/**` | Boots the latest release (or a run's ISO) in QEMU, starts the installer, uploads screenshots/logs. Runs 3 variants. |
 | `version-bump-check.yml` | Every PR to `main` | Fails unless `fedora/VERSION` is format `X.YY` or `X.YYe` and higher than the target branch. |
-| `edition-probe.yml` | Push to `claude/**` touching the kickstart, editions or `addons.list`; manual | In 2 to 5 minutes: resolves each edition's whole package list, checks every catalog app exists (dnf repoquery, Flathub API), reports whether Ryoku's Hyprland packages install yet. |
+| `edition-probe.yml` | Push to `claude/**` touching the kickstart, editions or `quickstart.list`; manual | In 2 to 5 minutes: resolves each edition's whole package list, checks every catalog app exists (dnf repoquery, Flathub API), reports whether Ryoku's Hyprland packages install yet. |
 | `builder.yml` | Push/PR touching `builder/**`, `builder-helper.sh`, `editions.list` | Builds the Builder AppImage, checks the helper and editions, starts the app on a virtual screen (`--smoke-test`), uploads artifact `FaradayOS-Builder-AppImage`. |
 
 Important CI behaviour:
@@ -213,24 +213,24 @@ Steam (RPM Fusion, repo stays enabled), Proton, gamescope, GameMode, MangoHud, `
 
 Tip: Steam's first launch downloads its runtime and can look like it is not starting. Ask whether it is the first launch before blaming the build.
 
-## 11. Add-ons installer
+## 11. Faraday Quick Start
 
-Large optional software is **not** in the ISO (keeps the download small). After install, open **Install FaradayOS add-ons** (desktop icon or app menu), tick items, click OK.
+Large optional software is **not** in the ISO (keeps the download small). **Faraday Quick Start** (v0.96e) replaces the old "Install FaradayOS add-ons", "Install VR tools" and "Install Wine and Lutris" icons: one click shows a confirm screen with every app not yet installed, then installs them all. It is Aurora's standard set (her request, Nov 2026), not a catalog.
 
-- It is the software catalog (v0.90e): the installer first asks which categories to look at, then shows one checklist per category.
-- List: `fedora/overlay/usr/share/faraday/addons.list`, one line per add-on: `id | type | what | label | check`, grouped under `[Category]` lines. `[Category | performance]` = only in those editions; the ISO build's `%post` removes other editions' categories. Types: `dnf`, `flatpak`, `root` (script in `/usr/libexec/faraday/addon-*`), `script` (runs as the user).
-- One password prompt for all dnf/flatpak/root add-ons; already-installed ones are skipped; failures are named; a summary lists OK / SKIPPED / FAILED. Safe to re-run.
-- Categories (about 80 apps): Office and productivity; CAD and engineering (FreeCAD and SolveSpace from Flathub: not in Fedora 44); Design, photo and video; Communication; PDF and documents; Development and AI; Remote access, security and system; Gaming and VR (performance only: Heroic, ProtonUp-Qt, CKAN, VR tools). Aurora asked for "top 50 per category"; Claude proposed 10 to 20 vetted apps per category instead (fewer good Linux apps exist, e.g. CAD).
-- `edition-probe.yml` checks every catalog app exists in minutes; not on Flathub (Nov 2026): ProjectLibre, OrcaSlicer (`io.github.softfever.OrcaSlicer`), Master PDF Editor, QCAD.
-- Every ISO build checks every add-on is downloadable and trial-installs the dnf ones (`dnf --assumeno`).
-- **To add an add-on:** add one line to `addons.list`. Never add large software to `%packages`; ask Aurora before adding anything large to the ISO.
+- List: `fedora/overlay/usr/share/faraday/quickstart.list`, one line per app: `id | type | what | label | check`, grouped under `[Category]` lines. `[Category | performance]` = only in those editions; the ISO build's `%post` removes other editions' categories. Types: `dnf`, `flatpak`, `root` (script in `/usr/libexec/faraday/addon-*`).
+- Sources match Discover (Aurora: installing through Discover worked where the old dnf-heavy add-ons caused gaming bugs): desktop apps from Flathub, system parts (Wine, Syncthing, KDE Connect, Timeshift, GNOME Disks, fingerprint drivers) from Fedora, vendor apps (1Password, Claude Code, Claude Desktop, LM Studio, WinBoat) from the vendor's repo via root scripts. LibreOffice and Steam are already in the ISO.
+- One password prompt; installed apps are skipped; output (download progress included) goes straight to the terminal and to `~/.local/state/faraday/quickstart.log`; the summary lists OK / FAILED. Safe to re-run. `quickstart-system` runs `update-desktop-database` at the end.
+- Dock: `/etc/xdg/autostart/faraday-quickstart-pin.desktop` runs `faraday-quickstart --pin` at sign-in (FaradayOS desktop only, not Plasma). Until Quick Start has finished once it pins `faraday-quickstart` with `ryoku-shell dock pin`; after a run with no failures it unpins itself and pins Discover (`org.kde.discover`). Markers in `~/.local/state/faraday/`.
+- `faraday-install-vr` stays as a command-line VR repair tool (full WiVRn/ALVR/xrizer stack); its menu icon is gone. Quick Start installs WiVRn from Flathub.
+- `edition-probe.yml` checks every Quick Start app exists in minutes. Every ISO build checks every app is downloadable and trial-installs the dnf ones (`dnf --assumeno`).
+- **To add an app:** add one line to `quickstart.list`. Never add large software to `%packages`; ask Aurora before adding anything large to the ISO.
 - WinBoat's `.rpm` is found from the GitHub release page, not `api.github.com` (rate-limited on CI).
 
 ## 12. VR
 
 In the ISO (small): firewall service `faradayos-vr` (WiVRn 9757, ALVR 9943-9944, mDNS 5353), Avahi, headset USB udev rules, `steam-devices`, **VR readiness check** (`faraday-vr-check`, also a login notice), **Set up SteamVR** (`faraday-steamvr-setup`), boot-time `faraday-vr-setup.service`.
 
-Installed on demand by **Install VR tools** (`faraday-install-vr`, also an add-on): WiVRn + dashboard, ALVR (upstream tarball into `/opt/alvr`), xrizer (COPR `@xr-sig/xrizer`), OpenComposite, adb, NVIDIA NVENC/CUDA libraries on NVIDIA PCs, then SteamVR through Steam.
+Installed on demand by `faraday-install-vr` (command-line repair tool since v0.96e; Faraday Quick Start installs WiVRn from Flathub): WiVRn + dashboard, ALVR (upstream tarball into `/opt/alvr`), xrizer (COPR `@xr-sig/xrizer`), OpenComposite, adb, NVIDIA NVENC/CUDA libraries on NVIDIA PCs, then SteamVR through Steam.
 
 ## 13. Installer and first boot
 

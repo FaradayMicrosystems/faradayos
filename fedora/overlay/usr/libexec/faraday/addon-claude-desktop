@@ -1,5 +1,5 @@
 #!/bin/bash
-# FaradayOS add-on (runs as root from install-addons-system): Claude Desktop, Anthropic's official desktop app.
+# FaradayOS add-on (runs as root from quickstart-system): Claude Desktop, Anthropic's official desktop app.
 # Anthropic publishes it for Linux only as a .deb (Debian/Ubuntu, beta). FaradayOS takes that official package
 # from Anthropic's signed apt repository, checks its signature and checksum, and unpacks it into /usr.
 # To update later: sudo /usr/libexec/faraday/addon-claude-desktop

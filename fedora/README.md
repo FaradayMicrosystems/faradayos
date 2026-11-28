@@ -15,7 +15,7 @@ A normal, writable Fedora 44 system: FaradayOS (Quickshell) desktop on TTY2, KDE
 Included:
 - KDE Plasma, Firefox, LibreOffice, KDE apps
 - Gaming: Steam, Proton, gamescope, GameMode, MangoHud
-- Add-ons (kept out of the ISO so it stays small): **Install FaradayOS add-ons** on the desktop asks which categories to look at, shows a checklist per category and installs the ticked ones in one go, skipping what is already installed. The list is `overlay/usr/share/faraday/addons.list` (one line per add-on under `[Category]` lines; `[Category | performance]` = only in those editions, the ISO build removes the rest); see the [main README](../README.md#add-ons-software-catalog) for what is in it. VR tools and Wine and Lutris also have their own app menu entries.
+- Optional apps (kept out of the ISO so it stays small): **Faraday Quick Start**, pinned to the dock, shows what will install and installs Aurora's standard set in one go, skipping what is already installed, then swaps itself on the dock for Discover. The list is `overlay/usr/share/faraday/quickstart.list` (`[Category | performance]` = only in those editions).
   - Already in the ISO for VR: firewall ports (WiVRn 9757, ALVR 9943-9944, mDNS 5353), Avahi, headset USB access, `steam-devices`, **Set up SteamVR**, **VR readiness check** (`faraday-vr-check`)
 - Graphics: AMD and Intel (Mesa), NVIDIA (RPM Fusion driver, built into the ISO), full codecs and hardware video decoding
 - Laptops: touchpad (tap-to-click, disable while typing), fingerprint login (fprintd + authselect `with-fingerprint`), touchscreen, pen, screen rotation

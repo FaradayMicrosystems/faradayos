@@ -203,13 +203,13 @@ dnf config-manager setopt rpmfusion-nonfree-steam.enabled=1 || \
 #@if workplace
 echo workplace > /usr/share/faraday/edition
 #@end
-# Add-ons catalog: keep only the categories meant for this edition ("[Name | edition ...]" headers in addons.list)
+# Quick Start list: keep only the categories meant for this edition ("[Name | edition ...]" headers in quickstart.list)
 ED=$(cat /usr/share/faraday/edition)
 awk -v ed="$ED" 'BEGIN { keep=1 }
   /^\[/ { keep=1; p=index($0, "|"); if (p) { e=substr($0, p+1); sub(/\].*/, "", e); keep=0; n=split(e, w, " "); for (i=1; i<=n; i++) if (w[i] == ed) keep=1 } }
-  keep' /usr/share/faraday/addons.list > /tmp/addons.list
-install -m644 /tmp/addons.list /usr/share/faraday/addons.list
-grep -q '^\[' /usr/share/faraday/addons.list || exit 1
+  keep' /usr/share/faraday/quickstart.list > /tmp/quickstart.list
+install -m644 /tmp/quickstart.list /usr/share/faraday/quickstart.list
+grep -q '^\[' /usr/share/faraday/quickstart.list || exit 1
 
 # Build the NVIDIA kernel module now, so it works on first boot of the live USB.
 # Installing akmod-nvidia already starts a build in the background: wait for it, then build if it did not finish.
@@ -245,7 +245,7 @@ rm -f /usr/bin/faraday-install-vr /usr/bin/faraday-steamvr-setup /usr/bin/farada
   /usr/share/applications/faraday-vr-check.desktop /etc/xdg/autostart/faraday-vr-check.desktop \
   /usr/lib/systemd/system/faraday-vr-setup.service /usr/lib/firewalld/services/faradayos-vr.xml \
   /usr/lib/udev/rules.d/70-faradayos-vr.rules /etc/yum.repos.d/_copr-xr-sig-xrizer.repo \
-  /usr/libexec/faraday/addon-ckan /etc/sysctl.d/99-faraday-gaming.conf
+  /etc/sysctl.d/99-faraday-gaming.conf
 rm -rf /usr/share/faraday/vr
 # Printers on the network are found through mDNS
 systemctl enable avahi-daemon.service

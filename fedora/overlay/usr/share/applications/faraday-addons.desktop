@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Install FaradayOS add-ons
-Comment=Pick optional software (VR tools, Wine and Lutris, and more) and install it in one go
-Exec=/usr/bin/faraday-addons
-Icon=faradayos
-Terminal=false
-Categories=System;Game;

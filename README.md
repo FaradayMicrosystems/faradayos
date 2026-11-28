@@ -28,45 +28,20 @@ Every push to `main` builds both editions on GitHub Actions, checks them, and pu
 - **Gaming:** Steam (Proton), GameMode, gamescope, MangoHud
 - **Graphics:** AMD and Intel (Mesa), NVIDIA (RPM Fusion driver, prebuilt in the ISO), hybrid laptops (`switcheroo-control`), full codecs and hardware video decoding
 - **Laptops:** touchpad (tap-to-click, disable while typing), fingerprint login (`fprintd`), touchscreen, pen and screen rotation
-- **Add-ons, one checklist:** see [Add-ons](#add-ons) below
-- **VR ready:** firewall ports, headset USB access and the **VR readiness check** (`faraday-vr-check`) are in the ISO; the VR apps themselves are an add-on
+- **Faraday Quick Start:** one click installs the standard app set, see [below](#faraday-quick-start)
+- **VR ready:** firewall ports, headset USB access and the **VR readiness check** (`faraday-vr-check`) are in the ISO; WiVRn installs with Faraday Quick Start
 - **FaradayOS look:** animated boot screen, KDE splash, wallpaper, colour scheme (black `#0B0B0B`, orange `#FF7A1A`, yellow `#FFC53D`, jade `#00A86B`), lock and login screens, logo icons. Branding is re-applied after updates.
 - After install, the computer starts at the login screen; the live user is removed.
 
-## Add-ons (software catalog)
-Big optional software is not in the ISO, so the download stays small. After installing FaradayOS, open **Install FaradayOS add-ons** (desktop icon or app menu). Pick the categories you want to look at (Office and productivity, CAD and engineering, Design photo and video, Communication, PDF and documents, Development and AI, Remote access security and system, and Gaming and VR in the Performance edition), tick apps in each, and click OK. The ticked add-ons then install one after another in a terminal window:
-- Add-ons you already have are marked "already installed" and skipped.
-- Everything except VR installs after **one** password prompt.
-- If an add-on fails, its name is shown, the others still install, and a summary at the end lists each one as OK, SKIPPED or FAILED. Running it again is safe.
+## Faraday Quick Start
+Big optional software is not in the ISO, so the download stays small. After installing FaradayOS, click **Faraday Quick Start** on the dock. It lists every app it is about to install (Aurora's standard set) and installs them all in a terminal window after one password prompt:
+- Apps you already have are skipped; running it again is safe.
+- Download progress shows live, and everything is also saved to `~/.local/state/faraday/quickstart.log`.
+- When everything has installed, Quick Start leaves the dock and Discover takes its place, for anything else you want.
 
-| Add-on | What it is | Installed from |
-|---|---|---|
-| Remmina | Remote desktop (RDP, VNC) | Fedora |
-| qBittorrent | Torrent downloads | Fedora |
-| KDE Connect | Phone and PC together (files, notifications, clipboard) | Fedora |
-| GNOME Disks | Format, check and image disks and USB sticks | Fedora |
-| Timeshift | System snapshots: roll back after a bad update | Fedora |
-| Fingerprint readers | Drivers (`fprintd`, `libfprint`) and fingerprint login. Already in the ISO. | Fedora |
-| Wine and Lutris | Windows apps and non-Steam games | Fedora |
-| WinBoat | Windows apps in a small Windows VM, with Podman and FreeRDP 3. Needs virtualization turned on in the BIOS and 4 GB+ RAM. | WinBoat GitHub release |
-| CKAN | Mod manager for Kerbal Space Program | CKAN's own repository (updates come with system updates) |
-| LM Studio | Run AI language models on this PC (about 500 MB) | lmstudio.ai (AppImage in `/opt/lmstudio`) |
-| Claude Code | Anthropic's AI coding assistant for the terminal, plus git, GitHub CLI, Node.js/npm, uv, ripgrep and jq. Needs a paid Claude plan. | Anthropic's official dnf repository (updates come with system updates) |
-| Claude Desktop | Anthropic's Claude app. Anthropic's Linux beta is built for Ubuntu/Debian only; FaradayOS verifies Anthropic's signed package and unpacks it. Needs a paid Claude plan. To update: `sudo /usr/libexec/faraday/addon-claude-desktop` | Anthropic's official apt repository |
-| Popsicle | Write one ISO to several USB sticks at once | Flathub |
-| OnlyOffice | Documents, spreadsheets, slides (good Microsoft Office compatibility) | Flathub |
-| Heroic Games Launcher | Epic, GOG and Amazon games | Flathub |
-| ProtonUp-Qt | Install Proton-GE and other Proton/Wine versions | Flathub |
-| Flatseal | Manage Flathub app permissions | Flathub |
-| Discord | Chat and voice | Flathub |
-| Telegram | Messaging | Flathub |
-| Obsidian | Notes | Flathub |
-| TIDAL | Music streaming (community app tidal-hifi) | Flathub |
-| VR tools | WiVRn + dashboard, ALVR, xrizer, OpenComposite, adb, NVIDIA video encoding libraries on NVIDIA PCs, then SteamVR through Steam | Fedora, ALVR GitHub release, Steam |
+Sources match what Discover would pick: desktop apps from Flathub, system parts from Fedora, and vendor apps (1Password, Claude Code, Claude Desktop, LM Studio, WinBoat) from the vendor's own repository. The full list, by category, is in [`fedora/overlay/usr/share/faraday/quickstart.list`](fedora/overlay/usr/share/faraday/quickstart.list); the Gaming and VR category (Heroic, ProtonUp-Qt, WiVRn) is only in the Performance edition.
 
-VR tools and Wine and Lutris also have their own entries in the app menu (**Install VR tools**, **Install Wine and Lutris**, **Set up SteamVR**).
-
-**Adding an add-on:** add one line under its `[Category]` in [`fedora/overlay/usr/share/faraday/addons.list`](fedora/overlay/usr/share/faraday/addons.list). `[Category | performance]` limits a category to some editions. The format is explained at the top of that file. The edition probe workflow checks in minutes that every app exists. Each ISO build checks that every add-on in the list can still be downloaded, and does a trial install of all of them to prove their dependencies resolve.
+**Adding an app:** add one line under its `[Category]` in that file. `[Category | performance]` limits a category to some editions. The edition probe workflow checks in minutes that every app exists, and each ISO build checks that every app can still be downloaded.
 
 ## Build it yourself
 Use the Builder app (above), or the command line, see [fedora/README.md](fedora/README.md):
