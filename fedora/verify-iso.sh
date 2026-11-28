@@ -76,14 +76,14 @@ VRPKGS="wivrn wivrn-dashboard xrizer opencomposite android-tools xorg-x11-drv-nv
 # (xorg-x11-drv-nvidia-cuda-libs is not checked: the NVIDIA driver itself requires it)
 lean() { ! chroot $R rpm -q wivrn wivrn-dashboard xrizer wine lutris | grep -qv "not installed" && ! test -e $R/opt/alvr; }
 installers() {
-  for f in usr/bin/faraday-install-vr usr/bin/faraday-install-wine usr/libexec/faraday/install-vr-system usr/libexec/faraday/install-addons-system usr/bin/faraday-addons; do
+  for f in usr/bin/faraday-install-vr usr/libexec/faraday/install-vr-system usr/libexec/faraday/quickstart-system usr/bin/faraday-quickstart; do
     test -x "$R/$f" && bash -n "$R/$f" || return 1
   done
-  test -f $R/usr/share/applications/faraday-install-vr.desktop -a -f $R/usr/share/applications/faraday-install-wine.desktop -a -f $R/usr/share/faraday/vr/alvr.desktop
+  test -f $R/usr/share/applications/faraday-quickstart.desktop -a -f $R/usr/share/faraday/vr/alvr.desktop
 }
-# Every dnf package named in the add-ons list must be downloadable too
+# Every dnf package named in the Quick Start list must be downloadable too
 # (this script runs inside bash -c with single quotes: use no single quotes here)
-addons_of() { grep -v "^[[:space:]]*#" $R/usr/share/faraday/addons.list | grep -E "^[^|]*[|][[:space:]]*$1[[:space:]]*[|]" | cut -d"|" -f3; }
+addons_of() { grep -v "^[[:space:]]*#" $R/usr/share/faraday/quickstart.list | grep -E "^[^|]*[|][[:space:]]*$1[[:space:]]*[|]" | cut -d"|" -f3; }
 ADDONPKGS=$(addons_of dnf)
 # (the WinBoat add-on script installs podman, podman-compose and freerdp)
 VRPKGS=$(echo $VRPKGS $ADDONPKGS podman podman-compose freerdp | xargs -n1 | sort -u | xargs)
@@ -92,15 +92,15 @@ installer_pkgs() {
   [ "$n" -eq $(echo $VRPKGS | wc -w) ]
 }
 check "Lean ISO: VR apps, Wine, Lutris, CUDA not preinstalled" lean
-perf  "Installers: VR tools + Wine/Lutris in app menu" installers
-wine_installer() { test -x $R/usr/bin/faraday-install-wine -a -f $R/usr/share/applications/faraday-install-wine.desktop -a -x $R/usr/libexec/faraday/install-addons-system -a -x $R/usr/bin/faraday-addons; }
-work  "Installers: Wine/Lutris in app menu" wine_installer
+perf  "Installers: Faraday Quick Start (+ VR repair tool)" installers
+quickstart_app() { test -x $R/usr/libexec/faraday/quickstart-system -a -x $R/usr/bin/faraday-quickstart -a -f $R/usr/share/applications/faraday-quickstart.desktop; }
+work  "Installers: Faraday Quick Start in app menu" quickstart_app
 check "Installers: all their packages are downloadable" installer_pkgs
 ADDONFLATPAKS=$(addons_of flatpak)
 flathub_ids() { for a in $ADDONFLATPAKS; do curl -fsS --retry 3 -o /dev/null https://flathub.org/api/v2/appstream/$a || { echo "not on Flathub: $a"; return 1; }; done; }
 root_addons() { for f in $(addons_of root); do test -x "$R/$f" && bash -n "$R/$f" || return 1; done; }
-check "Add-ons: Flathub apps in the list exist" flathub_ids
-check "Add-ons: root add-on scripts present" root_addons
+check "Quick Start: Flathub apps in the list exist" flathub_ids
+check "Quick Start: root add-on scripts present" root_addons
 # Same lookup as the WinBoat add-on script (release page, not the rate-limited GitHub API)
 winboat_rpm() { L=$(curl -fsSLI --retry 3 -o /dev/null -w %{url_effective} https://github.com/TibixDev/winboat/releases/latest); U=$(curl -fsSL --retry 3 "${L/\/tag\//\/expanded_assets\/}" | grep -oE "/[^\"]+/releases/download/[^\"]+x86_64[.]rpm" | head -1); [ -n "$U" ] && echo "https://github.com$U"; }
 check "Add-ons: WinBoat release has an x86_64 .rpm" "winboat_rpm | grep -q rpm"
@@ -136,10 +136,10 @@ check "Touchpad: tap to click default"       "grep -q TapToClick=true $R/etc/xdg
 check "Fingerprint: fprintd + PAM installed" "chroot $R rpm -q fprintd fprintd-pam libfprint"
 # /etc/pam.d/system-auth is an absolute symlink into /etc/authselect, so read the target inside the image
 check "Fingerprint: login uses fingerprint"  "grep -qx with-fingerprint $R/etc/authselect/authselect.conf && grep -q pam_fprintd $R/etc/authselect/system-auth"
-perf  "Add-ons list readable (every entry listed)" "S=\$(chroot $R env HOME=/root /usr/bin/faraday-addons --status) && grep -qw wine <<<\"\$S\" && grep -qw vr <<<\"\$S\""
-work  "Software catalog readable, with its categories" "S=\$(chroot $R env HOME=/root /usr/bin/faraday-addons --status) && grep -qw freecad <<<\"\$S\" && grep -qw gimp <<<\"\$S\" && grep -qw zoom <<<\"\$S\" && test \$(grep -c \"^\\[\" $R/usr/share/faraday/addons.list) -ge 6"
-work  "Software catalog: no gaming or VR section" "! grep -qiE \"^\\[.*(gaming|performance)|^(vr|heroic|ckan|protonupqt) \" $R/usr/share/faraday/addons.list"
-check "Add-ons installer icon on the desktop for new users" "test -x $R/etc/skel/Desktop/faraday-addons.desktop -a -x $R/usr/bin/faraday-addons && grep -q Exec=/usr/bin/faraday-addons $R/etc/skel/Desktop/faraday-addons.desktop && chroot $R rpm -q kdialog kitty"
+perf  "Quick Start list readable (every entry listed)" "S=\$(chroot $R env HOME=/root /usr/bin/faraday-quickstart --status) && grep -qw wine <<<\"\$S\" && grep -qw wivrn <<<\"\$S\""
+work  "Quick Start list readable, with its categories" "S=\$(chroot $R env HOME=/root /usr/bin/faraday-quickstart --status) && grep -qw freecad <<<\"\$S\" && grep -qw gimp <<<\"\$S\" && test \$(grep -c \"^\\[\" $R/usr/share/faraday/quickstart.list) -ge 5"
+work  "Quick Start: no gaming or VR section" "! grep -qiE \"^\\[.*(gaming|performance)|^(wivrn|heroic|protonupqt) \" $R/usr/share/faraday/quickstart.list"
+check "Quick Start pinned to the dock for new users" "test -f $R/etc/xdg/autostart/faraday-quickstart-pin.desktop && grep -q \"Exec=/usr/bin/faraday-quickstart --pin\" $R/etc/xdg/autostart/faraday-quickstart-pin.desktop && chroot $R rpm -q kdialog kitty"
 check "Install removes live user + autologin" "test -x $R/usr/share/faraday/remove-liveuser.sh && grep -q remove-liveuser.sh $R/usr/share/anaconda/post-scripts/90-faraday-remove-liveuser.ks && ls $R/etc/systemd/system/multi-user.target.wants/faraday-remove-liveuser.service"
 check "No live user baked into the image"   "! grep -q ^liveuser: $R/etc/passwd && ! grep -rqs ^User=liveuser $R/etc/plasmalogin.conf $R/etc/plasmalogin.conf.d $R/etc/sddm.conf $R/etc/sddm.conf.d"
 check "Installer has its translations (all languages)" "test -f $R/usr/share/locale/de/LC_MESSAGES/anaconda.mo -a -f $R/usr/share/locale/ja/LC_MESSAGES/anaconda.mo"

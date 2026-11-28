@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Faraday Quick Start
+Comment=Install Aurora's standard set of apps in one go
+Exec=/usr/bin/faraday-quickstart
+Icon=faradayos
+Terminal=false
+Categories=System;
+Keywords=install;setup;apps;addons;wine;lutris;vr;

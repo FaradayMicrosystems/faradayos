@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Faraday Quick Start dock pin
+Comment=Pins Faraday Quick Start to the dock until it has run once, then swaps it for Discover
+Exec=/usr/bin/faraday-quickstart --pin
+NoDisplay=true

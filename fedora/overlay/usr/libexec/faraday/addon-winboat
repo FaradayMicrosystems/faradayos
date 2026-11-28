@@ -1,5 +1,5 @@
 #!/bin/bash
-# FaradayOS add-on (runs as root from install-addons-system): WinBoat, Windows apps in a small Windows VM.
+# FaradayOS add-on (runs as root from quickstart-system): WinBoat, Windows apps in a small Windows VM.
 # Uses Podman (Fedora's own container tool, no extra user group needed) and FreeRDP 3.
 set -euo pipefail
 STEP="starting"; step(){ STEP="$1"; echo "== $1"; }

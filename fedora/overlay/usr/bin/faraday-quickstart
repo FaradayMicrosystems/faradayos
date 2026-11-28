@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Faraday Quick Start: one click installs Aurora's standard set of apps (/usr/share/faraday/quickstart.list).
+# It replaces the old "Install FaradayOS add-ons", "Install VR tools" and "Install Wine and Lutris" icons.
+#   faraday-quickstart          show the confirm screen (everything not yet installed), then install it all
+#   faraday-quickstart --run    install everything not yet installed, in this terminal (used by the confirm screen)
+#   faraday-quickstart --pin    run at every sign-in: pins Quick Start to the dock until it has finished once,
+#                               then replaces it with Discover
+#   faraday-quickstart --status print each app and whether it is installed
+# Output goes straight to the terminal (download progress included) and to ~/.local/state/faraday/quickstart.log.
+set -uo pipefail
+LIST=${FARADAY_QUICKSTART_LIST:-/usr/share/faraday/quickstart.list}
+HELPER=/usr/libexec/faraday/quickstart-system
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}/faraday
+LOG=$STATE/quickstart.log
+DONE=$STATE/quickstart-done
+SELF=faraday-quickstart          # desktop id of /usr/share/applications/faraday-quickstart.desktop
+STORE=org.kde.discover           # desktop id of Discover
+
+# Dialogs: KDE's Breeze style when installed (FaradayOS's Fusion theme hides check marks), else plain Fusion
+kdialog(){
+  if compgen -G "/usr/lib*/qt6/plugins/styles/breeze*.so" >/dev/null; then
+    QT_QPA_PLATFORMTHEME=kde QT_STYLE_OVERRIDE=Breeze command kdialog "$@"
+  else
+    env -u QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE=Fusion kdialog "$@"
+  fi
+}
+
+trim(){ local s=$1; s=${s#"${s%%[![:space:]]*}"}; printf '%s' "${s%"${s##*[![:space:]]}"}"; }
+IDS=(); TYPE=(); WHAT=(); LABEL=(); CHECK=(); CAT=()
+cat="Apps"
+while IFS= read -r line; do
+  if [[ $line == \[* ]]; then cat=${line#[}; cat=${cat%%]*}; cat=$(trim "${cat%%|*}"); continue; fi
+  IFS='|' read -r id type what label check <<<"$line"
+  id=$(trim "$id"); [[ -z $id || $id == \#* ]] && continue
+  IDS+=("$id"); TYPE+=("$(trim "$type")"); WHAT+=("$(trim "$what")"); LABEL+=("$(trim "$label")"); CHECK+=("$(trim "${check:-}")"); CAT+=("$cat")
+done < "$LIST"
+idx(){ local i; for i in "${!IDS[@]}"; do [[ ${IDS[$i]} == "$1" ]] && { echo "$i"; return 0; }; done; return 1; }
+installed(){
+  local i=$1 p
+  if [[ -n ${CHECK[$i]} ]]; then bash -c "${CHECK[$i]}" >/dev/null 2>&1; return; fi
+  case ${TYPE[$i]} in
+    dnf) for p in ${WHAT[$i]}; do rpm -q "$p" >/dev/null 2>&1 || return 1; done ;;
+    flatpak) for p in ${WHAT[$i]}; do flatpak info "$p" >/dev/null 2>&1 || return 1; done ;;
+    *) return 1 ;;
+  esac
+}
+pending(){ local i; for i in "${!IDS[@]}"; do installed "$i" || echo "${IDS[$i]}"; done; }
+
+# Dock: the Ryoku shell owns its settings, so pins go through ryoku-shell. It may still be starting at sign-in.
+dock(){
+  command -v ryoku-shell >/dev/null || return 0
+  local n; for n in $(seq 1 30); do ryoku-shell dock list --json >/dev/null 2>&1 && break; sleep 2; done
+  ryoku-shell dock "$@" >/dev/null 2>&1
+}
+pinned(){ ryoku-shell dock list --json 2>/dev/null | grep -q "\"$1\""; }
+finish(){
+  mkdir -p "$STATE"; touch "$DONE"
+  dock unpin "$SELF" || true
+  if [[ -f /usr/share/applications/$STORE.desktop ]] && ! pinned "$STORE"; then dock pin "$STORE" || true; fi
+}
+
+run(){
+  mkdir -p "$STATE"
+  local todo=() i id rc failed=() ok=()
+  mapfile -t todo < <(pending)
+  if (( ${#todo[@]} == 0 )); then echo "Everything is already installed."; finish; [[ -t 0 ]] && read -rp "Press Enter to close." _; return 0; fi
+  echo "Faraday Quick Start: installing ${#todo[@]} apps. Enter your password when asked."
+  echo "Progress is also saved to $LOG"
+  # tee passes output through as it comes (download progress included); results are read from the log afterwards
+  pkexec "$HELPER" "${todo[@]}" 2>&1 | tee "$LOG"
+  rc=${PIPESTATUS[0]}
+  for id in "${todo[@]}"; do
+    i=$(idx "$id")
+    if installed "$i"; then ok+=("${LABEL[$i]}"); else failed+=("${LABEL[$i]}"); fi
+  done
+  printf '\n\e[38;5;208m=== Faraday Quick Start summary ===\e[0m\n'
+  (( rc == 126 || rc == 127 )) && echo "  The password prompt was closed or the password was not accepted."
+  (( ${#ok[@]} )) && printf '  [  OK   ] %s\n' "${ok[@]}"
+  (( ${#failed[@]} )) && printf '  [FAILED ] %s\n' "${failed[@]}"
+  [[ -e /run/faraday-reboot-required ]] && echo "  RESTART the computer: the NVIDIA driver was updated."
+  if (( ${#failed[@]} )); then
+    echo "Some apps did not install: their error is in the === section above and in $LOG"
+    echo "Running Faraday Quick Start again is safe: installed apps are skipped."
+  else
+    finish
+    echo "All done. Quick Start is now off the dock; use Discover for anything else."
+  fi
+  [[ -t 0 ]] && read -rp "Press Enter to close." _
+  (( ${#failed[@]} == 0 ))
+}
+
+case ${1:-} in
+  --run) run; exit $? ;;
+  --status) for i in "${!IDS[@]}"; do installed "$i" && s=installed || s="not installed"; printf '%-12s %-28s %-15s %s\n' "${IDS[$i]}" "${LABEL[$i]}" "$s" "${CAT[$i]}"; done; exit 0 ;;
+  --pin)
+    # Only the FaradayOS (Ryoku) desktop has this dock; KDE Plasma sessions are left alone
+    [[ $USER == liveuser || ${XDG_CURRENT_DESKTOP:-} == *KDE* ]] && exit 0
+    mkdir -p "$STATE"
+    if [[ -e $DONE ]]; then
+      # Finished once already: make sure the swap to Discover happened (only once, so a later unpin sticks)
+      [[ -e $STATE/quickstart-swapped ]] || { finish; touch "$STATE/quickstart-swapped"; }
+    elif [[ ! -e $STATE/quickstart-pinned ]]; then
+      dock pin "$SELF" && touch "$STATE/quickstart-pinned"
+    fi
+    exit 0 ;;
+esac
+
+if [[ $USER == liveuser ]]; then
+  kdialog --title "Faraday Quick Start" --warningcontinuecancel \
+    "You are in the live session. Apps installed here are lost when you restart.
+Install FaradayOS first, then run Quick Start there." --continue-label "Install anyway" || exit 0
+fi
+
+mapfile -t todo < <(pending)
+if (( ${#todo[@]} == 0 )); then
+  finish
+  kdialog --title "Faraday Quick Start" --msgbox "Everything in Quick Start is already installed.
+Quick Start is now off the dock; use Discover for anything else."
+  exit 0
+fi
+# Confirm screen: exactly what will install, grouped by category, one Install button
+text="Faraday Quick Start installs Aurora's standard set of apps.
+These ${#todo[@]} are not installed yet:
+"
+prev=""
+for id in "${todo[@]}"; do
+  i=$(idx "$id")
+  if [[ ${CAT[$i]} != "$prev" ]]; then text+=$'\n'"${CAT[$i]}: ${LABEL[$i]}"; prev=${CAT[$i]}
+  else text+=", ${LABEL[$i]}"; fi
+done
+text+=$'\n\n'"Download: several GB. It takes a while; you can keep using the PC."
+kdialog --title "Faraday Quick Start" --yes-label "Install" --no-label "Cancel" --yesno "$text" || exit 0
+# Progress and the password prompt show in a terminal window
+if command -v konsole >/dev/null; then exec konsole -e /usr/bin/faraday-quickstart --run; fi
+exec kitty -e /usr/bin/faraday-quickstart --run

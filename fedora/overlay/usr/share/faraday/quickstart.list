@@ -1,0 +1,64 @@
+# Faraday Quick Start: the apps installed by the "Faraday Quick Start" button (/usr/bin/faraday-quickstart).
+# It is Aurora's standard set: one click shows this list and installs everything not yet installed.
+# Sources match what Discover would pick: desktop apps from Flathub, system parts (drivers, services, Wine) from
+# Fedora/RPM Fusion, and vendor apps from the vendor's own repo (root add-on scripts).
+# To add software, add ONE line under a category. Apps install in the order listed.
+# "[Category | performance]" = only in those editions (fedora/editions.list); the ISO build removes the others.
+#
+#   id | type | what to install | name shown on the confirm screen | check (optional)
+#
+#   type dnf      what = Fedora/RPM Fusion package names, space separated
+#   type flatpak  what = Flathub app ids, space separated
+#   type root     what = a FaradayOS add-on script /usr/libexec/faraday/addon-* (runs as root; give a check)
+#   check         shell test that succeeds when already installed. Leave empty for dnf and flatpak.
+# Not listed because the ISO already has them: LibreOffice, Steam (Performance), the NVIDIA driver.
+[Office and notes]
+protonmail  | flatpak | me.proton.Mail                  | Proton Mail
+protondrive | flatpak | me.proton.drive                 | Proton Drive
+obsidian    | flatpak | md.obsidian.Obsidian            | Obsidian
+planify     | flatpak | io.github.alainm23.planify      | Planify
+onepassword | root    | /usr/libexec/faraday/addon-1password | 1Password | rpm -q 1password
+[CAD and engineering]
+freecad     | flatpak | org.freecad.FreeCAD             | FreeCAD
+librecad    | flatpak | org.librecad.librecad           | LibreCAD
+librepcb    | flatpak | org.librepcb.LibrePCB           | LibrePCB
+sweethome3d | flatpak | com.sweethome3d.Sweethome3d     | Sweet Home 3D
+[Design, photo, video and music]
+gimp        | flatpak | org.gimp.GIMP                   | GIMP
+inkscape    | flatpak | org.inkscape.Inkscape           | Inkscape
+krita       | flatpak | org.kde.krita                   | Krita
+blender     | flatpak | org.blender.Blender             | Blender
+darktable   | flatpak | org.darktable.Darktable         | darktable
+fontforge   | flatpak | org.fontforge.FontForge         | FontForge
+shotcut     | flatpak | org.shotcut.Shotcut             | Shotcut
+handbrake   | flatpak | fr.handbrake.ghb                | HandBrake
+audacity    | flatpak | org.audacityteam.Audacity       | Audacity
+obs         | flatpak | com.obsproject.Studio           | OBS Studio
+tidal       | flatpak | com.mastermindzh.tidal-hifi     | TIDAL (tidal-hifi)
+[Communication]
+discord     | flatpak | com.discordapp.Discord          | Discord
+signal      | flatpak | org.signal.Signal               | Signal
+telegram    | flatpak | org.telegram.desktop            | Telegram
+zulip       | flatpak | org.zulip.Zulip                 | Zulip
+[Development and AI]
+claudecode  | root    | /usr/libexec/faraday/addon-claude-code | Claude Code | rpm -q claude-code
+claudedesk  | root    | /usr/libexec/faraday/addon-claude-desktop | Claude Desktop | test -x /usr/bin/claude-desktop
+lmstudio    | root    | /usr/libexec/faraday/addon-lmstudio | LM Studio | test -x /opt/lmstudio/LM-Studio.AppImage
+podmandesk  | flatpak | io.podman_desktop.PodmanDesktop | Podman Desktop
+[Windows apps, remote access and system]
+remmina     | flatpak | org.remmina.Remmina             | Remmina
+wine        | dnf     | wine                            | Wine
+lutris      | flatpak | net.lutris.Lutris               | Lutris
+winboat     | root    | /usr/libexec/faraday/addon-winboat | WinBoat | rpm -q winboat
+syncthing   | dnf     | syncthing                       | Syncthing
+kdeconnect  | dnf     | kde-connect                     | KDE Connect
+qbittorrent | flatpak | org.qbittorrent.qBittorrent     | qBittorrent
+timeshift   | dnf     | timeshift                       | Timeshift
+gnomedisks  | dnf     | gnome-disk-utility              | GNOME Disks
+popsicle    | flatpak | com.system76.Popsicle           | Popsicle
+flatseal    | flatpak | com.github.tchx84.Flatseal      | Flatseal
+fingerprint | dnf     | fprintd fprintd-pam libfprint   | Fingerprint reader drivers
+[Gaming and VR | performance]
+heroic      | flatpak | com.heroicgameslauncher.hgl     | Heroic Games Launcher
+protonupqt  | flatpak | net.davidotek.pupgui2           | ProtonUp-Qt
+wivrn       | flatpak | io.github.wivrn.wivrn           | WiVRn
