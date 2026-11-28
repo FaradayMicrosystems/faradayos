@@ -84,11 +84,9 @@ bruno       | flatpak | com.usebruno.Bruno          | Bruno: test web APIs (Flat
 [Remote access, security and system]
 remmina     | dnf     | remmina remmina-plugins-rdp remmina-plugins-vnc | Remmina: remote desktop (RDP, VNC)
 rustdesk    | flatpak | com.rustdesk.RustDesk       | RustDesk: remote support, like TeamViewer (Flathub)
-anydesk     | flatpak | com.anydesk.Anydesk         | AnyDesk: remote support (proprietary, Flathub)
 winboat     | root    | /usr/libexec/faraday/addon-winboat | WinBoat: Windows apps in a small Windows VM (needs virtualization on, 4 GB+ RAM) | rpm -q winboat
 wine        | dnf     | wine lutris                 | Wine and Lutris: run Windows programs and non-Steam games (about 0.5 GB)
-bitwarden   | flatpak | com.bitwarden.desktop       | Bitwarden: password manager (Flathub)
-keepassxc   | dnf     | keepassxc                   | KeePassXC: offline password manager
+onepassword | root    | /usr/libexec/faraday/addon-1password | 1Password: password manager with browser integration (official 1Password repo; needs a 1Password account) | rpm -q 1password
 nextcloud   | dnf     | nextcloud-client            | Nextcloud: sync files with a Nextcloud server
 syncthing   | dnf     | syncthing                   | Syncthing: sync folders between your own devices
 kdeconnect  | dnf     | kde-connect                 | KDE Connect: phone and PC together (files, notifications, clipboard)
