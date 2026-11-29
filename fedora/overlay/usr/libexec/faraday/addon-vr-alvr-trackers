@@ -1,0 +1,73 @@
+#!/bin/bash
+# FaradayOS add-on (runs as root from quickstart-system): SteamVR streaming to a Quest with Vive (lighthouse)
+# trackers, the same setup as on Windows:
+#   ALVR (streams SteamVR to the Quest)  +  SteamVR's own lighthouse driver (trackers, base stations)
+#   +  OpenVR Space Calibrator, Linux fork by galister (lines the Quest's and the lighthouses' spaces up).
+# The per-user half (SteamVR itself, its settings, registering the calibrator driver) is faraday-vr-trackers-setup.
+set -euo pipefail
+STEP="starting"; step(){ STEP="$1"; echo "== $1"; }
+trap 'echo "FAILED while: $STEP"' ERR
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+
+# NVIDIA PCs: ALVR encodes video with NVENC, which needs the CUDA libraries (whole driver set kept together)
+if lspci -n | grep -qE ' 03[0-9a-f]{2}: 10de:'; then
+  step "Installing NVIDIA video-encoding libraries for ALVR"
+  dnf -y install xorg-x11-drv-nvidia-cuda xorg-x11-drv-nvidia-cuda-libs xorg-x11-drv-nvidia-cuda-libs.i686
+fi
+step "Installing tracker support (udev rules for Vive dongles and base stations)"
+dnf -y install steam-devices
+
+step "Downloading ALVR (latest release)"
+curl -fL --retry 5 --retry-delay 5 -o "$T/alvr.tar.gz" \
+  https://github.com/alvr-org/ALVR/releases/latest/download/alvr_streamer_linux.tar.gz
+step "Unpacking ALVR into /opt/alvr"
+rm -rf /opt/alvr && mkdir -p /opt/alvr
+tar -xzf "$T/alvr.tar.gz" -C /opt/alvr --strip-components=1
+[ -x /opt/alvr/bin/alvr_dashboard ] || { echo "ALVR download has no bin/alvr_dashboard; its layout changed"; false; }
+ln -sf /opt/alvr/bin/alvr_dashboard /usr/bin/alvr_dashboard
+I=$(find /opt/alvr/share/icons -name 'alvr*.png' 2>/dev/null | sort -V | tail -1 || true)
+if [ -n "$I" ]; then install -Dm644 "$I" /usr/share/icons/hicolor/256x256/apps/alvr.png; fi
+install -Dm644 /usr/share/faraday/vr/alvr.desktop /usr/share/applications/alvr.desktop
+
+# Space Calibrator has no binary releases: build a pinned commit (checked to build on Fedora's toolchain)
+SC_COMMIT=49c88599f811d294770a871222a44aa6648b85fe
+SC=/opt/openvr-spacecalibrator
+step "Installing build tools for OpenVR Space Calibrator"
+dnf -y install git cmake make gcc-c++ glfw-devel eigen3-devel mesa-libGL-devel python3
+step "Downloading OpenVR Space Calibrator (Linux fork, commit ${SC_COMMIT:0:7})"
+git clone -q https://github.com/galister/OpenVR-SpaceCalibrator "$T/src"
+git -C "$T/src" checkout -q "$SC_COMMIT"
+step "Building OpenVR Space Calibrator (a minute or two)"
+L=$T/src/lib/openvr/lib/linux64
+cmake -S "$T/src" -B "$T/build" -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_EXE_LINKER_FLAGS="-L$L -Wl,-rpath,$SC/lib" >/dev/null
+make -C "$T/build" -j"$(nproc)"
+step "Installing OpenVR Space Calibrator into $SC"
+rm -rf "$SC" && mkdir -p "$SC/bin" "$SC/lib"
+install -m755 "$T/build/OpenVR-SpaceCalibrator/openvr-spacecalibrator" "$SC/bin/"
+install -m755 "$L/libopenvr_api.so" "$SC/lib/"
+cp -r "$T/src/OpenVR-SpaceCalibratorDriver/01spacecalibrator" "$SC/"
+mkdir -p "$SC/01spacecalibrator/bin/linux64"
+install -m755 "$T/build/OpenVR-SpaceCalibratorDriver/libopenvr-spacecalibratordriver.so" \
+  "$SC/01spacecalibrator/bin/linux64/driver_01spacecalibrator.so"
+install -Dm644 "$T/src/OpenVR-SpaceCalibrator/icon.png" /usr/share/icons/hicolor/256x256/apps/openvr-spacecalibrator.png
+cat > /usr/bin/openvr-spacecalibrator <<'W'
+#!/bin/sh
+# Start SteamVR first; the calibrator attaches to it. Settings live in ~/.local/share/OpenVR-SpaceCalibrator.
+mkdir -p "$HOME/.local/share/OpenVR-SpaceCalibrator"
+exec /opt/openvr-spacecalibrator/bin/openvr-spacecalibrator "$@"
+W
+chmod 755 /usr/bin/openvr-spacecalibrator
+cat > /usr/share/applications/openvr-spacecalibrator.desktop <<'D'
+[Desktop Entry]
+Type=Application
+Name=OpenVR Space Calibrator
+Comment=Line up Vive trackers with your Quest in SteamVR (start SteamVR first)
+Exec=/usr/bin/openvr-spacecalibrator
+Icon=openvr-spacecalibrator
+Categories=Game;
+D
+
+step "Opening VR ports and applying SteamVR permissions"
+/usr/bin/faraday-vr-check --fix-system
+echo "ALVR and OpenVR Space Calibrator installed."

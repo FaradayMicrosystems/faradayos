@@ -36,7 +36,12 @@ if getcap "$L" 2>/dev/null | grep -qi cap_sys_nice; then
   echo "2. SteamVR compositor already has realtime priority."
 else
   echo "2. Giving the SteamVR compositor realtime priority (asks for your password)..."
-  pkexec setcap CAP_SYS_NICE=eip "$L" && echo "   Done." || echo "   Skipped. Run later: sudo setcap CAP_SYS_NICE=eip '$L'"
+  if [[ -n ${FARADAY_NO_EXTRA_PASSWORD:-} ]]; then
+    # Faraday Quick Start: one password only. faraday-vr-setup.service applies this at the next boot.
+    echo "   Applied automatically at the next restart."
+  else
+    pkexec setcap CAP_SYS_NICE=eip "$L" && echo "   Done." || echo "   Skipped. Run later: sudo setcap CAP_SYS_NICE=eip '$L'"
+  fi
 fi
 
 cat <<'TXT'

@@ -63,6 +63,17 @@ window-rule {
     default-window-height { fixed 760; }
 }
 """ % WELCOME_TITLE
+# Faraday Quick Start's first-sign-in window (/usr/share/faraday/quickstart-welcome), styled like the tour:
+# float it the same way.
+QS_MARK = "// faradayos: quick start welcome"
+QS_RULE = QS_MARK + """ (managed by /usr/share/faraday/rebrand-ryoku.py)
+window-rule {
+    match title="^Faraday Quick Start$"
+    open-floating true
+    default-column-width { fixed 980; }
+    default-window-height { fixed 640; }
+}
+"""
 
 # String literals that are not shown as text: notification app ids, a virtual
 # camera/mic/hotspot name other code matches on, log messages, paths.
@@ -289,9 +300,14 @@ def niri_user_files():
 def niri():
     for path in niri_user_files():
         old = read(path)
-        if old is None or NIRI_MARK in old:
+        if old is None:
             continue
-        write_if_changed(path, old.rstrip("\n") + "\n\n" + NIRI_RULE, old)
+        new = old
+        if NIRI_MARK not in new:
+            new = new.rstrip("\n") + "\n\n" + NIRI_RULE
+        if QS_MARK not in new:
+            new = new.rstrip("\n") + "\n\n" + QS_RULE
+        write_if_changed(path, new, old)
 
 
 # 7. KDE-only helpers that autostart in niri. niri-session starts systemd's

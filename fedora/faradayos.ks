@@ -69,7 +69,7 @@ livesys-scripts
 ryoku
 ryoku-keyring
 ryoku-desktop
-# Compositor: niri for now. Ryoku's Fedora 44 Hyprland packages are broken upstream (hyprglass needs
+# Compositor: niri for now. Ryoku's Fedora 44 Hyprland (recheck on 45) packages are broken upstream (hyprglass needs
 # libaquamarine.so.14, the COPR ships .so.15). When the probe workflow shows they install, change this line
 # to ryoku-desktop-hyprland; tty-session then starts Hyprland on TTY2 by itself.
 ryoku-desktop-niri
@@ -240,7 +240,7 @@ systemctl enable avahi-daemon.service faraday-vr-setup.service
 #@end
 #@if workplace
 # Workplace: no VR or gaming. Remove the VR tools that the shared overlay brings, and the gaming kernel settings.
-rm -f /usr/bin/faraday-install-vr /usr/bin/faraday-steamvr-setup /usr/bin/faraday-vr-check /usr/libexec/faraday/install-vr-system \
+rm -f /usr/bin/faraday-install-vr /usr/bin/faraday-steamvr-setup /usr/bin/faraday-vr-trackers-setup /usr/libexec/faraday/addon-vr-alvr-trackers /usr/bin/faraday-vr-check /usr/libexec/faraday/install-vr-system \
   /usr/share/applications/faraday-install-vr.desktop /usr/share/applications/faraday-steamvr-setup.desktop \
   /usr/share/applications/faraday-vr-check.desktop /etc/xdg/autostart/faraday-vr-check.desktop \
   /usr/lib/systemd/system/faraday-vr-setup.service /usr/lib/firewalld/services/faradayos-vr.xml \

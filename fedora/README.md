@@ -10,7 +10,7 @@ Listed in `editions.list` (one line each; the Builder app shows one button per l
 
 **Version numbering changed:** versions are now `vX.YY` (for example v0.88, then v0.89e). Earlier releases named `v0.0.<number>` (such as v0.0.70) used the wrong format; that was Claude's error. All new releases use the new format.
 
-A normal, writable Fedora 44 system: FaradayOS (Quickshell) desktop on TTY2, KDE Plasma on TTY4 (see `fedora/quickshell/README.md`). Install software with `dnf` as usual; nothing is read-only.
+A normal, writable Fedora 45 system: FaradayOS (Quickshell) desktop on TTY2, KDE Plasma on TTY4 (see `fedora/quickshell/README.md`). Install software with `dnf` as usual; nothing is read-only.
 
 Included:
 - KDE Plasma, Firefox, LibreOffice, KDE apps

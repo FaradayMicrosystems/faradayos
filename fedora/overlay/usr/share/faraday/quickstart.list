@@ -10,6 +10,7 @@
 #   type dnf      what = Fedora/RPM Fusion package names, space separated
 #   type flatpak  what = Flathub app ids, space separated
 #   type root     what = a FaradayOS add-on script /usr/libexec/faraday/addon-* (runs as root; give a check)
+#   type user     what = a script run as the signed-in user after all the others (give a check)
 #   check         shell test that succeeds when already installed. Leave empty for dnf and flatpak.
 # Not listed because the ISO already has them: LibreOffice, Steam (Performance), the NVIDIA driver.
 # Not listed: Proton Drive (no Flathub id confirmed yet; add it once known).
@@ -62,3 +63,5 @@ fingerprint | dnf     | fprintd fprintd-pam libfprint   | Fingerprint reader dri
 heroic      | flatpak | com.heroicgameslauncher.hgl     | Heroic Games Launcher
 protonupqt  | flatpak | net.davidotek.pupgui2           | ProtonUp-Qt
 wivrn       | flatpak | io.github.wivrn.wivrn           | WiVRn
+vrtrackers  | root    | /usr/libexec/faraday/addon-vr-alvr-trackers | ALVR + OpenVR Space Calibrator (Quest 3 + Vive trackers) | test -x /usr/bin/alvr_dashboard && test -x /usr/bin/openvr-spacecalibrator
+vrsetup     | user    | /usr/bin/faraday-vr-trackers-setup | SteamVR set up for Quest 3 + Vive trackers | test -e ${XDG_STATE_HOME:-$HOME/.local/state}/faraday/vr-trackers-done

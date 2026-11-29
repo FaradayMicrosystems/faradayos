@@ -12,7 +12,7 @@ jobs:
   probe:
     name: Packages (${{ matrix.edition }})
     runs-on: ubuntu-latest
-    container: fedora:44
+    container: fedora:45
     strategy:
       fail-fast: false
       matrix:
@@ -34,7 +34,7 @@ jobs:
           cat /tmp/repos/*.repo
           PKGS=$(sed -n '/^%packages/,/^%end/p' $KS | grep -v '^%\|^#\|^-\|^$' | xargs)
           EXCL=$(sed -n '/^%packages/,/^%end/p' $KS | sed -n 's/^-//p' | xargs -I{} echo --exclude={} | xargs)
-          dnf -y --releasever=44 --installroot=/tmp/root --use-host-config --setopt=reposdir=/tmp/repos --setopt=install_weak_deps=True \
+          dnf -y --releasever=45 --installroot=/tmp/root --use-host-config --setopt=reposdir=/tmp/repos --setopt=install_weak_deps=True \
             $EXCL install --assumeno $PKGS > /tmp/out.txt 2>&1
           grep -iE 'problem|nothing provides|conflict|requires|No match' /tmp/out.txt | head -40
           grep -E 'Transaction Summary|Total size|After this' /tmp/out.txt
@@ -46,8 +46,8 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          printf '[ryoku-testing]\nname=ryoku-testing\nbaseurl=https://repo.ryoku.dev/testing/fedora/44/x86_64\ngpgcheck=0\n' > /tmp/repos/ryoku-testing.repo
-          Q="dnf -q --releasever=44 --setopt=reposdir=/tmp/repos repoquery"
+          printf '[ryoku-testing]\nname=ryoku-testing\nbaseurl=https://repo.ryoku.dev/testing/fedora/45/x86_64\ngpgcheck=0\n' > /tmp/repos/ryoku-testing.repo
+          Q="dnf -q --releasever=45 --setopt=reposdir=/tmp/repos repoquery"
           $Q --showduplicates --qf '%{name}-%{evr} %{repoid}\n' ryoku-desktop-hyprland hyprglass aquamarine hyprgraphics hyprland
           echo "== hyprglass needs"; $Q --showduplicates --requires hyprglass | grep -i 'aquamarine\|hyprgraphics\|hyprland'
           echo "== who provides libaquamarine.so.14"; $Q --whatprovides 'libaquamarine.so.14()(64bit)'
@@ -56,14 +56,14 @@ jobs:
   catalog:
     name: Software catalog apps exist
     runs-on: ubuntu-latest
-    container: fedora:44
+    container: fedora:45
     steps:
       - uses: actions/checkout@v4
       - name: Every dnf app is in Fedora or RPM Fusion, every Flathub app is on Flathub
         run: |
           L=fedora/overlay/usr/share/faraday/quickstart.list
           field() { grep -v '^[[:space:]]*#' $L | grep -E "^[^|[]*[|][[:space:]]*$1[[:space:]]*[|]" | cut -d'|' -f3 | xargs -n1 | sort -u; }
-          dnf -y -q install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-44.noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-44.noarch.rpm >/dev/null
+          dnf -y -q install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-45.noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-45.noarch.rpm >/dev/null
           bad=0
           for p in $(field dnf); do
             dnf -q repoquery --available --qf '%{name}\n' "$p" 2>/dev/null | grep -qx "$p" && echo "OK    dnf $p" || { echo "MISSING dnf $p"; bad=1; }

@@ -12,7 +12,7 @@ if command -v podman >/dev/null; then ENGINE=podman; else ENGINE=docker; fi
 SUDO=""; [ "$(id -u)" -eq 0 ] || SUDO=sudo
 
 $SUDO $ENGINE run --rm --privileged -v /dev:/dev -v "$ISO":/iso.iso:ro -e VERSION="$VERSION" \
-  "docker.io/library/fedora:${FEDORA:-44}" bash -euc '
+  "docker.io/library/fedora:${FEDORA:-45}" bash -euc '
 dnf -y -q install dracut squashfs-tools xorriso >/dev/null
 echo "ISO size: $(du -h /iso.iso | cut -f1)"
 mkdir -p /m/iso /m/sq /m/root
@@ -33,7 +33,7 @@ work() { if [ "$ED" = workplace ]; then check "$@"; fi; }
 check "Edition recorded in the image (performance or workplace)" "test $ED = performance -o $ED = workplace"
 W=$R/usr/share/wallpapers/FaradayOS/contents/images/3260x1838.png
 check "OS name is FaradayOS"                 "grep -q ^NAME=\\\"FaradayOS\\\" $R/usr/lib/os-release"
-check "Version is FaradayOS v$VERSION"       "grep -qx \"PRETTY_NAME=.FaradayOS v$VERSION.\" $R/usr/lib/os-release && grep -qx IMAGE_VERSION=$VERSION $R/usr/lib/os-release && grep -qx VERSION_ID=44 $R/usr/lib/os-release"
+check "Version is FaradayOS v$VERSION"       "grep -qx \"PRETTY_NAME=.FaradayOS v$VERSION.\" $R/usr/lib/os-release && grep -qx IMAGE_VERSION=$VERSION $R/usr/lib/os-release && grep -qx VERSION_ID=45 $R/usr/lib/os-release"
 check "Default machine name is faradayos"     "grep -qx DEFAULT_HOSTNAME=faradayos $R/usr/lib/os-release"
 check "ISO volume label FaradayOSv${VERSION//./-}-$ED" "xorriso -indev /iso.iso -pvd_info 2>&1 | grep -qE \"Volume Id *: FaradayOSv${VERSION//./-}-$ED *$\""
 check "Boot splash theme installed"          "test -f $R/usr/share/plymouth/themes/faraday/faraday.script -a -f $R/usr/share/plymouth/themes/faraday/logo.png -a -f $R/usr/share/plymouth/themes/faraday/frame-536.png"
@@ -87,8 +87,18 @@ addons_of() { grep -v "^[[:space:]]*#" $R/usr/share/faraday/quickstart.list | gr
 ADDONPKGS=$(addons_of dnf)
 # (the WinBoat add-on script installs podman, podman-compose and freerdp)
 VRPKGS=$(echo $VRPKGS $ADDONPKGS podman podman-compose freerdp | xargs -n1 | sort -u | xargs)
+# Repo files of the image: /etc/yum.repos.d plus the dnf5 distribution folders (Fedora 45 keeps the Fedora and
+# RPM Fusion repos outside /etc/yum.repos.d, so reading only that folder finds none of their packages)
+image_repos() {
+  rm -rf /tmp/repos && mkdir -p /tmp/repos
+  for d in $R/etc/yum.repos.d $R/etc/distro.repos.d $R/usr/share/dnf5/repos.d; do
+    [ -d $d ] && cp $d/*.repo /tmp/repos/ 2>/dev/null
+  done
+  echo "      repo files: $(ls /tmp/repos | xargs)" >&2
+}
 installer_pkgs() {
-  n=$(dnf -q --setopt=reposdir=$R/etc/yum.repos.d --setopt=cachedir=/tmp/dnfc repoquery --available --qf "%{name}\n" $VRPKGS 2>/dev/null | sort -u | grep -c .)
+  image_repos
+  n=$(dnf -q --setopt=reposdir=/tmp/repos --setopt=cachedir=/tmp/dnfc repoquery --available --qf "%{name}\n" $VRPKGS 2>/dev/null | sort -u | grep -c .)
   [ "$n" -eq $(echo $VRPKGS | wc -w) ]
 }
 check "Lean ISO: VR apps, Wine, Lutris, CUDA not preinstalled" lean
@@ -108,7 +118,7 @@ check "Add-ons: CKAN repository reachable" "curl -fsSL --retry 3 https://ksp-cka
 check "Add-ons: LM Studio download link works" "curl -fsIL --retry 3 -o /dev/null https://lmstudio.ai/download/latest/linux/x64"
 # Trial install of every dnf add-on, WinBoat and CKAN with all their dependencies (resolve only, nothing installed)
 deps_resolve() {
-  rm -rf /tmp/repos && mkdir -p /tmp/repos && cp $R/etc/yum.repos.d/*.repo /tmp/repos/
+  image_repos
   printf "[claude-code]\nname=Claude Code\nbaseurl=https://downloads.claude.ai/claude-code/rpm/stable\nenabled=1\n" > /tmp/repos/claude-code.repo
   curl -fsSL --retry 3 -o /tmp/repos/ckan_stable.repo https://ksp-ckan.s3-us-west-2.amazonaws.com/rpm/stable/ckan_stable.repo
   WB=$(winboat_rpm)
@@ -139,6 +149,7 @@ check "Fingerprint: login uses fingerprint"  "grep -qx with-fingerprint $R/etc/a
 perf  "Quick Start list readable (every entry listed)" "S=\$(chroot $R env HOME=/root /usr/bin/faraday-quickstart --status) && grep -qw wine <<<\"\$S\" && grep -qw wivrn <<<\"\$S\""
 work  "Quick Start list readable, with its categories" "S=\$(chroot $R env HOME=/root /usr/bin/faraday-quickstart --status) && grep -qw freecad <<<\"\$S\" && grep -qw gimp <<<\"\$S\" && test \$(grep -c \"^\\[\" $R/usr/share/faraday/quickstart.list) -ge 5"
 work  "Quick Start: no gaming or VR section" "! grep -qiE \"^\\[.*(gaming|performance)|^(wivrn|heroic|protonupqt) \" $R/usr/share/faraday/quickstart.list"
+check "Quick Start welcome window present (and its niri float rule)" "test -f $R/usr/share/faraday/quickstart-welcome/shell.qml -a -f $R/usr/share/faraday/quickstart-welcome/QuickStartWelcome.qml && grep -q \"quick start welcome\" $R/usr/share/ryoku/config/niri/user.kdl"
 check "Quick Start pinned to the dock for new users" "test -f $R/etc/xdg/autostart/faraday-quickstart-pin.desktop && grep -q \"Exec=/usr/bin/faraday-quickstart --pin\" $R/etc/xdg/autostart/faraday-quickstart-pin.desktop && chroot $R rpm -q kdialog kitty"
 check "Install removes live user + autologin" "test -x $R/usr/share/faraday/remove-liveuser.sh && grep -q remove-liveuser.sh $R/usr/share/anaconda/post-scripts/90-faraday-remove-liveuser.ks && ls $R/etc/systemd/system/multi-user.target.wants/faraday-remove-liveuser.service"
 check "No live user baked into the image"   "! grep -q ^liveuser: $R/etc/passwd && ! grep -rqs ^User=liveuser $R/etc/plasmalogin.conf $R/etc/plasmalogin.conf.d $R/etc/sddm.conf $R/etc/sddm.conf.d"

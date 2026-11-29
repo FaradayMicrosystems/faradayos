@@ -35,7 +35,7 @@ jobs:
       - name: Report
         run: |
           ISO=$(ls iso/*.iso)
-          sudo docker run --rm --privileged -v /dev:/dev -v "$PWD/$ISO":/iso.iso:ro docker.io/library/fedora:44 bash -euc '
+          sudo docker run --rm --privileged -v /dev:/dev -v "$PWD/$ISO":/iso.iso:ro docker.io/library/fedora:45 bash -euc '
             dnf -y -q install squashfs-tools >/dev/null
             mkdir -p /m/iso /m/sq /m/root
             mount -o loop,ro /iso.iso /m/iso
