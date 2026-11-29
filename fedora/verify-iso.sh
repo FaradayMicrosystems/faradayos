@@ -87,8 +87,18 @@ addons_of() { grep -v "^[[:space:]]*#" $R/usr/share/faraday/quickstart.list | gr
 ADDONPKGS=$(addons_of dnf)
 # (the WinBoat add-on script installs podman, podman-compose and freerdp)
 VRPKGS=$(echo $VRPKGS $ADDONPKGS podman podman-compose freerdp | xargs -n1 | sort -u | xargs)
+# Repo files of the image: /etc/yum.repos.d plus the dnf5 distribution folders (Fedora 45 keeps the Fedora and
+# RPM Fusion repos outside /etc/yum.repos.d, so reading only that folder finds none of their packages)
+image_repos() {
+  rm -rf /tmp/repos && mkdir -p /tmp/repos
+  for d in $R/etc/yum.repos.d $R/etc/distro.repos.d $R/usr/share/dnf5/repos.d; do
+    [ -d $d ] && cp $d/*.repo /tmp/repos/ 2>/dev/null
+  done
+  echo "      repo files: $(ls /tmp/repos | xargs)" >&2
+}
 installer_pkgs() {
-  n=$(dnf -q --setopt=reposdir=$R/etc/yum.repos.d --setopt=cachedir=/tmp/dnfc repoquery --available --qf "%{name}\n" $VRPKGS 2>/dev/null | sort -u | grep -c .)
+  image_repos
+  n=$(dnf -q --setopt=reposdir=/tmp/repos --setopt=cachedir=/tmp/dnfc repoquery --available --qf "%{name}\n" $VRPKGS 2>/dev/null | sort -u | grep -c .)
   [ "$n" -eq $(echo $VRPKGS | wc -w) ]
 }
 check "Lean ISO: VR apps, Wine, Lutris, CUDA not preinstalled" lean
@@ -108,7 +118,7 @@ check "Add-ons: CKAN repository reachable" "curl -fsSL --retry 3 https://ksp-cka
 check "Add-ons: LM Studio download link works" "curl -fsIL --retry 3 -o /dev/null https://lmstudio.ai/download/latest/linux/x64"
 # Trial install of every dnf add-on, WinBoat and CKAN with all their dependencies (resolve only, nothing installed)
 deps_resolve() {
-  rm -rf /tmp/repos && mkdir -p /tmp/repos && cp $R/etc/yum.repos.d/*.repo /tmp/repos/
+  image_repos
   printf "[claude-code]\nname=Claude Code\nbaseurl=https://downloads.claude.ai/claude-code/rpm/stable\nenabled=1\n" > /tmp/repos/claude-code.repo
   curl -fsSL --retry 3 -o /tmp/repos/ckan_stable.repo https://ksp-ckan.s3-us-west-2.amazonaws.com/rpm/stable/ckan_stable.repo
   WB=$(winboat_rpm)
