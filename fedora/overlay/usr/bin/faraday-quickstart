@@ -46,17 +46,34 @@ installed(){
 }
 pending(){ local i; for i in "${!IDS[@]}"; do installed "$i" || echo "${IDS[$i]}"; done; }
 
-# Dock: the Ryoku shell owns its settings, so pins go through ryoku-shell. It may still be starting at sign-in.
-dock(){
-  command -v ryoku-shell >/dev/null || return 0
-  local n; for n in $(seq 1 30); do ryoku-shell dock list --json >/dev/null 2>&1 && break; sleep 2; done
-  ryoku-shell dock "$@" >/dev/null 2>&1
-}
+# Dock: the Ryoku shell owns its settings, so pins go through ryoku-shell. At the first sign-in on a new account
+# the shell is still starting and writes its fresh settings AFTER a pin, wiping it (seen on v0.96e: pin reported
+# success, "pinned" stayed null). So never trust the pin command: read the pinned list back, re-pin if it is gone,
+# and only report success once the wanted state has held for STABLE checks in a row (3 minutes at most).
+dock(){ command -v ryoku-shell >/dev/null && ryoku-shell dock "$@" >/dev/null 2>&1; }
 pinned(){ ryoku-shell dock list --json 2>/dev/null | grep -q "\"$1\""; }
+dock_ready(){ ryoku-shell dock list --json >/dev/null 2>&1; }
+# ensure_pin <desktop id> pin|unpin [stable checks, default 1]
+ensure_pin(){
+  local id=$1 want=$2 stable=${3:-1} ok=0 t
+  command -v ryoku-shell >/dev/null || return 1
+  for t in $(seq 1 36); do
+    if dock_ready; then
+      if { [[ $want == pin ]] && pinned "$id"; } || { [[ $want == unpin ]] && ! pinned "$id"; }; then
+        ok=$((ok+1)); (( ok >= stable )) && return 0
+      else
+        ok=0; dock "$want" "$id"
+      fi
+    fi
+    sleep 5
+  done
+  return 1
+}
 finish(){
   mkdir -p "$STATE"; touch "$DONE"
-  dock unpin "$SELF" || true
-  if [[ -f /usr/share/applications/$STORE.desktop ]] && ! pinned "$STORE"; then dock pin "$STORE" || true; fi
+  ensure_pin "$SELF" unpin || true
+  [[ -f /usr/share/applications/$STORE.desktop ]] && { ensure_pin "$STORE" pin || true; }
+  return 0
 }
 
 run(){
@@ -98,9 +115,10 @@ case ${1:-} in
     mkdir -p "$STATE"
     if [[ -e $DONE ]]; then
       # Finished once already: make sure the swap to Discover happened (only once, so a later unpin sticks)
-      [[ -e $STATE/quickstart-swapped ]] || { finish; touch "$STATE/quickstart-swapped"; }
+      [[ -e $STATE/quickstart-swapped ]] || { ensure_pin "$SELF" unpin 3 && { [[ ! -f /usr/share/applications/$STORE.desktop ]] || ensure_pin "$STORE" pin 3; } && touch "$STATE/quickstart-swapped"; }
     elif [[ ! -e $STATE/quickstart-pinned ]]; then
-      dock pin "$SELF" && touch "$STATE/quickstart-pinned"
+      # Marker only once the pin is really in the dock's list and has survived the shell's first-run settings
+      ensure_pin "$SELF" pin 3 && touch "$STATE/quickstart-pinned"
     fi
     exit 0 ;;
 esac

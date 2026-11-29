@@ -11,7 +11,7 @@
 # - Blocks sleep/suspend while it builds, so the PC doesn't nap half-way.
 # - Retries once by itself if the build fails (mirror outages, e.g. RPM Fusion).
 # - Writes everything to out-fedora/build.log and shows a desktop notification when done.
-# Settings (optional): FEDORA=44  ATTEMPTS=2  FARADAY_OUT=<output folder, default out-fedora>
+# Settings (optional): FEDORA=45  ATTEMPTS=2  FARADAY_OUT=<output folder, default out-fedora>
 set -euo pipefail
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -22,13 +22,13 @@ OUT=$(realpath -m "${FARADAY_OUT:-$REPO/out-fedora}")
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Your sudo password is needed once, now. After that you can walk away."
-  exec sudo env FEDORA="${FEDORA:-44}" ATTEMPTS="${ATTEMPTS:-2}" FARADAY_OUT="$OUT" "$0" "$@"
+  exec sudo env FEDORA="${FEDORA:-45}" ATTEMPTS="${ATTEMPTS:-2}" FARADAY_OUT="$OUT" "$0" "$@"
 fi
 # sudo sets SUDO_UID/SUDO_GID to the user who started the build; pkexec (the Builder app) sets PKEXEC_UID
 BUILD_UID=${SUDO_UID:-${PKEXEC_UID:-0}}
 BUILD_GID=${SUDO_GID:-$(id -g "$BUILD_UID" 2>/dev/null || echo 0)}
 
-FEDORA=${FEDORA:-44}
+FEDORA=${FEDORA:-45}
 ATTEMPTS=${ATTEMPTS:-2}
 VERSION=$(tr -d '[:space:]' < "$REPO/fedora/VERSION")
 ISO=FaradayOSv$VERSION-$EDITION.iso

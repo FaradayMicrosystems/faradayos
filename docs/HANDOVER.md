@@ -35,9 +35,9 @@ No open PRs at handover.
 
 ## 4. Rules and conventions
 
-- **Base distro: Fedora 44, mutable.** Aurora dislikes locked-down atomic/immutable systems. Do not suggest switching.
+- **Base distro: Fedora 45 (since v1.0a), mutable.** Aurora dislikes locked-down atomic/immutable systems. Do not suggest switching.
 - **CachyOS build is deprecated.** Do not fix or develop it. Keep `profile/airootfs/` (shared branding).
-- **Version:** format `vX.YY`, in `fedora/VERSION` as `0.88`. Experimental releases add `e`: `vX.YYe` (e.g. `0.89e`). **Bump it in every PR.** Never three-part (`v0.0.x`). Update README version mentions too.
+- **Version:** format `vX.YY`, in `fedora/VERSION` as `0.88`. Experimental releases add `e`: `vX.YYe` (e.g. `0.89e`). Alpha releases add `a`: `1.0a`. **Bump it in every PR.** Never three-part (`v0.0.x`). Update README version mentions too.
   - Next free number: **0.95** (or **0.95e** if experimental).
 - **Editions.** One kickstart for all editions (`#@if <edition>` blocks); see FARADAYOS.md section 1. New editions: a line in `fedora/editions.list` plus tagged blocks; the Builder app shows it without changes.
 - **Lean ISO.** Large optional software goes in the Faraday Quick Start list (`fedora/overlay/usr/share/faraday/quickstart.list`), never in `%packages`. Ask Aurora before adding anything large to the ISO.

@@ -138,7 +138,7 @@ All in `.github/workflows/`. Builds need Fedora mirrors, so they only run on Git
 | `fedora-verify.yml` | Push to `main`/`fedora-mutable` touching `verify-iso.sh` | Re-checks the newest successful ISO without rebuilding. |
 | `fedora-size-report.yml` | Manual (`run_id`), or push to `claude/**` touching it | Lists largest packages and folders in an ISO. |
 | `fedora-installer-test.yml` | Manual; push touching `fedora/test/**` | Boots the latest release (or a run's ISO) in QEMU, starts the installer, uploads screenshots/logs. Runs 3 variants. |
-| `version-bump-check.yml` | Every PR to `main` | Fails unless `fedora/VERSION` is format `X.YY` or `X.YYe` and higher than the target branch. |
+| `version-bump-check.yml` | Every PR to `main` | Fails unless `fedora/VERSION` is format `X.YY`, `X.YYe` or `X.Ya` and higher than the target branch. |
 | `edition-probe.yml` | Push to `claude/**` touching the kickstart, editions or `quickstart.list`; manual | In 2 to 5 minutes: resolves each edition's whole package list, checks every catalog app exists (dnf repoquery, Flathub API), reports whether Ryoku's Hyprland packages install yet. |
 | `builder.yml` | Push/PR touching `builder/**`, `builder-helper.sh`, `editions.list` | Builds the Builder AppImage, checks the helper and editions, starts the app on a virtual screen (`--smoke-test`), uploads artifact `FaradayOS-Builder-AppImage`. |
 
@@ -150,6 +150,7 @@ Important CI behaviour:
 ## 6. Versioning
 
 - Format **`vX.YY`**, e.g. v0.88. Stored in `fedora/VERSION` without the `v` (`0.88`).
+- **Alpha releases add `a`** (from v1.0a, Aurora's call: first alpha, co-authored with Claude).
 - **Experimental releases add `e`**: `vX.YYe`, e.g. v0.89e (`0.89e` in `fedora/VERSION`). Same number line: after v0.89e comes v0.90 or v0.90e. Use `e` whenever the release carries untested/experimental work.
 - **Never** use three-part versions (`v0.0.70` was an error; after it came v0.72).
 - **Bump the version in every PR.** `version-bump-check.yml` enforces it.
@@ -220,7 +221,7 @@ Large optional software is **not** in the ISO (keeps the download small). **Fara
 - List: `fedora/overlay/usr/share/faraday/quickstart.list`, one line per app: `id | type | what | label | check`, grouped under `[Category]` lines. `[Category | performance]` = only in those editions; the ISO build's `%post` removes other editions' categories. Types: `dnf`, `flatpak`, `root` (script in `/usr/libexec/faraday/addon-*`).
 - Sources match Discover (Aurora: installing through Discover worked where the old dnf-heavy add-ons caused gaming bugs): desktop apps from Flathub, system parts (Wine, Syncthing, KDE Connect, Timeshift, GNOME Disks, fingerprint drivers) from Fedora, vendor apps (1Password, Claude Code, Claude Desktop, LM Studio, WinBoat) from the vendor's repo via root scripts. LibreOffice and Steam are already in the ISO.
 - One password prompt; installed apps are skipped; output (download progress included) goes straight to the terminal and to `~/.local/state/faraday/quickstart.log`; the summary lists OK / FAILED. Safe to re-run. `quickstart-system` runs `update-desktop-database` at the end.
-- Dock: `/etc/xdg/autostart/faraday-quickstart-pin.desktop` runs `faraday-quickstart --pin` at sign-in (FaradayOS desktop only, not Plasma). Until Quick Start has finished once it pins `faraday-quickstart` with `ryoku-shell dock pin`; after a run with no failures it unpins itself and pins Discover (`org.kde.discover`). Markers in `~/.local/state/faraday/`.
+- Dock (v1.0a fix: reads the pinned list back and re-pins until it holds for 3 checks, because the shell's first-run settings wiped the pin on v0.96e): `/etc/xdg/autostart/faraday-quickstart-pin.desktop` runs `faraday-quickstart --pin` at sign-in (FaradayOS desktop only, not Plasma). Until Quick Start has finished once it pins `faraday-quickstart` with `ryoku-shell dock pin`; after a run with no failures it unpins itself and pins Discover (`org.kde.discover`). Markers in `~/.local/state/faraday/`.
 - `faraday-install-vr` stays as a command-line VR repair tool (full WiVRn/ALVR/xrizer stack); its menu icon is gone. Quick Start installs WiVRn from Flathub.
 - `edition-probe.yml` checks every Quick Start app exists in minutes. Every ISO build checks every app is downloadable and trial-installs the dnf ones (`dnf --assumeno`).
 - **To add an app:** add one line to `quickstart.list`. Never add large software to `%packages`; ask Aurora before adding anything large to the ISO.

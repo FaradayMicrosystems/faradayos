@@ -82,7 +82,7 @@ jobs:
             echo "- Check it (optional): \`sha256sum -c $ISO.sha256\` should print \`OK\`."
           }
           {
-            echo "FaradayOS v$V (Fedora 44, Quickshell desktop). Built by [run $RUN]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN)."
+            echo "FaradayOS v$V (Fedora 45, Quickshell desktop). Built by [run $RUN]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN)."
             echo
             echo "## Easiest: build it yourself with the FaradayOS Builder"
             echo "Download \`FaradayOS-Builder-v$V-x86_64.AppImage\` below, make it executable (\`chmod +x FaradayOS-Builder-*.AppImage\`, or right-click > Properties > Allow executing), and open it."

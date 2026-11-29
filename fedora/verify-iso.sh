@@ -12,7 +12,7 @@ if command -v podman >/dev/null; then ENGINE=podman; else ENGINE=docker; fi
 SUDO=""; [ "$(id -u)" -eq 0 ] || SUDO=sudo
 
 $SUDO $ENGINE run --rm --privileged -v /dev:/dev -v "$ISO":/iso.iso:ro -e VERSION="$VERSION" \
-  "docker.io/library/fedora:${FEDORA:-44}" bash -euc '
+  "docker.io/library/fedora:${FEDORA:-45}" bash -euc '
 dnf -y -q install dracut squashfs-tools xorriso >/dev/null
 echo "ISO size: $(du -h /iso.iso | cut -f1)"
 mkdir -p /m/iso /m/sq /m/root
@@ -33,7 +33,7 @@ work() { if [ "$ED" = workplace ]; then check "$@"; fi; }
 check "Edition recorded in the image (performance or workplace)" "test $ED = performance -o $ED = workplace"
 W=$R/usr/share/wallpapers/FaradayOS/contents/images/3260x1838.png
 check "OS name is FaradayOS"                 "grep -q ^NAME=\\\"FaradayOS\\\" $R/usr/lib/os-release"
-check "Version is FaradayOS v$VERSION"       "grep -qx \"PRETTY_NAME=.FaradayOS v$VERSION.\" $R/usr/lib/os-release && grep -qx IMAGE_VERSION=$VERSION $R/usr/lib/os-release && grep -qx VERSION_ID=44 $R/usr/lib/os-release"
+check "Version is FaradayOS v$VERSION"       "grep -qx \"PRETTY_NAME=.FaradayOS v$VERSION.\" $R/usr/lib/os-release && grep -qx IMAGE_VERSION=$VERSION $R/usr/lib/os-release && grep -qx VERSION_ID=45 $R/usr/lib/os-release"
 check "Default machine name is faradayos"     "grep -qx DEFAULT_HOSTNAME=faradayos $R/usr/lib/os-release"
 check "ISO volume label FaradayOSv${VERSION//./-}-$ED" "xorriso -indev /iso.iso -pvd_info 2>&1 | grep -qE \"Volume Id *: FaradayOSv${VERSION//./-}-$ED *$\""
 check "Boot splash theme installed"          "test -f $R/usr/share/plymouth/themes/faraday/faraday.script -a -f $R/usr/share/plymouth/themes/faraday/logo.png -a -f $R/usr/share/plymouth/themes/faraday/frame-536.png"

@@ -69,7 +69,7 @@ livesys-scripts
 ryoku
 ryoku-keyring
 ryoku-desktop
-# Compositor: niri for now. Ryoku's Fedora 44 Hyprland packages are broken upstream (hyprglass needs
+# Compositor: niri for now. Ryoku's Fedora 44 Hyprland (recheck on 45) packages are broken upstream (hyprglass needs
 # libaquamarine.so.14, the COPR ships .so.15). When the probe workflow shows they install, change this line
 # to ryoku-desktop-hyprland; tty-session then starts Hyprland on TTY2 by itself.
 ryoku-desktop-niri
