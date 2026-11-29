@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# FaradayOS: per-user half of "VR: Quest 3 + Vive trackers" (Faraday Quick Start runs it after the root half,
+# addon-vr-alvr-trackers). Safe to run again.
+#   1. SteamVR (through Steam, faraday-steamvr-setup)
+#   2. SteamVR setting activateMultipleDrivers=true, so the lighthouse driver (trackers) runs next to ALVR
+#   3. registers OpenVR Space Calibrator's SteamVR driver
+set -uo pipefail
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}/faraday
+SC_DRIVER=/opt/openvr-spacecalibrator/01spacecalibrator
+fail(){ echo "FAILED: $*"; exit 1; }
+[[ -d $SC_DRIVER ]] || fail "OpenVR Space Calibrator is not installed (its Quick Start step failed above)."
+
+echo "== VR with Vive trackers: SteamVR"
+/usr/bin/faraday-steamvr-setup </dev/null || fail "SteamVR setup did not finish."
+SVR=""
+for d in "$HOME/.local/share/Steam" "$HOME/.steam/steam"; do
+  [[ -f $d/steamapps/libraryfolders.vdf ]] || continue
+  for lib in "$d" $(sed -n 's/^[[:space:]]*"path"[[:space:]]*"\(.*\)"/\1/p' "$d/steamapps/libraryfolders.vdf"); do
+    [[ -x $lib/steamapps/common/SteamVR/bin/vrpathreg.sh ]] && { SVR=$lib/steamapps/common/SteamVR; break 2; }
+  done
+done
+[[ -n $SVR ]] || fail "SteamVR not found after setup."
+CFG=""; for d in "$HOME/.local/share/Steam" "$HOME/.steam/steam"; do [[ -d $d/config ]] && { CFG=$d/config/steamvr.vrsettings; break; }; done
+[[ -n $CFG ]] || fail "Steam's config folder not found."
+
+echo "== VR with Vive trackers: letting the lighthouse driver run next to ALVR"
+# SteamVR rewrites this file on exit, so it must be closed while we change it
+while pgrep -x vrserver >/dev/null; do echo "   Close SteamVR to continue..."; sleep 5; done
+python3 - "$CFG" <<'PY' || fail "could not update $CFG"
+import json, os, sys
+p = sys.argv[1]
+try:
+    with open(p) as f: s = json.load(f)
+except (FileNotFoundError, ValueError):
+    s = {}
+s.setdefault("steamvr", {})["activateMultipleDrivers"] = True
+os.makedirs(os.path.dirname(p), exist_ok=True)
+with open(p, "w") as f: json.dump(s, f, indent=3)
+print("   activateMultipleDrivers = true in", p)
+PY
+
+echo "== VR with Vive trackers: registering OpenVR Space Calibrator with SteamVR"
+if "$SVR/bin/vrpathreg.sh" show 2>/dev/null | grep -qF "$SC_DRIVER"; then
+  echo "   Already registered."
+else
+  "$SVR/bin/vrpathreg.sh" adddriver "$SC_DRIVER" || fail "vrpathreg could not register $SC_DRIVER"
+fi
+mkdir -p "$STATE" "$HOME/.local/share/OpenVR-SpaceCalibrator"; touch "$STATE/vr-trackers-done"
+cat <<'TXT'
+VR with Vive trackers is set up. Once, in the ALVR app (Settings tab):
+  - Headset: Position Recentering Mode and Rotation Recentering Mode = None (recentering breaks calibration)
+  - Headset: body tracking off (your Vive trackers do the body)
+  - SteamVR Launcher: Driver Launch Action = "Unregister ALVR at shutdown"; then Installation tab: Register ALVR driver
+Each session: start ALVR, connect the Quest, start SteamVR, turn on the trackers, then open
+"OpenVR Space Calibrator" and calibrate (Speed: Slow) holding a tracker against the Quest controller.
+TXT

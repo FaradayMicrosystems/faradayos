@@ -83,9 +83,17 @@ run(){
   if (( ${#todo[@]} == 0 )); then echo "Everything is already installed."; finish; [[ -t 0 ]] && read -rp "Press Enter to close." _; return 0; fi
   echo "Faraday Quick Start: installing ${#todo[@]} apps. Enter your password when asked."
   echo "Progress is also saved to $LOG"
-  # tee passes output through as it comes (download progress included); results are read from the log afterwards
-  pkexec "$HELPER" "${todo[@]}" 2>&1 | tee "$LOG"
-  rc=${PIPESTATUS[0]}
+  # System installs (dnf, flatpak, root scripts) in one pkexec; "user" steps run afterwards as you
+  local sys=() usr=()
+  for id in "${todo[@]}"; do i=$(idx "$id"); [[ ${TYPE[$i]} == user ]] && usr+=("$id") || sys+=("$id"); done
+  : > "$LOG"; rc=0
+  # tee passes output through as it comes (download progress included)
+  if (( ${#sys[@]} )); then pkexec "$HELPER" "${sys[@]}" 2>&1 | tee -a "$LOG"; rc=${PIPESTATUS[0]}; fi
+  for id in "${usr[@]}"; do
+    i=$(idx "$id")
+    printf '\n=== %s ===\n' "${LABEL[$i]}" | tee -a "$LOG"
+    "${WHAT[$i]}" 2>&1 | tee -a "$LOG"
+  done
   for id in "${todo[@]}"; do
     i=$(idx "$id")
     if installed "$i"; then ok+=("${LABEL[$i]}"); else failed+=("${LABEL[$i]}"); fi

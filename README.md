@@ -39,7 +39,7 @@ Big optional software is not in the ISO, so the download stays small. After inst
 - Download progress shows live, and everything is also saved to `~/.local/state/faraday/quickstart.log`.
 - When everything has installed, Quick Start leaves the dock and Discover takes its place, for anything else you want.
 
-Sources match what Discover would pick: desktop apps from Flathub, system parts from Fedora, and vendor apps (1Password, Claude Code, Claude Desktop, LM Studio, WinBoat) from the vendor's own repository. The full list, by category, is in [`fedora/overlay/usr/share/faraday/quickstart.list`](fedora/overlay/usr/share/faraday/quickstart.list); the Gaming and VR category (Heroic, ProtonUp-Qt, WiVRn) is only in the Performance edition.
+Sources match what Discover would pick: desktop apps from Flathub, system parts from Fedora, and vendor apps (1Password, Claude Code, Claude Desktop, LM Studio, WinBoat) from the vendor's own repository. The full list, by category, is in [`fedora/overlay/usr/share/faraday/quickstart.list`](fedora/overlay/usr/share/faraday/quickstart.list); the Gaming and VR category (Heroic, ProtonUp-Qt, WiVRn, and SteamVR for a Quest 3 with Vive trackers: ALVR + OpenVR Space Calibrator) is only in the Performance edition.
 
 **Adding an app:** add one line under its `[Category]` in that file. `[Category | performance]` limits a category to some editions. The edition probe workflow checks in minutes that every app exists, and each ISO build checks that every app can still be downloaded.
 
