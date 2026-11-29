@@ -11,7 +11,7 @@ fail(){ echo "FAILED: $*"; exit 1; }
 [[ -d $SC_DRIVER ]] || fail "OpenVR Space Calibrator is not installed (its Quick Start step failed above)."
 
 echo "== VR with Vive trackers: SteamVR"
-/usr/bin/faraday-steamvr-setup </dev/null || fail "SteamVR setup did not finish."
+FARADAY_NO_EXTRA_PASSWORD=1 /usr/bin/faraday-steamvr-setup </dev/null || fail "SteamVR setup did not finish."
 SVR=""
 for d in "$HOME/.local/share/Steam" "$HOME/.steam/steam"; do
   [[ -f $d/steamapps/libraryfolders.vdf ]] || continue
