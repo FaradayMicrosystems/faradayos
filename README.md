@@ -30,7 +30,7 @@ Every push to `main` builds both editions on GitHub Actions, checks them, and pu
 - **Laptops:** touchpad (tap-to-click, disable while typing), fingerprint login (`fprintd`), touchscreen, pen and screen rotation
 - **Faraday Quick Start:** one click installs the standard app set, see [below](#faraday-quick-start)
 - **VR ready:** firewall ports, headset USB access and the **VR readiness check** (`faraday-vr-check`) are in the ISO; WiVRn installs with Faraday Quick Start
-- **FaradayOS look:** animated boot screen, KDE splash, wallpaper, colour scheme (black `#0B0B0B`, orange `#FF7A1A`, yellow `#FFC53D`, jade `#00A86B`), lock and login screens, logo icons. Branding is re-applied after updates.
+- **FaradayOS look:** animated boot screen, KDE splash, wallpaper, colour scheme (black `#0B0B0B`, orange `#FF7E2A`, yellow `#FFC53D`, jade `#00A86B`), lock and login screens, logo icons. Branding is re-applied after updates.
 - After install, the computer starts at the login screen; the live user is removed.
 
 ## Faraday Quick Start

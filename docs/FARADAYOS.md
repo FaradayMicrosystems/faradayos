@@ -183,7 +183,7 @@ Experimental (`e`) versions are released from `main` the same way, e.g. Release 
 
 ## 8. Branding: boot splash, GRUB, desktop, installer
 
-Colours: black `#0B0B0B`, orange `#FF7A1A`, yellow `#FFC53D`, jade `#00A86B`.
+Colours: black `#0B0B0B`, orange `#FF7E2A`, yellow `#FFC53D`, jade `#00A86B`.
 
 **Boot splash (Plymouth).** Aurora's own animation: 537 frames (`frame-000.png` to `frame-536.png`), 30 fps, plays once, black background (PR #9). Theme `faraday` in `profile/airootfs/usr/share/plymouth/themes/faraday/` (`faraday.script`, `faraday.plymouth`). Source: `dark.zip` in the project files. `rebrand-fedora.sh` resets `/etc/plymouth/plymouthd.conf` to `Theme=faraday` at every boot and update. Use Aurora's files as-is; do not remake them.
 

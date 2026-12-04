@@ -65,7 +65,7 @@ fun progress_cb(duration, progress) {
 Plymouth.SetBootProgressFunction(progress_cb);
 # password prompt (LUKS)
 fun display_password_cb(prompt, bullets) {
-  global.pt = Sprite(Image.Text(prompt + "  " + bullets, 1, 0.478, 0.102));
+  global.pt = Sprite(Image.Text(prompt + "  " + bullets, 1, 0.494, 0.165));
   global.pt.SetPosition((sw - global.pt.GetImage().GetWidth()) / 2, bar.y + 30, 3);
 }
 Plymouth.SetDisplayPasswordFunction(display_password_cb);

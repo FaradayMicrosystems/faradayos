@@ -418,6 +418,45 @@ def boot():
         changed.append(snap)
 
 
+# 9. Sign-in and lock screen colours. The "orbital" skin (SDDM greeter and the
+#    lock screen) has its own fixed white/grey colours and does not follow the
+#    colour scheme, so its dark-mode text and highlights get the FaradayOS orange
+#    (the colour scheme itself: usr/share/faraday/theme/faradayos, set per account
+#    by apply-theme). Only the system copies: the lock screen's per-user copies are
+#    re-made from SHARE by Ryoku when it next updates them.
+ORANGE = "#FF7E2A"
+ORBITAL_DARK = {            # property -> dark-mode colour
+    "mainText": ORANGE,
+    "dimText": "#C46223",
+    "subColor": "#A0521E",
+    "sparkColor": ORANGE,
+    "blastColor": ORANGE,
+}
+
+
+def orbital_files():
+    return glob.glob(SHARE + "/lockscreen/qylock/themes/clockwork/orbital/Main.qml") + \
+        glob.glob("/usr/share/sddm/themes/ryoku/Main.qml")
+
+
+def orbital_colours(text):
+    for prop, colour in ORBITAL_DARK.items():
+        # readonly property color mainText: isLight ? "#000000" : "#ffffff"
+        text = re.sub(r'(property color %s: isLight \? "[^"]*" : )"[^"]*"' % prop,
+                      r'\1"%s"' % colour, text)
+    # the pill's inner line while it winds up: white -> orange
+    text = re.sub(r'(property color pillInnerLine: .*: \(root\.isWindup \? )"#ffffff"',
+                  r'\1"%s"' % ORANGE, text)
+    return text
+
+
+def login_colours():
+    for path in orbital_files():
+        old = read(path)
+        if old is not None:
+            write_if_changed(path, orbital_colours(old), old)
+
+
 # --check: what a person could still read as "Ryoku".
 def check():
     left = []
@@ -483,6 +522,10 @@ def check():
             left.append("%s: notification title" % path)
     if HINT_OLD in (read(INTRO) or "") and HINT_NEW not in (read(INTRO) or ""):
         left.append(INTRO + ": shortcut hint never closes")
+    for path in orbital_files():
+        t = read(path) or ""
+        if 'property color mainText: isLight ?' in t and ('"%s"' % ORANGE) not in t:
+            left.append("%s: sign-in/lock screen not in FaradayOS colours" % path)
     for line in left:
         print("still Ryoku:", line)
     return 1 if left else 0
@@ -493,7 +536,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, qml, scripts, desktop_files, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, qml, scripts, desktop_files, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot, login_colours):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
