@@ -14,11 +14,23 @@ step "Installing what Claude Desktop needs (dpkg to unpack, tray icon support)"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 step "Checking Anthropic's signed package list"
 curl -fsSL --retry 5 https://downloads.claude.ai/claude-desktop/key.asc | gpg --dearmor > "$T/key.gpg"
-curl -fsSL --retry 5 -o "$T/InRelease" "$REPO/dists/stable/InRelease"
-gpgv --keyring "$T/key.gpg" "$T/InRelease" 2>/dev/null || { echo "Package list signature is not valid"; false; }
+# Anthropic's published signing key (https://code.claude.com/docs/en/desktop-linux)
+gpg --show-keys --with-colons "$T/key.gpg" 2>/dev/null | grep -q '^fpr:*31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE:' \
+  || { echo "Signing key is not Anthropic's"; false; }
+# The signed list: InRelease (signature inside) or Release + Release.gpg (signature beside it); the
+# repository has served each form, so either is accepted, never an unsigned one.
+if curl -fsSL --retry 3 -o "$T/InRelease" "$REPO/dists/stable/InRelease" 2>/dev/null; then
+  gpgv --keyring "$T/key.gpg" "$T/InRelease" 2>/dev/null || { echo "Package list signature is not valid"; false; }
+  REL="$T/InRelease"
+else
+  curl -fsSL --retry 5 -o "$T/Release" "$REPO/dists/stable/Release"
+  curl -fsSL --retry 5 -o "$T/Release.gpg" "$REPO/dists/stable/Release.gpg"
+  gpgv --keyring "$T/key.gpg" "$T/Release.gpg" "$T/Release" 2>/dev/null || { echo "Package list signature is not valid"; false; }
+  REL="$T/Release"
+fi
 curl -fsSL --retry 5 -o "$T/Packages" "$REPO/dists/stable/main/binary-amd64/Packages"
 PSUM=$(sha256sum "$T/Packages" | cut -d' ' -f1)
-grep -q "$PSUM .* main/binary-amd64/Packages\$" "$T/InRelease" || { echo "Package list checksum does not match the signed list"; false; }
+grep -q "$PSUM .* main/binary-amd64/Packages\$" "$REL" || { echo "Package list checksum does not match the signed list"; false; }
 # Newest claude-desktop entry: its file name and checksum
 read -r FILE SUM < <(awk '/^Package: /{p=($2=="claude-desktop")} p&&/^Version: /{v=$2} p&&/^Filename: /{f=$2} p&&/^SHA256: /{print v, f, $2}' "$T/Packages" | sort -V | tail -1 | cut -d' ' -f2-)
 [ -n "${FILE:-}" ] || { echo "No claude-desktop package in Anthropic's list"; false; }
