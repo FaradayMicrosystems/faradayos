@@ -72,6 +72,7 @@ LAST=$(sfdisk -l -o Device "$IMG" | grep -c "^$IMG")
 echo ', +' | sfdisk --no-reread --no-tell-kernel -q -N "$LAST" "$IMG"
 LOOP=$(losetup -fP --show "$IMG")
 udevadm settle 2>/dev/null || sleep 2
+blkid "$LOOP"p* || true
 
 # 3. Find the root file system (the partition holding etc/os-release) and mount it
 mkdir -p "$MNT"
@@ -101,14 +102,41 @@ elif [ "$ROOTFS" = ext4 ]; then
 else
   mount "$ROOTDEV" "$MNT"; xfs_growfs "$MNT" >/dev/null
 fi
-# The rest of the image's own mounts (/boot, /boot/efi, /home, /var ...), from its fstab, shallowest first
-awk '$1 !~ /^#/ && $2 ~ /^\// && $2 != "/" && $3 != "swap" {print $2, $1, $3, $4}' "$MNT/etc/fstab" | sort | \
-while read -r MP DEV _FS OPTS; do
-  case "$DEV" in UUID=*) D=$(blkid -U "${DEV#UUID=}");; LABEL=*) D=$(blkid -L "${DEV#LABEL=}");; *) D=$DEV;; esac
-  [ -b "$D" ] || { echo "Skipping $MP ($DEV not in image)"; continue; }
-  O=$(tr ',' '\n' <<<"$OPTS" | grep -E '^(subvol|subvolid)=' | paste -sd, - || true)
-  mkdir -p "$MNT$MP"; mount ${O:+-o "$O"} "$D" "$MNT$MP"
-done
+# The rest of the image's own mounts (/boot, /boot/efi, /home ...): from its fstab if it has one, shallowest first.
+# Fedora 45's image has no fstab (systemd finds partitions by type), so then: the EFI (vfat) partition goes on
+# /boot/efi and a partition holding kernels or a boot loader goes on /boot.
+mount_boot_parts() {
+  local P T
+  for P in "$LOOP"p*; do
+    [ "$P" = "$ROOTDEV" ] && continue
+    T=$(blkid -o value -s TYPE "$P" 2>/dev/null || true)
+    case "$T" in
+      ext4|xfs|btrfs)
+        mkdir -p "$OUT/probe"; mount "$P" "$OUT/probe"
+        if ls "$OUT/probe" | grep -qE '^(loader|grub2|efi|vmlinuz-|config-|initramfs-)'; then
+          umount "$OUT/probe"; mkdir -p "$MNT/boot"; mount "$P" "$MNT/boot"; note "- /boot: $P ($T)"
+        else
+          umount "$OUT/probe"
+        fi ;;
+    esac
+  done
+  for P in "$LOOP"p*; do
+    T=$(blkid -o value -s TYPE "$P" 2>/dev/null || true)
+    if [ "$T" = vfat ]; then mkdir -p "$MNT/boot/efi"; mount "$P" "$MNT/boot/efi"; note "- /boot/efi: $P"; fi
+  done
+}
+if [ -f "$MNT/etc/fstab" ] && grep -qE '^[^#].*[[:space:]]/boot' "$MNT/etc/fstab"; then
+  awk '$1 !~ /^#/ && $2 ~ /^\// && $2 != "/" && $3 != "swap" {print $2, $1, $3, $4}' "$MNT/etc/fstab" | sort | \
+  while read -r MP DEV _FS OPTS; do
+    case "$DEV" in UUID=*) D=$(blkid -U "${DEV#UUID=}");; LABEL=*) D=$(blkid -L "${DEV#LABEL=}");; *) D=$DEV;; esac
+    [ -b "$D" ] || { echo "Skipping $MP ($DEV not in image)"; continue; }
+    O=$(tr ',' '\n' <<<"$OPTS" | grep -E '^(subvol|subvolid)=' | paste -sd, - || true)
+    mkdir -p "$MNT$MP"; mount ${O:+-o "$O"} "$D" "$MNT$MP"
+  done
+else
+  mount_boot_parts
+fi
+findmnt -R "$MNT" -o TARGET,SOURCE,FSTYPE
 for D in proc sys dev dev/pts run; do mkdir -p "$MNT/$D"; mount --bind "/$D" "$MNT/$D"; done
 # Name lookups inside the image: the host's real DNS servers (not a 127.0.0.53 stub that is not running in there)
 mv "$MNT/etc/resolv.conf" "$MNT/etc/resolv.conf.faraday" 2>/dev/null || true
