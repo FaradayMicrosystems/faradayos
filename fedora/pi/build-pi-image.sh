@@ -180,7 +180,7 @@ else
   for B in master main; do
     curl -fsSL "https://github.com/jjsullivan5196/wvkbd/archive/refs/heads/$B.tar.gz" | tar -xz -C "$MNT/tmp/wvkbd" --strip-components=1 && break
   done
-  in_root make -C /tmp/wvkbd
+  in_root make -C /tmp/wvkbd wvkbd-mobintl   # binary only (the man page needs scdoc)
   install -m755 "$MNT/tmp/wvkbd/wvkbd-mobintl" "$MNT/usr/bin/wvkbd-mobintl"
   rm -rf "$MNT/tmp/wvkbd"
   in_root dnf -y remove gcc make wayland-devel libxkbcommon-devel cairo-devel pango-devel harfbuzz-devel 2>/dev/null || true
