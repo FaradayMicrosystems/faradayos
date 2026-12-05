@@ -457,6 +457,36 @@ def login_colours():
             write_if_changed(path, orbital_colours(old), old)
 
 
+# 10. Launcher hero picture: the art shown when no picture is chosen ("Shipped art")
+#     is the Faraday Microsystems logo (BRAND/launcher-hero.png, light lettering
+#     on near-black, same 1280x543 size) instead of Ryoku's hands picture. Ryoku
+#     copies its shell into each account's ~/.config/quickshell once, so the
+#     packaged copies and every account's copy are replaced (in place: owner kept).
+HERO = BRAND + "/launcher-hero.png"
+HERO_ART = "launcher/shared/art/hands-adam.png"
+
+
+def hero_files():
+    return glob.glob(SHARE + "/**/" + HERO_ART, recursive=True) + \
+        glob.glob("/home/*/.config/quickshell/shell/modules/" + HERO_ART)
+
+
+def launcher_hero():
+    try:
+        want = open(HERO, "rb").read()
+    except OSError:
+        return
+    for path in hero_files():
+        try:
+            if open(path, "rb").read() == want:
+                continue
+            with open(path, "wb") as f:     # rewrite in place: keeps the file's owner
+                f.write(want)
+            changed.append(path)
+        except OSError:
+            pass
+
+
 # --check: what a person could still read as "Ryoku".
 def check():
     left = []
@@ -526,6 +556,10 @@ def check():
         t = read(path) or ""
         if 'property color mainText: isLight ?' in t and ('"%s"' % ORANGE) not in t:
             left.append("%s: sign-in/lock screen not in FaradayOS colours" % path)
+    hero = open(HERO, "rb").read() if os.path.exists(HERO) else None
+    for path in hero_files():
+        if hero is not None and open(path, "rb").read() != hero:
+            left.append("%s: launcher picture is not the Faraday Microsystems logo" % path)
     for line in left:
         print("still Ryoku:", line)
     return 1 if left else 0
@@ -536,7 +570,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, qml, scripts, desktop_files, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot, login_colours):
+    for step in (catalogs, qml, scripts, desktop_files, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot, login_colours, launcher_hero):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
