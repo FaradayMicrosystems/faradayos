@@ -1,0 +1,15 @@
+[Unit]
+# FaradayOS colour scheme (orange on black) for the FaradayOS desktop: /usr/libexec/faraday/apply-theme
+Description=FaradayOS colour scheme
+ConditionUser=!@system
+After=ryoku-shell.service
+PartOf=ryoku-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/faraday/apply-theme
+TimeoutStartSec=600
+
+[Install]
+WantedBy=ryoku-session.target

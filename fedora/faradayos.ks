@@ -291,6 +291,10 @@ rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-ryoku
 # enabled for every login: started with the user manager it ran a second copy of the same config copy at the same time
 # and failed on the first sign-in (rename ... .ryoku-tmp: no such file).
 systemctl --global disable ryoku-bootstrap.service 2>/dev/null || true
+# FaradayOS colour scheme (logo orange on black) for every account, set once at first sign-in (usr/libexec/faraday/apply-theme)
+chmod 755 /usr/libexec/faraday/apply-theme
+systemctl --global enable faraday-theme.service
+test -L /etc/systemd/user/ryoku-session.target.wants/faraday-theme.service || exit 1
 mkdir -p /usr/share/icons/default
 [ -e /usr/share/icons/default/index.theme ] || printf '[Icon Theme]\nName=Default\nInherits=Bibata-Modern-Ice\n' > /usr/share/icons/default/index.theme
 # Graphical login screen: Ryoku's SDDM greeter (weston kiosk + its "orbital" skin, laid by ryoku-desktop),

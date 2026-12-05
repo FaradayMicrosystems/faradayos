@@ -30,7 +30,7 @@ Rectangle {
             height: parent.height; radius: 2; width: 0
             gradient: Gradient {
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0.0; color: "#FF7A1A" }
+                GradientStop { position: 0.0; color: "#FF7E2A" }
                 GradientStop { position: 1.0; color: "#FFC53D" }
             }
             Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutQuad } }

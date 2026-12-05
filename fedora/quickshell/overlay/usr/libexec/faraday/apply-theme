@@ -1,0 +1,41 @@
+#!/bin/bash
+# FaradayOS colour scheme for the FaradayOS (Ryoku) desktop: text and highlights in the logo's orange
+# (#FF7E2A) on near-black, instead of the brown/pink palette Ryoku makes from the wallpaper.
+# Run by faraday-theme.service at each sign-in, after Ryoku's shell daemon is up:
+#  1. installs the scheme where Ryoku looks for colour schemes (~/.local/share/ryoku/themes/faradayos),
+#     every time, so changes to it in an update reach every account;
+#  2. selects it once per account (`ryoku-shell theme faradayos`, which also recolours KDE/Qt, GTK, the
+#     terminal and other apps). After that the person's own choice of scheme is kept.
+set -u
+SRC=/usr/share/faraday/theme/faradayos
+DATA=${XDG_DATA_HOME:-$HOME/.local/share}
+DST=$DATA/ryoku/themes/faradayos
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}/faradayos
+DONE=$STATE/theme-selected-v1
+CONF=${XDG_CONFIG_HOME:-$HOME/.config}/ryoku/shell.json
+
+mkdir -p "$DST" "$STATE"
+cp -f "$SRC/scheme.json" "$SRC/meta.json" "$DST/"
+
+[ -e "$DONE" ] && exit 0
+command -v ryoku-shell >/dev/null 2>&1 || exit 0
+
+selected() {
+  python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("theme",{}).get("theme")!="faradayos")' "$CONF" 2>/dev/null
+}
+
+# The daemon can take a few seconds to answer after it starts, and on a first sign-in Ryoku may apply its
+# default look (which picks the wallpaper colours) just after: select again until the choice has stuck.
+for _ in $(seq 1 30); do
+  if ryoku-shell theme faradayos >/dev/null 2>&1; then
+    sleep 10
+    if selected; then
+      touch "$DONE"
+      exit 0
+    fi
+  else
+    sleep 2
+  fi
+done
+echo "apply-theme: could not select the FaradayOS colour scheme" >&2
+exit 1

@@ -15,7 +15,7 @@
 .anaconda {
     /* FaradayOS palette: orange, yellow, black */
     --brand-default-light: #ffc53d;
-    --brand-default: #ff7a1a;
+    --brand-default: #ff7e2a;
     --brand-default-dark: #c85a0a;
     --pf-t--global--color--brand--default: var(--brand-default);
     --pf-t--global--color--brand--hover: var(--brand-default-light);
