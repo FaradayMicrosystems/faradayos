@@ -1,0 +1,13 @@
+[Unit]
+Description=FaradayOS: grow the system partition to fill the disk (first boot)
+ConditionPathExists=!/var/lib/faraday/grown
+After=local-fs.target
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/faraday/growroot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

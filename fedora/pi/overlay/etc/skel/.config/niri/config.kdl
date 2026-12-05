@@ -1,0 +1,58 @@
+// FaradayOS Touch (Raspberry Pi): niri settings. Edit your own copy: ~/.config/niri/config.kdl
+// Touch first: every app opens full width; swipe or tap the bar's arrows to scroll between apps.
+// Landscape only: no output is ever rotated (niri's default transform is "normal").
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+    }
+    touchpad {
+        tap
+    }
+}
+
+layout {
+    gaps 12
+    center-focused-column "always"
+    default-column-width { proportion 1.0; }
+    preset-column-widths {
+        proportion 0.5
+        proportion 1.0
+    }
+    focus-ring {
+        width 4
+        active-color "#FF7A1A"
+        inactive-color "#333333"
+    }
+    border {
+        off
+    }
+}
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/usr/share/wallpapers/FaradayOS/contents/images/3260x1838.png"
+spawn-at-startup "quickshell" "-c" "faraday-touch"
+spawn-at-startup "wvkbd-mobintl" "--hidden"
+
+binds {
+    Mod+Return { spawn "foot"; }
+    Mod+Q { close-window; }
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+O { toggle-overview; }
+    Mod+F { maximize-column; }
+    Mod+R { switch-preset-column-width; }
+    Print { screenshot; }
+    Mod+Shift+E { quit; }
+}

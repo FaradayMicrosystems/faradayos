@@ -3,3 +3,4 @@ out/
 build.log
 out-fedora/
 __pycache__/
+out-pi/

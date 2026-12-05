@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Set up Android apps
+Comment=One-time setup for running Android apps (Waydroid)
+Exec=foot -e faraday-android-setup
+Icon=waydroid
+Categories=System;

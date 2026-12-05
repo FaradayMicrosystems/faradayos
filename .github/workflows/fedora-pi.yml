@@ -1,0 +1,41 @@
+name: Build Raspberry Pi image
+
+# FaradayOS Touch for the Raspberry Pi 4 family (Pi 400, Pi 4B, CM4): fedora/pi/build-pi-image.sh on GitHub's
+# free 64-bit ARM runner (native, no emulation). The release workflow picks the image up from here.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['fedora/pi/**', 'fedora/VERSION', 'profile/airootfs/usr/share/wallpapers/**', '.github/workflows/fedora-pi.yml']
+
+jobs:
+  image:
+    name: Pi image
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q btrfs-progs xfsprogs e2fsprogs xz-utils fdisk curl
+          df -h /
+
+      - name: Build image (retries once for mirror outages)
+        run: sudo ./fedora/pi/build-pi-image.sh || { echo "Retrying in 60 s"; sleep 60; sudo ./fedora/pi/build-pi-image.sh; }
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo "## FaradayOS Touch (Raspberry Pi) v$(cat fedora/VERSION)"; cat out-pi/summary.md 2>/dev/null || echo "No summary (build failed early)"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: FaradayOS-Pi-Image
+          path: |
+            out-pi/*.raw.xz
+            out-pi/*.raw.xz.sha256
+          compression-level: 0
+          if-no-files-found: error

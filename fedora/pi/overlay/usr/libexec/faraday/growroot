@@ -1,0 +1,14 @@
+#!/bin/bash
+# FaradayOS Touch: on first boot, grow the system partition to fill the SD card or SSD. Runs once.
+set -euo pipefail
+SRC=$(findmnt -no SOURCE / | sed 's/\[.*\]$//')
+PART=$(basename "$SRC")
+DISK=/dev/$(lsblk -no PKNAME "$SRC" | head -1)
+NUM=$(cat "/sys/class/block/$PART/partition")
+growpart "$DISK" "$NUM" || true   # exit code 1 = already full size
+case "$(findmnt -no FSTYPE /)" in
+  btrfs) btrfs filesystem resize max / ;;
+  ext4)  resize2fs "$SRC" ;;
+  xfs)   xfs_growfs / ;;
+esac
+mkdir -p /var/lib/faraday && touch /var/lib/faraday/grown

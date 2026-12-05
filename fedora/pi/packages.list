@@ -1,0 +1,29 @@
+# FaradayOS Touch (Raspberry Pi) packages, added to Fedora's Minimal image. Installed without weak dependencies.
+# quickshell comes from Fedora or its COPR, wvkbd from Fedora or source (build-pi-image.sh decides).
+# Desktop: niri (scrolling windows), Quickshell (touch bar and app grid), wallpaper, terminal
+niri
+quickshell
+swaybg
+foot
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+# Android apps
+waydroid
+# Apps and system
+firefox
+NetworkManager-wifi
+NetworkManager-tui
+bluez
+pipewire
+pipewire-pulseaudio
+wireplumber
+mesa-dri-drivers
+mesa-vulkan-drivers
+polkit
+sudo
+cloud-utils-growpart
+# Fonts and icons (app grid)
+google-noto-sans-fonts
+google-noto-color-emoji-fonts
+papirus-icon-theme
+adwaita-icon-theme
