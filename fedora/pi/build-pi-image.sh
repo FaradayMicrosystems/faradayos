@@ -233,10 +233,9 @@ test -f "$MNT/etc/xdg/quickshell/faraday-touch/shell.qml"
 # Waydroid needs binder and 4K memory pages in the kernel: report what this kernel has (checked on the Pi too)
 KCFG=$(ls "$MNT"/boot/config-* "$MNT"/lib/modules/*/config 2>/dev/null | sort -V | tail -1 || true)
 note "- Kernel config: \`${KCFG#$MNT}\`"
-for K in CONFIG_ANDROID_BINDER_IPC CONFIG_ANDROID_BINDERFS CONFIG_ARM64_4K_PAGES CONFIG_ARM64_16K_PAGES; do
-  V=$( [ -n "$KCFG" ] && grep -E "^$K=|^# $K is not set" "$KCFG" | head -1 )
-  note "  - ${V:-$K: not found}"
-done
+if [ -n "$KCFG" ]; then
+  grep -E 'BINDER|ASHMEM|CONFIG_ARM64_(4K|16K|64K)_PAGES' "$KCFG" | sed 's/^/  - /' | tee -a "$SUMMARY" || true
+fi
 
 # 7. SELinux labels (files written from outside need them, or the Pi refuses to boot properly)
 say "SELinux labels"
