@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi
+Comment=Connect to a Wi-Fi network
+Exec=foot -e nmtui-connect
+Icon=network-wireless
+Categories=System;Settings;

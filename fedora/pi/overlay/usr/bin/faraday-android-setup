@@ -1,0 +1,21 @@
+#!/bin/bash
+# FaradayOS Touch: one-time Android setup (Waydroid). Downloads Android (about 1 GB) and makes every
+# Android app open as its own window, so each one is a column in niri and shows in the Apps grid.
+# Play Store version instead: sudo waydroid init -s GAPPS -f
+set -euo pipefail
+echo "Setting up Android apps. This downloads about 1 GB."
+echo "Your password is needed once (default: faraday)."
+echo
+sudo waydroid init
+sudo systemctl enable --now waydroid-container.service
+waydroid session start >/dev/null 2>&1 &
+for _ in $(seq 1 90); do
+  waydroid status 2>/dev/null | grep -qE 'Session:\s+RUNNING' && break
+  sleep 2
+done
+waydroid prop set persist.waydroid.multi_windows true
+waydroid session stop >/dev/null 2>&1 || true
+echo
+echo "Done. Open Waydroid from Apps to install Android apps (e.g. drop an F-Droid .apk on it with: waydroid app install file.apk)."
+echo "Installed Android apps then appear in Apps next to your Linux apps."
+read -rp "Press Enter to close."

@@ -42,6 +42,24 @@ jobs:
           gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n FaradayOS-Workplace-ISO -D iso
           ls -l iso
 
+      # FaradayOS Touch for the Raspberry Pi (fedora-pi.yml), if its build of this commit has finished green
+      - name: Download the Raspberry Pi image (if built)
+        run: |
+          SHA=$(git rev-parse HEAD)
+          PIRUN=$(gh run list -R "$GITHUB_REPOSITORY" -w fedora-pi.yml -c "$SHA" -s success -L 1 --json databaseId -q '.[0].databaseId' || true)
+          if [ -n "$PIRUN" ] && gh run download "$PIRUN" -R "$GITHUB_REPOSITORY" -n FaradayOS-Pi-Image -D pi; then
+            echo "Pi image from run $PIRUN"
+            V=$(cat fedora/VERSION); IMG=FaradayOSv$V-pi.raw.xz
+            (cd pi && sha256sum -c "$IMG.sha256")
+            if [ "$(stat -c %s "pi/$IMG")" -gt 1992294400 ]; then
+              (cd pi && split -b 1900M -d -a 1 "$IMG" "$IMG.part" && rm "$IMG")
+            fi
+            mv pi/* iso/
+          else
+            echo "No green Raspberry Pi build for $SHA yet; releasing without it."
+          fi
+          ls -l iso
+
       - name: Split ISOs into parts
         run: |
           V=$(cat fedora/VERSION)
@@ -102,6 +120,12 @@ jobs:
             howto workplace
             echo
             echo "Then write the ISO to a USB stick (Fedora Media Writer or balenaEtcher). See fedora/README.md."
+            if ls iso/FaradayOSv$V-pi.raw.xz* >/dev/null 2>&1; then
+              echo
+              echo "## FaradayOS Touch for Raspberry Pi 4 / 400 (experimental)"
+              echo "\`FaradayOSv$V-pi.raw.xz\`: touch-first desktop (niri) with Android apps (Waydroid). If it comes in \`.part\` files, join them first (\`cat FaradayOSv$V-pi.raw.xz.part* > FaradayOSv$V-pi.raw.xz\`)."
+              echo "Write it to a microSD card or USB SSD with Raspberry Pi Imager (Use custom) or balenaEtcher. Signs in as \`faraday\` (password \`faraday\`). See fedora/pi/README.md."
+            fi
           } > notes.md
           cat notes.md
           gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true

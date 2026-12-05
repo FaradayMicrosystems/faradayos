@@ -2,11 +2,11 @@
 
 FaradayOS is a gaming- and VR-ready Linux system for work and play, built on **Fedora 45**. Desktop: the FaradayOS (Quickshell) desktop on TTY2, KDE Plasma on TTY4. It is a normal, writable Fedora: install software with `dnf` as usual, nothing is locked down.
 
-Two editions, same base and look:
+Two editions, same base and look (plus the experimental **FaradayOS Touch** for Raspberry Pi 4 / 400: a touch-first niri desktop with Android apps, see [`fedora/pi/README.md`](fedora/pi/README.md)):
 - **Performance:** gaming, VR and engineering (Steam, VR tools, KDE Plasma on TTY4).
 - **Workplace:** lighter, for office, CAD and design work. No gaming, VR or Plasma; a software catalog of about 80 apps by category (office, CAD, design, communication, PDF, development, remote access) installs what you tick.
 
-Current version: **v1.0a**, the first alpha (set in `fedora/VERSION`). Versions use the format `vX.YY`, with an `e` suffix for experimental releases (v0.88, v0.89e, ...) and an `a` suffix for alpha releases (v1.0a). Earlier releases named `v0.0.<number>` used the wrong format.
+Current version: **v1.01a**, an alpha (set in `fedora/VERSION`). Versions use the format `vX.YY`, with an `e` suffix for experimental releases (v0.88, v0.89e, ...) and an `a` suffix for alpha releases (v1.0a). Earlier releases named `v0.0.<number>` used the wrong format.
 
 **Status: alpha.** v0.76 was the first release that works fully out of the box: it installs, boots and runs on real hardware, including NVIDIA graphics (confirmed on a real NVIDIA PC). Some rough edges remain.
 
