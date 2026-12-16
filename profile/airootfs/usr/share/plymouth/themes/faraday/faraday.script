@@ -18,20 +18,45 @@ logo.image = first.Scale(fw, fh);
 logo.sprite = Sprite(logo.image);
 logo.sprite.SetPosition((sw - fw) / 2, (sh - fh) / 2 - 40, 1);
 shown = 0;
-tick = 0;
+# Shutdown, reboot and updates show the finished logo, still: the animation is for boot only
+# (otherwise a restart plays it twice, once going down and once coming up).
+if (Plymouth.GetMode() != "boot") {
+  shown = FRAMES - 1;
+  logo.sprite.SetImage(frame_image(shown));
+}
+# Clock. Plymouth re-runs this whole script each time the splash is hidden and shown again during one
+# boot (graphics driver taking over, password prompt), which used to start the animation over.
+# So the animation follows Plymouth's own boot timer (the "duration" given to progress_cb, seconds
+# since Plymouth started), which keeps counting across re-runs: a re-run carries on where it was,
+# or stays on the logo if the animation had already finished.
+tick = 0;       # refreshes since this run of the script started (50 per second)
+clock = -1;     # Plymouth's boot timer at the last progress_cb; -1 until the first one
+since = 0;      # refreshes since that progress_cb
+start = -1;     # boot-timer value at which the animation started
 fun refresh_cb() {
-  # Plymouth refreshes at 50 Hz; the animation runs at 30 fps
-  f = Math.Int(global.tick * 30 / 50); if (f > global.FRAMES - 1) f = global.FRAMES - 1;
-  if (f != global.shown) {
-    global.logo.sprite.SetImage(frame_image(f));
-    global.shown = f;
+  if (global.shown < global.FRAMES - 1) {
+    if (global.clock < 0) t = global.tick / 50;
+    else t = global.clock + global.since / 50 - global.start;
+    f = Math.Int(t * 30); if (f > global.FRAMES - 1) f = global.FRAMES - 1; if (f < 0) f = 0;
+    if (f != global.shown) {
+      global.logo.sprite.SetImage(frame_image(f));
+      global.shown = f;
+    }
   }
   global.tick = global.tick + 1;
+  global.since = global.since + 1;
 }
 Plymouth.SetRefreshFunction(refresh_cb);
 # orange progress bar
 bar.w = sw * 0.3; bar.x = (sw - bar.w) / 2; bar.y = (sh + logo.image.GetHeight()) / 2 + 20;
 fun progress_cb(duration, progress) {
+  if (global.start < 0) {
+    # First run of the script (Plymouth only just started): the animation began when this run did.
+    # A later re-run (Plymouth running for a while already): keep to the boot timer from 0.
+    if (duration < 2) global.start = duration - global.tick / 50;
+    else global.start = 0;
+  }
+  global.clock = duration; global.since = 0;
   w = Math.Int(bar.w * progress); if (w < 1) w = 1;
   if (!global.fs) global.fs = Sprite();
   global.fs.SetImage(Image("bar.png").Scale(w, 4));
