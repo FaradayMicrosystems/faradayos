@@ -211,6 +211,36 @@ def desktop_files():
         write_if_changed(path, new, old)
 
 
+# 3b. FaradayOS Store: its own icon, and the catalogue it can still read.
+#     The launcher entry kept Ryoku's store icon (Icon=ryostore). The v1 catalogue moved from the ryostore repo's
+#     main branch to "old" (main is now Ryoku v2's), so the store got 404s for everything but Flathub apps and
+#     showed no lock screens, looks, bars or plugins (Dec 2026). environment.d sets RYOSTORE_BASE for the session;
+#     the per-user file covers a compositor that never inherited it. A user's own other source is kept.
+STORE_DESKTOP = "/usr/share/applications/ryostore.desktop"
+STORE_ICON = "faradayos-store"
+STORE_BASE_OLD = "https://raw.githubusercontent.com/ryoku-dev/ryostore/old"
+STORE_BASE_DEAD = ("", "https://raw.githubusercontent.com/ryoku-dev/ryostore/main")
+
+
+def store_base_files():
+    return glob.glob("/home/*/.config/ryoku")
+
+
+def store():
+    old = read(STORE_DESKTOP)
+    if old:
+        new = re.sub(r"^Icon=.*$", "Icon=" + STORE_ICON, old, flags=re.M)
+        write_if_changed(STORE_DESKTOP, new, old)
+    for d in store_base_files():
+        path = os.path.join(d, "ryostore-base")
+        cur = read(path)
+        if (cur or "").strip().rstrip("/") not in STORE_BASE_DEAD:
+            continue                # the user's own source stays
+        write_if_changed(path, STORE_BASE_OLD + "\n", cur or "")
+        st = os.stat(d)
+        os.chown(path, st.st_uid, st.st_gid)
+
+
 # 4. Logos: any Ryoku logo file gets the FaradayOS one, same file name.
 def same(a, b):
     try:
@@ -438,6 +468,9 @@ def check():
             if re.match(r"(Name|GenericName|Comment)(\[[^]]*\])?=", line) and \
                     (WORD.search(line) or STORE.search(line)):
                 left.append("%s: %s" % (path, line))
+    sd = read(STORE_DESKTOP)
+    if sd and not re.search(r"^Icon=%s$" % STORE_ICON, sd, flags=re.M):
+        left.append("%s: Ryoku store icon" % STORE_DESKTOP)
     for path in glob.glob(SHARE + "/rices/*/rice.json"):
         brand = ((json.load(open(path)).get("layers") or {}).get("brand")) or {}
         if brand.get("name") == "Ryoku":
@@ -493,7 +526,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, qml, scripts, desktop_files, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, qml, scripts, desktop_files, store, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
