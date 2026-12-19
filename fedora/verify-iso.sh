@@ -133,7 +133,7 @@ check "Add-ons: Claude Code repository has claude-code" "curl -fsSL --retry 3 ht
 # Full Claude Desktop path: signed package list, checksum, download, app inside the package
 claude_desktop() { dnf -y -q install dpkg gnupg2 >/dev/null 2>&1; bash $R/usr/libexec/faraday/addon-claude-desktop --check >/tmp/claude-desktop.log 2>&1; }
 check "Add-ons: Claude Desktop official package verifies and unpacks" claude_desktop
-tail -3 /tmp/claude-desktop.log 2>/dev/null || true
+tail -12 /tmp/claude-desktop.log 2>/dev/null || true
 perf  "Installers: ALVR download link works" "curl -fsIL -o /dev/null https://github.com/alvr-org/ALVR/releases/latest/download/alvr_streamer_linux.tar.gz"
 perf  "VR: SteamVR setup launcher"           "test -x $R/usr/bin/faraday-steamvr-setup -a -f $R/usr/share/applications/faraday-steamvr-setup.desktop"
 perf  "VR: readiness check + login notice"   "test -x $R/usr/bin/faraday-vr-check -a -f $R/etc/xdg/autostart/faraday-vr-check.desktop"
@@ -174,7 +174,7 @@ check "No ghost notification card (empty box top right): popup fix applied" "chr
 check "No wallpaper-changed toast at sign-in (set before Ryogami starts)" "grep -q ryogami-quiet $R/usr/lib/systemd/user/ryogami.service.d/faradayos-quiet.conf && test -x $R/usr/libexec/faraday/ryogami-quiet"
 check "Live USB: no console login text before the desktop" "grep -q -- --skip-login $R/usr/libexec/livesys/sessions.d/livesys-ryoku && grep -q \"mask --runtime getty@tty1\" $R/usr/libexec/livesys/sessions.d/livesys-ryoku"
 check "FaradayOS branding over Ryoku: no Ryoku names on screen" "chroot $R /usr/share/faraday/rebrand-ryoku.py --check"
-check "FaradayOS branding: Hub name, wallpaper, bar mark" "grep -qx \"Name=FaradayOS Hub\" $R/usr/share/applications/ryoku-hub.desktop && cmp -s $R/usr/share/faraday/brand/wall.webp $R/usr/share/ryoku/rices/default/wall.webp && grep -q /usr/share/faraday/brand/mark.png $R/usr/share/ryoku/rices/default/rice.json"
+check "FaradayOS branding: Settings name, wallpaper, bar mark" "grep -qxE \"Name=FaradayOS (Hub|Settings)\" $R/usr/share/applications/ryoku-hub.desktop && cmp -s $R/usr/share/faraday/brand/wall.webp $R/usr/share/ryoku/rices/default/wall.webp && grep -q /usr/share/faraday/brand/mark.png $R/usr/share/ryoku/rices/default/rice.json"
 check "FaradayOS branding re-applied after updates" "grep -q rebrand-ryoku.py $R/etc/dnf/libdnf5-plugins/actions.d/zz-faraday-rebrand-ryoku.actions"
 check "Installer (web UI) installed"         "chroot $R rpm -q anaconda-webui firefox"
 check "Installer window: session env has no shell-quoted values" "grep -qx QT_QPA_PLATFORM=wayland $R/etc/environment.d/99-zz-faradayos.conf"

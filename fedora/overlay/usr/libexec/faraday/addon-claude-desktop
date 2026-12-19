@@ -16,12 +16,12 @@ step "Checking Anthropic's signed package list"
 curl -fsSL --retry 5 https://downloads.claude.ai/claude-desktop/key.asc | gpg --dearmor > "$T/key.gpg"
 # apt repos sign the list inline (InRelease) or detached (Release + Release.gpg); Anthropic's 404'd on InRelease (Dec 2026)
 if curl -fsSL --retry 5 -o "$T/InRelease" "$REPO/dists/stable/InRelease"; then
-  gpgv --keyring "$T/key.gpg" "$T/InRelease" 2>/dev/null || { echo "Package list signature is not valid"; false; }
+  gpgv --keyring "$T/key.gpg" "$T/InRelease" 2>"$T/gpgv.err" || { cat "$T/gpgv.err"; gpg --show-keys "$T/key.gpg" 2>&1 | head -6; echo "Package list signature is not valid"; false; }
 else
   echo "No InRelease; using Release + Release.gpg"
   curl -fsSL --retry 5 -o "$T/InRelease" "$REPO/dists/stable/Release"
   curl -fsSL --retry 5 -o "$T/Release.gpg" "$REPO/dists/stable/Release.gpg"
-  gpgv --keyring "$T/key.gpg" "$T/Release.gpg" "$T/InRelease" 2>/dev/null || { echo "Package list signature is not valid"; false; }
+  gpgv --keyring "$T/key.gpg" "$T/Release.gpg" "$T/InRelease" 2>"$T/gpgv.err" || { cat "$T/gpgv.err"; gpg --show-keys "$T/key.gpg" 2>&1 | head -6; echo "Package list signature is not valid"; false; }
 fi
 curl -fsSL --retry 5 -o "$T/Packages" "$REPO/dists/stable/main/binary-amd64/Packages"
 PSUM=$(sha256sum "$T/Packages" | cut -d' ' -f1)
