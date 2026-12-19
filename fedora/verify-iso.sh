@@ -67,6 +67,7 @@ check "NVIDIA: nouveau kept off (modprobe + boot image)" "grep -qx \"blacklist n
 check "NVIDIA: installed system boots without nouveau" "test -x $R/usr/share/faraday/nvidia-boot-setup.sh && grep -q nvidia-boot-setup.sh $R/usr/share/anaconda/post-scripts/91-faraday-nvidia.ks && grep -q modprobe.blacklist=nouveau $R/usr/share/faraday/nvidia-boot-setup.sh"
 perf  "Steam, gamescope, MangoHud, GameMode" "chroot $R rpm -q steam gamescope mangohud gamemode"
 perf  "Steam 32-bit graphics: NVIDIA + Mesa"  "chroot $R rpm -q xorg-x11-drv-nvidia-libs.i686 mesa-dri-drivers.i686 mesa-vulkan-drivers.i686 && test \$(chroot $R rpm -q --qf %{VERSION} xorg-x11-drv-nvidia-libs.i686) = \$(chroot $R rpm -q --qf %{VERSION} xorg-x11-drv-nvidia-libs.x86_64)"
+check "Ryoku v2 icon fonts (Material Symbols Sharp + Outlined)" "test -s $R/usr/share/fonts/MaterialSymbolsSharp.ttf && test -s $R/usr/share/fonts/MaterialSymbolsOutlined.ttf"
 check "Full codecs: ffmpeg-free + freeworld"   "chroot $R rpm -q ffmpeg-free libavcodec-freeworld"
 Z=$R/etc/firewalld/zones
 # Big optional software ships as one-click installers, not in the ISO
