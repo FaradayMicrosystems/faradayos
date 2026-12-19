@@ -434,6 +434,7 @@ def login_sessions():
 #    ryoku-desktop's update script re-themes both; undo that.
 # 7c. No "ghost" notification cards: a popup card that outlived its notification stayed at the top
 #     right as an empty box with an X (v0.89e-v0.91e). no-ghost-popups.py patches Ryoku's popup list.
+#     Ryoku v2 moved that list to NotificationColumn.qml; no-ghost-popups.py patches either layout (v1.02a).
 GHOST = "/usr/share/faraday/no-ghost-popups.py"
 
 
@@ -529,7 +530,7 @@ def check():
         if not re.search(r"^NoDisplay=true", read(path) or "", flags=re.M):
             left.append("%s: shown on the login screen" % path)
     if os.path.exists(GHOST) and subprocess.run([sys.executable, GHOST, "--check"], capture_output=True).returncode:
-        left.append("NotificationPopups.qml: ghost-card fix not applied")
+        left.append("notification popups (NotificationPopups/NotificationColumn.qml): ghost-card fix not applied")
     for path in glob.glob("/usr/bin/ryoku*"):
         t = read(path) or ""
         if t.startswith("#!") and re.search(r'notify-send(?: -[ai] [\w-]+)* "Ryoku"', t):
