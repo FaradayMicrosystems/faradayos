@@ -211,15 +211,13 @@ def desktop_files():
         write_if_changed(path, new, old)
 
 
-# 3b. FaradayOS Store: its own icon, and the catalogue it can still read.
-#     The launcher entry kept Ryoku's store icon (Icon=ryostore). The v1 catalogue moved from the ryostore repo's
-#     main branch to "old" (main is now Ryoku v2's), so the store got 404s for everything but Flathub apps and
-#     showed no lock screens, looks, bars or plugins (Dec 2026). environment.d sets RYOSTORE_BASE for the session;
-#     the per-user file covers a compositor that never inherited it. A user's own other source is kept.
+# 3b. FaradayOS Store: its own icon (the launcher entry kept Ryoku's, Icon=ryostore).
+#     Ryoku v1's store read the v1 catalogue from ryostore main after it moved to the "old" branch, so it showed
+#     only Flathub apps; v1.02a's first fix pointed ~/.config/ryoku/ryostore-base at "old". Ryoku v2 (FaradayOS
+#     v1.02a) reads its own catalogue from main, so that pointer would now break it: remove it. Other sources stay.
 STORE_DESKTOP = "/usr/share/applications/ryostore.desktop"
 STORE_ICON = "faradayos-store"
-STORE_BASE_OLD = "https://raw.githubusercontent.com/ryoku-dev/ryostore/old"
-STORE_BASE_DEAD = ("", "https://raw.githubusercontent.com/ryoku-dev/ryostore/main")
+STORE_BASE_V1 = "https://raw.githubusercontent.com/ryoku-dev/ryostore/old"
 
 
 def store_base_files():
@@ -233,12 +231,9 @@ def store():
         write_if_changed(STORE_DESKTOP, new, old)
     for d in store_base_files():
         path = os.path.join(d, "ryostore-base")
-        cur = read(path)
-        if (cur or "").strip().rstrip("/") not in STORE_BASE_DEAD:
-            continue                # the user's own source stays
-        write_if_changed(path, STORE_BASE_OLD + "\n", cur or "")
-        st = os.stat(d)
-        os.chown(path, st.st_uid, st.st_gid)
+        if (read(path) or "").strip().rstrip("/") == STORE_BASE_V1:
+            os.remove(path)
+            changed.append(path)
 
 
 # 4. Logos: any Ryoku logo file gets the FaradayOS one, same file name.

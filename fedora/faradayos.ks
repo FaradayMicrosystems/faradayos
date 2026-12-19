@@ -155,17 +155,10 @@ avahi
 nss-mdns
 libcap
 
-# Full codecs from RPM Fusion instead of Fedora's limited ones
-ffmpeg
--ffmpeg-free
--libavcodec-free
--libavdevice-free
--libavfilter-free
--libavformat-free
--libavutil-free
--libpostproc-free
--libswresample-free
--libswscale-free
+# Codecs: Fedora's ffmpeg-free (Ryoku v2 requires it) + RPM Fusion's libavcodec-freeworld for full H.264/HEVC
+ffmpeg-free
+libavcodec-freeworld
+-ffmpeg
 # Hardware video decoding for AMD/Intel
 mesa-va-drivers-freeworld
 -mesa-va-drivers
