@@ -155,17 +155,10 @@ avahi
 nss-mdns
 libcap
 
-# Full codecs from RPM Fusion instead of Fedora's limited ones
-ffmpeg
--ffmpeg-free
--libavcodec-free
--libavdevice-free
--libavfilter-free
--libavformat-free
--libavutil-free
--libpostproc-free
--libswresample-free
--libswscale-free
+# Codecs: Fedora's ffmpeg-free (Ryoku v2 requires it) + RPM Fusion's libavcodec-freeworld for full H.264/HEVC
+ffmpeg-free
+libavcodec-freeworld
+-ffmpeg
 # Hardware video decoding for AMD/Intel
 mesa-va-drivers-freeworld
 -mesa-va-drivers
@@ -291,6 +284,9 @@ rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-ryoku
 # enabled for every login: started with the user manager it ran a second copy of the same config copy at the same time
 # and failed on the first sign-in (rename ... .ryoku-tmp: no such file).
 systemctl --global disable ryoku-bootstrap.service 2>/dev/null || true
+# Ryoku v2 starts its shell (bar, dock) and wallpaper from ryoku-session.target; switch them on for every account
+# (on an updated v1 install the desktop came up with no shell until they were enabled, Dec 2026)
+systemctl --global enable ryoku-shell.service ryogami.service || exit 1
 mkdir -p /usr/share/icons/default
 [ -e /usr/share/icons/default/index.theme ] || printf '[Icon Theme]\nName=Default\nInherits=Bibata-Modern-Ice\n' > /usr/share/icons/default/index.theme
 # Graphical login screen: Ryoku's SDDM greeter (weston kiosk + its "orbital" skin, laid by ryoku-desktop),
@@ -315,6 +311,16 @@ chown -R sddm:sddm /var/lib/sddm || true
 # installer itself asks for the user account (etc/anaconda/conf.d/90-faradayos-accounts.conf)
 systemctl disable plasma-setup.service 2>/dev/null || true
 grep -q anaconda-screen-network /etc/anaconda/conf.d/90-faradayos-accounts.conf || exit 1
+# Ryoku v2's Settings draws its icons with Material Symbols Sharp (some parts Outlined); Ryoku's Fedora extras
+# install only Rounded, so icons showed as words ("chevron_right"). Same pinned Google release as Ryoku's Rounded.
+MS=https://raw.githubusercontent.com/google/material-design-icons/27e9ef1dbeedc13d682fece4a58e1eda4cb0961a/variablefont
+curl -fsSL --retry 5 -o /usr/share/fonts/MaterialSymbolsSharp.ttf "$MS/MaterialSymbolsSharp%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf"
+curl -fsSL --retry 5 -o /usr/share/fonts/MaterialSymbolsOutlined.ttf "$MS/MaterialSymbolsOutlined%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf"
+sha256sum -c - <<'SUMS' || exit 1
+bba8366123ef0fba2b05b57acc33f9395215ddc67dd30f4421ab106cb91232f6  /usr/share/fonts/MaterialSymbolsSharp.ttf
+3e0cb55ec6ac697b2f47609f4efdf9a016e7672b719061bc6ab57bbce6e3eea3  /usr/share/fonts/MaterialSymbolsOutlined.ttf
+SUMS
+fc-cache -f /usr/share/fonts
 # Keep the FaradayOS boot menu and boot splash (Ryoku's package themes GRUB and Plymouth as its own)
 /usr/bin/ryoku-grub-menu purge || true
 # FaradayOS branding over the Ryoku desktop: names, logos, wallpaper, bar mark, fastfetch.

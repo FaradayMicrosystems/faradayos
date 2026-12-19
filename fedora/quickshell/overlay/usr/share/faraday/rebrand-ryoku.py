@@ -211,6 +211,53 @@ def desktop_files():
         write_if_changed(path, new, old)
 
 
+# 3b. FaradayOS Store: its own icon (the launcher entry kept Ryoku's, Icon=ryostore).
+#     Ryoku v1's store read the v1 catalogue from ryostore main after it moved to the "old" branch, so it showed
+#     only Flathub apps; v1.02a's first fix pointed ~/.config/ryoku/ryostore-base at "old". Ryoku v2 (FaradayOS
+#     v1.02a) reads its own catalogue from main, so that pointer would now break it: remove it. Other sources stay.
+STORE_DESKTOP = "/usr/share/applications/ryostore.desktop"
+STORE_ICON = "faradayos-store"
+STORE_BASE_V1 = "https://raw.githubusercontent.com/ryoku-dev/ryostore/old"
+
+
+def store_base_files():
+    return glob.glob("/home/*/.config/ryoku")
+
+
+def store():
+    old = read(STORE_DESKTOP)
+    if old:
+        new = re.sub(r"^Icon=.*$", "Icon=" + STORE_ICON, old, flags=re.M)
+        write_if_changed(STORE_DESKTOP, new, old)
+    for d in store_base_files():
+        path = os.path.join(d, "ryostore-base")
+        if (read(path) or "").strip().rstrip("/") == STORE_BASE_V1:
+            os.remove(path)
+            changed.append(path)
+
+
+# 3c. Ryoku v2 draws its 力 mark as a vector shape (RyokuMark, inside the compiled Lithic plugin), not from
+#     brand.json: Settings' top-left corner, the Welcome tour, badges. Each use in the shipped QML becomes an
+#     Image of the FaradayOS mark that keeps RyokuMark's ink/accent properties, so the code that sets them still
+#     works. Shipped files and each account's copy are patched the same, so `ryoku doctor` sees no drift.
+MARK_QML = ('Image { property color ink; property color accent; source: "file://%s"; '
+            'fillMode: Image.PreserveAspectFit; smooth: true; mipmap: true; sourceSize.height: 256; ' % MARK_SVG)
+MARK_USE = re.compile(r"(?<![\w.])RyokuMark\s*\{")
+
+
+def mark_files():
+    return [p for root in [SHARE + "/config/quickshell"] + glob.glob("/home/*/.config/quickshell")
+            for p in glob.glob(root + "/**/*.qml", recursive=True)]
+
+
+def marks():
+    for path in mark_files():
+        old = read(path)
+        if not old or not MARK_USE.search(old) or "import QtQuick" not in old:
+            continue
+        write_if_changed(path, MARK_USE.sub(lambda m: MARK_QML, old), old)
+
+
 # 4. Logos: any Ryoku logo file gets the FaradayOS one, same file name.
 def same(a, b):
     try:
@@ -387,6 +434,7 @@ def login_sessions():
 #    ryoku-desktop's update script re-themes both; undo that.
 # 7c. No "ghost" notification cards: a popup card that outlived its notification stayed at the top
 #     right as an empty box with an X (v0.89e-v0.91e). no-ghost-popups.py patches Ryoku's popup list.
+#     Ryoku v2 moved that list to NotificationColumn.qml; no-ghost-popups.py patches either layout (v1.02a).
 GHOST = "/usr/share/faraday/no-ghost-popups.py"
 
 
@@ -438,6 +486,12 @@ def check():
             if re.match(r"(Name|GenericName|Comment)(\[[^]]*\])?=", line) and \
                     (WORD.search(line) or STORE.search(line)):
                 left.append("%s: %s" % (path, line))
+    for path in mark_files():
+        if path.startswith(SHARE) and MARK_USE.search(read(path) or ""):
+            left.append("%s: Ryoku mark" % path)
+    sd = read(STORE_DESKTOP)
+    if sd and not re.search(r"^Icon=%s$" % STORE_ICON, sd, flags=re.M):
+        left.append("%s: Ryoku store icon" % STORE_DESKTOP)
     for path in glob.glob(SHARE + "/rices/*/rice.json"):
         brand = ((json.load(open(path)).get("layers") or {}).get("brand")) or {}
         if brand.get("name") == "Ryoku":
@@ -476,7 +530,7 @@ def check():
         if not re.search(r"^NoDisplay=true", read(path) or "", flags=re.M):
             left.append("%s: shown on the login screen" % path)
     if os.path.exists(GHOST) and subprocess.run([sys.executable, GHOST, "--check"], capture_output=True).returncode:
-        left.append("NotificationPopups.qml: ghost-card fix not applied")
+        left.append("notification popups (NotificationPopups/NotificationColumn.qml): ghost-card fix not applied")
     for path in glob.glob("/usr/bin/ryoku*"):
         t = read(path) or ""
         if t.startswith("#!") and re.search(r'notify-send(?: -[ai] [\w-]+)* "Ryoku"', t):
@@ -493,7 +547,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, qml, scripts, desktop_files, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, qml, scripts, desktop_files, store, marks, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf

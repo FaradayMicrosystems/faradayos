@@ -44,6 +44,9 @@ jobs:
           cd out-fedora
           grep -rh -A12 'Transaction Summary' --include='*.log' . | head -80 || true
           grep -rhiE 'error|failed|not found|No match|cannot|Problem' --include='*.log' . | grep -v 'Configuring ' | tail -80 || true
+          # The post-install script's own output (set -x) and anaconda's program log: why %post stopped
+          for f in $(find . -name 'ks-script*' -o -name program.log -o -name anaconda.log | sort); do echo "=== $f"; tail -120 "$f"; done || true
+          dmesg 2>/dev/null | grep -iE 'oom|killed process' | tail -10 || true
 
       - name: Upload build log
         if: always()

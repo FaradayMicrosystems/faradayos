@@ -8,11 +8,19 @@
 import glob, os, sys
 
 MARK = "// FaradayOS: no ghost cards"
-FILES = sorted(set(glob.glob("/usr/share/ryoku/**/modules/notifications/NotificationPopups.qml", recursive=True)
-                   + glob.glob("/home/*/.config/quickshell/**/modules/notifications/NotificationPopups.qml", recursive=True)
-                   + glob.glob(os.path.expanduser("~/.config/quickshell/**/modules/notifications/NotificationPopups.qml"), recursive=True)))
+def _find(name):
+    return set(glob.glob("/usr/share/ryoku/**/modules/notifications/" + name, recursive=True)
+               + glob.glob("/home/*/.config/quickshell/**/modules/notifications/" + name, recursive=True)
+               + glob.glob(os.path.expanduser("~/.config/quickshell/**/modules/notifications/" + name), recursive=True))
 
-EDITS = [
+
+# Ryoku v1: the card list lives in NotificationPopups.qml. Ryoku v2 moved it to NotificationColumn.qml
+# (NotificationPopups.qml became a loader), so in a v2 tree only the column is patched.
+V2 = _find("NotificationColumn.qml")
+V1 = {p for p in _find("NotificationPopups.qml") if os.path.join(os.path.dirname(p), "NotificationColumn.qml") not in V2}
+FILES = sorted(V1 | V2)
+
+EDITS_V1 = [
     # one place that decides whether a popup still has a real notification behind it
     ("    readonly property var popups: Notifs.popups\n",
      "    readonly property var popups: Notifs.popups\n"
@@ -33,12 +41,34 @@ EDITS = [
 ]
 
 
+EDITS_V2 = [
+    ("    readonly property var popups: Notifs.popups\n",
+     "    readonly property var popups: Notifs.popups\n"
+     "    " + MARK + "\n"
+     "    function live(p) { return !!p && p.id !== undefined && p.id !== null && !!Notifs.arrivalMs[p.id]; }\n"
+     "    function liveCount() { var c = 0; for (var i = 0; i < (win.popups || []).length; i++) if (win.live(win.popups[i])) c++; return c; }\n"
+     "    Timer { interval: 2000; repeat: true; running: win.mapped; onTriggered: { win.sync(); if (win.liveCount() === 0) unmapTimer.restart(); } }\n"),
+    ("        var incoming = win.popups;\n",
+     "        var incoming = (win.popups || []).filter(function(p) { return win.live(p); });\n"),
+    ("            if (!keep) {\n",
+     "            if (!keep || !cards.get(i).entry) {\n"),
+    ("        if (popups.length > 0) {\n",
+     "        if (win.liveCount() > 0) {\n"),
+    ("    Component.onCompleted: mapped = popups.length > 0\n",
+     "    Component.onCompleted: mapped = win.liveCount() > 0\n"),
+    ("        onTriggered: if (win.popups.length === 0 && win.leaving === 0) win.mapped = false\n",
+     "        onTriggered: if (win.liveCount() === 0 && win.leaving === 0) win.mapped = false\n"),
+    ("    onLeavingChanged: if (win.leaving === 0 && win.popups.length === 0) unmapTimer.restart()\n",
+     "    onLeavingChanged: if (win.leaving === 0 && win.liveCount() === 0) unmapTimer.restart()\n"),
+]
+
+
 def patch(path):
     old = open(path).read()
     if MARK in old:
         return "already patched"
     new = old
-    for a, b in EDITS:
+    for a, b in (EDITS_V2 if path.endswith("NotificationColumn.qml") else EDITS_V1):
         if new.count(a) != 1:
             return "SKIPPED (Ryoku changed this file; needs a new patch)"
         new = new.replace(a, b)

@@ -304,12 +304,15 @@ try:
         names = [x for x in (m.group(1).split(",") if m else []) if x]
         # The VM has no GPU for niri to draw with (virtio-vga, no 3D): niri then lists no layers at all and the
         # screenshot is black, so the layer test can only fail when it actually sees a card. What the VM can prove
-        # is that the fixes are in what runs: every NotificationPopups.qml the shell can load carries the
+        # is that the fixes are in what runs: every popup card list the shell can load carries the
         # ghost-card fix, and liveuser's Ryogami has the wallpaper toast off before it started.
+        # Ryoku v2 moved the card list to NotificationColumn.qml (NotificationPopups.qml is only its loader):
+        # in a folder that has the column, the column is the file that must carry the fix.
         fx = run(
-            "F=$(ls /usr/share/ryoku/config/quickshell/shell/modules/notifications/NotificationPopups.qml "
-            "~liveuser/.config/quickshell/shell/modules/notifications/NotificationPopups.qml "
-            "/etc/xdg/quickshell/shell/modules/notifications/NotificationPopups.qml 2>/dev/null); "
+            "F=; for d in /usr/share/ryoku/config/quickshell/shell/modules/notifications "
+            "~liveuser/.config/quickshell/shell/modules/notifications /etc/xdg/quickshell/shell/modules/notifications; do "
+            "if [ -f $d/NotificationColumn.qml ]; then F=\"$F $d/NotificationColumn.qml\"; "
+            "elif [ -f $d/NotificationPopups.qml ]; then F=\"$F $d/NotificationPopups.qml\"; fi; done; "
             "echo FILES=$(echo $F | wc -w); for f in $F; do grep -q 'FaradayOS: no ghost cards' $f && echo FIXED $f || echo UNFIXED $f; done; "
             "grep -o '\"notifyOnWallpaperChange\": *[a-z]*' ~liveuser/.config/ryoku/ryogami.json 2>&1; "
             "journalctl -b --no-pager -o cat _UID=1000 | grep -c 'Wallpaper changed' | sed 's/^/TOASTS=/'", 120)
