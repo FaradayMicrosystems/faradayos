@@ -1,0 +1,40 @@
+#!/bin/bash
+# Lets the FaradayOS boot animation (Plymouth theme "faraday": 537 frames at 30 fps, about 18 s) play through
+# once, cleanly, so it is never cut off part way.
+#   splash-wait boot      waits for the graphics driver and devices to settle, tells the splash to start
+#                         ("faraday-play", see faraday.script), then holds until it has finished
+#   splash-wait shutdown  holds until the animation (which started with the shutdown splash) has finished
+# Run by faraday-splash-boot.service (before the login screen) and faraday-splash-shutdown.service.
+# Returns at once when no splash is showing (e.g. booted without "rhgb"/"splash"), and as soon as Plymouth quits.
+ANIM=18
+MAX=40   # never hold a boot or shutdown longer than this, whatever happens
+mode=${1:-boot}
+
+plymouth --ping 2>/dev/null || exit 0
+
+if [ "$mode" = boot ]; then
+  # Graphics drivers (amdgpu, i915, nvidia) take over the screen when they load; starting the animation before
+  # that made it half play, black out and start again. Wait for devices to settle first (up to 15 s).
+  udevadm settle -t 15 2>/dev/null
+  sleep 1
+  plymouth update --status=faraday-play 2>/dev/null
+  left=$(( (ANIM + 2) * 4 ))   # quarter-seconds, with 2 s on the last frame in case it plays a little slow
+else
+  # seconds since the shutdown splash started: field 22 of /proc/PID/stat, in clock ticks since boot
+  pid=$(cat /run/plymouth/pid 2>/dev/null)
+  [ -r "/proc/$pid/stat" ] || pid=$(pgrep -o -x plymouthd)
+  [ -r "/proc/$pid/stat" ] || exit 0
+  stat=$(<"/proc/$pid/stat")
+  rest=${stat##*) }
+  start=$(awk '{print $20}' <<<"$rest")
+  left=$(awk -v s="$start" -v hz="$(getconf CLK_TCK)" -v a="$ANIM" \
+    '{ l = a + 1 - ($1 - s / hz); printf "%d", (l > 0 ? l * 4 : 0) }' /proc/uptime)
+fi
+[ "$left" -gt $((MAX * 4)) ] && left=$((MAX * 4))
+
+echo "splash-wait: holding up to $((left / 4)) s for the $mode animation to finish"
+for ((i = 0; i < left; i++)); do
+  plymouth --ping 2>/dev/null || exit 0
+  sleep 0.25
+done
+exit 0

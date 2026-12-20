@@ -1,0 +1,13 @@
+[Unit]
+Description=Let the FaradayOS shutdown animation play to the end
+# Apps and services keep stopping while it plays; the disks are unmounted and the machine powers off only
+# once the animation has finished (Before=umount.target, and final.target comes after that).
+DefaultDependencies=no
+After=plymouth-poweroff.service plymouth-reboot.service plymouth-halt.service plymouth-kexec.service
+Before=umount.target final.target
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/faraday/splash-wait shutdown
+TimeoutStartSec=45
+[Install]
+WantedBy=poweroff.target reboot.target halt.target kexec.target
