@@ -1,41 +1,73 @@
 # black, to match the animation frames
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
-# animated logo: frame-000.png .. frame-536.png (30 fps), plays once, then holds the last frame.
+# animated logo: frame-000.png .. frame-536.png (30 fps, about 18 s), plays once, then holds the last frame.
+# Boot and shutdown wait for it to finish (usr/libexec/faraday/splash-wait, faraday-splash-*.service).
+# At boot it waits on black until the system has settled (graphics driver loaded, disks mounted): splash-wait
+# sends "plymouth update --status=faraday-play", then it plays from the start in one go. Starting at once made it
+# half play, black out while the graphics driver took over the screen, and play again. If that message never
+# comes (e.g. the CachyOS build), it starts by itself after 12 s. Shutdown and reboot play at once.
 # Frames are loaded one at a time (loading all 537 up front would use too much memory).
+# The frames are cropped to the part of the 1000x430 animation that is ever drawn (x 126-986, y 9-384), so each
+# one is smaller to load; FULL_* and CROP_* put the crop back where it sat in the full frame.
 FRAMES = 537;
+FULL_W = 1000; FULL_H = 430; CROP_X = 126; CROP_Y = 9;
 first = Image("frame-000.png");
 sw = Window.GetWidth(); sh = Window.GetHeight();
-scale = Math.Min(sw * 0.6 / first.GetWidth(), 1);
+scale = Math.Min(sw * 0.6 / FULL_W, 1);
 fw = Math.Int(first.GetWidth() * scale); fh = Math.Int(first.GetHeight() * scale);
+full_h = Math.Int(FULL_H * scale);
 digit[0] = "0"; digit[1] = "1"; digit[2] = "2"; digit[3] = "3"; digit[4] = "4";
 digit[5] = "5"; digit[6] = "6"; digit[7] = "7"; digit[8] = "8"; digit[9] = "9";
 fun frame_image(i) {
   h = Math.Int(i / 100); t = Math.Int(i / 10) - h * 10; u = i - Math.Int(i / 10) * 10;
-  return Image("frame-" + global.digit[h] + global.digit[t] + global.digit[u] + ".png").Scale(global.fw, global.fh);
+  img = Image("frame-" + global.digit[h] + global.digit[t] + global.digit[u] + ".png");
+  # scaling copies the whole image every frame: only do it on screens too small for the full-size animation
+  if (global.scale < 1) img = img.Scale(global.fw, global.fh);
+  return img;
 }
-logo.image = first.Scale(fw, fh);
-logo.sprite = Sprite(logo.image);
-logo.sprite.SetPosition((sw - fw) / 2, (sh - fh) / 2 - 40, 1);
+logo.sprite = Sprite(frame_image(0));
+logo.sprite.SetPosition(Math.Int((sw - FULL_W * scale) / 2 + CROP_X * scale),
+                        Math.Int((sh - full_h) / 2 - 40 + CROP_Y * scale), 1);
 shown = 0;
 tick = 0;
+playing = 1; if (Plymouth.GetMode() == "boot") playing = 0;
+WAIT_TICKS = 12 * 50;
+fun start_playing() {
+  if (!global.playing) { global.playing = 1; global.tick = 0; }
+}
 fun refresh_cb() {
-  # Plymouth refreshes at 50 Hz; the animation runs at 30 fps
-  f = Math.Int(global.tick * 30 / 50); if (f > global.FRAMES - 1) f = global.FRAMES - 1;
-  if (f != global.shown) {
-    global.logo.sprite.SetImage(frame_image(f));
-    global.shown = f;
+  if (!global.playing) {
+    # still waiting for "faraday-play"; give up waiting after WAIT_TICKS
+    global.tick = global.tick + 1;
+    if (global.tick >= global.WAIT_TICKS) start_playing();
+  } else {
+    # Plymouth refreshes at 50 Hz; the animation runs at 30 fps
+    f = Math.Int(global.tick * 30 / 50); if (f > global.FRAMES - 1) f = global.FRAMES - 1;
+    if (f != global.shown) {
+      global.logo.sprite.SetImage(frame_image(f));
+      global.shown = f;
+    }
+    global.tick = global.tick + 1;
   }
-  global.tick = global.tick + 1;
 }
 Plymouth.SetRefreshFunction(refresh_cb);
-# orange progress bar
-bar.w = sw * 0.3; bar.x = (sw - bar.w) / 2; bar.y = (sh + logo.image.GetHeight()) / 2 + 20;
+fun status_cb(status) {
+  if (status == "faraday-play") start_playing();
+}
+Plymouth.SetUpdateStatusFunction(status_cb);
+# orange progress bar (bar.png is loaded once; each update only rescales it)
+bar.img = Image("bar.png");
+bar.w = sw * 0.3; bar.x = (sw - bar.w) / 2; bar.y = (sh + full_h) / 2 + 20;
+bar_shown = 0;
 fun progress_cb(duration, progress) {
   w = Math.Int(bar.w * progress); if (w < 1) w = 1;
-  if (!global.fs) global.fs = Sprite();
-  global.fs.SetImage(Image("bar.png").Scale(w, 4));
-  global.fs.SetPosition(bar.x, bar.y, 2);
+  if (w != global.bar_shown) {
+    global.bar_shown = w;
+    if (!global.fs) global.fs = Sprite();
+    global.fs.SetImage(global.bar.img.Scale(w, 4));
+    global.fs.SetPosition(global.bar.x, global.bar.y, 2);
+  }
 }
 Plymouth.SetBootProgressFunction(progress_cb);
 # password prompt (LUKS)

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Reads the login screen's and desktop's programs, libraries and QML into memory while the boot animation plays,
+# so the login screen and the first sign-in start from memory instead of from disk ("desktop loading" was mostly
+# cold disk reads). It only warms the disk cache: it starts no session and signs nobody in. The kernel drops
+# these pages again whenever apps need the memory.
+# Run by faraday-desktop-preload.service at idle CPU and disk priority, so it never slows the boot itself.
+pkgs="ryoku ryoku-desktop ryoku-desktop-niri ryoku-desktop-hyprland quickshell niri hyprland uwsm sddm
+      xdg-desktop-portal xdg-desktop-portal-gnome xdg-desktop-portal-hyprland hyprpolkitagent"
+{
+  for p in $pkgs; do rpm -q "$p" >/dev/null 2>&1 && rpm -ql "$p"; done
+  # shared libraries the shell, compositor and login screen load (Qt, Mesa, ...)
+  for b in /usr/bin/quickshell /usr/bin/qs /usr/bin/niri /usr/bin/Hyprland /usr/bin/sddm-greeter-qt6; do
+    [ -x "$b" ] && ldd "$b" 2>/dev/null | awk '$2 == "=>" && $3 ~ /^\// {print $3}'
+  done
+  find /usr/share/ryoku /usr/share/sddm/themes/ryoku /usr/share/wallpapers/FaradayOS \
+       /usr/lib64/qt6/qml/QtQuick /usr/lib64/qt6/qml/QtQml /usr/lib64/qt6/qml/Quickshell \
+       /usr/lib64/qt6/qml/Qt5Compat /usr/lib64/qt6/qml/QtCore /usr/lib64/qt6/qml/Ryoku \
+       /usr/lib64/qt6/plugins/platforms /usr/lib64/qt6/plugins/wayland-shell-integration \
+       /usr/lib64/qt6/plugins/wayland-graphics-integration-client /usr/lib64/dri \
+       -type f -size -100M 2>/dev/null
+} | sort -u | while IFS= read -r f; do [ -f "$f" ] && printf '%s\n' "$f"; done \
+  | xargs -r -d '\n' cat >/dev/null 2>&1
+exit 0

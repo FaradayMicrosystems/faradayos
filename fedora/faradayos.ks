@@ -336,6 +336,8 @@ systemctl enable faraday-rebrand.service
 # Installed systems start at the login screen: the installer and first boot remove the live user and its autologin
 systemctl enable faraday-remove-liveuser.service
 plymouth-set-default-theme faraday
+# Boot and shutdown animation plays to the end; the desktop loads into memory behind it (no automatic sign-in)
+systemctl enable faraday-splash-boot.service faraday-splash-shutdown.service faraday-desktop-preload.service
 /usr/share/faraday/rebrand-fedora.sh
 
 systemctl set-default graphical.target

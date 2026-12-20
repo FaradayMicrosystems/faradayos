@@ -1,0 +1,11 @@
+[Unit]
+Description=Load the FaradayOS desktop into memory while the boot animation plays
+# Warms the disk cache only: no session is started and nobody is signed in.
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/faraday/desktop-preload
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=120
+[Install]
+WantedBy=graphical.target
