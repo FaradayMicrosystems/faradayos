@@ -44,6 +44,7 @@ check "Boot animation plays to the end"       "test -L $R/etc/systemd/system/mul
 check "Shutdown animation plays to the end"   "test -L $R/etc/systemd/system/poweroff.target.wants/faraday-splash-shutdown.service -a -L $R/etc/systemd/system/reboot.target.wants/faraday-splash-shutdown.service"
 check "Desktop preloads behind the animation" "test -L $R/etc/systemd/system/graphical.target.wants/faraday-desktop-preload.service -a -x $R/usr/libexec/faraday/desktop-preload"
 check "Loading-desktop screen shows the FaradayOS logo" "f=\$(find $R/usr/share/ryoku -path '*reload-cover*' -name logo.png | head -1); test -n \"\$f\" && cmp -s $R/usr/share/faraday/brand/wordmark.png \"\$f\""
+check "Loading-desktop screen is the FaradayOS picture" "test -s $R/usr/share/faraday/brand/loading-desktop.png -a -x $R/usr/libexec/faraday/loading-cover -a -L $R/etc/systemd/user/default.target.wants/faraday-loading-cover.service"
 check "KDE global theme + KDE splash"        "test -f $R/usr/share/plasma/look-and-feel/org.faraday.desktop/contents/splash/Splash.qml"
 check "KDE splash default for new users"     "grep -q Theme=org.faraday.desktop $R/etc/skel/.config/ksplashrc"
 check "Wallpaper installed"                  "test -s $W"

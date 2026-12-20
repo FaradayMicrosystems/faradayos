@@ -1,0 +1,9 @@
+[Unit]
+Description=FaradayOS loading screen for the Ryoku desktop
+# Runs when the user's session manager starts at sign-in, before the desktop (and its loading screen).
+Before=graphical-session-pre.target
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/faraday/loading-cover
+[Install]
+WantedBy=default.target
