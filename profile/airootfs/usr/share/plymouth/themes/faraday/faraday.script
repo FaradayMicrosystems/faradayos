@@ -1,22 +1,25 @@
 # black, to match the animation frames
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
-# animated logo: frame-000.png .. frame-536.png (30 fps, about 18 s), plays once, then holds the last frame.
+# animated logo: frame-000.png .. frame-323.png (30 fps, about 10.8 s), plays once, then holds the last frame.
+# Source and render scripts: branding/boot-animation/ (faradayos-boot.html).
 # Boot and shutdown wait for it to finish (usr/libexec/faraday/splash-wait, faraday-splash-*.service).
 # At boot it waits on black until the system has settled (graphics driver loaded, disks mounted): splash-wait
 # sends "plymouth update --status=faraday-play", then it plays from the start in one go. Starting at once made it
 # half play, black out while the graphics driver took over the screen, and play again. If that message never
 # comes (e.g. the CachyOS build), it starts by itself after 12 s. Shutdown and reboot play at once.
-# Frames are loaded one at a time (loading all 537 up front would use too much memory).
-# The frames are cropped to the part of the 1000x430 animation that is ever drawn (x 126-986, y 9-384), so each
-# one is smaller to load; FULL_* and CROP_* put the crop back where it sat in the full frame.
-FRAMES = 537;
-FULL_W = 1000; FULL_H = 430; CROP_X = 126; CROP_Y = 9;
+# Frames are loaded one at a time (loading all 324 up front would use too much memory).
+# The frames are cropped to the part of the 1920x1080 animation that is ever drawn (x 320-1600, y 432-708), so each
+# one is smaller to load; FULL_* and CROP_* put the crop back where it sat in the full frame, which fills the screen.
+FRAMES = 324;
+FULL_W = 1920; FULL_H = 1080; CROP_X = 320; CROP_Y = 432;
 first = Image("frame-000.png");
 sw = Window.GetWidth(); sh = Window.GetHeight();
-scale = Math.Min(sw * 0.6 / FULL_W, 1);
+scale = Math.Min(Math.Min(sw / FULL_W, sh / FULL_H), 1);
 fw = Math.Int(first.GetWidth() * scale); fh = Math.Int(first.GetHeight() * scale);
 full_h = Math.Int(FULL_H * scale);
+logo_x = Math.Int((sw - FULL_W * scale) / 2 + CROP_X * scale);
+logo_y = Math.Int((sh - full_h) / 2 + CROP_Y * scale);
 digit[0] = "0"; digit[1] = "1"; digit[2] = "2"; digit[3] = "3"; digit[4] = "4";
 digit[5] = "5"; digit[6] = "6"; digit[7] = "7"; digit[8] = "8"; digit[9] = "9";
 fun frame_image(i) {
@@ -27,8 +30,7 @@ fun frame_image(i) {
   return img;
 }
 logo.sprite = Sprite(frame_image(0));
-logo.sprite.SetPosition(Math.Int((sw - FULL_W * scale) / 2 + CROP_X * scale),
-                        Math.Int((sh - full_h) / 2 - 40 + CROP_Y * scale), 1);
+logo.sprite.SetPosition(logo_x, logo_y, 1);
 shown = 0;
 tick = 0;
 playing = 1; if (Plymouth.GetMode() == "boot") playing = 0;
@@ -58,7 +60,8 @@ fun status_cb(status) {
 Plymouth.SetUpdateStatusFunction(status_cb);
 # orange progress bar (bar.png is loaded once; each update only rescales it)
 bar.img = Image("bar.png");
-bar.w = sw * 0.3; bar.x = (sw - bar.w) / 2; bar.y = (sh + full_h) / 2 + 20;
+# progress bar sits just under the tagline
+bar.w = sw * 0.3; bar.x = (sw - bar.w) / 2; bar.y = logo_y + fh + 24;
 bar_shown = 0;
 fun progress_cb(duration, progress) {
   w = Math.Int(bar.w * progress); if (w < 1) w = 1;

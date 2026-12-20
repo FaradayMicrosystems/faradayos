@@ -36,7 +36,7 @@ check "OS name is FaradayOS"                 "grep -q ^NAME=\\\"FaradayOS\\\" $R
 check "Version is FaradayOS v$VERSION"       "grep -qx \"PRETTY_NAME=.FaradayOS v$VERSION.\" $R/usr/lib/os-release && grep -qx IMAGE_VERSION=$VERSION $R/usr/lib/os-release && grep -qx VERSION_ID=45 $R/usr/lib/os-release"
 check "Default machine name is faradayos"     "grep -qx DEFAULT_HOSTNAME=faradayos $R/usr/lib/os-release"
 check "ISO volume label FaradayOSv${VERSION//./-}-$ED" "xorriso -indev /iso.iso -pvd_info 2>&1 | grep -qE \"Volume Id *: FaradayOSv${VERSION//./-}-$ED *$\""
-check "Boot splash theme installed"          "test -f $R/usr/share/plymouth/themes/faraday/faraday.script -a -f $R/usr/share/plymouth/themes/faraday/logo.png -a -f $R/usr/share/plymouth/themes/faraday/frame-536.png"
+check "Boot splash theme installed"          "test -f $R/usr/share/plymouth/themes/faraday/faraday.script -a -f $R/usr/share/plymouth/themes/faraday/logo.png -a -f $R/usr/share/plymouth/themes/faraday/frame-323.png"
 check "Boot splash set as default"           "grep -q ^Theme=faraday $R/etc/plymouth/plymouthd.conf"
 check "Boot splash inside live initramfs"    "lsinitrd \$(find /m/iso -name initrd.img | head -1) | grep -q plymouth/themes/faraday/faraday.script"
 check "Plymouth script plugin installed"     "ls $R/usr/lib64/plymouth/script.so"
@@ -56,7 +56,7 @@ L=$R/usr/share/plasma/look-and-feel/org.faraday.desktop/contents/layouts/org.kde
 check "Left panel layout (menu, apps, tray)"  "grep -q location.*left $L && grep -q kickoff $L && grep -q icontasks $L && grep -q systemtray $L"
 check "Papirus icons installed"              "test -d $R/usr/share/icons/Papirus-Dark"
 check "FaradayOS logo icons are the default"  "test -s $R/usr/share/icons/FaradayOS/48x48/apps/start-here-kde-symbolic.png && grep -q Theme=FaradayOS $R/etc/xdg/kdeglobals && grep -q Theme=FaradayOS $R/etc/skel/.config/kdeglobals"
-check "Installer uses FaradayOS colours"     "grep -q ff7a1a $R/usr/share/cockpit/branding/fedora-kde/branding.css && test -s $R/usr/share/cockpit/branding/fedora-kde/logo.png -a -f $R/usr/share/plymouth/themes/faraday/frame-536.png"
+check "Installer uses FaradayOS colours"     "grep -q ff7a1a $R/usr/share/cockpit/branding/fedora-kde/branding.css && test -s $R/usr/share/cockpit/branding/fedora-kde/logo.png -a -f $R/usr/share/plymouth/themes/faraday/frame-323.png"
 V=$(. $R/usr/lib/os-release; echo "${VARIANT_ID:-}"); B=$R/usr/share/cockpit/branding/fedora${V:+-$V}
 check "Installer actually loads FaradayOS colours" "grep -q ff7a1a $B/branding.css && test -s $B/logo.png -a ! -L $B/logo.png"
 check "Colour scheme file"                   "test -f $R/usr/share/color-schemes/FaradayOS.colors"

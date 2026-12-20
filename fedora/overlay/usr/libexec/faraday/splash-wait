@@ -1,12 +1,12 @@
 #!/bin/bash
-# Lets the FaradayOS boot animation (Plymouth theme "faraday": 537 frames at 30 fps, about 18 s) play through
+# Lets the FaradayOS boot animation (Plymouth theme "faraday": 324 frames at 30 fps, about 10.8 s) play through
 # once, cleanly, so it is never cut off part way.
 #   splash-wait boot      waits for the graphics driver and devices to settle, tells the splash to start
 #                         ("faraday-play", see faraday.script), then holds until it has finished
 #   splash-wait shutdown  holds until the animation (which started with the shutdown splash) has finished
 # Run by faraday-splash-boot.service (before the login screen) and faraday-splash-shutdown.service.
 # Returns at once when no splash is showing (e.g. booted without "rhgb"/"splash"), and as soon as Plymouth quits.
-ANIM=18
+ANIM=11
 MAX=40   # never hold a boot or shutdown longer than this, whatever happens
 mode=${1:-boot}
 

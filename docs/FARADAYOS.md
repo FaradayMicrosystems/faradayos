@@ -185,7 +185,7 @@ Experimental (`e`) versions are released from `main` the same way, e.g. Release 
 
 Colours: black `#0B0B0B`, orange `#FF7A1A`, yellow `#FFC53D`, jade `#00A86B`.
 
-**Boot splash (Plymouth).** Aurora's own animation: 537 frames (`frame-000.png` to `frame-536.png`), 30 fps, plays once, black background (PR #9). Theme `faraday` in `profile/airootfs/usr/share/plymouth/themes/faraday/` (`faraday.script`, `faraday.plymouth`). Source: `dark.zip` in the project files. `rebrand-fedora.sh` resets `/etc/plymouth/plymouthd.conf` to `Theme=faraday` at every boot and update. Use Aurora's files as-is; do not remake them.
+**Boot splash (Plymouth).** Aurora's FaradayOS logo animation (December 2026, replacing the Faraday Microsystems one): 324 frames (`frame-000.png` to `frame-323.png`), 30 fps, about 10.8 s, plays once and holds the finished logo, black background. Big white FARADAY fades in, the orange circuit line powers up a small glowing OS tucked under the Y, then "Built for the Second Renaissance" rains in as matrix code. Theme `faraday` in `profile/airootfs/usr/share/plymouth/themes/faraday/` (`faraday.script`, `faraday.plymouth`). Source and render scripts: `branding/boot-animation/` (see its README); timing and layout were tuned by Aurora, so change them only when she asks. `rebrand-fedora.sh` resets `/etc/plymouth/plymouthd.conf` to `Theme=faraday` at every boot and update.
 
 **KDE splash.** The original FaradayOS KDE splash is restored (PR #6), in the global theme `org.faraday.desktop` (`profile/airootfs/usr/share/plasma/look-and-feel/`).
 
