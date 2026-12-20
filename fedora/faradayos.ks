@@ -181,7 +181,7 @@ cp -L /etc/resolv.conf "$R"
 bash /src/fedora/apply-branding.sh "${ANA_INSTALL_PATH:-/mnt/sysimage}" /src
 # Quickshell edition files: Ryoku/Hyprland repos for updates, TTY2/TTY4 desktops, live session
 cp -a --no-preserve=ownership /src/fedora/quickshell/overlay/. "${ANA_INSTALL_PATH:-/mnt/sysimage}/"
-chmod 755 "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/livesys/sessions.d/livesys-ryoku" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/rebrand-ryoku.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/tty-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/desktop-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/niri-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryogami-quiet" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/no-ghost-popups.py"
+chmod 755 "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/livesys/sessions.d/livesys-ryoku" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/rebrand-ryoku.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/tty-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/desktop-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/niri-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryogami-quiet" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/loading-cover" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/no-ghost-popups.py"
 %end
 
 %post --erroronfail
@@ -338,6 +338,8 @@ systemctl enable faraday-remove-liveuser.service
 plymouth-set-default-theme faraday
 # Boot and shutdown animation plays to the end; the desktop loads into memory behind it (no automatic sign-in)
 systemctl enable faraday-splash-boot.service faraday-splash-shutdown.service faraday-desktop-preload.service
+# Loading-desktop screen: the FaradayOS picture (sets Ryoku's loading-screen image at each sign-in)
+systemctl --global enable faraday-loading-cover.service
 /usr/share/faraday/rebrand-fedora.sh
 
 systemctl set-default graphical.target

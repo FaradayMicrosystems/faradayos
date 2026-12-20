@@ -1,0 +1,34 @@
+#!/usr/bin/python3
+# Makes the FaradayOS loading screen (/usr/share/faraday/brand/loading-desktop.png) the picture Ryoku
+# shows while the desktop starts ("LOADING DESKTOP"). It sets reloadCover in ~/.config/ryoku/brand.json,
+# the same setting Ryoku Settings' loading-screen image picker writes, unless the user has picked their
+# own image or video there (that choice stays). Run at every sign-in by faraday-loading-cover.service.
+import json, os
+IMG = "/usr/share/faraday/brand/loading-desktop.png"
+if not os.path.exists(IMG):
+    raise SystemExit(0)
+d = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "ryoku")
+p = os.path.join(d, "brand.json")
+try:
+    data = json.load(open(p)) if os.path.exists(p) and os.path.getsize(p) else {}
+except ValueError:
+    raise SystemExit(0)          # a broken file is Ryoku's to handle; never overwrite it
+if not isinstance(data, dict):
+    raise SystemExit(0)
+cur = data.get("reloadCover")
+own = isinstance(cur, dict) and cur.get("path") and cur.get("kind", "default") != "default" \
+      and cur.get("path") != IMG
+if own:
+    raise SystemExit(0)          # the user's own pick
+want = {"path": IMG, "name": "FaradayOS", "kind": "image", "bytes": os.path.getsize(IMG), "enabled": True}
+if isinstance(cur, dict) and cur.get("enabled") is False:
+    want["enabled"] = False      # they switched the custom cover off; keep it off
+if cur == want:
+    raise SystemExit(0)
+data["reloadCover"] = want
+os.makedirs(d, exist_ok=True)
+tmp = p + ".faraday-tmp"
+with open(tmp, "w") as f:
+    json.dump(data, f, indent=2)
+    f.write("\n")
+os.replace(tmp, p)
