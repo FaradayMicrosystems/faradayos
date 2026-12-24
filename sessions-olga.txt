@@ -1,0 +1,47 @@
+SESSION  UID USER SEAT  LEADER CLASS         TTY   IDLE SINCE
+      3    0 root -     2047   user-early    ttyS0 no   -
+      4    0 root -     2938   manager-early -     no   -
+      6 1000 olga seat0 6847   user          tty3  no   -
+      7 1000 olga -     6853   manager       -     no   -
+
+4 sessions listed.
+[  136.652453] localhost-live audit[6833]: CRED_DISP pid=6833 uid=0 auid=0 ses=3 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_rootok acct="olga" exe="/usr/bin/runuser" hostname=localhost-live a
+[  140.020331] localhost-live sddm-helper[6847]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+[  140.171186] localhost-live sddm-helper[6847]: pam_kwallet5(sddm:auth): pam_kwallet5: pam_sm_authenticate
+[  140.170452] localhost-live audit[6847]: USER_AUTH pid=6847 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix acct="olga" exe="/usr/libexec/sddm-helper" hostname=
+[  140.177338] localhost-live sddm-helper[6847]: pam_kwallet5(sddm:setcred): pam_kwallet5: pam_sm_setcred
+[  140.174453] localhost-live audit[6847]: USER_ACCT pid=6847 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix acct="olga" exe="/usr/libexec/sddm-helper" hostname=? ad
+[  140.175453] localhost-live audit[6847]: CRED_ACQ pid=6847 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_unix acct="olga" exe="/usr/libexec/sddm-helper" hostname=? addr=?
+[  140.177452] localhost-live audit[6847]: USER_ROLE_CHANGE pid=6847 uid=0 auid=1000 ses=6 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-contex
+[  140.259821] localhost-live sddm-helper-start-wayland[6734]: Stopping... "/usr/share/ryoku/lockscreen/ryoku-greeter"
+[  140.260279] localhost-live sddm-helper-start-wayland[6734]: "[12:07:52.590] caught signal 15\n"
+[  140.260622] localhost-live sddm-helper-start-wayland[6734]: "[12:07:52.591] event4  - QEMU QEMU USB Tablet: device removed\n"
+[  140.261337] localhost-live sddm-helper-start-wayland[6734]: "[12:07:52.591] event5  - QEMU QEMU USB Keyboard: device removed\n"
+[  140.262092] localhost-live sddm-helper-start-wayland[6734]: "[12:07:52.592] event0  - Power Button: device removed\n"
+[  140.262641] localhost-live sddm-helper-start-wayland[6734]: "[12:07:52.592] event1  - AT Translated Set 2 keyboard: device removed\n"
+[  140.263329] localhost-live sddm-helper-start-wayland[6734]: "[12:07:52.593] event3  - VirtualPS/2 VMware VMMouse: device removed\n"
+[  140.263762] localhost-live sddm-helper-start-wayland[6734]: "[12:07:52.594] event2  - VirtualPS/2 VMware VMMouse: device removed\n"
+[  140.269452] localhost-live audit[6853]: USER_ACCT pid=6853 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:accounting grantors=pam_unix acct="olga" exe="/usr/lib/systemd/systemd-executor" hostname=? addr
+[  140.269452] localhost-live audit[6853]: USER_ROLE_CHANGE pid=6853 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-co
+[  140.287774] localhost-live (systemd)[6853]: pam_unix(systemd-user:session): session opened for user olga(uid=1000) by olga(uid=0)
+[  140.286453] localhost-live audit[6853]: USER_START pid=6853 uid=0 auid=1000 ses=7 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umas
+[  140.455426] localhost-live sddm-helper[6847]: pam_unix(sddm:session): session opened for user olga(uid=1000) by olga(uid=0)
+[  140.455438] localhost-live sddm-helper[6847]: pam_kwallet5(sddm:session): pam_kwallet5: pam_sm_open_session
+[  140.458773] localhost-live sddm-helper[6709]: pam_unix(sddm-greeter:session): session closed for user sddm
+[  140.458453] localhost-live audit[6709]: USER_END pid=6709 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="sddm" exe="/usr/libexec/sddm-helper"
+[  140.459452] localhost-live audit[6709]: CRED_DISP pid=6709 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="sddm" exe="/usr/libexec/sddm-helper" hostname=local
+[  140.516077] localhost-live sddm-helper[6919]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+[  140.519453] localhost-live audit[6847]: USER_START pid=6847 uid=0 auid=1000 ses=6 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pa
+[  140.521427] localhost-live sddm-helper[6847]: Starting Wayland user session: "/usr/share/ryoku/lockscreen/ryoku-wayland-session" "/usr/libexec/faraday/desktop-session faradayos"
+[  141.796508] localhost-live gnome-keyring-daemon[7151]: couldn't access control socket: /run/user/1000/keyring/control: No such file or directory
+[  141.796550] localhost-live gnome-keyring-daemon[7151]: discover_other_daemon: 0
+[  141.817161] localhost-live systemd[6853]: Starting app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage...
+[  141.842420] localhost-live systemd[6853]: Starting app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service...
+[  141.845189] localhost-live systemd[6853]: Starting app-gnome\x2dkeyring\x2dssh@autostart.service - SSH Key Agent...
+[  141.972119] localhost-live systemd[6853]: app-gnome\x2dkeyring\x2dpkcs11@autostart.service: Skipped due to 'exec-condition'.
+[  141.977854] localhost-live systemd[6853]: Condition check resulted in app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage being skipped.
+[  141.978979] localhost-live systemd[6853]: app-gnome\x2dkeyring\x2dsecrets@autostart.service: Skipped due to 'exec-condition'.
+[  141.979417] localhost-live systemd[6853]: Condition check resulted in app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service being skipped.
+[  141.979933] localhost-live systemd[6853]: app-gnome\x2dkeyring\x2dssh@autostart.service: Skipped due to 'exec-condition'.
+[  141.980391] localhost-live systemd[6853]: Condition check resulted in app-gnome\x2dkeyring\x2dssh@autostart.service - SSH Key Agent being skipped.
+[  142.499529] localhost-live systemd[6853]: Started app-niri-gnome\x2dkeyring\x2ddaemon-7137.scope.
