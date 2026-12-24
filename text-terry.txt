@@ -1,0 +1,37 @@
+daemons:
+14335 /usr/bin/gnome-keyring-daemon --daemonize --login
+owner:
+:1.26                                        14335 gnome-keyring-d terry :1.26         session-12.scope  12      -
+org.freedesktop.impl.portal.Secret               - -               -     (activatable) -                 -       -
+org.freedesktop.impl.portal.desktop.kwallet      - -               -     (activatable) -                 -       -
+org.freedesktop.secrets                      14335 gnome-keyring-d terry :1.26         session-12.scope  12      -
+org.gnome.keyring                            14335 gnome-keyring-d terry :1.26         session-12.scope  12      -
+org.gnome.keyring.PrivatePrompter                - -               -     (activatable) -                 -       -
+org.gnome.keyring.SystemPrompter             16611 ryoku-shell     terry :1.56         user@1001.service -       -
+org.kde.kwalletd5                                - -               -     (activatable) -                 -       -
+org.kde.kwalletd6                                - -               -     (activatable) -                 -       -
+org.kde.kwalletmanager                           - -               -     (activatable) -                 -       -
+org.kde.secretprompter                           - -               -     (activatable) -                 -       -
+org.kde.secretservicecompat                      - -               -     (activatable) -                 -       -
+default:
+(objectpath '/org/freedesktop/secrets/collection/login',)
+locked:
+(<false>,)
+store:
+rc=0
+read: s3cret
+files:
+ls: cannot access '/home/terry/.local/share/kwalletd': No such file or directory
+/home/terry/.local/share/keyrings:
+total 8
+drwx------. 2 terry terry  80 Dec 24 13:35 .
+drwxr-xr-x. 8 terry terry 160 Dec 24 13:34 ..
+-rw-------. 1 terry terry 260 Dec 24 13:35 login.keyring
+-rw-------. 1 terry terry 207 Dec 24 13:34 user.keystore
+electron (what AppImages use):
+KEYRING desktop=niri available=true backend=gnome_libsecret
+XDG_DESKTOP_DIR=/home/terry/Desktop
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+SSH_AUTH_SOCK=/run/user/1001/gcr/ssh
+XDG_CURRENT_DESKTOP=niri
+XDG_SESSION_DESKTOP=niri
