@@ -96,7 +96,10 @@ btop
 pavucontrol
 pipewire-pulseaudio
 wireplumber
+# Password storage for apps. gnome-keyring-pam opens it with the sign-in password (the login screen's PAM file already
+# calls it, but skips it silently when it is missing: every app then asked for a new keyring password, v1.06a)
 gnome-keyring
+gnome-keyring-pam
 xdg-user-dirs
 # Installer (KDE group brought this in before) and everyday work apps
 anaconda-webui

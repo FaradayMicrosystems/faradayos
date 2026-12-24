@@ -20,6 +20,10 @@ faradayos)
   if [ -x "$gen" ]; then
     "$gen" 2>/dev/null | grep '=' | xargs -r -d '\n' systemctl --user set-environment 2>/dev/null
   fi
+  # Electron and Chromium apps (most AppImages) pick the password storage by desktop name and do not know niri or
+  # Hyprland, so they said the keyring is unavailable. This older GNOME marker makes them use gnome-keyring; the
+  # desktop name itself stays niri/Hyprland.
+  export GNOME_DESKTOP_SESSION_ID=this-is-deprecated
   # Hyprland when installed; niri until Ryoku's Hyprland packages for Fedora install again
   if command -v Hyprland >/dev/null 2>&1; then
     export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=Hyprland
@@ -32,7 +36,7 @@ faradayos)
 plasma)
   # Ryoku's settings (qt6ct theme, no window borders, its own polkit agent) would make Plasma
   # look and act wrong; drop them for this session.
-  drop="QT_QPA_PLATFORMTHEME QT_WAYLAND_DISABLE_WINDOWDECORATION RYOKU_POLKIT_AGENT GSK_RENDERER QT_QPA_PLATFORM GDK_BACKEND"
+  drop="QT_QPA_PLATFORMTHEME QT_WAYLAND_DISABLE_WINDOWDECORATION RYOKU_POLKIT_AGENT GSK_RENDERER QT_QPA_PLATFORM GDK_BACKEND GNOME_DESKTOP_SESSION_ID"
   systemctl --user unset-environment $drop 2>/dev/null
   unset $drop
   export XDG_SESSION_TYPE=wayland
