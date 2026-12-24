@@ -1,0 +1,33 @@
+2
+tty2
+total 0
+drwxr-xr-x. 2 root root         80 Dec 24 12:34 by-path
+crw-rw----+ 1 root video  226,   1 Dec 24 12:35 card1
+crw-rw-rw-. 1 root render 226, 128 Dec 24 12:35 renderD128
+lrwxrwxrwx. 1 root root          5 Dec 24 12:34 ryoku-gpu-0000-00-01-0 -> card1
+connected
+00:01.0 VGA compatible controller: Red Hat, Inc. Virtio 1.0 GPU (rev 01)
+	Subsystem: Red Hat, Inc. QEMU
+	Kernel driver in use: virtio-pci
+	Kernel modules: virtio_pci
+2026-12-24T02:35:24.674363Z  INFO niri: starting version 26.04
+2026-12-24T02:35:24.695901Z DEBUG niri_config: loaded config from "/home/liveuser/.config/niri/config.kdl"
+2026-12-24T02:35:25.058906Z  INFO niri::backend::tty: using as the render node: "/dev/dri/renderD128"
+2026-12-24T02:35:26.401225Z DEBUG niri::backend::tty: adding device: 57857 "/dev/dri/card1"
+2026-12-24T02:35:26.401296Z DEBUG niri::backend::tty: this is the primary node
+2026-12-24T02:35:32.539338Z DEBUG niri::backend::tty: got render node: renderD128
+2026-12-24T02:35:32.539372Z DEBUG niri::backend::tty: initializing the primary renderer
+2026-12-24T02:35:32.759044Z DEBUG niri::backend::tty: device changed: 57857
+2026-12-24T02:35:32.759388Z DEBUG niri::backend::tty: new connector: Virtual-1 "Red Hat, Inc. QEMU Monitor Unknown"
+2026-12-24T02:35:32.759452Z DEBUG niri::backend::tty: connecting connector: Virtual-1
+2026-12-24T02:35:32.759474Z DEBUG niri::backend::tty: picking mode: Mode { name: "1920x1080", clock: 217140, size: (1920, 1080), hsync: (2400, 2457, 2592), vsync: (1085, 1090, 1117), hskew: 0, vscan: 0, vrefresh: 75, mode_type: ModeTypeFlags(PREFERRED | DRIVER) }
+2026-12-24T02:35:32.759507Z DEBUG niri::backend::tty: couldn't reset HDR properties: couldn't find property: "HDR_OUTPUT_METADATA"
+2026-12-24T02:35:32.759526Z DEBUG niri::backend::tty: couldn't get gamma properties: missing GAMMA_LUT property
+2026-12-24T02:35:32.759532Z DEBUG niri::backend::tty: couldn't reset gamma: setting gamma is not supported
+2026-12-24T02:35:32.763089Z DEBUG niri::niri: putting output Virtual-1 at x=0 y=0
+2026-12-24T02:35:32.763308Z  INFO niri: listening on Wayland socket: wayland-1
+2026-12-24T02:35:32.763322Z  INFO niri: IPC listening on: /run/user/1000/niri.wayland-1.3012.sock
+2026-12-24T02:35:32.909376Z  INFO niri: listening on X11 socket: :0
+2026-12-24T02:35:34.643213Z DEBUG niri_config: loaded config from "/home/liveuser/.config/niri/config.kdl"
+2026-12-24T02:35:40.193216Z DEBUG niri_config: loaded config from "/home/liveuser/.config/niri/config.kdl"
+2026-12-24T02:35:41.768471Z DEBUG niri_config: loaded config from "/home/liveuser/.config/niri/config.kdl"
