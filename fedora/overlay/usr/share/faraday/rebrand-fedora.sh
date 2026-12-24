@@ -52,4 +52,10 @@ for U in /usr/share/anaconda/firefox-theme/*/user.js; do
   [ -f "$U" ] || continue
   grep -q ui.systemUsesDarkTheme "$U" || printf '%s\n' 'user_pref("ui.systemUsesDarkTheme", 1);' 'user_pref("layout.css.prefers-color-scheme.content-override", 0);' >> "$U"
 done
+# Text sign-in (TTY2/TTY4): open the password storage (keyring) with the sign-in password, like the login screen does
+P=/etc/pam.d/login
+if [ -f $P ] && ! grep -q pam_gnome_keyring $P; then
+  sed -i -e '/^auth[[:space:]].*include.*postlogin/i -auth      optional     pam_gnome_keyring.so' \
+         -e '/^session[[:space:]].*include.*postlogin/i -session   optional     pam_gnome_keyring.so auto_start' $P
+fi
 true
