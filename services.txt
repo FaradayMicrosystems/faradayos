@@ -1,0 +1,27 @@
+/usr/share/dbus-1/services/org.freedesktop.impl.portal.Secret.service
+/usr/share/dbus-1/services/org.freedesktop.secrets.service
+/usr/share/dbus-1/services/org.gnome.keyring.service
+/usr/share/dbus-1/services/org.kde.secretservicecompat.service
+/usr/share/xdg-desktop-portal/portals/gnome-keyring.portal
+/usr/share/xdg-desktop-portal/portals/kwallet.portal
+/usr/share/xdg-desktop-portal/portals/oo7-portal.portal
+/usr/share/xdg-desktop-portal/kde-portals.conf:[preferred]
+/usr/share/xdg-desktop-portal/kde-portals.conf:default=kde
+/usr/share/xdg-desktop-portal/kde-portals.conf:org.freedesktop.impl.portal.Settings=kde;gtk;
+/usr/share/xdg-desktop-portal/kde-portals.conf:org.freedesktop.impl.portal.Secret=kwallet
+/usr/share/xdg-desktop-portal/kde-portals.conf:org.freedesktop.impl.portal.Notification=plasmanotify
+/usr/share/xdg-desktop-portal/niri-portals.conf:[preferred]
+/usr/share/xdg-desktop-portal/niri-portals.conf:default=gnome;gtk;
+/usr/share/xdg-desktop-portal/niri-portals.conf:org.freedesktop.impl.portal.Access=gtk;
+/usr/share/xdg-desktop-portal/niri-portals.conf:org.freedesktop.impl.portal.Notification=gtk;
+/usr/share/xdg-desktop-portal/niri-portals.conf:org.freedesktop.impl.portal.Secret=oo7-portal;gnome-keyring;
+/etc/xdg/autostart/gnome-keyring-pkcs11.desktop:Exec=/usr/bin/gnome-keyring-daemon --start --components=pkcs11
+/etc/xdg/autostart/gnome-keyring-pkcs11.desktop:OnlyShowIn=GNOME;Unity;MATE;
+/etc/xdg/autostart/gnome-keyring-secrets.desktop:Exec=/usr/bin/gnome-keyring-daemon --start --components=secrets
+/etc/xdg/autostart/gnome-keyring-secrets.desktop:OnlyShowIn=GNOME;Unity;MATE;
+/etc/xdg/autostart/gnome-keyring-ssh.desktop:Exec=/usr/bin/gnome-keyring-daemon --start --components=ssh
+/etc/xdg/autostart/gnome-keyring-ssh.desktop:OnlyShowIn=GNOME;Unity;MATE;
+dbus-org.freedesktop.secrets.service                 alias    -
+gnome-keyring-daemon.service                         disabled disabled
+plasma-kwallet-pam.service                           static   -
+gnome-keyring-daemon.socket                          disabled disabled

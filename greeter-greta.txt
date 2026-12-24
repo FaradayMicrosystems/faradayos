@@ -1,0 +1,44 @@
+daemons:
+6856 /usr/bin/gnome-keyring-daemon --daemonize --login
+6871 /usr/bin/ksecretd --pam-login 13 14
+owner:
+:1.26                                         6856 gnome-keyring-d greta :1.26         session-6.scope   6       -
+org.freedesktop.impl.portal.Secret               - -               -     (activatable) -                 -       -
+org.freedesktop.impl.portal.desktop.kwallet      - -               -     (activatable) -                 -       -
+org.freedesktop.secrets                       6856 gnome-keyring-d greta :1.26         session-6.scope   6       -
+org.gnome.keyring                             6856 gnome-keyring-d greta :1.26         session-6.scope   6       -
+org.gnome.keyring.PrivatePrompter                - -               -     (activatable) -                 -       -
+org.gnome.keyring.SystemPrompter              9225 ryoku-shell     greta :1.57         user@1000.service -       -
+org.kde.kwalletd5                                - -               -     (activatable) -                 -       -
+org.kde.kwalletd6                                - -               -     (activatable) -                 -       -
+org.kde.kwalletmanager                           - -               -     (activatable) -                 -       -
+org.kde.secretprompter                           - -               -     (activatable) -                 -       -
+org.kde.secretservicecompat                      - -               -     (activatable) -                 -       -
+default:
+(objectpath '/org/freedesktop/secrets/collection/login',)
+locked:
+(<false>,)
+store:
+rc=0
+read: s3cret
+files:
+/home/greta/.local/share/keyrings:
+total 8
+drwx------. 2 greta greta  80 Dec 24 12:21 .
+drwxr-xr-x. 9 greta greta 180 Dec 24 12:20 ..
+-rw-------. 1 greta greta 260 Dec 24 12:21 login.keyring
+-rw-------. 1 greta greta 207 Dec 24 12:20 user.keystore
+
+/home/greta/.local/share/kwalletd:
+total 4
+drwxr-xr-x. 2 greta greta  60 Dec 24 12:20 .
+drwxr-xr-x. 9 greta greta 180 Dec 24 12:20 ..
+-rw-------. 1 greta greta  56 Dec 24 12:20 kdewallet.salt
+electron (what AppImages use):
+KEYRING desktop=niri available=true backend=gnome_libsecret
+XDG_DESKTOP_DIR=/home/greta/Desktop
+DESKTOP_SESSION=faradayos
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+SSH_AUTH_SOCK=/run/user/1000/gcr/ssh
+XDG_CURRENT_DESKTOP=niri
+XDG_SESSION_DESKTOP=niri

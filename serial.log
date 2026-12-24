@@ -1,0 +1,826 @@
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=b7916662e70e423dbf335bf01ff8140e;user=root;hostname=faradayos;machineid=fb5003b78e484bc1bda2213b461a92d1;bootid=361187a1e58a479385ba2a5f451d30fb;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+         Starting [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+         Mounting [0;1;39msysroot.mount[0m - /sysroot...
+[[0;32m  OK  [0m] Mounted [0;1;39msysroot.mount[0m - /sysroot.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+         Starting [0;1;39minitrd-parse-etc.service[0m …ints Configured in the Real Root...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-parse-etc.service[0m …points Configured in the Real Root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd.target[0m - Initrd Default Target.
+         Starting [0;1;39mdracut-mount.service[0m - dracut mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-mount.service[0m - dracut mount hook.
+         Starting [0;1;39mdracut-pre-pivot.service[0m …racut pre-pivot and cleanup hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+         Starting [0;1;39minitrd-cleanup.service[0m - …ing Up and Shutting Down Daemons...
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd.target[0m - Initrd Default Target.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Closed [0;1;39miscsid.socket[0m - Open-iSCSI iscsid Socket.
+[[0;32m  OK  [0m] Closed [0;1;39miscsiuio.socket[0m - Open-iSCSI iscsiuio Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-mount.service[0m - dracut mount hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+         Starting [0;1;39mplymouth-switch-root.serv…e[0m - Plymouth switch root service...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
+         Stopping [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-cleanup.service[0m - …aning Up and Shutting Down Daemons.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Stopped [0;1;39mkmod-static-nodes.service[0m …Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+         Starting [0;1;39minitrd-switch-root.service[0m - Switch Root...
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=8f6cd1d8de5d497c967fcbcd8baead97;user=root;hostname=faradayos;machineid=64676b0716cf42418f4ea389a6d8d7de;bootid=361187a1e58a479385ba2a5f451d30fb;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39minitrd-switch-root.service[0m - Switch Root.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-akmods\x2dkey…lice[0m - Slice /system/akmods-keygen.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-kmsconvt.slice[0m - Slice /system/kmsconvt.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+         Expecting device [0;1;39mdev-zram0.device[0m - /dev/zram0...
+[[0;32m  OK  [0m] Reached target [0;1;39mclonesetup.target[0m - Local dm-clone Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mimports.target[0m - Image Downloads.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-ask-password.…[0m User Interactively for a Password.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-cryptenroll.s…[0mcryption Enrollment Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-factory-reset.socket[0m - Factory Reset Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-audit.socket[0m - Journal Audit Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-mute-console.…[0mnsole Output Muting Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-oomd.socket[0m -… Out-Of-Memory (OOM) Killer Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-repart.socket[0m…Disk Repartitioning Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-basic.…[0mReport System Basic Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-cgroup…ket[0m - CGroup Report Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-files.…cket[0m - Report Files Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-sign-p…[0migning Socket (Local Software Key).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report.socket[0m - System Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-moni…t[0m - Resolve Monitor Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-varl…t[0m - Resolve Service Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-block…[0mock Device Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-fs.so…[0mile System Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysinstall.socket[0m - System Install Tool.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate.socket[0m - System Updates.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-userdbd.socket[0m - User Database Manager Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-network-generator…[0mk Units from Kernel Command Line...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-network-generator…[0mork Units from Kernel Command Line.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+         Starting [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database...
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39mlvm2-monitor.service[0m - Mo…using dmeventd or progress polling.
+         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-userdbd.service[0m - User Database Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-journalctl-metric…[0m - Journal Metrics Report Socket...
+         Starting [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket...
+         Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl-me…et[0m - Journal Metrics Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-zram0.device[0m - /dev/zram0.
+         Starting [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+         Activating swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0...
+[[0;32m  OK  [0m] Activated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-bootctl.socke…[0mBoot Loader Control Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39mfaraday-splash-boot.servi…[0mS boot animation play to the end...
+         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
+         Starting [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-userdb-load-crede…[0mr/group Records from Credentials...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-userdb-load-crede…[0mser/group Records from Credentials.
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Mounting [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System...
+         Starting [0;1;39mauditd.service[0m - Security Audit Logging Service...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Mounted [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mrpc_pipefs.target[0m.
+[[0;32m  OK  [0m] Started [0;1;39mauditd.service[0m - Security Audit Logging Service.
+         Starting [0;1;39maudit-rules.service[0m - Load Audit Rules...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Finished [0;1;39maudit-rules.service[0m - Load Audit Rules.
+[[0m[0;31m*     [0m] (1 of 2) Job ldconfig.service/start running (2s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job ldconfig.service/start running (2s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job ldconfig.service/start running (3s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job faraday-splash-boot.service/start running (8s / 1min 2s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job faraday-splash-boot.service/start running (8s / 1min 2s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job faraday-splash-boot.service/start running (9s / 1min 2s)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job ldconfig.service/start running (5s / no limit)
+M[K[     [0;31m*[0m] (1 of 2) Job ldconfig.service/start running (5s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job ldconfig.service/start running (6s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job faraday-splash-boot.service/start running (11s / 1min 2s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job faraday-splash-boot.service/start running (11s / 1min 2s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job faraday-splash-boot.service/start running (12s / 1min 2s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job ldconfig.service/start running (8s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job ldconfig.service/start running (8s / no limit)
+M[K[[0m[0;31m*     [0m] (1 of 2) Job ldconfig.service/start running (9s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) Job faraday-splash-boot.service/start running (14s / 1min 2s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 2) Job faraday-splash-boot.service/start running (14s / 1min 2s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job faraday-splash-boot.service/start running (15s / 1min 2s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) Job ldconfig.service/start running (11s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 2) Job ldconfig.service/start running (11s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job ldconfig.service/start running (12s / no limit)
+M[K[     [0;31m*[0m] (2 of 2) Job faraday-splash-boot.service/start running (17s / 1min 2s)
+M[K[    [0;31m*[0;1;31m*[0m] (2 of 2) Job faraday-splash-boot.service/start running (17s / 1min 2s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job faraday-splash-boot.service/start running (18s / 1min 2s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) Job ldconfig.service/start running (14s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mfaraday-splash-boot.servi…[0myOS boot animation play to the end.
+[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (16s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (17s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (17s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (18s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (18s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (19s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (19s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (20s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (20s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (21s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (21s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (22s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (22s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (23s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (23s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (24s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (24s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (25s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (25s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (27s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (27s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (28s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (28s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (29s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (29s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (30s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (30s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (31s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (31s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (32s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (32s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (33s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (33s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (34s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (34s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (35s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (35s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (36s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (36s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (37s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (37s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (38s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[K         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mcups.path[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Started [0;1;39mryoku-snapshot-menu.path[0m - Ryoku snapshot boot menu trigger.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39mplocate-updatedb.timer[0m - Update the plocate database daily.
+[[0;32m  OK  [0m] Started [0;1;39mraid-check.timer[0m - Weekly RAID setup health check.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39munbound-anchor.timer[0m - dai…f the root trust anchor for DNSSEC.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mavahi-daemon.socket[0m -…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mcups.socket[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39miscsid.socket[0m - Open-iSCSI iscsid Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39miscsiuio.socket[0m - Open-iSCSI iscsiuio Socket.
+         Starting [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket...
+[[0;32m  OK  [0m] Listening on [0;1;39msshd-unix-local.socke…[0mtemd-ssh-generator, AF_UNIX Local).
+[[0;32m  OK  [0m] Listening on [0;1;39msssd-kcm.socket[0m - SSS…ros Cache Manager responder socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-logind-varlin…[0mer Login Management Varlink Socket.
+         Starting [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus...
+[[0;32m  OK  [0m] Listening on [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Started [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mabrtd.service[0m - ABRT Daemon...
+         Starting [0;1;39makmods-keygen@akmods-keyg…[0ms Secure boot MOK Key Generation...
+         Starting [0;1;39mauthselect-apply-changes.…rvice[0m - Apply authselect changes...
+         Starting [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack...
+         Starting [0;1;39mdkms.service[0m - Builds and… new kernel modules through DKMS...
+         Starting [0;1;39mdracut-shutdown.service[0m -…store /run/initramfs on shutdown...
+         Starting [0;1;39mfaraday-rebrand.service[0m - FaradayOS branding...
+[[0;32m  OK  [0m] Started [0;1;39mfirewalld.service[0m - firewalld - dynamic firewall daemon.
+         Starting [0;1;39mflatpak-add-fedora-repos.…[0m Add Fedora flatpak repositories...
+[[0;32m  OK  [0m] Started [0;1;39mirqbalance.service[0m - irqbalance daemon.
+         Starting [0;1;39mlivesys.service[0m - Initialization for live environments...
+         Starting [0;1;39mlm_sensors.service[0m - Hardware Monitoring Sensors...
+         Starting [0;1;39mmcelog.service[0m - Machine Check Exception Logging Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mnvidia-powerd.service[0m - nvidia-powerd service.
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+         Starting [0;1;39mrtkit-daemon.service[0m - Re…imeKit Scheduling Policy Service...
+         Starting [0;1;39mswitcheroo-control.servic…[0mSwitcheroo Control Proxy service...
+         Starting [0;1;39msystemd-homed.service[0m - Home Area Manager...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+         Starting [0;1;39mupower.service[0m - Daemon for power management...
+         Starting [0;1;39mfaraday-desktop-preload.s…[0my while the boot animation plays...
+[[0;32m  OK  [0m] Finished [0;1;39mauthselect-apply-changes.service[0m - Apply authselect changes.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-shutdown.service[0m - Restore /run/initramfs on shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[[0;32m  OK  [0m] Started [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack.
+[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
+[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
+[[0;32m  OK  [0m] Started [0;1;39malsa-state.service[0m - Manag…und Card State (restore and store).
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+[[0;32m  OK  [0m] Finished [0;1;39mflatpak-add-fedora-repos.…[0m - Add Fedora flatpak repositories.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+[[0;32m  OK  [0m] Finished [0;1;39mlm_sensors.service[0m - Hardware Monitoring Sensors.
+[[0;32m  OK  [0m] Finished [0;1;39mfaraday-rebrand.service[0m - FaradayOS branding.
+[[0;32m  OK  [0m] Started [0;1;39mabrtd.service[0m - ABRT Daemon.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-journal-core.service[0m - ABRT coredumpctl message creator.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Finished [0;1;39makmods-keygen@akmods-keyg…[0mods Secure boot MOK Key Generation.
+[[0;32m  OK  [0m] Reached target [0;1;39makmods-keygen.target[0m.
+         Starting [0;1;39makmods.service[0m - Builds a…ll new kmods from akmod packages...
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+         Starting [0;1;39mModemManager.service[0m - Modem Manager...
+[[0;32m  OK  [0m] Started [0;1;39mupower.service[0m - Daemon for power management.
+         Stopping [0;1;39mabrt-journal-core.service[0m…ABRT coredumpctl message creator...
+         Stopping [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher...
+         Stopping [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher...
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-journal-core.service[0m - ABRT coredumpctl message creator.
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher.
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher.
+         Stopping [0;1;39mabrtd.service[0m - ABRT Daemon...
+[[0;32m  OK  [0m] Stopped [0;1;39mabrtd.service[0m - ABRT Daemon.
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[[0;32m  OK  [0m] Finished [0;1;39mdkms.service[0m - Builds and…ll new kernel modules through DKMS.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+[[0;32m  OK  [0m] Finished [0;1;39makmods.service[0m - Builds a…tall new kmods from akmod packages.
+[[0;32m  OK  [0m] Started [0;1;39mModemManager.service[0m - Modem Manager.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+         Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
+         Starting [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon...
+         Starting [0;1;39mtuned.service[0m - Dynamic System Tuning Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Started [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon.
+[[0;32m  OK  [0m] Finished [0;1;39mNetworkManager-wait-onlin…vice[0m - Network Manager Wait Online.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-online.target[0m - Network is Online.
+         Starting [0;1;39mfaraday-vr-setup.service[0m …WiVRn/ALVR, SteamVR permissions)...
+[[0;32m  OK  [0m] Reached target [0;1;39mnfs-client.target[0m - NFS client services.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-veritysetup.…[0m - Remote Verity Protected Volumes.
+         Starting [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart...
+         Starting [0;1;39mrsyslog.service[0m - System Logging Service...
+         Starting [0;1;39mstratisd.service[0m - Stratis daemon...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart.
+[[0;32m  OK  [0m] Started [0;1;39mrsyslog.service[0m - System Logging Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mstratisd.service[0m - Stratis daemon.
+         Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=1fe63a3ba6d947a38241d76bf0bf1093;user=root;hostname=localhost-live;machineid=64676b0716cf42418f4ea389a6d8d7de;bootid=361187a1e58a479385ba2a5f451d30fb;pid=2031;pidfdid=12837;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=81c1bb85a68349e0bdfe495e102105d4;type=service\P+q6E616D65\
+FaradayOS v1.06a
+Kernel 7.3.9-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=c757a80f8fdf468f8498a9e41b6bd7c6;user=root;hostname=localhost-live;machineid=64676b0716cf42418f4ea389a6d8d7de;bootid=361187a1e58a479385ba2a5f451d30fb;pid=2031;pidfdid=12837;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+[?2004l]3008;start=afac8f96-2d1d-407b-8eb0-59ef5512b8be;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\pgrep -u liveuser -f '^qs.-c.shell$' >/dev/null && pgrep -x niri >/dev/null && echo UP || echo DOWN
+]3008;end=afac8f96-2d1d-407b-8eb0-59ef5512b8be;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=ced091db-0223-462f-93ce-0f191a38f525;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\DOWN
+]3008;end=ced091db-0223-462f-93ce-0f191a38f525;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=0063a2a5-f3a2-489b-8485-1b8b1c1be64a;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END1__
+]3008;end=0063a2a5-f3a2-489b-8485-1b8b1c1be64a;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=4c4519c6-03d3-4c2c-b513-a2d665cd15e8;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\gcr3-3.41.1-13.fc45.x86_64
+gcr3-base-3.41.1-13.fc45.x86_64
+gcr-4.4.1-1.fc45.x86_64
+gcr-libs-4.4.1-1.fc45.x86_64
+gnome-keyring-51.1-1.fc45.x86_64
+kf5-kwallet-5.116.0-6.fc45.x86_64
+kf5-kwallet-libs-5.116.0-6.fc45.x86_64
+kf6-kwallet-6.33.0-1.fc45.x86_64
+kf6-kwallet-libs-6.33.0-1.fc45.x86_64
+kwalletmanager5-26.12.0-1.fc45.x86_64
+libgcrypt-1.12.2-2.fc45.x86_64
+libportal-0.11.0-2.fc45.x86_64
+libportal-gtk4-0.11.0-2.fc45.x86_64
+libsecret-0.21.8.2-2.fc45.x86_64
+oo7-portal-0.7.3-4.fc45.x86_64
+pam-1.7.2-4.fc45.x86_64
+pam-kwallet-6.8.4-1.fc45.x86_64
+pam-libs-1.7.2-4.fc45.x86_64
+pam_passwdqc-2.0.3-10.fc45.x86_64
+pam-u2f-1.4.0-8.fc45.x86_64
+ryoku-keyring-2.0.6-1.fc45.noarch
+signon-kwallet-extension-26.12.0-1.fc45.x86_64
+xdg-desktop-portal-1.22.2-1.fc45.x86_64
+xdg-desktop-portal-gnome-51.0-2.fc45.x86_64
+xdg-desktop-portal-gtk-1.15.3-6.fc45.x86_64
+xdg-desktop-portal-kde-6.8.4-2.fc45.x86_64
+]3008;end=4c4519c6-03d3-4c2c-b513-a2d665cd15e8;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=67d0ab08-103f-46bd-95dd-eff0ea8592b3;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END2__
+]3008;end=67d0ab08-103f-46bd-95dd-eff0ea8592b3;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=fccc87ab-21c7-473a-be2b-6913ffbfda7e;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\/etc/pam.d/chpasswd:4:-password   optional	pam_gnome_keyring.so use_authtok
+/etc/pam.d/newusers:4:-password   optional	pam_gnome_keyring.so use_authtok
+/etc/pam.d/passwd:4:-password   optional	pam_gnome_keyring.so use_authtok
+/etc/pam.d/sddm:3:-auth        optional      pam_gnome_keyring.so
+/etc/pam.d/sddm:4:-auth        optional      pam_kwallet5.so
+/etc/pam.d/sddm:5:-auth        optional      pam_kwallet.so
+/etc/pam.d/sddm:21:-session     optional      pam_gnome_keyring.so auto_start
+/etc/pam.d/sddm:22:-session     optional      pam_kwallet5.so auto_start
+/etc/pam.d/sddm:23:-session     optional      pam_kwallet.so auto_start
+/etc/pam.d/sddm-autologin:17:-session    optional    pam_gnome_keyring.so auto_start
+/etc/pam.d/sddm-autologin:18:-session    optional    pam_kwallet5.so auto_start
+/etc/pam.d/sddm-autologin:19:-session    optional    pam_kwallet.so auto_start
+/usr/lib/pam.d/plasmalogin:3:-auth        optional      pam_gnome_keyring.so
+/usr/lib/pam.d/plasmalogin:4:-auth        optional      pam_kwallet5.so
+/usr/lib/pam.d/plasmalogin:5:-auth        optional      pam_kwallet.so
+/usr/lib/pam.d/plasmalogin:21:-session     optional      pam_gnome_keyring.so auto_start
+/usr/lib/pam.d/plasmalogin:22:-session     optional      pam_kwallet5.so auto_start
+/usr/lib/pam.d/plasmalogin:23:-session     optional      pam_kwallet.so auto_start
+/usr/lib/pam.d/plasmalogin-autologin:17:-session    optional    pam_gnome_keyring.so auto_start
+/usr/lib/pam.d/plasmalogin-autologin:18:-session    optional    pam_kwallet5.so auto_start
+/usr/lib/pam.d/plasmalogin-autologin:19:-session    optional    pam_kwallet.so auto_start
+---
+auth     [success=done ignore=ignore default=bad] pam_selinux_permit.so
+auth        substack      password-auth
+-auth        optional      pam_gnome_keyring.so
+-auth        optional      pam_kwallet5.so
+-auth        optional      pam_kwallet.so
+-auth        optional      pam_oo7.so
+auth        include       postlogin
+
+account     required      pam_nologin.so
+account     include       password-auth
+
+password    include       password-auth
+
+session     required      pam_selinux.so close
+session     required      pam_loginuid.so
+-session    optional    pam_ck_connector.so
+session     required      pam_selinux.so open
+session     optional      pam_keyinit.so force revoke
+session     required      pam_namespace.so
+session     include       password-auth
+-session     optional      pam_gnome_keyring.so auto_start
+-session     optional      pam_kwallet5.so auto_start
+-session     optional      pam_kwallet.so auto_start
+-session     optional      pam_oo7.so auto_start
+session     include       postlogin
+--- login
+#%PAM-1.0
+auth       substack     system-auth
+auth       include      postlogin
+account    required     pam_nologin.so
+account    include      system-auth
+password   include      system-auth
+# pam_selinux.so close should be the first session rule
+session    required     pam_selinux.so close
+session    required     pam_loginuid.so
+# pam_selinux.so open should only be followed by sessions to be executed in the user context
+session    required     pam_selinux.so open
+session    required     pam_namespace.so
+session    optional     pam_keyinit.so force revoke
+session    include      system-auth
+session    include      postlogin
+-session   optional     pam_ck_connector.so
+pam_kwallet5.so
+]3008;end=fccc87ab-21c7-473a-be2b-6913ffbfda7e;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=64d9038f-ab4d-48fa-bc81-3fcea0b6a614;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END3__
+]3008;end=64d9038f-ab4d-48fa-bc81-3fcea0b6a614;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=0e3dd723-a436-413a-9cf0-5a9165e3ea9e;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\/usr/share/dbus-1/services/org.freedesktop.impl.portal.Secret.service
+/usr/share/dbus-1/services/org.freedesktop.secrets.service
+/usr/share/dbus-1/services/org.gnome.keyring.service
+/usr/share/dbus-1/services/org.kde.secretservicecompat.service
+/usr/share/xdg-desktop-portal/portals/gnome-keyring.portal
+/usr/share/xdg-desktop-portal/portals/kwallet.portal
+/usr/share/xdg-desktop-portal/portals/oo7-portal.portal
+/usr/share/xdg-desktop-portal/kde-portals.conf:[preferred]
+/usr/share/xdg-desktop-portal/kde-portals.conf:default=kde
+/usr/share/xdg-desktop-portal/kde-portals.conf:org.freedesktop.impl.portal.Settings=kde;gtk;
+/usr/share/xdg-desktop-portal/kde-portals.conf:org.freedesktop.impl.portal.Secret=kwallet
+/usr/share/xdg-desktop-portal/kde-portals.conf:org.freedesktop.impl.portal.Notification=plasmanotify
+/usr/share/xdg-desktop-portal/niri-portals.conf:[preferred]
+/usr/share/xdg-desktop-portal/niri-portals.conf:default=gnome;gtk;
+/usr/share/xdg-desktop-portal/niri-portals.conf:org.freedesktop.impl.portal.Access=gtk;
+/usr/share/xdg-desktop-portal/niri-portals.conf:org.freedesktop.impl.portal.Notification=gtk;
+/usr/share/xdg-desktop-portal/niri-portals.conf:org.freedesktop.impl.portal.Secret=oo7-portal;gnome-keyring;
+/etc/xdg/autostart/gnome-keyring-pkcs11.desktop:Exec=/usr/bin/gnome-keyring-daemon --start --components=pkcs11
+/etc/xdg/autostart/gnome-keyring-pkcs11.desktop:OnlyShowIn=GNOME;Unity;MATE;
+/etc/xdg/autostart/gnome-keyring-secrets.desktop:Exec=/usr/bin/gnome-keyring-daemon --start --components=secrets
+/etc/xdg/autostart/gnome-keyring-secrets.desktop:OnlyShowIn=GNOME;Unity;MATE;
+/etc/xdg/autostart/gnome-keyring-ssh.desktop:Exec=/usr/bin/gnome-keyring-daemon --start --components=ssh
+/etc/xdg/autostart/gnome-keyring-ssh.desktop:OnlyShowIn=GNOME;Unity;MATE;
+dbus-org.freedesktop.secrets.service                 alias    -
+gnome-keyring-daemon.service                         disabled disabled
+plasma-kwallet-pam.service                           static   -
+gnome-keyring-daemon.socket                          disabled disabled
+]3008;end=0e3dd723-a436-413a-9cf0-5a9165e3ea9e;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=3f985d1a-feb8-4c58-8f26-b459d52cbaa8;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END4__
+]3008;end=3f985d1a-feb8-4c58-8f26-b459d52cbaa8;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=fec5fd85-19b5-4b19-ae69-1721ef9db378;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\Removed '/run/systemd/system/sddm.service'.
+Removed '/run/systemd/system/ryoku-greeter-guard.service'.
+Removed '/run/systemd/system/getty@tty1.service'.
+]3008;end=fec5fd85-19b5-4b19-ae69-1721ef9db378;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=6dfd09ad-2f5b-4e88-954a-9aceab05c949;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END5__
+]3008;end=6dfd09ad-2f5b-4e88-954a-9aceab05c949;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=acf26786-d7eb-4125-bb19-bee57a0551c5;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=acf26786-d7eb-4125-bb19-bee57a0551c5;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=d1e97c96-ee84-4804-9b52-117cf66778d0;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END6__
+]3008;end=d1e97c96-ee84-4804-9b52-117cf66778d0;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=711fde0e-5198-44ab-8d39-4d3f72c2dbc1;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=711fde0e-5198-44ab-8d39-4d3f72c2dbc1;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=0e680634-4768-4a6f-94e7-4d04bd40d57d;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END7__
+]3008;end=0e680634-4768-4a6f-94e7-4d04bd40d57d;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=6e2f1d9b-60bf-4a05-bbf3-ba28214695d1;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=6e2f1d9b-60bf-4a05-bbf3-ba28214695d1;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=7668e14a-0eb8-436d-9866-0d30580e5c37;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END8__
+]3008;end=7668e14a-0eb8-436d-9866-0d30580e5c37;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=98190bbb-8679-4bf3-acec-021533d439bd;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\18
+]3008;end=98190bbb-8679-4bf3-acec-021533d439bd;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=71c41c81-36c5-4de3-84fc-eaaeba630f99;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END9__
+]3008;end=71c41c81-36c5-4de3-84fc-eaaeba630f99;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=90de8654-15b2-42bd-828e-7276fbc4a619;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=90de8654-15b2-42bd-828e-7276fbc4a619;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=6607744e-9f85-470d-a728-472352219e2c;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END10__
+]3008;end=6607744e-9f85-470d-a728-472352219e2c;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=a0553c3e-42a1-4967-8736-353575df9f2f;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=a0553c3e-42a1-4967-8736-353575df9f2f;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=f3ab2c6d-bf81-4c20-96df-957320ed9b9a;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END11__
+]3008;end=f3ab2c6d-bf81-4c20-96df-957320ed9b9a;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=56e3cd23-3404-4066-bdbb-e87a275e1274;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=56e3cd23-3404-4066-bdbb-e87a275e1274;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=096174a1-1460-4c45-952b-2c1c6beb6552;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END12__
+]3008;end=096174a1-1460-4c45-952b-2c1c6beb6552;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=37b5c1cb-b1c7-4c0e-bd68-e6da3d5659d8;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=37b5c1cb-b1c7-4c0e-bd68-e6da3d5659d8;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=4b9413e2-f8f9-4610-ae2f-7464d74c9cc8;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END13__
+]3008;end=4b9413e2-f8f9-4610-ae2f-7464d74c9cc8;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=df95baeb-d65c-455a-b690-f9f80036b56e;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=df95baeb-d65c-455a-b690-f9f80036b56e;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=66de0c07-0b7f-4f31-9a6e-e44243435d86;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END14__
+]3008;end=66de0c07-0b7f-4f31-9a6e-e44243435d86;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=1ef838bd-53c7-437e-8a82-f7bd6c2a827b;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=1ef838bd-53c7-437e-8a82-f7bd6c2a827b;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=acec8da0-73fc-4d13-82ae-a997a97c05ca;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END15__
+]3008;end=acec8da0-73fc-4d13-82ae-a997a97c05ca;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=3a3ccca8-6c78-44d2-8411-e0323509b42a;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\[1/3] Verify package files              100% | 333.0   B/s |   1.0   B |  00m00s
+[2/3] Prepare transaction               100% |   2.0   B/s |   1.0   B |  00m00s
+[3/3] Installing gnome-keyring-pam-0:51 100% |   6.0 KiB/s |  32.1 KiB |  00m05s
+Complete!
+3:-auth      optional     pam_gnome_keyring.so
+16:-session   optional     pam_gnome_keyring.so auto_start
+]3008;end=3a3ccca8-6c78-44d2-8411-e0323509b42a;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=6dc0b94e-add0-42d5-ad1b-5974e252ffe6;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END16__
+]3008;end=6dc0b94e-add0-42d5-ad1b-5974e252ffe6;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=dcd07311-bdc2-4109-aeb7-1bd9ee813d1c;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\BAD PASSWORD: The password is shorter than 8 characters
+]3008;end=dcd07311-bdc2-4109-aeb7-1bd9ee813d1c;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=4862ca95-7b7e-432d-a125-051eae0a6ce6;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END17__
+]3008;end=4862ca95-7b7e-432d-a125-051eae0a6ce6;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=b761e82d-3b02-4bf8-b7e6-b7ed106d15da;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=b761e82d-3b02-4bf8-b7e6-b7ed106d15da;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=243ac1fa-8c2a-466c-82fd-ecd39b6b47ee;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END18__
+]3008;end=243ac1fa-8c2a-466c-82fd-ecd39b6b47ee;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=ffc381f2-2fe4-4f7f-b266-534db0a98174;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\/usr/sbin/grim
+/usr/sbin/grim
+]3008;end=ffc381f2-2fe4-4f7f-b266-534db0a98174;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=e42a1be7-4c57-4a11-94f4-ae135ef0bcfa;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END19__
+]3008;end=e42a1be7-4c57-4a11-94f4-ae135ef0bcfa;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=c4264421-3021-42ee-a15e-ef7b06905d34;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\ls: cannot access '/run/user/1000/': No such file or directory
+failed to create display
+]3008;end=c4264421-3021-42ee-a15e-ef7b06905d34;exit=failure;status=1\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=aaae5921-9861-45a4-a409-7bd672ee1f12;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END20__
+]3008;end=aaae5921-9861-45a4-a409-7bd672ee1f12;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=003b5307-d9ca-4b37-b0a8-afd3250a76b5;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\curl: cannot open '/tmp/vmshot.png'
+curl: try 'curl --help' for more information
+]3008;end=003b5307-d9ca-4b37-b0a8-afd3250a76b5;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=5a8a3081-e9ec-4732-94a4-c789ae0d4462;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END21__
+]3008;end=5a8a3081-e9ec-4732-94a4-c789ae0d4462;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=d36124d4-a045-4551-8b2c-ee14f15f74fa;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\SESSION  UID USER  SEAT  LEADER CLASS         TTY   IDLE SINCE
+      3    0 root  -     2031   user-early    ttyS0 no   -
+      4    0 root  -     2860   manager-early -     no   -
+      6 1000 greta seat0 6788   user          tty3  no   -
+      7 1000 greta -     6801   manager       -     no   -
+
+4 sessions listed.
+[  175.129374] localhost-live audit[6774]: CRED_DISP pid=6774 uid=0 auid=0 ses=3 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_rootok acct="greta" exe="/usr/bin/runuser" hostname=localhost-live 
+[  178.534603] localhost-live sddm-helper[6788]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+[  178.739231] localhost-live sddm-helper[6788]: gkr-pam: unable to locate daemon control file
+[  178.739254] localhost-live sddm-helper[6788]: gkr-pam: stashed password to try later in open session
+[  178.739265] localhost-live sddm-helper[6788]: pam_kwallet5(sddm:auth): pam_kwallet5: pam_sm_authenticate
+[  178.738373] localhost-live audit[6788]: USER_AUTH pid=6788 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix,pam_gnome_keyring acct="greta" exe="/usr/libexec/sdd
+[  178.741374] localhost-live audit[6788]: USER_ACCT pid=6788 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix acct="greta" exe="/usr/libexec/sddm-helper" hostname=? a
+[  178.744473] localhost-live sddm-helper[6788]: pam_kwallet5(sddm:setcred): pam_kwallet5: pam_sm_setcred
+[  178.743373] localhost-live audit[6788]: CRED_ACQ pid=6788 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_unix,pam_gnome_keyring acct="greta" exe="/usr/libexec/sddm-helper
+[  178.744373] localhost-live audit[6788]: USER_ROLE_CHANGE pid=6788 uid=0 auid=1000 ses=6 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-contex
+[  178.777856] localhost-live sddm-helper-start-wayland[6680]: Stopping... "/usr/share/ryoku/lockscreen/ryoku-greeter"
+[  178.778686] localhost-live sddm-helper-start-wayland[6680]: "[12:20:34.746] caught signal 15\n"
+[  178.780329] localhost-live sddm-helper-start-wayland[6680]: "[12:20:34.746] event4  - QEMU QEMU USB Tablet: device removed\n"
+[  178.783141] localhost-live sddm-helper-start-wayland[6680]: "[12:20:34.750] event5  - QEMU QEMU USB Keyboard: device removed\n"
+[  178.788205] localhost-live sddm-helper-start-wayland[6680]: "[12:20:34.755] event0  - Power Button: device removed\n"
+[  178.811361] localhost-live sddm-helper-start-wayland[6680]: "[12:20:34.776] event1  - AT Translated Set 2 keyboard: device removed\n[12:20:34.777] event3  - VirtualPS/2 VMware VMMouse: device removed\n[12:20:34.778] event2  - VirtualPS/2
+[  178.878374] localhost-live audit[6801]: USER_ACCT pid=6801 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:accounting grantors=pam_unix acct="greta" exe="/usr/lib/systemd/systemd-executor" hostname=? add
+[  178.879374] localhost-live audit[6801]: USER_ROLE_CHANGE pid=6801 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-co
+[  178.908373] localhost-live audit[6801]: USER_START pid=6801 uid=0 auid=1000 ses=7 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umas
+[  178.909318] localhost-live (systemd)[6801]: pam_unix(systemd-user:session): session opened for user greta(uid=1000) by greta(uid=0)
+[  179.027778] localhost-live sddm-helper[6655]: pam_unix(sddm-greeter:session): session closed for user sddm
+[  179.027374] localhost-live audit[6655]: USER_END pid=6655 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="sddm" exe="/usr/libexec/sddm-helper"
+[  179.028373] localhost-live audit[6655]: CRED_DISP pid=6655 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="sddm" exe="/usr/libexec/sddm-helper" hostname=local
+[  179.104589] localhost-live sddm-helper[6788]: pam_unix(sddm:session): session opened for user greta(uid=1000) by greta(uid=0)
+[  179.122635] localhost-live sddm-helper[6788]: gkr-pam: gnome-keyring-daemon started properly and unlocked keyring
+[  179.122697] localhost-live sddm-helper[6788]: pam_kwallet5(sddm:session): pam_kwallet5: pam_sm_open_session
+[  179.172418] localhost-live sddm-helper[6870]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+[  179.175374] localhost-live audit[6788]: USER_START pid=6788 uid=0 auid=1000 ses=6 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pa
+[  179.177377] localhost-live sddm-helper[6788]: Starting Wayland user session: "/usr/share/ryoku/lockscreen/ryoku-wayland-session" "/usr/libexec/faraday/desktop-session faradayos"
+[  180.754566] localhost-live systemd[6801]: Starting app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage...
+[  180.763679] localhost-live systemd[6801]: Starting app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service...
+[  180.769621] localhost-live systemd[6801]: Starting app-gnome\x2dkeyring\x2dssh@autostart.service - SSH Key Agent...
+[  180.799645] localhost-live gnome-keyring-daemon[7106]: discover_other_daemon: 1
+[  180.965486] localhost-live systemd[6801]: app-gnome\x2dkeyring\x2dpkcs11@autostart.service: Skipped due to 'exec-condition'.
+[  180.965941] localhost-live systemd[6801]: Condition check resulted in app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage being skipped.
+[  180.967391] localhost-live systemd[6801]: app-gnome\x2dkeyring\x2dsecrets@autostart.service: Skipped due to 'exec-condition'.
+[  180.967855] localhost-live systemd[6801]: Condition check resulted in app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service being skipped.
+[  180.968879] localhost-live systemd[6801]: app-gnome\x2dkeyring\x2dssh@autostart.service: Skipped due to 'exec-condition'.
+[  180.971758] localhost-live systemd[6801]: Condition check resulted in app-gnome\x2dkeyring\x2dssh@autostart.service - SSH Key Agent being skipped.
+[  181.581311] localhost-live systemd[6801]: Started app-niri-gnome\x2dkeyring\x2ddaemon-7099.scope.
+]3008;end=d36124d4-a045-4551-8b2c-ee14f15f74fa;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=96b6db05-689f-4733-a8c1-207b5bb3a53f;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END22__
+]3008;end=96b6db05-689f-4733-a8c1-207b5bb3a53f;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=e49e9020-8494-4edc-af41-385a88725009;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\1000
+]3008;end=e49e9020-8494-4edc-af41-385a88725009;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=a3ca268f-3e45-4eee-988b-42e28ea30df9;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END23__
+]3008;end=a3ca268f-3e45-4eee-988b-42e28ea30df9;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=a0c0b515-b9e1-4504-b56e-4c3721756aca;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=a0c0b515-b9e1-4504-b56e-4c3721756aca;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=f7fd6358-1cc4-4d89-b940-c7470980793d;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END24__
+]3008;end=f7fd6358-1cc4-4d89-b940-c7470980793d;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=1cf838e8-238e-451e-b28d-28958e64b373;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\daemons:
+6856 /usr/bin/gnome-keyring-daemon --daemonize --login
+6871 /usr/bin/ksecretd --pam-login 13 14
+owner:
+:1.26                                         6856 gnome-keyring-d greta :1.26         session-6.scope   6       -
+org.freedesktop.impl.portal.Secret               - -               -     (activatable) -                 -       -
+org.freedesktop.impl.portal.desktop.kwallet      - -               -     (activatable) -                 -       -
+org.freedesktop.secrets                       6856 gnome-keyring-d greta :1.26         session-6.scope   6       -
+org.gnome.keyring                             6856 gnome-keyring-d greta :1.26         session-6.scope   6       -
+org.gnome.keyring.PrivatePrompter                - -               -     (activatable) -                 -       -
+org.gnome.keyring.SystemPrompter              9225 ryoku-shell     greta :1.57         user@1000.service -       -
+org.kde.kwalletd5                                - -               -     (activatable) -                 -       -
+org.kde.kwalletd6                                - -               -     (activatable) -                 -       -
+org.kde.kwalletmanager                           - -               -     (activatable) -                 -       -
+org.kde.secretprompter                           - -               -     (activatable) -                 -       -
+org.kde.secretservicecompat                      - -               -     (activatable) -                 -       -
+default:
+(objectpath '/org/freedesktop/secrets/collection/login',)
+locked:
+(<false>,)
+store:
+rc=0
+read: s3cret
+files:
+/home/greta/.local/share/keyrings:
+total 8
+drwx------. 2 greta greta  80 Dec 24 12:21 .
+drwxr-xr-x. 9 greta greta 180 Dec 24 12:20 ..
+-rw-------. 1 greta greta 260 Dec 24 12:21 login.keyring
+-rw-------. 1 greta greta 207 Dec 24 12:20 user.keystore
+
+/home/greta/.local/share/kwalletd:
+total 4
+drwxr-xr-x. 2 greta greta  60 Dec 24 12:20 .
+drwxr-xr-x. 9 greta greta 180 Dec 24 12:20 ..
+-rw-------. 1 greta greta  56 Dec 24 12:20 kdewallet.salt
+electron (what AppImages use):
+KEYRING desktop=niri available=true backend=gnome_libsecret
+XDG_DESKTOP_DIR=/home/greta/Desktop
+DESKTOP_SESSION=faradayos
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+SSH_AUTH_SOCK=/run/user/1000/gcr/ssh
+XDG_CURRENT_DESKTOP=niri
+XDG_SESSION_DESKTOP=niri
+]3008;end=1cf838e8-238e-451e-b28d-28958e64b373;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=d14206e7-f731-469c-8a3b-96d6b8590234;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END25__
+]3008;end=d14206e7-f731-469c-8a3b-96d6b8590234;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=56a96262-8486-4ac8-b8da-ce21289f2dac;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=56a96262-8486-4ac8-b8da-ce21289f2dac;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=36736f21-25a4-45be-9e57-3dd8de888f68;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END26__
+]3008;end=36736f21-25a4-45be-9e57-3dd8de888f68;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=a473fe1d-fd53-4e2d-a61f-1bd5094fde3a;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=a473fe1d-fd53-4e2d-a61f-1bd5094fde3a;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=745ea38a-1204-4893-980e-982115d46812;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END27__
+]3008;end=745ea38a-1204-4893-980e-982115d46812;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=1e98a843-8e25-4c71-8f12-769f052b9239;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=1e98a843-8e25-4c71-8f12-769f052b9239;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=744989ae-5c56-4e5e-94fd-e07104910ac2;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END28__
+]3008;end=744989ae-5c56-4e5e-94fd-e07104910ac2;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=abd4ba6f-d8b9-469d-9d17-ab9ddcc6ffa6;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=abd4ba6f-d8b9-469d-9d17-ab9ddcc6ffa6;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=b2fc32a2-75f2-4c10-8fa2-30c78030b637;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END29__
+]3008;end=b2fc32a2-75f2-4c10-8fa2-30c78030b637;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=5b502c80-7ac8-4734-971a-e41fe3be868d;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\ls: cannot access '/run/user/1000/': No such file or directory
+failed to create display
+]3008;end=5b502c80-7ac8-4734-971a-e41fe3be868d;exit=failure;status=1\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=04dbc88b-bff7-4884-a46c-f0712e417a94;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END30__
+]3008;end=04dbc88b-bff7-4884-a46c-f0712e417a94;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=f5d698a2-9931-4e41-8f91-7e9e17103215;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\curl: cannot open '/tmp/vmshot.png'
+curl: try 'curl --help' for more information
+]3008;end=f5d698a2-9931-4e41-8f91-7e9e17103215;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=ae3c0f8f-dfbf-44f6-8175-fb98a85c0b0e;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END31__
+]3008;end=ae3c0f8f-dfbf-44f6-8175-fb98a85c0b0e;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=494034e7-d07d-4d91-a88d-2883dfd6eb49;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\SESSION  UID USER  SEAT  LEADER CLASS         TTY   IDLE SINCE
+     10 1000 greta -     10875  manager       -     no   -
+      3    0 root  -     2031   user-early    ttyS0 no   -
+      4    0 root  -     2860   manager-early -     no   -
+      9 1000 greta seat0 10868  user          tty5  no   -
+
+4 sessions listed.
+[  311.479413] localhost-live sddm-helper[10868]: gkr-pam: unable to locate daemon control file
+[  311.479443] localhost-live sddm-helper[10868]: gkr-pam: stashed password to try later in open session
+[  311.479453] localhost-live sddm-helper[10868]: pam_kwallet5(sddm:auth): pam_kwallet5: pam_sm_authenticate
+[  311.478374] localhost-live audit[10868]: USER_AUTH pid=10868 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix,pam_gnome_keyring acct="greta" exe="/usr/libexec/s
+[  311.484373] localhost-live audit[10868]: USER_ACCT pid=10868 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix acct="greta" exe="/usr/libexec/sddm-helper" hostname=?
+[  311.486890] localhost-live sddm-helper[10868]: pam_kwallet5(sddm:setcred): pam_kwallet5: pam_sm_setcred
+[  311.485373] localhost-live audit[10868]: CRED_ACQ pid=10868 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_unix,pam_gnome_keyring acct="greta" exe="/usr/libexec/sddm-help
+[  311.488374] localhost-live audit[10868]: USER_ROLE_CHANGE pid=10868 uid=0 auid=1000 ses=9 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-cont
+[  311.575381] localhost-live sddm-helper-start-wayland[10786]: Stopping... "/usr/share/ryoku/lockscreen/ryoku-greeter"
+[  311.575981] localhost-live sddm-helper-start-wayland[10786]: "[12:22:47.543] caught signal 15\n"
+[  311.576268] localhost-live sddm-helper-start-wayland[10786]: "[12:22:47.543] event4  - QEMU QEMU USB Tablet: device removed\n"
+[  311.577475] localhost-live sddm-helper-start-wayland[10786]: "[12:22:47.544] event5  - QEMU QEMU USB Keyboard: device removed\n"
+[  311.585244] localhost-live sddm-helper-start-wayland[10786]: "[12:22:47.552] event0  - Power Button: device removed\n"
+[  311.586311] localhost-live sddm-helper-start-wayland[10786]: "[12:22:47.553] event1  - AT Translated Set 2 keyboard: device removed\n"
+[  311.586525] localhost-live sddm-helper-start-wayland[10786]: "[12:22:47.553] event3  - VirtualPS/2 VMware VMMouse: device removed\n"
+[  311.586374] localhost-live audit[10875]: USER_ACCT pid=10875 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:accounting grantors=pam_unix acct="greta" exe="/usr/lib/systemd/systemd-executor" hostname=? a
+[  311.587374] localhost-live audit[10875]: USER_ROLE_CHANGE pid=10875 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-
+[  311.587487] localhost-live sddm-helper-start-wayland[10786]: "[12:22:47.554] event2  - VirtualPS/2 VMware VMMouse: device removed\n"
+[  311.665047] localhost-live (systemd)[10875]: pam_unix(systemd-user:session): session opened for user greta(uid=1000) by greta(uid=0)
+[  311.662373] localhost-live audit[10875]: USER_START pid=10875 uid=0 auid=1000 ses=10 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_u
+[  311.786259] localhost-live sddm-helper[10775]: pam_unix(sddm-greeter:session): session closed for user sddm
+[  311.784373] localhost-live audit[10775]: USER_END pid=10775 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="sddm" exe="/usr/libexec/sddm-helpe
+[  311.785374] localhost-live audit[10775]: CRED_DISP pid=10775 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="sddm" exe="/usr/libexec/sddm-helper" hostname=loc
+[  311.878517] localhost-live sddm-helper[10868]: pam_unix(sddm:session): session opened for user greta(uid=1000) by greta(uid=0)
+[  311.913575] localhost-live sddm-helper[10868]: gkr-pam: gnome-keyring-daemon started properly and unlocked keyring
+[  311.913613] localhost-live sddm-helper[10868]: pam_kwallet5(sddm:session): pam_kwallet5: pam_sm_open_session
+[  311.956270] localhost-live sddm-helper[10972]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+[  311.958374] localhost-live audit[10868]: USER_START pid=10868 uid=0 auid=1000 ses=9 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,
+[  311.960523] localhost-live sddm-helper[10868]: Starting Wayland user session: "/usr/share/ryoku/lockscreen/ryoku-wayland-session" "/usr/libexec/faraday/desktop-session faradayos"
+[  312.738094] localhost-live systemd[10875]: Starting app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage...
+[  312.749803] localhost-live systemd[10875]: Starting app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service...
+[  312.760996] localhost-live systemd[10875]: Starting app-gnome\x2dkeyring\x2dssh@autostart.service - SSH Key Agent...
+[  312.970824] localhost-live gnome-keyring-daemon[11251]: discover_other_daemon: 1
+[  313.040853] localhost-live systemd[10875]: app-gnome\x2dkeyring\x2dpkcs11@autostart.service: Skipped due to 'exec-condition'.
+[  313.042543] localhost-live systemd[10875]: Condition check resulted in app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage being skipped.
+[  313.044969] localhost-live systemd[10875]: app-gnome\x2dkeyring\x2dsecrets@autostart.service: Skipped due to 'exec-condition'.
+[  313.078507] localhost-live systemd[10875]: Condition check resulted in app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service being skipped.
+[  313.086810] localhost-live systemd[10875]: app-gnome\x2dkeyring\x2dssh@autostart.service: Skipped due to 'exec-condition'.
+[  313.088423] localhost-live systemd[10875]: Condition check resulted in app-gnome\x2dkeyring\x2dssh@autostart.service - SSH Key Agent being skipped.
+[  313.382198] localhost-live systemd[10875]: Started app-niri-gnome\x2dkeyring\x2ddaemon-11244.scope.
+]3008;end=494034e7-d07d-4d91-a88d-2883dfd6eb49;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=5fd7469e-0adb-41ba-9208-d242f31c44bb;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END32__
+]3008;end=5fd7469e-0adb-41ba-9208-d242f31c44bb;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=d6f17eed-4432-42b2-9248-30297d1fd95b;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\1000
+]3008;end=d6f17eed-4432-42b2-9248-30297d1fd95b;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=8fb73ca4-e56b-4034-8d2d-663a2b9d2e0b;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END33__
+]3008;end=8fb73ca4-e56b-4034-8d2d-663a2b9d2e0b;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=444fb6d7-5bb6-42b5-8409-7ad2e934d2f3;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=444fb6d7-5bb6-42b5-8409-7ad2e934d2f3;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=ec08b412-250e-4d9c-8112-cc95806bbbd3;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END34__
+]3008;end=ec08b412-250e-4d9c-8112-cc95806bbbd3;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=1d24c5f0-2f86-4c10-acec-5aa8264f464f;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\daemons:
+10959 /usr/bin/gnome-keyring-daemon --daemonize --login
+10973 /usr/bin/ksecretd --pam-login 13 14
+owner:
+:1.27                                        10959 gnome-keyring-d greta :1.27         session-9.scope   9       -
+org.freedesktop.impl.portal.Secret               - -               -     (activatable) -                 -       -
+org.freedesktop.impl.portal.desktop.kwallet      - -               -     (activatable) -                 -       -
+org.freedesktop.secrets                      10959 gnome-keyring-d greta :1.27         session-9.scope   9       -
+org.gnome.keyring                            10959 gnome-keyring-d greta :1.27         session-9.scope   9       -
+org.gnome.keyring.PrivatePrompter                - -               -     (activatable) -                 -       -
+org.gnome.keyring.SystemPrompter             12494 ryoku-shell     greta :1.62         user@1000.service -       -
+org.kde.kwalletd5                                - -               -     (activatable) -                 -       -
+org.kde.kwalletd6                                - -               -     (activatable) -                 -       -
+org.kde.kwalletmanager                           - -               -     (activatable) -                 -       -
+org.kde.secretprompter                           - -               -     (activatable) -                 -       -
+org.kde.secretservicecompat                      - -               -     (activatable) -                 -       -
+default:
+(objectpath '/org/freedesktop/secrets/collection/login',)
+locked:
+(<false>,)
+store:
+rc=0
+read: s3cret
+files:
+/home/greta/.local/share/keyrings:
+total 8
+drwx------. 2 greta greta   80 Dec 24 12:24 .
+drwxr-xr-x. 9 greta greta  180 Dec 24 12:20 ..
+-rw-------. 1 greta greta 1046 Dec 24 12:24 login.keyring
+-rw-------. 1 greta greta  207 Dec 24 12:20 user.keystore
+
+/home/greta/.local/share/kwalletd:
+total 4
+drwxr-xr-x. 2 greta greta  60 Dec 24 12:20 .
+drwxr-xr-x. 9 greta greta 180 Dec 24 12:20 ..
+-rw-------. 1 greta greta  56 Dec 24 12:20 kdewallet.salt
+electron (what AppImages use):
+KEYRING desktop=niri available=true backend=gnome_libsecret
+XDG_DESKTOP_DIR=/home/greta/Desktop
+DESKTOP_SESSION=faradayos
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+SSH_AUTH_SOCK=/run/user/1000/gcr/ssh
+XDG_CURRENT_DESKTOP=niri
+XDG_SESSION_DESKTOP=niri
+]3008;end=1d24c5f0-2f86-4c10-acec-5aa8264f464f;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=0361938c-ac5b-40dd-9b72-08b0fc651d77;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END35__
+]3008;end=0361938c-ac5b-40dd-9b72-08b0fc651d77;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=24a873e7-1259-4abb-988d-a4b2285cc86e;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=24a873e7-1259-4abb-988d-a4b2285cc86e;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=7d94dcc2-24ff-4b02-98fc-c4520d329fff;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END36__
+]3008;end=7d94dcc2-24ff-4b02-98fc-c4520d329fff;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=cf733376-023f-4864-8acf-eaefe7ee6e33;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=cf733376-023f-4864-8acf-eaefe7ee6e33;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=c0016432-a3d6-43d4-b0c1-470e34335a8d;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END37__
+]3008;end=c0016432-a3d6-43d4-b0c1-470e34335a8d;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=1cb1644b-b20a-410b-9b36-3fe8d339a641;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=1cb1644b-b20a-410b-9b36-3fe8d339a641;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=b25725b4-ab01-47f7-be5e-c18378e94c1c;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END38__
+]3008;end=b25725b4-ab01-47f7-be5e-c18378e94c1c;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=b844f545-4390-4590-860e-31f046871579;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\BAD PASSWORD: The password is shorter than 8 characters
+]3008;end=b844f545-4390-4590-860e-31f046871579;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=54553674-7a0f-45ae-903b-cf6a7ca7265f;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END39__
+]3008;end=54553674-7a0f-45ae-903b-cf6a7ca7265f;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=28d8613e-ff0e-4d2d-8818-c18f0b3bbfa6;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=28d8613e-ff0e-4d2d-8818-c18f0b3bbfa6;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=bbe488ad-39e0-484d-9f42-e5ce2df27e9b;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END40__
+]3008;end=bbe488ad-39e0-484d-9f42-e5ce2df27e9b;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=ff7fee48-da66-4c99-83cd-074abfc1ae15;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\1001
+]3008;end=ff7fee48-da66-4c99-83cd-074abfc1ae15;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=279b5392-a205-47b6-90a0-e9cd4aff81fe;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END41__
+]3008;end=279b5392-a205-47b6-90a0-e9cd4aff81fe;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=48cfa6e3-75b4-42aa-959d-7c6408887d7e;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\WROTE
+]3008;end=48cfa6e3-75b4-42aa-959d-7c6408887d7e;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=8aa6849d-7ed7-446f-9651-bd0eee320ef6;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END42__
+]3008;end=8aa6849d-7ed7-446f-9651-bd0eee320ef6;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=6867d2d0-a80f-431e-b45e-4ebb57965b22;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\daemons:
+14167 /usr/bin/gnome-keyring-daemon --daemonize --login
+owner:
+:1.29                                        14167 gnome-keyring-d terry :1.29         session-12.scope  12      -
+org.freedesktop.impl.portal.Secret               - -               -     (activatable) -                 -       -
+org.freedesktop.impl.portal.desktop.kwallet      - -               -     (activatable) -                 -       -
+org.freedesktop.secrets                      14167 gnome-keyring-d terry :1.29         session-12.scope  12      -
+org.gnome.keyring                            14167 gnome-keyring-d terry :1.29         session-12.scope  12      -
+org.gnome.keyring.PrivatePrompter                - -               -     (activatable) -                 -       -
+org.gnome.keyring.SystemPrompter             16459 ryoku-shell     terry :1.57         user@1001.service -       -
+org.kde.kwalletd5                                - -               -     (activatable) -                 -       -
+org.kde.kwalletd6                                - -               -     (activatable) -                 -       -
+org.kde.kwalletmanager                           - -               -     (activatable) -                 -       -
+org.kde.secretprompter                           - -               -     (activatable) -                 -       -
+org.kde.secretservicecompat                      - -               -     (activatable) -                 -       -
+default:
+(objectpath '/org/freedesktop/secrets/collection/login',)
+locked:
+(<false>,)
+store:
+rc=0
+read: s3cret
+files:
+ls: cannot access '/home/terry/.local/share/kwalletd': No such file or directory
+/home/terry/.local/share/keyrings:
+total 8
+drwx------. 2 terry terry  80 Dec 24 12:25 .
+drwxr-xr-x. 8 terry terry 160 Dec 24 12:24 ..
+-rw-------. 1 terry terry 260 Dec 24 12:25 login.keyring
+-rw-------. 1 terry terry 207 Dec 24 12:24 user.keystore
+electron (what AppImages use):
+KEYRING desktop=niri available=true backend=gnome_libsecret
+XDG_DESKTOP_DIR=/home/terry/Desktop
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+SSH_AUTH_SOCK=/run/user/1001/gcr/ssh
+XDG_CURRENT_DESKTOP=niri
+XDG_SESSION_DESKTOP=niri
+]3008;end=6867d2d0-a80f-431e-b45e-4ebb57965b22;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=2510717a-c9cf-47a6-9b61-24e0c9797a29;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END43__
+]3008;end=2510717a-c9cf-47a6-9b61-24e0c9797a29;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=fd227618-1df5-40c7-8270-974c46c28962;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=fd227618-1df5-40c7-8270-974c46c28962;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=8ddbcf9e-bbe2-4db5-bb9d-a8014b0b18a5;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END44__
+]3008;end=8ddbcf9e-bbe2-4db5-bb9d-a8014b0b18a5;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=fcbc1f1a-eef2-4b39-8328-fab7f0d65cf7;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\]3008;end=fcbc1f1a-eef2-4b39-8328-fab7f0d65cf7;exit=success\]3008;start=8e512bc2-a9dd-4c56-9e9f-9d1403dad7bb;type=shell;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\$ ]3008;start=4bc09e5c-b06b-4b24-aa52-8a0cdc0888cb;type=command;machineid=64676b0716cf42418f4ea389a6d8d7de;user=root;hostname=localhost-live;bootid=361187a1-e58a-4793-85ba-2a5f451d30fb;pid=2882;cwd=/root\__END45__
