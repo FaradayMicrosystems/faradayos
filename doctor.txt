@@ -1,0 +1,11 @@
+  ! desktop loads
+      the repair ran, but the problem is still there: the desktop cannot load
+      (/home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+      line 719: Cannot assign to non-existent property "motionEnabled"), and
+      every file under quickshell/stage/modules/ii/editMode matches the shipped
+      one
+--
+  ➜ found 5 issues
+    ryoku doctor --ask     work on them with Doctor in Ryoni
+    ryoku doctor --report  write a report for the maintainers
+ryoku: 1 check(s) failed

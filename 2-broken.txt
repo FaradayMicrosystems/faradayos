@@ -1,0 +1,41 @@
+6231 qs -c shell
+6247 runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 NIRI_SOCKET= DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus sh -c export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus; pgrep -af '^qs|quickshell'; systemctl --user --no-pager status ryoku-shell.service | head -15; diff -rq /usr/share/ryoku/config/quickshell /home/liveuser/.config/quickshell | head -20; journalctl --user -b --no-pager | grep -iE 'non-existent|did not load|Failed to load|unavailable' | tail -6; timeout 120 ryoku doctor --check </dev/null 2>&1 | grep -A6 -E 'desktop loads|duplicate desktop'
+6248 sh -c export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus; pgrep -af '^qs|quickshell'; systemctl --user --no-pager status ryoku-shell.service | head -15; diff -rq /usr/share/ryoku/config/quickshell /home/liveuser/.config/quickshell | head -20; journalctl --user -b --no-pager | grep -iE 'non-existent|did not load|Failed to load|unavailable' | tail -6; timeout 120 ryoku doctor --check </dev/null 2>&1 | grep -A6 -E 'desktop loads|duplicate desktop'
+● ryoku-shell.service - Ryoku shell daemon
+     Loaded: loaded (/home/liveuser/.config/systemd/user/ryoku-shell.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sun 2026-12-27 06:35:08 AEST; 25s ago
+ Invocation: b64b91c9401b4bb68b1f831a7c6d61d3
+    Process: 4796 ExecStartPre=/usr/bin/ryoku-shell quit (code=exited, status=1/FAILURE)
+    Process: 4801 ExecStartPre=/usr/bin/ryoku-qylock-activate (code=exited, status=0/SUCCESS)
+    Process: 6077 ExecStartPost=/usr/bin/ryoku-power-cutover qylock-guards-stop (code=exited, status=0/SUCCESS)
+   Main PID: 6075 (ryoku-shell)
+      Tasks: 44 (limit: 9293)
+     Memory: 92.2M (peak: 141.4M)
+        CPU: 15.206s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/ryoku-shell.service
+             ├─6075 /usr/bin/ryoku-shell daemon
+Only in /home/liveuser/.config/quickshell/stage: Leftover.qml
+Files /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml and /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml differ
+Dec 27 06:35:25 localhost-live ryoku-shell[6075]:  ERROR: Failed to load configuration
+Dec 27 06:35:25 localhost-live ryoku-shell[6075]:  ERROR:   caused by @shell.qml[18:5]: Type Shell.ShellBody unavailable
+Dec 27 06:35:25 localhost-live ryoku-shell[6075]:  ERROR:   caused by file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[304:13]: Type Desktop unavailable
+Dec 27 06:35:25 localhost-live ryoku-shell[6075]:  ERROR:   caused by file:///home/liveuser/.config/quickshell/shell/modules/desktop/Desktop.qml[1874:30]: Type StageEdit.EditWallpaperFramingOverlay unavailable
+Dec 27 06:35:25 localhost-live ryoku-shell[6075]:  ERROR:   caused by file:///home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml[719:1]: Cannot assign to non-existent property "motionEnabled"
+Dec 27 06:35:25 localhost-live ryoku-shell[6075]: shell died at once:  ERROR:   caused by file:///home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml[719:1]: Cannot assign to non-existent property "motionEnabled"
+  › desktop loads
+      the desktop cannot load
+      (/home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+      line 719: Cannot assign to non-existent property "motionEnabled"): 1 file
+      does not match the shipped desktop
+      ↳ ryoku doctor puts the shipped files back and restarts the shell
+  ✓ ryoku shell daemon
+--
+  ✓ duplicate desktop instances
+      one desktop instance is running
+  › Ryoku vault
+      the Ryoku vault needs a refresh
+      ↳ ryoku vault refresh
+  ✓ retired screen gestures
+      no shell.json yet
