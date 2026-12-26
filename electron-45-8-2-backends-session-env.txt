@@ -1,0 +1,4 @@
+as-is: KEYRING available=true backend=gnome_libsecret
+no-gnome-id: KEYRING available=false backend=basic_text
+niri-gnome: KEYRING available=true backend=gnome_libsecret
+flag: KEYRING available=true backend=gnome_libsecret

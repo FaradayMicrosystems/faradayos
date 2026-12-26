@@ -1,0 +1,19 @@
+export XDG_DATA_DIRS=/home/tester/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+export XDG_RUNTIME_DIR=/run/user/1000
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+export DESKTOP_SESSION=faradayos
+export GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+export XDG_CURRENT_DESKTOP=niri
+export XDG_SEAT=seat0
+export XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0
+export XDG_SESSION_CLASS=user
+export XDG_SESSION_DESKTOP=niri
+export XDG_SESSION_ID=6
+export XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session1
+export XDG_SESSION_TYPE=wayland
+export XDG_VTNR=3
+total 8
+drwx------. 2 tester tester  80 Dec 26 18:03 .
+drwxr-xr-x. 9 tester tester 180 Dec 26 18:03 ..
+-rw-------. 1 tester tester 105 Dec 26 18:03 login.keyring
+-rw-------. 1 tester tester 207 Dec 26 18:03 user.keystore

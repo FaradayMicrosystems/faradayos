@@ -1,0 +1,67 @@
+total 36
+drwx------.  2 tester tester   120 Dec 26 18:06 .
+drwx------. 23 tester tester   980 Dec 26 18:06 ..
+-rw-------.  1 tester tester    88 Dec 26 18:06 claude.ai-web.log
+-rw-------.  1 tester tester 28092 Dec 26 18:06 main.log
+-rw-------.  1 tester tester     0 Dec 26 18:06 mcp.log
+-rw-------.  1 tester tester   112 Dec 26 18:06 ssh.log
+}
+2026-12-26 18:06:14 [warn] Blocked permission check {
+  permission: 'persistent-storage',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-26 18:06:14 [warn] Blocked permission check {
+  permission: 'sensors',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-26 18:06:14 [warn] Blocked permission check {
+  permission: 'payment-handler',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-26 18:06:14 [warn] Blocked permission check {
+  permission: 'periodic-background-sync',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-26 18:06:14 [warn] Blocked permission check {
+  permission: 'storage-access',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-26 18:06:14 [warn] Blocked permission check {
+  permission: 'keyboardLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-26 18:06:14 [warn] Blocked permission check {
+  permission: 'pointerLock',
+  requestingOrigin: 'https://newassets.hcaptcha.com',
+  requestingUrl: 'https://newassets.hcaptcha.com',
+  isMainFrame: false,
+  topFrameUrl: 'https://claude.ai'
+}
+2026-12-26 18:06:14 [info] mainView backgroundThrottling restored (visible popouts: 0, cu lock: free, boot: done, display capture: off, stay hidden: false)
+2026-12-26 18:06:21 [info] [system-certificates] worker forked
+2026-12-26 18:06:21 [info] [systemCAs] wrote CA bundle (453 certs) → /home/tester/.config/Claude/ca-bundle.pem
+2026-12-26 18:06:21 [info] System CA prewarm finished in 197ms
+2026-12-26 18:06:24 [info] [mapped-script-text] {
+  outcome: 'mapped',
+  waitMs: 0.033609000000012657,
+  served: 455,
+  copied: 0
+}

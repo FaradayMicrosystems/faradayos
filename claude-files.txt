@@ -1,0 +1,40 @@
+/home/tester/.config/Claude:
+ant-did
+blob_storage
+ca-bundle.pem
+Cache
+claude_desktop_config.json
+Code Cache
+config.json
+Cookies
+Cookies-journal
+Crashpad
+DawnGraphiteCache
+DawnWebGPUCache
+declarative_performance_observer.db
+declarative_performance_observer.db-journal
+Dictionaries
+DIPS
+DIPS-wal
+downloads-under-way
+Extension State
+fcache
+File System
+git-worktrees.json
+GPUCache
+GPUPersistentCache
+IndexedDB
+last-run-marks.json
+Local State
+Local Storage
+logs
+mark-launch_in_progress
+Network Persistent State
+os-entry-points.json
+Preferences
+ready-for-second-start
+remote-file-download-parts.json
+sentry
+Session Storage
+Shared Dictionary
+shared_proto_db
