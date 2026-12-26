@@ -258,6 +258,31 @@ def marks():
         write_if_changed(path, MARK_USE.sub(lambda m: MARK_QML, old), old)
 
 
+# 4b. The screen between sign-in and the desktop shows the FaradayOS logo and nothing else. Ryoku writes
+#     "LOADING DESKTOP" / "SHELL RELOADING" under its small default logo, and shows that default for a moment
+#     while our picture (loading-desktop.png, set by libexec/faraday/loading-cover) is still being read. The label
+#     goes, and the default logo only appears if there is no picture or it cannot be read. The "failed" text stays.
+#     Shipped files and each account's copy are patched the same.
+COVER_EDITS = {
+    "ReloadCover.qml": ('visible: cover.phase !== "failed" && media.showingDefault && cover.mediaOpacity > 0',
+                        'visible: false'),
+    "ReloadMedia.qml": ('readonly property bool showingDefault: forceDefault || !customReady\n',
+                        'readonly property bool showingDefault: forceDefault || (!customReady'
+                        ' && (mediaError || !(wantsImage || wantsVideo)))\n'),
+}
+
+
+def cover_files():
+    return [p for p in mark_files() if "/reload-cover/" in p and os.path.basename(p) in COVER_EDITS]
+
+
+def loading_cover():
+    for path in cover_files():
+        old = read(path)
+        if old:
+            write_if_changed(path, old.replace(*COVER_EDITS[os.path.basename(path)]), old)
+
+
 # 4. Logos: any Ryoku logo file gets the FaradayOS one, same file name.
 def same(a, b):
     try:
@@ -489,6 +514,9 @@ def check():
     for path in mark_files():
         if path.startswith(SHARE) and MARK_USE.search(read(path) or ""):
             left.append("%s: Ryoku mark" % path)
+    for path in cover_files():
+        if path.startswith(SHARE) and COVER_EDITS[os.path.basename(path)][1] not in (read(path) or ""):
+            left.append("%s: loading screen is not just the logo" % path)
     sd = read(STORE_DESKTOP)
     if sd and not re.search(r"^Icon=%s$" % STORE_ICON, sd, flags=re.M):
         left.append("%s: Ryoku store icon" % STORE_DESKTOP)
@@ -547,7 +575,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, qml, scripts, desktop_files, store, marks, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, qml, scripts, desktop_files, store, marks, loading_cover, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
