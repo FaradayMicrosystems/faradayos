@@ -1,0 +1,1 @@
+started like a USB stick, nothing pressed: the boot animation was not visible to the end
