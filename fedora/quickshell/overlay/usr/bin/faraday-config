@@ -1,0 +1,334 @@
+#!/usr/bin/python3
+"""FaradayOS Config Backup: the whole look and layout of the desktop in one zip, for another FaradayOS computer.
+
+  faraday-config                 the window
+  faraday-config backup [FOLDER] make a backup zip (default: ~/Config Backups)
+  faraday-config check ZIP       what is in it (changes nothing)
+  faraday-config apply ZIP       make this computer match it
+  faraday-config undo            put back what was there before the last apply
+
+Ryoku's own setup engine (ryoku-hub rice) saves and applies the desktop: wallpaper, colours, bar, dock, launcher, widgets,
+window look, shortcuts, window rules, startup apps, lock screen. This adds the zip, the app settings in EXTRAS and one undo.
+Left out: passwords and accounts, screen arrangement, keyboard language, location.
+Every command prints one line of JSON.
+"""
+import datetime, glob, json, os, re, shutil, stat, subprocess, sys, tempfile, time, zipfile
+
+HOME = os.path.expanduser("~")
+CONF = os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config"
+STATE = (os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state") + "/faraday/config-undo"
+FOLDER = HOME + "/Config Backups"
+RICES = CONF + "/ryoku/rices"
+PAGE = "/usr/share/faraday/config-backup"
+OUR_COVER = "/usr/share/faraday/brand/loading-desktop.png"
+MARK = "faraday-config.json"
+FORMAT = 1
+MAX_BYTES, MAX_FILES = 3 << 30, 400
+# Below ~/.config. Shell start-up files (fish, bash) are left out: people keep passwords and keys in them.
+EXTRAS = {
+    "niri/user.kdl": "Window manager tweaks",
+    "kitty/kitty.conf": "Terminal", "kitty/current-theme.conf": "Terminal",
+    "btop/btop.conf": "System monitor", "cava/config": "Music bars",
+    "dolphinrc": "File manager", "kdeglobals": "KDE app style",
+    "gtk-3.0/settings.ini": "GTK app style", "gtk-4.0/settings.ini": "GTK app style",
+    "mimeapps.list": "Default apps",
+}
+# "key" alone would also match shortcuts and key colours
+SECRET = re.compile(r"passw|passphrase|secret|token|api_?-?key|access_?-?key|private_?-?key|credential|bearer|cookie", re.I)
+
+
+class Stop(Exception):
+    pass
+
+
+def run(*argv, timeout=60):
+    try:
+        return subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+    except FileNotFoundError:
+        raise Stop("%s is missing. Update FaradayOS, then try again." % argv[0])
+    except subprocess.TimeoutExpired:
+        raise Stop("It took too long and was stopped. Try again.")
+
+
+def hub(*args, timeout=60):
+    r = run("ryoku-hub", "rice", *args, timeout=timeout)
+    if r.returncode:
+        why = (r.stderr.strip().split("\n") or [""])[-1]
+        raise Stop(re.sub(r"^ryoku-hub:\s*", "", why) or "The desktop's setup tool stopped early.")
+    return r.stdout
+
+
+def wallpaper_service():
+    """Colours and wallpaper go through ryogami: start it when it is down."""
+    if run("ryogami", "settings", "get", "theme.mode").returncode == 0:
+        return
+    run("systemctl", "--user", "reset-failed", "ryogami.service")
+    run("systemctl", "--user", "start", "ryogami.service")
+    for _ in range(50):
+        if run("ryogami", "settings", "get", "theme.mode").returncode == 0:
+            return
+        time.sleep(0.1)
+    raise Stop("The wallpaper service is not running, so nothing was changed. Restart, then try again.")
+
+
+def scrub(v):
+    """Takes out anything named like a password, token or key, at any depth."""
+    if isinstance(v, dict):
+        named = str(v.get("name") or v.get("key") or "")
+        return {k: "" if k == "value" and SECRET.search(named) else scrub(x)
+                for k, x in v.items() if isinstance(x, (bool, dict)) or not SECRET.search(str(k))}
+    if isinstance(v, list):
+        return [scrub(x) for x in v if not (isinstance(x, str) and re.match(r"[A-Za-z_][\w-]*\s*=", x) and SECRET.search(x.split("=")[0]))]
+    return v
+
+
+def commands(rice, extras):
+    """The programs a backup would start, so people can look before they trust one."""
+    out = []
+
+    def walk(v):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k in ("command", "cmd", "exec") and isinstance(x, (str, list)) and x:
+                    out.append(x if isinstance(x, str) else " ".join(map(str, x)))
+                else:
+                    walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    layers = rice.get("layers") or {}
+    auto = layers.get("autostart")
+    for x in (auto if isinstance(auto, list) else []):
+        if isinstance(x, str):
+            out.append(x)
+    walk(layers)
+    kdl = extras.get("niri/user.kdl", "")
+    out += [m.group(1).strip() for m in re.finditer(r"^\s*spawn(?:-sh)?(?:-at-startup)?\s+(.+?);?\s*$", kdl, re.M)]
+    return list(dict.fromkeys(out))
+
+
+def backup(folder=None):
+    folder = os.path.expanduser(folder or FOLDER)
+    os.makedirs(folder, exist_ok=True)
+    now = datetime.datetime.now()
+    name = "FaradayOS setup " + now.strftime("%Y-%m-%d %H.%M.%S")
+    slug = None
+    with tempfile.TemporaryDirectory(prefix="faraday-config-") as tmp:
+        try:
+            slug = json.loads(hub("capture", "--force", name, "all"))["slug"]
+            src = json.loads(hub("export", slug, tmp))["path"]
+        finally:
+            if slug:
+                run("ryoku-hub", "rice", "delete", slug)
+        shutil.rmtree(src + "/configs", ignore_errors=True)      # a second copy, only for reading
+        if os.path.exists(src + "/README.txt"):
+            os.unlink(src + "/README.txt")
+        rice = scrub(json.load(open(src + "/rice.json")))
+        # The FaradayOS loading screen comes with the system: travelling as "your own picture" would stop its updates
+        brand = (rice.get("layers") or {}).get("brand")
+        if isinstance(brand, dict):
+            p = str((brand.get("reloadCover") or {}).get("path") or "")
+            f = os.path.join(src, os.path.basename(p))
+            if p == OUR_COVER or (p.startswith("rice://") and os.path.exists(f) and same(f, OUR_COVER)):
+                brand.pop("reloadCover")
+                if p != OUR_COVER:
+                    os.unlink(f)
+        json.dump(rice, open(src + "/rice.json", "w"), indent=2)
+        extras = [e for e in EXTRAS if os.path.isfile(CONF + "/" + e)]
+        info = {"format": FORMAT, "name": name, "made": now.isoformat(timespec="seconds"),
+                "computer": os.uname().nodename, "faradayos": read("/usr/share/faraday/version").strip(), "extras": extras}
+        out = os.path.join(folder, now.strftime("FaradayOS-config-%Y-%m-%d-%H%M%S.zip"))
+        part = out + ".part"
+        try:
+            with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr(MARK, json.dumps(info, indent=2))
+                for f in sorted(os.listdir(src)):
+                    if os.path.isfile(src + "/" + f) and not os.path.islink(src + "/" + f):
+                        z.write(src + "/" + f, "setup/" + f)
+                for e in extras:
+                    z.write(CONF + "/" + e, "apps/" + e)
+            os.replace(part, out)
+        finally:
+            if os.path.exists(part):
+                os.unlink(part)
+    return {"path": out, "bytes": os.path.getsize(out)}
+
+
+def same(a, b):
+    try:
+        return open(a, "rb").read() == open(b, "rb").read()
+    except OSError:
+        return False
+
+
+def read(p):
+    try:
+        return open(p, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return ""
+
+
+def opened(path):
+    """Opens a backup and refuses anything that is not one: other files, odd paths, links, oversized contents."""
+    path = os.path.expanduser(path)
+    try:
+        z = zipfile.ZipFile(path)
+    except (OSError, zipfile.BadZipFile):
+        raise Stop("That file is not a zip, or it did not copy over completely.")
+    names = z.namelist()
+    if MARK not in names or "setup/rice.json" not in names:
+        raise Stop("That zip was not made by Config Backup.")
+    if len(names) > MAX_FILES or sum(i.file_size for i in z.infolist()) > MAX_BYTES or len(set(names)) != len(names):
+        raise Stop("That backup is not safe to open, so nothing was changed.")
+    for i in z.infolist():
+        n = i.filename
+        ok = n == MARK or (n.startswith("apps/") and n[5:] in EXTRAS) or (re.fullmatch(r"setup/[^/\\\0]+", n) and not n.startswith("setup/."))
+        if not ok or stat.S_ISLNK(i.external_attr >> 16):
+            raise Stop("That backup has files in it that do not belong, so nothing was changed.")
+    try:
+        info, rice = json.loads(z.read(MARK)), json.loads(z.read("setup/rice.json"))
+        fmt = int(info["format"])
+        assets = rice.get("assets") or {}
+        refs = [v for v in assets.values() if isinstance(v, str) and v is not assets.get("lock") and v is not assets.get("cursor")]
+        refs.append(str((rice.get("color") or {}).get("palette") or ""))
+        hero = ((rice.get("look") or {}).get("profile") or {}).get("hero")
+        refs.append(str(hero.get("source") or "") if isinstance(hero, dict) else "")
+        bad = any("/" in r or r.startswith(".") for r in refs)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise Stop("That backup is damaged. Make a new one and copy it over again.")
+    if bad:
+        raise Stop("That backup is not safe to open, so nothing was changed.")
+    if fmt > FORMAT:
+        raise Stop("That backup was made by a newer FaradayOS. Update this computer first.")
+    return z, info, rice
+
+
+def check(path):
+    z, info, rice = opened(path)
+    extras = {n[5:]: z.read(n).decode("utf-8", "replace") for n in z.namelist() if n.startswith("apps/")}
+    layers = rice.get("layers") or {}
+    has = [("Wallpaper", (rice.get("assets") or {}).get("wallpaper")), ("Colours and theme", True), ("Bar, dock and panels", True),
+           ("Launcher and widgets", True), ("Window look", True), ("Shortcuts", layers.get("keybinds")),
+           ("Window rules", layers.get("windowRules")), ("Startup apps", layers.get("autostart")),
+           ("Lock screen", (rice.get("assets") or {}).get("lock"))]
+    parts = [n for n, v in has if v] + list(dict.fromkeys(EXTRAS[e] for e in EXTRAS if e in extras))
+    return {"path": os.path.expanduser(path), "made": str(info.get("made", "")), "computer": str(info.get("computer", "")),
+            "faradayos": str(info.get("faradayos", "")), "parts": parts, "commands": commands(rice, extras)}
+
+
+def put_extras(src, names):
+    for e in names:
+        d = CONF + "/" + e
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        # Through a new file: never writes into a file another program has open, and a link stays a link
+        d = os.path.realpath(d)
+        shutil.copyfile(src + "/" + e, d + ".faraday-tmp")
+        os.replace(d + ".faraday-tmp", d)
+
+
+def restore_extras():
+    absent = json.loads(read(STATE + "/absent.json") or "[]")
+    put_extras(STATE + "/apps", [e for e in EXTRAS if os.path.isfile(STATE + "/apps/" + e)])
+    for e in absent:
+        if e in EXTRAS and os.path.isfile(CONF + "/" + e):
+            os.unlink(CONF + "/" + e)
+
+
+def niri_ok():
+    return not shutil.which("niri") or run("niri", "validate").returncode == 0
+
+
+def apply(path):
+    z, info, rice = opened(path)
+    wallpaper_service()
+    names = [n[5:] for n in z.namelist() if n.startswith("apps/")]
+    slug = None
+    with tempfile.TemporaryDirectory(prefix="faraday-config-") as tmp:
+        z.extractall(tmp)
+        # One undo point: the app settings here, the desktop's own in Ryoku's "previous"
+        new = STATE + ".new"
+        shutil.rmtree(new, ignore_errors=True)
+        absent = []
+        for e in names:
+            if os.path.isfile(CONF + "/" + e):
+                os.makedirs(os.path.dirname(new + "/apps/" + e), exist_ok=True)
+                shutil.copyfile(CONF + "/" + e, new + "/apps/" + e)
+            else:
+                absent.append(e)
+        os.makedirs(new, exist_ok=True)
+        json.dump(absent, open(new + "/absent.json", "w"))
+        slug = json.loads(hub("import", tmp + "/setup"))["slug"]
+        try:
+            hub("apply", slug, "all", timeout=240)        # puts the old setup back itself when it fails
+        except Stop:
+            run("ryoku-hub", "rice", "delete", slug)
+            shutil.rmtree(new, ignore_errors=True)
+            raise
+        shutil.rmtree(STATE, ignore_errors=True)
+        os.replace(new, STATE)
+        open(STATE + "/slug", "w").write(slug)
+        was_ok = niri_ok()
+        note = ""
+        try:
+            put_extras(tmp + "/apps", names)
+        except OSError as e:
+            restore_extras()
+            note = "The app settings could not be saved (%s). The desktop itself was set." % e.strerror
+        if was_ok and "niri/user.kdl" in names and not niri_ok():
+            # A line this computer's window manager does not know would leave it without its settings
+            old = STATE + "/apps/niri/user.kdl"
+            if os.path.isfile(old):
+                put_extras(STATE + "/apps", ["niri/user.kdl"])
+            else:
+                os.unlink(CONF + "/niri/user.kdl")
+            note = "This computer's window manager did not accept the window manager tweaks, so those stayed as they were."
+    return {"ok": True, "note": note, "slug": slug}
+
+
+def can_undo():
+    """Only while the applied backup is still the setup in use: Ryoku keeps a single "previous"."""
+    slug = read(STATE + "/slug").strip()
+    return bool(slug) and slug == read(RICES + "/.active").strip()
+
+
+def undo():
+    if not can_undo():
+        raise Stop("There is nothing to undo.")
+    wallpaper_service()
+    hub("restore", "previous", timeout=240)
+    restore_extras()
+    shutil.rmtree(STATE, ignore_errors=True)
+    return {"ok": True}
+
+
+def recent():
+    """Backups already on this computer, newest first."""
+    out = []
+    for d in (FOLDER, HOME + "/Downloads", HOME + "/Desktop", HOME):
+        for f in glob.glob(glob.escape(d) + "/FaradayOS-config-*.zip"):
+            out.append((os.path.getmtime(f), f))
+    return {"files": [f for _, f in sorted(out, reverse=True)][:3], "undo": can_undo()}
+
+
+def main(a):
+    cmds = {"backup": (backup, 0, 1), "check": (check, 1, 1), "apply": (apply, 1, 1), "undo": (undo, 0, 0), "recent": (recent, 0, 0)}
+    if not a:
+        if not shutil.which("qs") or not glob.glob("/usr/lib*/qt6/qml/Ryoku/Ui/qmldir"):
+            sys.exit("Config Backup needs the FaradayOS desktop.")
+        os.execvp("qs", ["qs", "-p", PAGE])
+    if a[0] not in cmds or not cmds[a[0]][1] <= len(a) - 1 <= cmds[a[0]][2]:
+        print(__doc__.strip()); return 2
+    try:
+        print(json.dumps(cmds[a[0]][0](*a[1:])))
+        return 0
+    except Stop as e:
+        print(json.dumps({"error": str(e)}))
+    except OSError as e:
+        print(json.dumps({"error": "%s: %s" % (e.strerror or "Could not read or write a file", e.filename or "")}))
+    except (ValueError, KeyError):
+        print(json.dumps({"error": "The desktop's setup tool gave an answer that could not be read."}))
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

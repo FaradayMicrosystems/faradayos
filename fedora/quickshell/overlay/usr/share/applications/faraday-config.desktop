@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Config Backup
+Comment=Back up your wallpaper, colours, layout and settings, or copy them to another FaradayOS computer
+Exec=/usr/bin/faraday-config
+Icon=/usr/share/faraday/brand/mark.png
+Categories=Settings;Utility;
+Keywords=backup;config;rice;theme;layout;export;import;transfer;

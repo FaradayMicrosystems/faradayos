@@ -86,6 +86,18 @@ window-rule {
 }
 """
 
+# Config Backup's window (/usr/share/faraday/config-backup): float it the same way.
+CONF_MARK = "// faradayos: config backup"
+CONF_RULE = CONF_MARK + """ (managed by /usr/share/faraday/rebrand-ryoku.py)
+window-rule {
+    match app-id="^faraday-config$"
+    match title="^Config Backup$"
+    open-floating true
+    default-column-width { fixed 720; }
+    default-window-height { fixed 600; }
+}
+"""
+
 # String literals that are not shown as text: notification app ids, a virtual
 # camera/mic/hotspot name other code matches on, log messages, paths.
 SKIP_LITERAL = re.compile(r"notify-send|app-name|Phone|Hotspot|Equalizer|did not load|"
@@ -392,6 +404,8 @@ def niri():
             new = new.rstrip("\n") + "\n\n" + QS_RULE
         if INST_MARK not in new:
             new = new.rstrip("\n") + "\n\n" + INST_RULE
+        if CONF_MARK not in new:
+            new = new.rstrip("\n") + "\n\n" + CONF_RULE
         write_if_changed(path, new, old)
 
 
