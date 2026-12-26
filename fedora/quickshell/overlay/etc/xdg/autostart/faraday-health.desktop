@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=FaradayOS Health sign-in check
+Comment=Checks the PC at sign-in; opens FaradayOS Health only when something needs fixing
+Exec=/usr/bin/faraday-health --login
+NoDisplay=true

@@ -74,6 +74,16 @@ window-rule {
     default-window-height { fixed 640; }
 }
 """
+# FaradayOS Health (/usr/share/faraday/health): same look, floated the same way.
+HEALTH_MARK = "// faradayos: health window"
+HEALTH_RULE = HEALTH_MARK + """ (managed by /usr/share/faraday/rebrand-ryoku.py)
+window-rule {
+    match title="^FaradayOS Health$"
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 680; }
+}
+"""
 
 # String literals that are not shown as text: notification app ids, a virtual
 # camera/mic/hotspot name other code matches on, log messages, paths.
@@ -354,6 +364,8 @@ def niri():
             new = new.rstrip("\n") + "\n\n" + NIRI_RULE
         if QS_MARK not in new:
             new = new.rstrip("\n") + "\n\n" + QS_RULE
+        if HEALTH_MARK not in new:
+            new = new.rstrip("\n") + "\n\n" + HEALTH_RULE
         write_if_changed(path, new, old)
 
 

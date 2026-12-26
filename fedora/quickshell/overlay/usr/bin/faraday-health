@@ -1,0 +1,595 @@
+#!/usr/bin/python3 -I
+# FaradayOS Health: one green or red screen that says whether this PC is set up right, with one-click fixes.
+# Wraps Ryoku Doctor (`ryoku doctor --check --json`, read-only) and adds the FaradayOS checks:
+#   keyring    the login keyring exists and is open (apps such as Claude Desktop need it)
+#   graphics   3D acceleration works (the FaradayOS desktop is a black screen without it). Reports only.
+#   shell      this account's Ryoku shell files (~/.config/quickshell) match the version FaradayOS ships
+#   services   no failed system or user services
+#   ryoku      Ryoku Doctor's own problems, minus the ones that do not apply to FaradayOS
+#
+#   faraday-health              open the window (Quickshell; plain dialog in KDE Plasma)
+#   faraday-health --check      print the results; add --json for the window. Exit 1 when something is red
+#   faraday-health --fix ID     run one fix (IDs come from --check --json); system fixes ask for the password
+#   faraday-health --ignore ID  stop showing one problem until it changes (--unignore ID undoes it)
+#   faraday-health --report     print the problem report with personal details removed (what "Report" shows)
+#   faraday-health --login      at sign-in: check quietly, open the window only when something new is red
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+
+HOME = os.path.expanduser("~")
+USER = os.environ.get("USER") or os.path.basename(HOME)
+STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "faraday")
+RUNTIME = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
+IGNORED = os.path.join(STATE, "health-ignored.json")
+SHOWN = os.path.join(STATE, "health-shown")
+LOG = os.path.join(STATE, "health.log")
+SHIPPED_QS = os.environ.get("FARADAY_HEALTH_SHIPPED", "/usr/share/ryoku/config/quickshell")
+USER_QS = os.path.join(os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config", "quickshell")
+SYSTEM_HELPER = "/usr/libexec/faraday/health-system"
+UI_DIR = "/usr/share/faraday/health"
+LIVE = USER == "liveuser"
+
+# Ryoku Doctor findings that FaradayOS shows. Everything else Doctor reports is about parts of the full Ryoku
+# distro that FaradayOS leaves out on purpose (its app set, snapper, its release manifest, ...), so a red screen
+# for them would be noise. A Doctor "fail" is always shown unless it is in NOISE.
+DOCTOR_SHOW = {"quickshell", "shell-load", "shell-daemon", "shell-config", "niri-config", "session-target",
+               "session-components", "portal-routing", "portal-session", "audio-service", "audio-routing",
+               "lockscreen", "nvidia-modeset", "kepler-nvidia", "phantom-output", "display-modes", "greeter-theme",
+               "shell-instances", "btrfs-health"}
+NOISE = {"shipped-apps", "manifest", "snapper", "snapper-access", "snapper-cleanup", "kernel-headers", "vault",
+         "recordings-dir", "user-edits", "keyring", "fedora-legacy-boot", "turnstile", "service-manifest",
+         "wifi-bssid-pin", "shell-requirements", "orphans", "install-reason", "retired-apps", "failed-units",
+         "ryoku-channel", "ryoku-sync-db", "channel-pin", "memory-health"}
+
+
+def run(cmd, timeout=20, env=None):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env)
+        return p.returncode, p.stdout, p.stderr
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 127, "", str(e)
+
+
+def read(path, default=""):
+    try:
+        with open(path, errors="replace") as f:
+            return f.read()
+    except OSError:
+        return default
+
+
+def log(msg):
+    os.makedirs(STATE, exist_ok=True)
+    with open(LOG, "a") as f:
+        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+
+
+def result(cid, title, status, summary, detail="", fixes=None, raw=""):
+    # status: ok (green), warn (amber, shown but not red), fail (red)
+    return {"id": cid, "title": title, "status": status, "summary": summary, "detail": detail,
+            "fixes": fixes or [], "raw": raw}
+
+
+def fix(fid, label, root=False, note=""):
+    return {"id": fid, "label": label, "root": root, "note": note}
+
+
+# ---------------------------------------------------------------- keyring
+def bus_prop(path, iface, prop):
+    rc, out, _ = run(["busctl", "--user", "get-property", "org.freedesktop.secrets", path, iface, prop], 8)
+    return out.strip() if rc == 0 else None
+
+
+def check_keyring():
+    title = "Keyring"
+    owner = run(["busctl", "--user", "status", "org.freedesktop.secrets"], 8)[0] == 0
+    if not owner:
+        # D-Bus starts gnome-keyring on first use; ask once so a not-yet-started keyring is not reported red
+        bus_prop("/org/freedesktop/secrets", "org.freedesktop.Secret.Service", "Collections")
+        owner = run(["busctl", "--user", "status", "org.freedesktop.secrets"], 8)[0] == 0
+    if not owner:
+        return result("keyring", title, "fail", "No keyring service is running.",
+                      "Apps that save passwords (Claude Desktop, browsers, Wi-Fi) cannot store them.",
+                      [fix("keyring-pam", "Repair keyring sign-in", root=True, note="Then sign out and back in.")])
+    locked = bus_prop("/org/freedesktop/secrets/aliases/default", "org.freedesktop.Secret.Collection", "Locked")
+    if locked is None:
+        return result("keyring", title, "fail", "There is no default keyring.",
+                      "Apps will ask you to create a keyring password." if not LIVE else
+                      "The live USB should have an open keyring with no password.",
+                      [fix("keyring-pam", "Repair keyring sign-in", root=True, note="Then sign out and back in.")]
+                      if not LIVE else [fix("keyring-live", "Open a keyring with no password")])
+    if locked.endswith("true"):
+        pam_ok = pam_has_keyring()
+        detail = ("Your keyring did not open when you signed in, so apps will keep asking for its password. "
+                  + ("If you changed your password recently, the keyring still uses the old one."
+                     if pam_ok else "The sign-in screen is not set up to open it."))
+        fixes = [] if pam_ok else [fix("keyring-pam", "Repair keyring sign-in", root=True,
+                                       note="Then sign out and back in.")]
+        return result("keyring", title, "fail", "The keyring is locked.", detail, fixes)
+    return result("keyring", title, "ok", "Open, apps can save passwords.")
+
+
+def pam_has_keyring():
+    files = [f for f in ("/etc/pam.d/sddm", "/etc/pam.d/login") if os.path.exists(f)]
+    return bool(files) and all("pam_gnome_keyring" in read(f) for f in files)
+
+
+# ---------------------------------------------------------------- graphics
+def pci_gpus():
+    gpus = []
+    for d in glob.glob("/sys/bus/pci/devices/*"):
+        cls = read(d + "/class").strip()
+        if not cls.startswith("0x03"):
+            continue
+        vendor = read(d + "/vendor").strip()
+        drv = os.path.basename(os.path.realpath(d + "/driver")) if os.path.exists(d + "/driver") else ""
+        gpus.append({"vendor": {"0x10de": "NVIDIA", "0x1002": "AMD", "0x8086": "Intel"}.get(vendor, vendor),
+                     "driver": drv, "slot": os.path.basename(d)})
+    return gpus
+
+
+def gpu_names():
+    rc, out, _ = run(["lspci", "-mm", "-d", "::0300"], 5)
+    rc2, out2, _ = run(["lspci", "-mm", "-d", "::0302"], 5)
+    names = []
+    for line in (out + out2).splitlines():
+        parts = re.findall(r'"([^"]*)"', line)
+        if len(parts) >= 3:
+            names.append(parts[1] + " " + parts[2])
+    return names
+
+
+def check_graphics():
+    title = "3D graphics"
+    gpus = pci_gpus()
+    names = gpu_names()
+    render = sorted(glob.glob("/dev/dri/renderD*"))
+    rc, out, err = run(["vulkaninfo", "--summary"], 20)
+    devices = re.findall(r"deviceType\s*=\s*(\S+).*?deviceName\s*=\s*([^\n]+)", out, re.S)
+    hw = [n.strip() for t, n in devices if "CPU" not in t]
+    raw = "GPUs: %s\nDrivers: %s\nRender nodes: %s\nVulkan: %s" % (
+        "; ".join(names) or "none found", ", ".join("%s=%s" % (g["vendor"], g["driver"] or "none") for g in gpus),
+        " ".join(render) or "none", "; ".join("%s (%s)" % (n.strip(), t) for t, n in devices) or (err.strip()[:200] or "no output"))
+    nv = [g for g in gpus if g["vendor"] == "NVIDIA"]
+    if nv and not any(g["driver"] == "nvidia" for g in nv):
+        building = run(["pgrep", "-f", "akmods"], 3)[0] == 0
+        return result("graphics", title, "fail", "The NVIDIA driver is not running.",
+                      ("It is still being built for this kernel. Wait about 5 minutes, then restart the PC."
+                       if building else "Restart the PC once. If this stays red, send a report.")
+                      + (" Other graphics still work." if hw else ""), raw=raw)
+    if not render or not hw:
+        return result("graphics", title, "fail", "No 3D acceleration.",
+                      "The graphics driver is not working, so the FaradayOS desktop and games will be slow or show "
+                      "a black screen. In a virtual machine, turn on 3D acceleration. KDE Plasma (on TTY4) still works.",
+                      raw=raw)
+    return result("graphics", title, "ok", "Working: " + ", ".join(dict.fromkeys(hw)) + ".", raw=raw)
+
+
+# ---------------------------------------------------------------- Ryoku shell files
+def digest(path):
+    h = hashlib.sha256()
+    try:
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                h.update(chunk)
+    except OSError:
+        return None
+    return h.hexdigest()
+
+
+def tree(root):
+    files = {}
+    for d, dirs, names in os.walk(root):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x != "__pycache__"]
+        for n in names:
+            p = os.path.join(d, n)
+            if os.path.isfile(p) and not os.path.islink(p):
+                files[os.path.relpath(p, root)] = p
+    return files
+
+
+def shell_drift():
+    shipped, mine = tree(SHIPPED_QS), tree(USER_QS)
+    changed = sorted(r for r in mine if r in shipped and digest(mine[r]) != digest(shipped[r]))
+    shipped_dirs = {os.path.dirname(r) for r in shipped}
+    # Extra QML/JS in a folder the shell loads: Quickshell picks them up, so an old file can break a new shell
+    extra = sorted(r for r in mine if r not in shipped and r.endswith((".qml", ".js", "qmldir"))
+                   and os.path.dirname(r) in shipped_dirs)
+    full_copy = len(set(mine) & set(shipped)) > len(shipped) // 2
+    missing = sorted(r for r in shipped if r not in mine) if full_copy else []
+    return shipped, mine, changed, extra, missing
+
+
+def check_shell():
+    title = "Desktop shell files"
+    if not os.path.isdir(SHIPPED_QS):
+        return result("shell", title, "warn", "Ryoku's shipped shell files are missing.",
+                      SHIPPED_QS + " is not there, so nothing to compare with.")
+    if not os.path.isdir(USER_QS):
+        return result("shell", title, "ok", "Using the shipped version (no copy in your home folder yet).")
+    shipped, mine, changed, extra, missing = shell_drift()
+    n = len(changed) + len(extra) + len(missing)
+    if n == 0:
+        return result("shell", title, "ok", "Match the version FaradayOS ships.")
+    lines = (["changed: " + r for r in changed] + ["not in this version: " + r for r in extra]
+             + ["missing: " + r for r in missing])
+    hint = ""
+    joined = "\n".join(read(mine[r]) for r in (changed + extra)[:200] if r in mine)
+    if re.search(r"motion\w*enabled|motionEnabled", joined, re.I) and not any(
+            re.search(r"motionEnabled", read(shipped[r])) for r in changed if r in shipped):
+        hint = " Some of them use settings this version does not have (such as \"motion enabled\")."
+    return result("shell", title, "fail",
+                  "%d file%s in your home folder differ from the shipped version." % (n, "" if n == 1 else "s"),
+                  "They are probably left over from another Ryoku version, and can make the bar, dock or settings "
+                  "misbehave." + hint + " The fix keeps a backup of your copies.",
+                  [fix("shell-restore", "Back up mine and restore the shipped files",
+                       note="Your copies go to " + USER_QS.replace(HOME, "~") + ".backup-<date>.")],
+                  raw="\n".join(lines[:300]) + ("\n... and %d more" % (len(lines) - 300) if len(lines) > 300 else ""))
+
+
+# ---------------------------------------------------------------- failed services
+def failed_units(user):
+    base = ["systemctl"] + (["--user"] if user else [])
+    rc, out, _ = run(base + ["list-units", "--failed", "--plain", "--no-legend", "--no-pager", "--full"], 10)
+    units = []
+    for line in out.splitlines():
+        f = line.split()
+        if f and f[0].endswith((".service", ".mount", ".socket", ".timer", ".path", ".swap")):
+            units.append(f[0])
+    return units
+
+
+def unit_log(unit, user):
+    cmd = ["journalctl", "--no-pager", "-o", "cat", "-n", "8", "-b"] + (["--user-unit", unit] if user else ["-u", unit])
+    rc, out, err = run(cmd, 10)
+    return out.strip() or err.strip()
+
+
+# Known causes, matched on the unit and its journal lines: (unit pattern, log pattern, explanation, fix id)
+KNOWN = [
+    (r"^ModemManager\.service$", r"",
+     "ModemManager looks after mobile-data modems. Most PCs have none, so it can be switched off safely.",
+     "disable-modemmanager"),
+]
+
+
+def check_services():
+    title = "Services"
+    items, fixes, raw = [], [], []
+    for user in (False, True):
+        for u in failed_units(user):
+            where = "user" if user else "system"
+            text = unit_log(u, user)
+            raw.append("[%s] %s\n%s" % (where, u, text))
+            why = ""
+            for upat, lpat, explain, fid in KNOWN:
+                if re.search(upat, u) and (not lpat or re.search(lpat, text, re.I)):
+                    why = explain
+                    fixes.append(fix(fid + ":" + u, {"disable-modemmanager": "Switch ModemManager off"}[fid],
+                                     root=True))
+                    break
+            items.append(u + (" (your account)" if user else "") + (": " + why if why else ""))
+            if not why:
+                fixes.append(fix(("restart-user:" if user else "restart:") + u, "Restart " + u, root=not user))
+    if not items:
+        return result("services", title, "ok", "Nothing has failed.")
+    return result("services", title, "fail",
+                  "%d service%s failed: %s." % (len(items), "" if len(items) == 1 else "s",
+                                                 ", ".join(i.split(":")[0] for i in items)),
+                  "\n".join(items), fixes, raw="\n\n".join(raw))
+
+
+# ---------------------------------------------------------------- Ryoku Doctor
+def doctor_findings():
+    if not shutil.which("ryoku"):
+        return None, "ryoku is not installed"
+    rc, out, err = run(["ryoku", "doctor", "--check", "--json"], 90)
+    try:
+        start = out.index("[")
+        data = json.loads(out[start:out.rindex("]") + 1])
+        return data, ""
+    except (ValueError, json.JSONDecodeError):
+        return None, (err or out).strip()[-400:]
+
+
+def check_ryoku(findings, err):
+    title = "Ryoku Doctor"
+    if findings is None:
+        return result("ryoku", title, "warn", "Ryoku Doctor could not run.", err)
+    shown = [f for f in findings if f.get("id") not in NOISE and (
+        f.get("status") == "fail" or (f.get("id") in DOCTOR_SHOW and f.get("status") in ("warn", "todo")))]
+    hidden = [f for f in findings if f not in shown and f.get("status") in ("fail", "warn", "todo")]
+    raw = "\n".join("%s %s: %s%s" % (f.get("status"), f.get("id"), f.get("detail", ""),
+                                     (" | fix: " + f["remedy"]) if f.get("remedy") else "") for f in shown + hidden)
+    note = " (%d other Doctor notes do not apply to FaradayOS and are hidden.)" % len(hidden) if hidden else ""
+    if not shown:
+        return result("ryoku", title, "ok", "No problems." + note, raw=raw)
+    red = any(f.get("status") == "fail" for f in shown)
+    fixes = [fix("doctor:" + f["id"], "Repair " + f.get("name", f["id"]), root=True)
+             for f in shown if f.get("status") == "todo"]
+    return result("ryoku", title, "fail" if red else "warn",
+                  "%d problem%s found." % (len(shown), "" if len(shown) == 1 else "s"),
+                  "\n".join("%s: %s" % (f.get("name", f["id"]).capitalize(), f.get("detail", "")) for f in shown) + note,
+                  fixes, raw=raw)
+
+
+# ---------------------------------------------------------------- run everything
+def ignored():
+    try:
+        return json.loads(read(IGNORED, "{}"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def signature(r):
+    return hashlib.sha256((r["status"] + r["summary"] + r["detail"]).encode()).hexdigest()[:16]
+
+
+def check_all():
+    findings, err = doctor_findings()
+    results = []
+    for f in (check_keyring, check_graphics, check_shell, check_services):
+        try:
+            results.append(f())
+        except Exception as e:  # one broken check must not hide the others
+            results.append(result(f.__name__[6:], f.__name__[6:].capitalize(), "warn", "This check failed to run.", str(e)))
+    results.append(check_ryoku(findings, err))
+    ign = ignored()
+    for r in results:
+        r["ignored"] = r["status"] != "ok" and ign.get(r["id"]) == signature(r)
+    red = [r for r in results if r["status"] == "fail" and not r["ignored"]]
+    return {"version": faraday_version(), "at": int(time.time()), "live": LIVE,
+            "healthy": not red, "results": results, "doctor": findings or []}
+
+
+def faraday_version():
+    for p in ("/usr/share/faraday/version",):
+        v = read(p).strip()
+        if v:
+            return "v" + v
+    m = re.search(r'^VERSION="?([^"\n]*)', read("/etc/os-release"), re.M)
+    return m.group(1) if m else "unknown"
+
+
+# ---------------------------------------------------------------- fixes
+def restore_shell():
+    if not os.path.isdir(SHIPPED_QS):
+        return 1, "Ryoku's shipped shell files are missing; nothing to restore from."
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    backup = USER_QS + ".backup-" + stamp
+    if os.path.isdir(USER_QS):
+        shutil.copytree(USER_QS, backup, symlinks=True)
+    _, _, changed, extra, missing = shell_drift() if os.path.isdir(USER_QS) else ({}, {}, [], [], [])
+    for r in changed + missing:
+        dst = os.path.join(USER_QS, r)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if os.path.lexists(dst):
+            os.remove(dst)
+        shutil.copyfile(os.path.join(SHIPPED_QS, r), dst)
+    for r in extra:
+        os.remove(os.path.join(USER_QS, r))
+    log("shell-restore: %d restored, %d removed, backup %s" % (len(changed) + len(missing), len(extra), backup))
+    run(["systemctl", "--user", "restart", "ryoku-shell.service"], 30)
+    return 0, "Restored %d file%s and removed %d old one%s. Your copies are in %s. The bar and dock restart now." % (
+        len(changed) + len(missing), "" if len(changed) + len(missing) == 1 else "s", len(extra),
+        "" if len(extra) == 1 else "s", backup.replace(HOME, "~"))
+
+
+def live_keyring():
+    k = os.path.join(HOME, ".local/share/keyrings")
+    os.makedirs(k, mode=0o700, exist_ok=True)
+    if not os.path.exists(os.path.join(k, "default")):
+        with open(os.path.join(k, "Default_keyring.keyring"), "w") as f:
+            f.write("[keyring]\ndisplay-name=Default keyring\nctime=0\nmtime=0\nlock-on-idle=false\nlock-after=false\n")
+        with open(os.path.join(k, "default"), "w") as f:
+            f.write("Default_keyring")
+    run(["pkill", "-u", USER, "-f", "gnome-keyring-daemon"], 5)
+    return 0, "Opened a keyring with no password. Restart any app that asked for one."
+
+
+def do_fix(fid):
+    kind, _, arg = fid.partition(":")
+    if kind == "shell-restore":
+        return restore_shell()
+    if kind == "keyring-live" and LIVE:
+        return live_keyring()
+    if kind == "restart-user" and arg in failed_units(True):
+        rc, out, err = run(["systemctl", "--user", "restart", arg], 60)
+        return rc, ("Restarted " + arg + ".") if rc == 0 else ("Could not restart %s: %s" % (arg, (err or out).strip()))
+    if kind == "doctor" and re.fullmatch(r"[a-z0-9-]+", arg):
+        # Doctor asks sudo for the password itself; run it in a terminal so the prompt is visible
+        term = shutil.which("kitty") or shutil.which("konsole")
+        if not term:
+            return 1, "No terminal to run Ryoku Doctor in."
+        rc = subprocess.call([term, "-e", "sh", "-c", 'ryoku doctor --only "$1"; echo; read -p "Done. Press Enter to close. " x', "sh", arg])
+        return rc, "Ryoku Doctor ran its repair."
+    if kind in ("keyring-pam", "restart", "disable-modemmanager"):
+        if kind != "keyring-pam" and arg not in failed_units(False):
+            return 1, arg + " is not failed any more."
+        rc, out, err = run(["pkexec", SYSTEM_HELPER, kind] + ([arg] if arg else []), 300)
+        msg = (out or err).strip().splitlines()
+        return rc, msg[-1] if msg else ("Done." if rc == 0 else "Cancelled or failed.")
+    return 2, "Unknown fix: " + fid
+
+
+# ---------------------------------------------------------------- report
+def personal_words():
+    words = set()
+    for line in read("/etc/passwd").splitlines():
+        f = line.split(":")
+        if len(f) > 5 and f[2].isdigit() and 1000 <= int(f[2]) < 60000:
+            words.add(f[0])
+            words.update(w for w in re.split(r"[,\s]+", f[4]) if len(w) > 2)
+    words.add(USER)
+    host = socket.gethostname()
+    if host and host not in ("faradayos", "localhost", "localhost-live"):
+        words.add(host)
+    rc, out, _ = run(["nmcli", "-t", "-f", "NAME", "connection", "show"], 8)
+    words.update(n.replace("\\:", ":") for n in out.splitlines() if len(n) > 2)
+    rc, out, _ = run(["nmcli", "-t", "-f", "SSID", "device", "wifi", "list", "--rescan", "no"], 8)
+    words.update(n.replace("\\:", ":") for n in out.splitlines() if len(n) > 2)
+    for p in glob.glob("/sys/class/dmi/id/*serial*") + ["/sys/class/dmi/id/product_uuid", "/etc/machine-id"]:
+        v = read(p).strip()
+        if len(v) > 3:
+            words.add(v)
+    words.discard("liveuser")
+    return sorted((w for w in words if w and w.lower() not in ("root", "user", "wired connection 1", "lo")),
+                  key=len, reverse=True)
+
+
+def scrub(text):
+    for w in personal_words():
+        text = re.sub(re.escape(w), "[removed]", text, flags=re.I)
+    rules = [
+        (r"/home/[^/\s]+", "/home/[user]"),
+        (r"[\w.+-]+@[\w-]+\.[\w.-]+", "[email]"),
+        (r"\b(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b", "[mac]"),
+        (r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "[ip]"),
+        (r"\b(?:[0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\b", "[ip]"),
+        (r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", "[id]"),
+        (r"(?i)(serial(?: ?number)?|s/n)\s*[:=]?\s*\S+", r"\1 [removed]"),
+        (r"(?i)(ssid)\s*[:=]?\s*\S+", r"\1 [removed]"),
+        (r"\b[0-9a-f]{32}\b", "[id]"),
+    ]
+    for pat, rep in rules:
+        text = re.sub(pat, rep, text, flags=re.I)
+    return text
+
+
+def report(data=None):
+    data = data or check_all()
+    k = os.uname()
+    out = ["FaradayOS health report", "=======================",
+           "FaradayOS %s%s, kernel %s, %s" % (data["version"], " (live USB)" if data["live"] else "", k.release, k.machine),
+           "Session: %s" % (os.environ.get("XDG_CURRENT_DESKTOP") or "unknown"),
+           "Graphics: %s" % ("; ".join(gpu_names()) or "unknown"), ""]
+    for r in data["results"]:
+        out.append("[%s] %s: %s" % ({"ok": "OK", "warn": "WARN", "fail": "FAIL"}[r["status"]], r["title"], r["summary"]))
+        if r["status"] != "ok" and r["detail"]:
+            out += ["    " + l for l in r["detail"].splitlines()]
+    out.append("")
+    for r in data["results"]:
+        if r["raw"] and (r["status"] != "ok" or r["id"] == "graphics"):
+            out += ["--- " + r["title"] + " details ---", r["raw"][:6000], ""]
+    return scrub("\n".join(out)).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------- user interface
+def show_window():
+    if os.environ.get("XDG_CURRENT_DESKTOP", "").find("KDE") < 0 and shutil.which("qs") and \
+            os.path.isfile(UI_DIR + "/shell.qml") and glob.glob("/usr/lib*/qt6/qml/Ryoku/Ui/qmldir"):
+        lock = os.path.join(RUNTIME, "faraday-health.open")
+        open(lock, "w").close()
+        try:
+            if subprocess.call(["qs", "-p", UI_DIR], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0:
+                return 0
+        finally:
+            os.path.exists(lock) and os.remove(lock)
+    data = check_all()
+    text = "\n".join(("OK    " if r["status"] == "ok" else "FIX   ") + r["title"] + ": " + r["summary"]
+                     for r in data["results"])
+    head = "Everything looks good." if data["healthy"] else "Something needs fixing. Run faraday-health --check in a terminal for details."
+    return subprocess.call(["kdialog", "--title", "FaradayOS Health", "--msgbox", head + "\n\n" + text])
+
+
+def login():
+    # Faraday Quick Start waits while this lock exists, so the two windows do not open on top of each other
+    lock = os.path.join(RUNTIME, "faraday-health.open")
+    open(lock, "w").close()
+    try:
+        return login_check()
+    finally:
+        os.path.exists(lock) and os.remove(lock)
+
+
+def login_check():
+    # Let the desktop settle first (services that start late), and let the welcome tour go first on a new account
+    time.sleep(int(os.environ.get("FARADAY_HEALTH_DELAY", "45")))
+    tour = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "ryoku/welcome-seen")
+    for _ in range(60):
+        if LIVE or os.path.exists(tour) or "KDE" in os.environ.get("XDG_CURRENT_DESKTOP", ""):
+            break
+        time.sleep(10)
+    data = check_all()
+    os.makedirs(STATE, exist_ok=True)
+    with open(os.path.join(STATE, "health-last.json"), "w") as f:
+        json.dump(data, f, indent=1)
+    red = [r for r in data["results"] if r["status"] == "fail" and not r["ignored"]]
+    log("login check: " + (", ".join(r["id"] for r in red) or "all green"))
+    if not red:
+        return 0
+    sig = ",".join(sorted(r["id"] + "=" + signature(r) for r in red))
+    if read(SHOWN).strip() == sig:
+        return 0  # same problems as the last time the window opened: not again at every sign-in
+    with open(SHOWN, "w") as f:
+        f.write(sig)
+    return show_window()
+
+
+def main(argv):
+    if not argv:
+        return show_window()
+    a = argv[0]
+    if a == "--check":
+        data = check_all()
+        if "--json" in argv:
+            print(json.dumps(data))
+        else:
+            for r in data["results"]:
+                print("%-5s %-20s %s%s" % ({"ok": "OK", "warn": "WARN", "fail": "FAIL"}[r["status"]], r["title"],
+                                           r["summary"], " (ignored)" if r["ignored"] else ""))
+                if r["status"] != "ok" and r["detail"]:
+                    print("\n".join("      " + l for l in r["detail"].splitlines()))
+                for fx in r["fixes"]:
+                    print("      fix: faraday-health --fix '%s'   (%s)" % (fx["id"], fx["label"]))
+        return 0 if data["healthy"] else 1
+    if a == "--fix" and len(argv) > 1:
+        rc, msg = do_fix(argv[1])
+        log("fix %s: rc=%s %s" % (argv[1], rc, msg))
+        print(msg)
+        return rc
+    if a in ("--ignore", "--unignore") and len(argv) > 1:
+        ign = ignored()
+        if a == "--ignore":
+            r = next((r for r in check_all()["results"] if r["id"] == argv[1]), None)
+            if not r:
+                print("Unknown check: " + argv[1])
+                return 2
+            ign[r["id"]] = signature(r)
+        else:
+            ign.pop(argv[1], None)
+        os.makedirs(STATE, exist_ok=True)
+        with open(IGNORED, "w") as f:
+            json.dump(ign, f)
+        return 0
+    if a == "--report":
+        path = os.path.join(RUNTIME, "faraday-health-report.txt")
+        if "--save" not in argv or not os.path.exists(path):
+            # --save keeps exactly the text the window showed (written by the last --report)
+            text = report()
+            with open(path, "w") as f:
+                f.write(text)
+        if "--save" in argv:
+            docs = os.path.join(HOME, "Documents")
+            dst = os.path.join(docs if os.path.isdir(docs) else HOME, "FaradayOS-health-report-%s.txt" % time.strftime("%Y%m%d-%H%M"))
+            shutil.copyfile(path, dst)
+            print(dst)
+        else:
+            sys.stdout.write(read(path))
+        return 0
+    if a == "--login":
+        return login()
+    print(__doc__ or open(__file__).read().split("import glob")[0])
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
