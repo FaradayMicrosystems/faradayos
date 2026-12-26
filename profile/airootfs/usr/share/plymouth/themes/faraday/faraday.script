@@ -4,15 +4,26 @@ Window.SetBackgroundBottomColor(0, 0, 0);
 # animated logo: frame-000.png .. frame-323.png (30 fps, about 10.8 s), plays once, then holds the last frame.
 # Source and render scripts: branding/boot-animation/ (faradayos-boot.html).
 # Boot and shutdown wait for it to finish (usr/libexec/faraday/splash-wait, faraday-splash-*.service).
-# At boot it waits on black until the system has settled (graphics driver loaded, disks mounted): splash-wait
-# sends "plymouth update --status=faraday-play", then it plays from the start in one go. Starting at once made it
-# half play, black out while the graphics driver took over the screen, and play again. If that message never
-# comes (e.g. the CachyOS build), it starts by itself after 12 s. Shutdown and reboot play at once.
+# The clock comes from splash-wait: about 10 times a second it sends "plymouth update --status=faraday-tNNNN",
+# NNNN = hundredths of a second since the animation started. The picture follows that clock, so it can never
+# fall behind while the computer is busy and get cut off when the wait ends (counting our own redraws did: on a
+# busy boot or shutdown they come slower than 50 a second). If it falls behind it skips frames to catch up.
+# At boot it waits on black until splash-wait starts the clock (graphics driver loaded, disks mounted): starting at
+# once made it half play, black out while the graphics driver took over the screen, and play again.
+# Shutdown and reboot play FARADAY, the line and OS (frames 0-192, no tagline), hold it, then fade to black and
+# stay black until the power goes off, covering the shutdown text.
+# If the clock never comes (e.g. the CachyOS build), it plays by counting redraws: at boot after 12 s, at
+# shutdown after 2 s.
 # Frames are loaded one at a time (loading all 324 up front would use too much memory).
 # The frames are cropped to the part of the 1920x1080 animation that is ever drawn (x 320-1600, y 432-708), so each
 # one is smaller to load; FULL_* and CROP_* put the crop back where it sat in the full frame, which fills the screen.
 FRAMES = 324;
 FULL_W = 1920; FULL_H = 1080; CROP_X = 320; CROP_Y = 432;
+boot = 0; if (Plymouth.GetMode() == "boot") boot = 1;
+LAST = FRAMES - 1;
+if (!boot) LAST = 192;               # shutdown: stop before the tagline starts (frame 193)
+HOLD = 100; FADE = 60;               # shutdown: hold the logo 1 s, then fade to black over 0.6 s (hundredths)
+END_T = Math.Int(LAST * 100 / 30) + 1;
 first = Image("frame-000.png");
 sw = Window.GetWidth(); sh = Window.GetHeight();
 scale = Math.Min(Math.Min(sw / FULL_W, sh / FULL_H), 1);
@@ -33,29 +44,55 @@ logo.sprite = Sprite(frame_image(0));
 logo.sprite.SetPosition(logo_x, logo_y, 1);
 shown = 0;
 tick = 0;
-playing = 1; if (Plymouth.GetMode() == "boot") playing = 0;
-WAIT_TICKS = 12 * 50;
-fun start_playing() {
-  if (!global.playing) { global.playing = 1; global.tick = 0; }
+playing = 0;                         # 1 = playing by counting redraws, 2 = following splash-wait's clock
+clock = 0; since = 0;                # last clock time from splash-wait (hundredths), redraws since it came
+WAIT_TICKS = 2 * 50; if (boot) WAIT_TICKS = 12 * 50;
+dark = 0;
+fun show_time(t) {
+  # t = hundredths of a second since the animation started
+  f = Math.Int(t * 30 / 100); if (f > global.LAST) f = global.LAST;
+  if (f > global.shown) {            # never step backwards
+    global.logo.sprite.SetImage(frame_image(f));
+    global.shown = f;
+  }
+  if (!global.boot && t > global.END_T + global.HOLD) {
+    o = 1 - (t - global.END_T - global.HOLD) / global.FADE; if (o < 0) o = 0;
+    global.logo.sprite.SetOpacity(o);
+    if (global.fs) global.fs.SetOpacity(o);
+    if (o == 0) global.dark = 1;
+  }
 }
 fun refresh_cb() {
-  if (!global.playing) {
-    # still waiting for "faraday-play"; give up waiting after WAIT_TICKS
+  if (global.playing == 2) {
+    # between clock messages, run on at 50 redraws a second, but at most 0.2 s past the last one
+    global.since = global.since + 1;
+    s = global.since * 2; if (s > 20) s = 20;
+    show_time(global.clock + s);
+  } else if (global.playing == 1) {
     global.tick = global.tick + 1;
-    if (global.tick >= global.WAIT_TICKS) start_playing();
+    show_time(global.tick * 2);
   } else {
-    # Plymouth refreshes at 50 Hz; the animation runs at 30 fps
-    f = Math.Int(global.tick * 30 / 50); if (f > global.FRAMES - 1) f = global.FRAMES - 1;
-    if (f != global.shown) {
-      global.logo.sprite.SetImage(frame_image(f));
-      global.shown = f;
-    }
+    # still waiting for splash-wait's clock; give up waiting after WAIT_TICKS
     global.tick = global.tick + 1;
+    if (global.tick >= global.WAIT_TICKS) { global.playing = 1; global.tick = 0; }
   }
 }
 Plymouth.SetRefreshFunction(refresh_cb);
 fun status_cb(status) {
-  if (status == "faraday-play") start_playing();
+  # "faraday-tNNNN": the clock (see the top of this file)
+  if (status.SubString(0, 9) == "faraday-t") {
+    t = 0; ok = 1;
+    for (k = 9; k < 13; k++) {
+      c = status.CharAt(k); d = -1;
+      for (n = 0; n < 10; n++) if (c == global.digit[n]) d = n;
+      if (d < 0) ok = 0;
+      t = t * 10 + d;
+    }
+    if (ok) {
+      global.playing = 2; global.clock = t; global.since = 0;
+      show_time(t);
+    } else if (!global.playing) { global.playing = 1; global.tick = 0; }
+  } else if (status == "faraday-play" && !global.playing) { global.playing = 1; global.tick = 0; }
 }
 Plymouth.SetUpdateStatusFunction(status_cb);
 # orange progress bar (bar.png is loaded once; each update only rescales it)
@@ -65,7 +102,7 @@ bar.w = sw * 0.3; bar.x = (sw - bar.w) / 2; bar.y = logo_y + fh + 24;
 bar_shown = 0;
 fun progress_cb(duration, progress) {
   w = Math.Int(bar.w * progress); if (w < 1) w = 1;
-  if (w != global.bar_shown) {
+  if (w != global.bar_shown && !global.dark) {
     global.bar_shown = w;
     if (!global.fs) global.fs = Sprite();
     global.fs.SetImage(global.bar.img.Scale(w, 4));

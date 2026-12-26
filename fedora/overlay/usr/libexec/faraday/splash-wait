@@ -1,14 +1,24 @@
 #!/bin/bash
-# Lets the FaradayOS boot animation (Plymouth theme "faraday": 324 frames at 30 fps, about 10.8 s) play through
-# once, cleanly, so it is never cut off part way.
-#   splash-wait boot      waits for the graphics driver and devices to settle, tells the splash to start
-#                         ("faraday-play", see faraday.script), then holds until it has finished
-#   splash-wait shutdown  holds until the animation (which started with the shutdown splash) has finished
+# Plays the FaradayOS boot and shutdown animation (Plymouth theme "faraday", 30 fps) to the end, every time.
+#   splash-wait boot      waits for the graphics driver and devices to settle, then plays the whole animation
+#                         (324 frames, about 10.8 s) and holds the last frame for a moment
+#   splash-wait shutdown  plays FARADAY, the line and OS (no tagline), holds it, then fades to black
+# This script is the animation's clock: about 10 times a second it sends "plymouth update --status=faraday-tNNNN"
+# (NNNN = hundredths of a second since the animation started) and faraday.script shows the frame for that time.
+# The wait and the picture therefore always agree: the wait cannot end before the last frame is on screen, however
+# busy the computer is (the animation used to count its own redraws, which come slower on a busy boot, so the
+# wait ran out first and the end was cut off, mostly on fast computers where nothing else held the login screen).
 # Run by faraday-splash-boot.service (before the login screen) and faraday-splash-shutdown.service.
 # Returns at once when no splash is showing (e.g. booted without "rhgb"/"splash"), and as soon as Plymouth quits.
-ANIM=11
-MAX=40   # never hold a boot or shutdown longer than this, whatever happens
 mode=${1:-boot}
+if [ "$mode" = boot ]; then
+  END=1080    # last frame (323) is on screen at 10.77 s
+  HOLD=100    # keep it there 1 s before the login screen
+else
+  END=644     # frame 192 (OS lit, just before the tagline) at 6.40 s; faraday.script stops there
+  HOLD=170    # 1 s on the logo, 0.6 s fade to black, then a moment of black
+fi
+MAX=40        # never hold a boot or shutdown longer than this many seconds, whatever happens
 
 plymouth --ping 2>/dev/null || exit 0
 
@@ -17,24 +27,20 @@ if [ "$mode" = boot ]; then
   # that made it half play, black out and start again. Wait for devices to settle first (up to 15 s).
   udevadm settle -t 15 2>/dev/null
   sleep 1
-  plymouth update --status=faraday-play 2>/dev/null
-  left=$(( (ANIM + 2) * 4 ))   # quarter-seconds, with 2 s on the last frame in case it plays a little slow
-else
-  # seconds since the shutdown splash started: field 22 of /proc/PID/stat, in clock ticks since boot
-  pid=$(cat /run/plymouth/pid 2>/dev/null)
-  [ -r "/proc/$pid/stat" ] || pid=$(pgrep -o -x plymouthd)
-  [ -r "/proc/$pid/stat" ] || exit 0
-  stat=$(<"/proc/$pid/stat")
-  rest=${stat##*) }
-  start=$(awk '{print $20}' <<<"$rest")
-  left=$(awk -v s="$start" -v hz="$(getconf CLK_TCK)" -v a="$ANIM" \
-    '{ l = a + 1 - ($1 - s / hz); printf "%d", (l > 0 ? l * 4 : 0) }' /proc/uptime)
 fi
-[ "$left" -gt $((MAX * 4)) ] && left=$((MAX * 4))
 
-echo "splash-wait: holding up to $((left / 4)) s for the $mode animation to finish"
-for ((i = 0; i < left; i++)); do
+uptime_cs() { local up; read -r up _ </proc/uptime; echo $(( ${up%.*} * 100 + 10#${up#*.} )); }
+start=$(uptime_cs)
+stop=$((END + HOLD))
+echo "splash-wait: playing the $mode animation ($((stop / 100)).$((stop % 100 / 10)) s)"
+while :; do
+  t=$(( $(uptime_cs) - start ))
+  [ "$t" -gt "$stop" ] && t=$stop
+  plymouth update --status="$(printf 'faraday-t%04d' "$t")" 2>/dev/null
+  # Plymouth has quit: nothing left to wait for
   plymouth --ping 2>/dev/null || exit 0
-  sleep 0.25
+  [ "$t" -ge "$stop" ] && break
+  [ "$t" -ge $((MAX * 100)) ] && break
+  sleep 0.1
 done
 exit 0
