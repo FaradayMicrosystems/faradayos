@@ -1,0 +1,84 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+$ 2
+SESSION  UID USER     SEAT  LEADER CLASS         TTY   IDLE SINCE
+      1 1000 liveuser seat0 2328   user          tty2  no   -
+      2 1000 liveuser -     2422   manager       -     no   -
+      3    0 root     -     2332   user-early    ttyS0 no   -
+      4    0 root     -     2505   manager-early -     no   -
+
+4 sessions listed.
+      3 liveuser xdg-desktop-por
+      2 liveuser ryoku-wm-niri
+      2 liveuser ryoku-power-cut
+      2 liveuser ryoku-bt-audio
+      2 liveuser ryoku-bt-agent
+      2 liveuser qs
+      2 liveuser pactl
+      2 liveuser dbus-broker-lau
+      2 liveuser dbus-broker
+      2 avahi    avahi-daemon
+      1 USER     COMMAND
+      1 systemd+ systemd-resolve
+      1 systemd+ systemd-oomd
+      1 rtkit    rtkit-daemon
+      1 polkitd  polkitd
+      1 liveuser xdg-permission-
+      1 liveuser xdg-document-po
+      1 liveuser wl-clip-persist
+      1 liveuser wireplumber
+      1 liveuser systemd
+      1 liveuser systemctl
+      1 liveuser (sd-pam)
+      1 liveuser ryoku-wayland-s
+      1 liveuser ryoku-shell
+      1 liveuser ryoku-session-i
+      1 liveuser ryogami
+      1 liveuser quickshell
+      1 liveuser pipewire-pulse
+      1 liveuser pipewire
+      1 liveuser oo7-portal
+      1 liveuser niri-session
+      1 liveuser niri
+      1 liveuser journalctl
+      1 liveuser gvfsd-fuse
+      1 liveuser gvfsd
+      1 liveuser grep
+      1 liveuser gnome-keyring-d
+      1 liveuser flock
+      1 liveuser dconf-service
+      1 liveuser dbus-monitor
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+○ sddm.service
+     Loaded: masked (Reason: Unit sddm.service is masked.)
+     Active: inactive (dead)
+
+○ getty@tty1.service
+     Loaded: masked (Reason: Unit getty@tty1.service is masked.)
+     Active: inactive (dead)
+
+● getty@tty2.service - Getty on tty2
+     Loaded: loaded (/usr/lib/systemd/system/getty@.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+             /run/systemd/system/getty@tty2.service.d
+             └─zz-faraday-live-autologin.conf
+     Active: active (running) since Sun 2026-12-27 08:55:35 AEST; 1min 11s ago
+ Invocation: 550405394f714edbbe1e66fe113331a7
+       Docs: man:agetty(8)
+             man:systemd-getty-generator(8)
+             https://0pointer.de/blog/projects/serial-console.html
+   Main PID: 2328 (login)
+      Tasks: 0 (limit: 9303)
+     Memory: 3.4M (peak: 4.8M)
+        CPU: 379ms
+     CGroup: /system.slice/system-getty.slice/getty@tty2.service
+             ‣ 2328 "login -- liveuser"
+
+Dec 27 08:55:35 localhost-live systemd[1]: Started getty@tty2.service - Getty on tty2.
+Dec 27 08:54:51 faradayos kernel: virt/tdx: TDX not supported by the host platform
+Dec 27 08:55:30 faradayos alsactl[1819]: /usr/sbin/alsactl: load_state:1745: Cannot open /var/lib/alsa/asound.state for reading: No such file or directory
+Dec 27 08:55:32 localhost-live systemd-hostnamed[1925]: Failed to remove "/run/systemd/default-hostname": Permission denied
+Dec 27 08:55:33 localhost-live systemd[1]: Failed to start ryoku-greeter-guard.service.
+Dec 27 08:55:47 localhost-live dbus-broker-launch[2607]: Ignoring duplicate name 'org.freedesktop.secrets' in service file '/usr/share//dbus-1/services/org.freedesktop.secrets.service'

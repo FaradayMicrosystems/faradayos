@@ -1,0 +1,95 @@
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=af3a6406845e44d18fd570b49e3df0d2;user=root;hostname=faradayos;machineid=dc396c4b5aa044e69b6f498659bba14f;bootid=93cd5203e248430eb540904f2cc9ade4;pid=1;pidfdid=1;comm=systemd;type=boot\         Starting [0;1;39mchronyd.service[0m - NTP client/server...
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit-wait.servic…[0mold until boot process finishes up.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=fff978f839e941d58bd3bc5a937a2d32;user=root;hostname=localhost-live;machineid=a65940a14d8545488ec716b5bd21e714;bootid=93cd5203e248430eb540904f2cc9ade4;pid=2332;pidfdid=8699;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=15e96dc83a324e28a6fbf1f9e6e128ee;type=service\P+q6E616D65\
+FaradayOS v1.12a
+Kernel 7.3.11-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=73ef92642c4f4d189ac7046f3ffdfbca;user=root;hostname=localhost-live;machineid=a65940a14d8545488ec716b5bd21e714;bootid=93cd5203e248430eb540904f2cc9ade4;pid=2332;pidfdid=8699;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=8e05dfd1-bb0b-4eec-8c45-5c6e72302cfa;type=shell;machineid=a65940a14d8545488ec716b5bd21e714;user=root;hostname=localhost-live;bootid=93cd5203-e248-430e-b540-904f2cc9ade4;pid=2527;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+[?2004l]3008;start=868cda56-99ad-41e3-bba2-938e5251aaf0;type=command;machineid=a65940a14d8545488ec716b5bd21e714;user=root;hostname=localhost-live;bootid=93cd5203-e248-430e-b540-904f2cc9ade4;pid=2527;cwd=/root\]3008;end=868cda56-99ad-41e3-bba2-938e5251aaf0;exit=success\]3008;start=8e05dfd1-bb0b-4eec-8c45-5c6e72302cfa;type=shell;machineid=a65940a14d8545488ec716b5bd21e714;user=root;hostname=localhost-live;bootid=93cd5203-e248-430e-b540-904f2cc9ade4;pid=2527;cwd=/root\$ ]3008;start=429e6945-c5be-404b-a186-3a59286445fa;type=command;machineid=a65940a14d8545488ec716b5bd21e714;user=root;hostname=localhost-live;bootid=93cd5203-e248-430e-b540-904f2cc9ade4;pid=2527;cwd=/root\2
+SESSION  UID USER     SEAT  LEADER CLASS         TTY   IDLE SINCE
+      1 1000 liveuser seat0 2328   user          tty2  no   -
+      2 1000 liveuser -     2422   manager       -     no   -
+      3    0 root     -     2332   user-early    ttyS0 no   -
+      4    0 root     -     2505   manager-early -     no   -
+
+4 sessions listed.
+      3 liveuser xdg-desktop-por
+      2 liveuser ryoku-wm-niri
+      2 liveuser ryoku-power-cut
+      2 liveuser ryoku-bt-audio
+      2 liveuser ryoku-bt-agent
+      2 liveuser qs
+      2 liveuser pactl
+      2 liveuser dbus-broker-lau
+      2 liveuser dbus-broker
+      2 avahi    avahi-daemon
+      1 USER     COMMAND
+      1 systemd+ systemd-resolve
+      1 systemd+ systemd-oomd
+      1 rtkit    rtkit-daemon
+      1 polkitd  polkitd
+      1 liveuser xdg-permission-
+      1 liveuser xdg-document-po
+      1 liveuser wl-clip-persist
+      1 liveuser wireplumber
+      1 liveuser systemd
+      1 liveuser systemctl
+      1 liveuser (sd-pam)
+      1 liveuser ryoku-wayland-s
+      1 liveuser ryoku-shell
+      1 liveuser ryoku-session-i
+      1 liveuser ryogami
+      1 liveuser quickshell
+      1 liveuser pipewire-pulse
+      1 liveuser pipewire
+      1 liveuser oo7-portal
+      1 liveuser niri-session
+      1 liveuser niri
+      1 liveuser journalctl
+      1 liveuser gvfsd-fuse
+      1 liveuser gvfsd
+      1 liveuser grep
+      1 liveuser gnome-keyring-d
+      1 liveuser flock
+      1 liveuser dconf-service
+      1 liveuser dbus-monitor
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+○ sddm.service
+     Loaded: masked (Reason: Unit sddm.service is masked.)
+     Active: inactive (dead)
+
+○ getty@tty1.service
+     Loaded: masked (Reason: Unit getty@tty1.service is masked.)
+     Active: inactive (dead)
+
+● getty@tty2.service - Getty on tty2
+     Loaded: loaded (/usr/lib/systemd/system/getty@.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+             /run/systemd/system/getty@tty2.service.d
+             └─zz-faraday-live-autologin.conf
+     Active: active (running) since Sun 2026-12-27 08:55:35 AEST; 1min 11s ago
+ Invocation: 550405394f714edbbe1e66fe113331a7
+       Docs: man:agetty(8)
+             man:systemd-getty-generator(8)
+             https://0pointer.de/blog/projects/serial-console.html
+   Main PID: 2328 (login)
+      Tasks: 0 (limit: 9303)
+     Memory: 3.4M (peak: 4.8M)
+        CPU: 379ms
+     CGroup: /system.slice/system-getty.slice/getty@tty2.service
+             ‣ 2328 "login -- liveuser"
+
+Dec 27 08:55:35 localhost-live systemd[1]: Started getty@tty2.service - Getty on tty2.
+Dec 27 08:54:51 faradayos kernel: virt/tdx: TDX not supported by the host platform
+Dec 27 08:55:30 faradayos alsactl[1819]: /usr/sbin/alsactl: load_state:1745: Cannot open /var/lib/alsa/asound.state for reading: No such file or directory
+Dec 27 08:55:32 localhost-live systemd-hostnamed[1925]: Failed to remove "/run/systemd/default-hostname": Permission denied
+Dec 27 08:55:33 localhost-live systemd[1]: Failed to start ryoku-greeter-guard.service.
+Dec 27 08:55:47 localhost-live dbus-broker-launch[2607]: Ignoring duplicate name 'org.freedesktop.secrets' in service file '/usr/share//dbus-1/services/org.freedesktop.secrets.service'
+]3008;end=429e6945-c5be-404b-a186-3a59286445fa;exit=success\]3008;start=8e05dfd1-bb0b-4eec-8c45-5c6e72302cfa;type=shell;machineid=a65940a14d8545488ec716b5bd21e714;user=root;hostname=localhost-live;bootid=93cd5203-e248-430e-b540-904f2cc9ade4;pid=2527;cwd=/root\$ ]3008;start=77d6d4f9-9274-4c86-87e8-9a8adffea5de;type=command;machineid=a65940a14d8545488ec716b5bd21e714;user=root;hostname=localhost-live;bootid=93cd5203-e248-430e-b540-904f2cc9ade4;pid=2527;cwd=/root\__END1__
