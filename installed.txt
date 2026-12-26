@@ -1,0 +1,30 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+cat /etc/os-release; systemctl -$ NAME="FaradayOS"
+VERSION="1.09a (Fedora 45)"
+RELEASE_TYPE=stable
+ID=fedora
+VERSION_ID=45
+VERSION_CODENAME=""
+PRETTY_NAME="FaradayOS v1.09a"
+ANSI_COLOR="38;5;208"
+LOGO=faradayos
+CPE_NAME="cpe:/o:fedoraproject:fedora:45"
+REDHAT_BUGZILLA_PRODUCT="Fedora"
+REDHAT_BUGZILLA_PRODUCT_VERSION=45
+REDHAT_SUPPORT_PRODUCT="Fedora"
+REDHAT_SUPPORT_PRODUCT_VERSION=45
+SUPPORT_END=2027-12-08
+VARIANT_ID=kde
+VARIANT="FaradayOS desktop"
+HOME_URL="https://github.com/FaradayMicrosystems/faradayos"
+SUPPORT_URL="https://github.com/FaradayMicrosystems/faradayos/issues"
+BUG_REPORT_URL="https://github.com/FaradayMicrosystems/faradayos/issues"
+DOCUMENTATION_URL="https://github.com/FaradayMicrosystems/faradayos/tree/main/docs"
+DEFAULT_HOSTNAME=faradayos
+IMAGE_ID=faradayos
+IMAGE_VERSION=1.09a
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+uid=1000(tester) gid=1000(tester) groups=1000(tester),10(wheel)
+inactive
