@@ -1,0 +1,78 @@
+#!/bin/bash
+# FaradayOS test on real hardware: did this computer start the way it should? Run it after a start, as yourself:
+#   faraday-hardware-test                 asks one question (did you see the logo?)
+#   faraday-hardware-test --logo yes|no   answers it up front (for scripts and Claude Code)
+# Only reads the system. No sudo, no other drives; the one file it writes is ~/faraday-hardware-test.txt.
+# The report holds no user name, computer name, serial number, disk ID or network name.
+export LC_ALL=C
+logo=""
+[ "${1:-}" = --logo ] && logo=${2:-}
+OUT=$HOME/faraday-hardware-test.txt
+fails=0; warns=0
+pass(){ echo "PASS  $1"; }
+fail(){ echo "FAIL  $1"; fails=$((fails+1)); }
+warn(){ echo "NOTE  $1"; warns=$((warns+1)); }
+prop(){ systemctl show "$1" -p "$2" --value 2>/dev/null; }
+sec(){ awk -v u="${1:-0}" 'BEGIN{printf "%.1f", u/1000000}'; }
+
+if [ -z "$logo" ] && [ -r /dev/tty ] && { : </dev/tty; } 2>/dev/null; then
+  read -rp "When this computer started, did the FARADAY logo play to the end, tagline included? (yes/no) " logo </dev/tty
+fi
+
+report(){
+  echo "FaradayOS hardware test"
+  echo "Version: $(. /etc/os-release; echo "$PRETTY_NAME")   Kernel: $(uname -r)"
+  if grep -q rd.live.image /proc/cmdline; then echo "Started from: live USB"; else echo "Started from: installed system"; fi
+  echo "Processor: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | xargs)"
+  lspci 2>/dev/null | grep -iE 'vga|3d|display' | sed -E 's/^[^ ]+ /Graphics: /'
+  for c in /sys/class/drm/card*-*/status; do
+    [ "$(cat "$c" 2>/dev/null)" = connected ] && echo "Screen: $(basename "$(dirname "$c")" | sed 's/^card[0-9]*-//') $(head -1 "$(dirname "$c")/modes" 2>/dev/null)"
+  done
+  echo
+
+  # Boot animation: switched on, really played, long enough
+  if grep -qwE 'rhgb|splash' /proc/cmdline; then pass "Boot animation is switched on (rhgb)"
+  else fail "Boot animation is switched off: this boot menu entry has no rhgb"; fi
+  U=faraday-splash-boot.service
+  s=$(prop $U ExecMainStartTimestampMonotonic); e=$(prop $U ExecMainExitTimestampMonotonic); s=${s:-0}; e=${e:-0}
+  if [ "$s" -eq 0 ]; then fail "The boot animation service did not run"
+  elif [ "$((e-s))" -ge 11000000 ]; then pass "The boot animation ran for $(sec $((e-s))) s"
+  else fail "The boot animation stopped after $(sec $((e-s))) s (it needs about 13 s)"; fi
+
+  # A graphics driver that takes over the screen while the animation plays can hide it
+  drv=$(for d in /sys/class/drm/card[0-9]*/device/driver; do [ -e "$d" ] && basename "$(readlink -f "$d")"; done | sort -u | xargs)
+  case " $drv " in
+    "  ") fail "No graphics driver is running" ;;
+    " simple-framebuffer "|" efi-framebuffer ") fail "Only the basic graphics driver is running ($drv)" ;;
+    *) pass "Graphics driver: $drv" ;;
+  esac
+  late=$(journalctl -b -k -o short-monotonic --no-pager 2>/dev/null | grep -E '\[drm\] Initialized|fb0: .*frame buffer device' \
+    | sed -E 's/^\[ *([0-9.]+)\] [^ ]+ kernel: /\1 /' \
+    | awk -v s="$s" -v e="$e" 's>0 && $1*1000000>s+1500000 && $1*1000000<e {sub(/ .*/,"",$1); print "at " $1 " s: " substr($0, index($0," ")+1)}' | head -3)
+  if [ -n "$late" ]; then warn "A graphics driver took over the screen during the animation, which can hide the logo:"; echo "$late" | sed 's/^/        /'
+  elif [ "$s" -gt 0 ]; then pass "No graphics driver took over the screen during the animation"; fi
+
+  if [ "$(journalctl --list-boots --no-pager 2>/dev/null | grep -cE '^ *-?[0-9]+ ')" -gt 1 ]; then
+    if journalctl -b -1 -u faraday-splash-shutdown.service --no-pager 2>/dev/null | grep -q 'playing the shutdown'; then pass "The shutdown animation ran last time"
+    else warn "No shutdown animation recorded last time (normal after a power cut or a reset)"; fi
+  fi
+
+  bad=$(systemctl list-units --failed --plain --no-legend --no-pager | awk '{print $1}')
+  if [ -z "$bad" ]; then pass "No failed services"
+  else
+    fail "$(echo "$bad" | wc -l) failed services:"
+    for u in $bad; do echo "        $u: $(prop "$u" Result), exit status $(prop "$u" ExecMainStatus)"; done
+  fi
+
+  case "${logo,,}" in
+    y|yes) pass "Seen on the screen: the logo played to the end" ;;
+    n|no) fail "Seen on the screen: the logo did not play to the end" ;;
+    *) warn "Nobody has said yet whether the logo was on the screen" ;;
+  esac
+  echo
+  if [ $fails -eq 0 ]; then echo "RESULT: PASS ($warns notes)"; else echo "RESULT: $fails FAILED ($warns notes)"; fi
+}
+report > "$OUT"
+cat "$OUT"
+echo "Saved in $OUT"
+grep -q '^RESULT: PASS' "$OUT"
