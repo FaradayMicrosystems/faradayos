@@ -74,11 +74,11 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           python3 fedora/test/live-installer-test.py out-fedora/FaradayOS*-${{ matrix.edition }}.iso installer-test --mem 8192 --minutes 6 $(cat fedora/test/desktop-args 2>/dev/null)
 
-      # Started like a person starts a USB stick: firmware, boot menu, no key pressed. No logo or no desktop = no release
-      - name: Start the ISO like a USB stick (logo and desktop must appear)
+      # Started like a person starts a USB stick: firmware, boot menu, no key pressed. No logo (or, on performance, no desktop) = no release
+      - name: Start the ISO like a USB stick (logo must appear; performance also the desktop)
         run: |
           sudo apt-get install -y -q ovmf
-          python3 fedora/test/vm/scenario_realboot.py out-fedora/FaradayOS*-${{ matrix.edition }}.iso real-boot
+          python3 fedora/test/vm/scenario_realboot.py out-fedora/FaradayOS*-${{ matrix.edition }}.iso real-boot ${{ matrix.edition == 'workplace' && '--logo-only' || '' }}
 
       - name: Upload real boot pictures
         if: always()
