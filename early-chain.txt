@@ -1,0 +1,128 @@
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+livesys.service +4.621s
+└─basic.target @35.342s
+  └─dbus-broker.service @35.185s +156ms
+    └─dbus.socket @35.152s +1ms
+      └─sysinit.target @35.146s
+        └─systemd-vconsole-setup.service @1min 1.071s +289ms
+          └─systemd-journald.socket
+            └─system.slice
+              └─-.slice
+faraday-splash-boot.service +12.930s
+└─local-fs.target @5.860s
+  └─run-user-0.mount @1min 3.968s
+    └─swap.target @5.792s
+      └─dev-zram0.swap @5.619s +165ms
+        └─systemd-zram-setup@zram0.service @5.528s +83ms
+          └─dev-zram0.device @5.521s
+getty@tty2.service @53.228s
+└─plymouth-quit-wait.service @53.148s +68ms
+  └─systemd-user-sessions.service @39.373s +696ms
+    └─remote-fs.target @39.365s
+      └─remote-fs-pre.target @39.364s
+        └─nfs-client.target @39.364s
+          └─gssproxy.service @38.483s +860ms
+            └─network.target @38.449s
+              └─NetworkManager.service @37.746s +693ms
+                └─network-pre.target @37.741s
+                  └─dkms.service @35.381s +2.358s
+                    └─basic.target @35.342s
+                      └─dbus-broker.service @35.185s +156ms
+                        └─dbus.socket @35.152s +1ms
+                          └─sysinit.target @35.146s
+                            └─systemd-vconsole-setup.service @1min 1.071s +289ms
+                              └─systemd-journald.socket
+                                └─system.slice
+                                  └─-.slice
+# /usr/lib/systemd/system/livesys.service
+[Unit]
+Description=Initialization for live environments
+Before=display-manager.service chronyd.service
+ConditionKernelCommandLine=rd.live.image
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/livesys/livesys-main
+
+[Install]
+WantedBy=multi-user.target
+
+# /usr/lib/systemd/system/service.d/10-timeout-abort.conf
+# This file is part of the systemd package.
+# See https://fedoraproject.org/wiki/Changes/Shorter_Shutdown_Timer.
+#
+# To facilitate debugging when a service fails to stop cleanly,
+# TimeoutStopFailureMode=abort is set to "crash" services that fail to stop in
+# the time allotted. This will cause the service to be terminated with SIGABRT
+# and a coredump to be generated.
+#
+# To undo this configuration change, create a mask file:
+#   sudo mkdir -p /etc/systemd/system/service.d
+#   sudo ln -sv /dev/null /etc/systemd/system/service.d/10-timeout-abort.conf
+
+[Service]
+TimeoutStopFailureMode=abort
+
+# /usr/lib/systemd/system/faraday-splash-boot.service
+[Unit]
+Description=Let the FaradayOS boot animation play to the end
+# Starts as soon as the disks are mounted; the rest of the boot (and faraday-desktop-preload) carries on behind
+# the animation, and only Plymouth's exit and the login screen wait for it.
+DefaultDependencies=no
+After=plymouth-start.service local-fs.target systemd-udev-trigger.service systemd-modules-load.service
+Before=plymouth-quit.service plymouth-quit-wait.service display-manager.service sddm.service getty@tty1.service
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/faraday/splash-wait boot
+TimeoutStartSec=60
+[Install]
+WantedBy=multi-user.target graphical.target
+
+# /usr/lib/systemd/system/service.d/10-timeout-abort.conf
+# This file is part of the systemd package.
+# See https://fedoraproject.org/wiki/Changes/Shorter_Shutdown_Timer.
+#
+# To facilitate debugging when a service fails to stop cleanly,
+# TimeoutStopFailureMode=abort is set to "crash" services that fail to stop in
+# the time allotted. This will cause the service to be terminated with SIGABRT
+# and a coredump to be generated.
+#
+# To undo this configuration change, create a mask file:
+#   sudo mkdir -p /etc/systemd/system/service.d
+#   sudo ln -sv /dev/null /etc/systemd/system/service.d/10-timeout-abort.conf
+
+[Service]
+TimeoutStopFailureMode=abort
+
+# /run/systemd/generator.early/faraday-splash-boot.service.d/50-credential.conf
+[Unit]
+After=livesys.service
+
+# /usr/lib/systemd/system/plymouth-start.service
+[Unit]
+Description=Show Plymouth Boot Screen
+DefaultDependencies=no
+Wants=systemd-ask-password-plymouth.path systemd-vconsole-setup.service
+After=systemd-vconsole-setup.service systemd-udev-trigger.service systemd-udevd.service
+Before=systemd-ask-password-plymouth.service
+ConditionKernelCommandLine=!plymouth.enable=0
+ConditionVirtualization=!container
+IgnoreOnIsolate=true
+
+[Service]
+ExecStart=/usr/bin/plymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session
+ExecStartPost=-/usr/bin/plymouth show-splash
+Type=forking
+RemainAfterExit=yes
+KillMode=mixed
+SendSIGKILL=no
+
+# /usr/lib/systemd/system/service.d/10-timeout-abort.conf
+# This file is part of the systemd package.
+# See https://fedoraproject.org/wiki/Changes/Shorter_Shutdown_Timer.
+#
+# To facilitate debugging when a service fails to stop cleanly,
+# TimeoutStopFailureMode=abort is set to "crash" services that fail to stop in
+# the time allotted. This will cause the service to be terminated with SIGABRT

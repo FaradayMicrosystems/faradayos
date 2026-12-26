@@ -1,0 +1,105 @@
+[    6.794107] faradayos kernel: Command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb console=tty0 
+[    6.795585] faradayos kernel: Kernel command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb consol
+[    6.795624] faradayos kernel: software IO TLB: area num 4.
+[    6.796950] faradayos kernel: Performance Events: PMU not available due to virtualization, using software events only.
+[    6.805767] faradayos kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    6.808245] faradayos kernel: PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    6.808252] faradayos kernel: software IO TLB: mapped [mem 0x000000006244c000-0x000000006644c000] (64MB)
+[    6.835863] faradayos dracut-cmdline[288]: Using kernel command line parameters:    initrd=initrd root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouvea
+[    7.631462] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    7.646933] faradayos systemd[1]: Received SIGRTMIN+20 from PID 624 (plymouthd).
+[    7.672159] faradayos systemd[1]: Received SIGRTMIN+20 from PID 624 (plymouthd).
+[    7.782299] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    7.833304] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    7.833559] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    7.988071] faradayos kernel: ISO 9660 Extensions: Microsoft Joliet Level 3
+[    8.945307] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[    9.070078] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[   14.584598] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[   14.584901] faradayos systemd[1]: Listening on systemd-report-sign-plain.socket - Report Signing Socket (Local Software Key).
+[   14.585222] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[   14.585235] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[   16.006438] faradayos systemd[1]: Starting faraday-splash-boot.service - Let the FaradayOS boot animation play to the end...
+[   16.026222] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[   16.271506] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[   16.271481] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd"
+[   16.355087] faradayos systemd[1]: Received SIGRTMIN+20 from PID 624 (plymouthd).
+[   16.688593] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[   17.701748] faradayos splash-wait[1157]: splash-wait: playing the boot animation (11.8 s)
+[   29.594921] faradayos systemd[1]: faraday-splash-boot.service: Deactivated successfully.
+[   29.595343] faradayos systemd[1]: Finished faraday-splash-boot.service - Let the FaradayOS boot animation play to the end.
+[   29.594480] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/systemd"
+[   29.594480] faradayos audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/systemd" 
+[   45.712124] faradayos systemd[1]: Starting livesys.service - Initialization for live environments...
+[   45.776953] faradayos systemd[1]: mdmonitor.service - Software RAID monitoring and management skipped, unmet condition check ConditionPathExists=/etc/mdadm.conf
+[   46.348142] faradayos livesys-main[1731]: Adding live user [  OK  ]
+[   47.908158] localhost-live systemd[1]: Reload requested from client PID 2016 ('systemctl') (unit livesys.service)...
+[   48.514265] localhost-live systemd[1]: Reload requested from client PID 2126 ('systemctl') (unit livesys.service)...
+[   49.156411] localhost-live systemd[1]: Reload requested from client PID 2223 ('systemctl') (unit livesys.service)...
+[   50.026310] localhost-live systemd[1]: livesys.service: Deactivated successfully.
+[   50.026766] localhost-live systemd[1]: Finished livesys.service - Initialization for live environments.
+[   50.026480] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys comm="systemd" exe="/usr/lib/systemd/systemd" hostna
+[   50.026480] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys comm="systemd" exe="/usr/lib/systemd/systemd" hostnam
+[   50.052190] localhost-live systemd[1]: Starting livesys-late.service - Late Initialization for live environments...
+[   50.106938] localhost-live systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   50.110222] localhost-live systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   50.150682] localhost-live systemd[1]: livesys-late.service: Deactivated successfully.
+[   50.151191] localhost-live systemd[1]: Finished livesys-late.service - Late Initialization for live environments.
+[   50.155481] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys-late comm="systemd" exe="/usr/lib/systemd/systemd" h
+[   50.155480] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys-late comm="systemd" exe="/usr/lib/systemd/systemd" ho
+[   50.185351] localhost-live systemd[1]: Received SIGRTMIN+21 from PID 624 (plymouthd).
+[   50.229480] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" 
+[   50.230480] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/syst
+[   50.230167] localhost-live systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   50.231320] localhost-live systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   50.249481] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=getty@tty2 comm="systemd" exe="/usr/lib/systemd/systemd" hos
+[   50.250575] localhost-live systemd[1]: Started getty@tty2.service - Getty on tty2.
+[   50.477656] localhost-live rsyslogd[2348]: [origin software="rsyslogd" swVersion="8.2604.0-4.fc45" x-pid="2348" x-info="https://www.rsyslog.com"] start
+[   56.333433] localhost-live (systemd)[3133]: pam_unix(systemd-user:session): session opened for user liveuser(uid=1000) by liveuser(uid=0)
+[   56.833384] localhost-live login[2386]: pam_unix(login:session): session opened for user liveuser(uid=1000) by liveuser(uid=0)
+[   61.697891] localhost-live systemd[3133]: Started dbus-:1.2-org.kde.KSplash@0.service.
+[   61.897415] localhost-live systemd[3133]: Starting plasma-ksplash.service - Splash screen shown during boot...
+[   67.532833] localhost-live kwin_wayland_wrapper[3355]: MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+[   80.914259] localhost-live ksplashqml[3366]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an 
+[   85.431671] localhost-live systemd[3133]: Finished plasma-ksplash.service - Splash screen shown during boot.
+[   85.431966] localhost-live systemd[3133]: plasma-ksplash.service: Consumed 1.631s CPU time over 23.533s wall clock time, 129M memory peak.
+[   85.570566] localhost-live systemd[3133]: Started dbus-:1.2-org.kde.KSplash@1.service.
+Id=faraday-splash-boot.service
+InactiveExitTimestampMonotonic=16006422
+ActiveEnterTimestampMonotonic=0
+Result=success
+ExecMainStartTimestampMonotonic=16005138
+
+Id=livesys.service
+InactiveExitTimestampMonotonic=45712104
+ActiveEnterTimestampMonotonic=0
+Result=success
+ExecMainStartTimestampMonotonic=45707079
+
+Id=plymouth-quit.service
+InactiveExitTimestampMonotonic=50110207
+ActiveEnterTimestampMonotonic=50230129
+Result=success
+ExecMainStartTimestampMonotonic=50107933
+
+Id=getty@tty2.service
+InactiveExitTimestampMonotonic=50250341
+ActiveEnterTimestampMonotonic=50250341
+Result=success
+ExecMainStartTimestampMonotonic=50241827
+2
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+58:chvt 2 2>/dev/null || true
+[Unit]
+Description=Initialization for live environments
+Before=display-manager.service chronyd.service
+ConditionKernelCommandLine=rd.live.image
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/livesys/livesys-main
+
+[Install]
+WantedBy=multi-user.target

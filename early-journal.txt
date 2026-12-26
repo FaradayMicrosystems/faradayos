@@ -1,0 +1,901 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+$ [    7.357160] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    7.368154] faradayos systemd[1]: Received SIGRTMIN+20 from PID 617 (plymouthd).
+[    7.385113] faradayos systemd[1]: Received SIGRTMIN+20 from PID 617 (plymouthd).
+[    7.424056] faradayos kernel: Key type psk registered
+[    7.465293] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    7.465956] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPat
+[    7.466221] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    7.466340] faradayos systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[    7.466414] faradayos systemd[1]: Reached target paths.target - Path Units.
+[    7.466550] faradayos systemd[1]: systemd-battery-check.service - Early Battery Level Check skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/class/power_
+[    7.466576] faradayos systemd[1]: Reached target initrd-root-device.target - Initrd Root Device.
+[    7.502044] faradayos kernel: bochs-drm 0000:00:01.0: vgaarb: deactivate vga console
+[    7.507910] faradayos kernel: [drm] Found bochs VGA, ID 0xb0c5.
+[    7.507924] faradayos kernel: [drm] Framebuffer size 65536 kB @ 0x80000000, mmio @ 0x84088000.
+[    7.532055] faradayos kernel: bochs-drm 0000:00:01.0: [drm] Registered 1 planes with drm panic
+[    7.539746] faradayos kernel: [drm] Initialized bochs-drm 1.0.0 for 0000:00:01.0 on minor 1
+[    7.535396] faradayos systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    7.544081] faradayos kernel: fbcon: bochs-drmdrmfb (fb0) is primary device
+[    7.544111] faradayos kernel: fbcon: Deferring console take-over
+[    7.544122] faradayos kernel: bochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+[    7.553202] faradayos systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    7.553755] faradayos systemd[1]: Reached target sysinit.target - System Initialization.
+[    7.553995] faradayos systemd[1]: Reached target basic.target - Basic System.
+[    7.561105] faradayos systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+[    7.561301] faradayos systemd[1]: Stopped systemd-vconsole-setup.service - Virtual Console Setup.
+[    7.561497] faradayos systemd[1]: Stopping systemd-vconsole-setup.service - Virtual Console Setup...
+[    7.562573] faradayos systemd[1]: Starting systemd-vconsole-setup.service - Virtual Console Setup...
+[    7.572051] faradayos kernel: virtio_net virtio0 enp0s4: renamed from eth0
+[    7.573626] faradayos systemd-vconsole-setup[690]: All allocated virtual consoles are busy, will not configure key mapping and font.
+[    7.575810] faradayos systemd[1]: Finished systemd-vconsole-setup.service - Virtual Console Setup.
+[    7.673089] faradayos kernel: ISO 9660 Extensions: Microsoft Joliet Level 3
+[    7.673129] faradayos kernel: ISO 9660 Extensions: RRIP_1991A
+[    7.677060] faradayos kernel: loop0: detected capacity change from 0 to 9760152
+[    7.701051] faradayos kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    7.734336] faradayos systemd[1]: Reload requested from client PID 787 ('systemctl') (unit dracut-initqueue.service)...
+[    7.734356] faradayos systemd[1]: Reloading...
+[    7.831656] faradayos systemd[1]: Reloading finished in 96 ms.
+[    7.831681] faradayos systemd[1]: Unnecessary job was removed for dev-mapper-live\x2drw.device - /dev/mapper/live-rw.
+[    7.885855] faradayos systemd[1]: Finished dracut-initqueue.service - dracut initqueue hook.
+[    7.886538] faradayos systemd[1]: Reached target remote-fs-pre.target - Preparation for Remote File Systems.
+[    7.886646] faradayos systemd[1]: Reached target remote-cryptsetup.target - Remote Encrypted Volumes.
+[    7.886741] faradayos systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    7.887709] faradayos systemd[1]: Starting dracut-pre-mount.service - dracut pre-mount hook...
+[    7.917601] faradayos dracut-pre-mount[891]: Using tmpfs overlay (changes will not persist across reboots)
+[    7.926865] faradayos systemd[1]: Finished dracut-pre-mount.service - dracut pre-mount hook.
+[    8.534613] faradayos systemd[1]: run-initramfs-squashfs.mount: Deactivated successfully.
+[    8.535659] faradayos systemd[1]: Mounting sysroot.mount - /sysroot...
+[    8.552763] faradayos systemd[1]: Mounted sysroot.mount - /sysroot.
+[    8.553412] faradayos systemd[1]: Reached target initrd-root-fs.target - Initrd Root File System.
+[    8.554360] faradayos systemd[1]: Starting initrd-parse-etc.service - Mountpoints Configured in the Real Root...
+[    8.570415] faradayos systemd[1]: initrd-parse-etc.service: Deactivated successfully.
+[    8.570678] faradayos systemd[1]: Finished initrd-parse-etc.service - Mountpoints Configured in the Real Root.
+[    8.570842] faradayos systemd[1]: initrd-parse-etc.service: Triggering OnSuccess= dependencies.
+[    8.571384] faradayos systemd[1]: Reached target initrd-fs.target - Initrd File Systems.
+[    8.571508] faradayos systemd[1]: Reached target initrd.target - Initrd Default Target.
+[    8.572460] faradayos systemd[1]: Starting dracut-mount.service - dracut mount hook...
+[    8.609312] faradayos systemd[1]: Finished dracut-mount.service - dracut mount hook.
+[    8.610818] faradayos systemd[1]: Starting dracut-pre-pivot.service - dracut pre-pivot and cleanup hook...
+[    8.643245] faradayos dracut-pre-pivot[930]: Using tmpfs overlay (changes will not persist across reboots)
+[    8.673048] faradayos systemd[1]: Finished dracut-pre-pivot.service - dracut pre-pivot and cleanup hook.
+[    8.674574] faradayos systemd[1]: Starting initrd-cleanup.service - Cleaning Up and Shutting Down Daemons...
+[    8.692559] faradayos systemd[1]: Stopped target network.target - Network.
+[    8.692793] faradayos systemd[1]: Stopped target remote-cryptsetup.target - Remote Encrypted Volumes.
+[    8.692987] faradayos systemd[1]: Stopped target timers.target - Timer Units.
+[    8.693216] faradayos systemd[1]: dracut-pre-pivot.service: Deactivated successfully.
+[    8.693307] faradayos systemd[1]: Stopped dracut-pre-pivot.service - dracut pre-pivot and cleanup hook.
+[    8.693541] faradayos systemd[1]: Stopped target initrd.target - Initrd Default Target.
+[    8.693715] faradayos systemd[1]: Stopped target basic.target - Basic System.
+[    8.693882] faradayos systemd[1]: Stopped target initrd-root-device.target - Initrd Root Device.
+[    8.694098] faradayos systemd[1]: Stopped target initrd-usr-fs.target - Initrd /usr File System.
+[    8.694278] faradayos systemd[1]: Stopped target paths.target - Path Units.
+[    8.694452] faradayos systemd[1]: Stopped target remote-fs.target - Remote File Systems.
+[    8.694614] faradayos systemd[1]: Stopped target remote-fs-pre.target - Preparation for Remote File Systems.
+[    8.694774] faradayos systemd[1]: Stopped target slices.target - Slice Units.
+[    8.694938] faradayos systemd[1]: Stopped target sockets.target - Socket Units.
+[    8.695141] faradayos systemd[1]: Stopped target sysinit.target - System Initialization.
+[    8.695334] faradayos systemd[1]: Stopped target local-fs.target - Local File Systems.
+[    8.695494] faradayos systemd[1]: Stopped target local-fs-pre.target - Preparation for Local File Systems.
+[    8.695656] faradayos systemd[1]: Stopped target swap.target - Swaps.
+[    8.695783] faradayos systemd[1]: dbus.socket: Deactivated successfully.
+[    8.695889] faradayos systemd[1]: Closed dbus.socket - D-Bus System Message Bus Socket.
+[    8.696081] faradayos systemd[1]: iscsid.socket: Deactivated successfully.
+[    8.696195] faradayos systemd[1]: Closed iscsid.socket - Open-iSCSI iscsid Socket.
+[    8.696358] faradayos systemd[1]: iscsiuio.socket: Deactivated successfully.
+[    8.696449] faradayos systemd[1]: Closed iscsiuio.socket - Open-iSCSI iscsiuio Socket.
+[    8.696620] faradayos systemd[1]: dracut-mount.service: Deactivated successfully.
+[    8.696724] faradayos systemd[1]: Stopped dracut-mount.service - dracut mount hook.
+[    8.696918] faradayos systemd[1]: dracut-pre-mount.service: Deactivated successfully.
+[    8.697099] faradayos systemd[1]: Stopped dracut-pre-mount.service - dracut pre-mount hook.
+[    8.697351] faradayos systemd[1]: Stopped target cryptsetup.target - Local Encrypted Volumes.
+[    8.697496] faradayos systemd[1]: dracut-initqueue.service: Deactivated successfully.
+[    8.697602] faradayos systemd[1]: Stopped dracut-initqueue.service - dracut initqueue hook.
+[    8.698658] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[    8.698772] faradayos systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[    8.698903] faradayos systemd[1]: Stopped systemd-sysctl.service - Apply Kernel Variables.
+[    8.699154] faradayos systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[    8.699294] faradayos systemd[1]: Stopped systemd-modules-load.service - Load Kernel Modules.
+[    8.699516] faradayos systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[    8.699628] faradayos systemd[1]: Stopped systemd-tmpfiles-setup.service - Create System Files and Directories.
+[    8.699832] faradayos systemd[1]: systemd-udev-trigger.service: Deactivated successfully.
+[    8.699958] faradayos systemd[1]: Stopped systemd-udev-trigger.service - Coldplug All udev Devices.
+[    8.700236] faradayos systemd[1]: dracut-pre-trigger.service: Deactivated successfully.
+[    8.700350] faradayos systemd[1]: Stopped dracut-pre-trigger.service - dracut pre-trigger hook.
+[    8.700633] faradayos systemd[1]: Stopping systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    8.705685] faradayos systemd[1]: initrd-cleanup.service: Deactivated successfully.
+[    8.705934] faradayos systemd[1]: Finished initrd-cleanup.service - Cleaning Up and Shutting Down Daemons.
+[    8.712641] faradayos systemd[1]: systemd-udevd.service: Deactivated successfully.
+[    8.713036] faradayos systemd[1]: Stopped systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    8.713411] faradayos systemd[1]: systemd-udevd-varlink.socket: Deactivated successfully.
+[    8.713483] faradayos systemd[1]: Closed systemd-udevd-varlink.socket - udev Varlink Socket.
+[    8.713609] faradayos systemd[1]: dracut-pre-udev.service: Deactivated successfully.
+[    8.713653] faradayos systemd[1]: Stopped dracut-pre-udev.service - dracut pre-udev hook.
+[    8.713783] faradayos systemd[1]: dracut-cmdline.service: Deactivated successfully.
+[    8.713821] faradayos systemd[1]: Stopped dracut-cmdline.service - dracut cmdline hook.
+[    8.714689] faradayos systemd[1]: Starting initrd-udevadm-cleanup-db.service - Cleanup udev Database...
+[    8.714815] faradayos systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[    8.714868] faradayos systemd[1]: Stopped systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    8.715054] faradayos systemd[1]: systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[    8.715096] faradayos systemd[1]: Stopped systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    8.715250] faradayos systemd[1]: kmod-static-nodes.service: Deactivated successfully.
+[    8.715295] faradayos systemd[1]: Stopped kmod-static-nodes.service - Create List of Static Device Nodes.
+[    8.730132] faradayos systemd[1]: initrd-udevadm-cleanup-db.service: Deactivated successfully.
+[    8.730394] faradayos systemd[1]: Finished initrd-udevadm-cleanup-db.service - Cleanup udev Database.
+[    8.730706] faradayos systemd[1]: Reached target initrd-switch-root.target - Switch Root.
+[    8.818347] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[    8.819482] faradayos systemd[1]: Starting initrd-switch-root.service - Switch Root...
+[    8.838483] faradayos systemd[1]: Switching root.
+[    8.870918] faradayos systemd-journald[275]: Journal stopped
+[   13.829059] faradayos systemd-journald[275]: Received SIGTERM from PID 1 (systemd).
+[   13.829178] faradayos kernel: SELinux:  Permission firmware_load in class system not defined in policy.
+[   13.829216] faradayos kernel: SELinux:  Permission kexec_image_load in class system not defined in policy.
+[   13.829232] faradayos kernel: SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[   13.829252] faradayos kernel: SELinux:  Permission policy_load in class system not defined in policy.
+[   13.829269] faradayos kernel: SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[   13.829282] faradayos kernel: SELinux:  Permission map_create_as in class bpf not defined in policy.
+[   13.829298] faradayos kernel: SELinux:  Permission prog_load_as in class bpf not defined in policy.
+[   13.829313] faradayos kernel: SELinux:  Permission allowed in class io_uring not defined in policy.
+[   13.829331] faradayos kernel: SELinux:  Class memfd_file not defined in policy.
+[   13.829346] faradayos kernel: SELinux: the above unknown classes and permissions will be allowed
+[   13.829359] faradayos kernel: SELinux:  policy capability network_peer_controls=1
+[   13.829377] faradayos kernel: SELinux:  policy capability open_perms=1
+[   13.829395] faradayos kernel: SELinux:  policy capability extended_socket_class=1
+[   13.829412] faradayos kernel: SELinux:  policy capability always_check_network=0
+[   13.829430] faradayos kernel: SELinux:  policy capability cgroup_seclabel=1
+[   13.829443] faradayos kernel: SELinux:  policy capability nnp_nosuid_transition=1
+[   13.829456] faradayos kernel: SELinux:  policy capability genfs_seclabel_symlinks=1
+[   13.829475] faradayos kernel: SELinux:  policy capability ioctl_skip_cloexec=0
+[   13.829488] faradayos kernel: SELinux:  policy capability userspace_initial_context=0
+[   13.829506] faradayos kernel: SELinux:  policy capability netlink_xperm=0
+[   13.829519] faradayos kernel: SELinux:  policy capability netif_wildcard=0
+[   13.829537] faradayos kernel: SELinux:  policy capability genfs_seclabel_wildcard=0
+[   13.829594] faradayos kernel: SELinux:  policy capability functionfs_seclabel=0
+[   13.829610] faradayos kernel: SELinux:  policy capability memfd_class=0
+[   13.829628] faradayos kernel: SELinux:  policy capability bpf_token_perms=0
+[   13.829657] faradayos systemd[1]: Successfully loaded SELinux policy in 141.094ms.
+[   13.829679] faradayos kernel: NET: Registered PF_VSOCK protocol family
+[   13.829697] faradayos systemd[1]: Relabeled /dev/, /dev/shm/, /run/ in 13.309ms.
+[   13.829729] faradayos systemd[1]: Detected virtualization kvm.
+[   13.829745] faradayos systemd[1]: Detected architecture x86-64.
+[   13.829756] faradayos systemd[1]: Received regular credentials: systemd.unit-dropin.faraday-splash-boot.service
+[   13.829772] faradayos systemd[1]: Acquired 1 regular credentials, 0 untrusted credentials.
+[   13.829804] faradayos kernel: zram: Added device: zram0
+[   13.829817] faradayos systemd[1]: initrd-switch-root.service: Deactivated successfully.
+[   13.829833] faradayos systemd[1]: Stopped initrd-switch-root.service - Switch Root.
+[   13.829850] faradayos systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[   13.829867] faradayos systemd[1]: Created slice system-akmods\x2dkeygen.slice - Slice /system/akmods-keygen.
+[   13.829881] faradayos systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[   13.829898] faradayos systemd[1]: Created slice system-kmsconvt.slice - Slice /system/kmsconvt.
+[   13.829915] faradayos systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[   13.849150] faradayos systemd[1]: Created slice system-systemd\x2dzram\x2dsetup.slice - Slice /system/systemd-zram-setup.
+[   13.849178] faradayos systemd[1]: Created slice user.slice - User and Session Slice.
+[   13.849216] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPat
+[   13.849232] faradayos systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   13.849250] faradayos systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[   13.849268] faradayos systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+[   13.849282] faradayos systemd[1]: Expecting device dev-zram0.device - /dev/zram0...
+[   13.849293] faradayos systemd[1]: Reached target clonesetup.target - Local dm-clone Devices.
+[   13.849304] faradayos systemd[1]: Reached target imports.target - Image Downloads.
+[   13.849321] faradayos systemd[1]: Stopped target initrd-switch-root.target - Switch Root.
+[   13.849332] faradayos systemd[1]: Stopped target initrd-fs.target - Initrd File Systems.
+[   13.849343] faradayos systemd[1]: Stopped target initrd-root-fs.target - Initrd Root File System.
+[   13.849357] faradayos systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[   13.849374] faradayos systemd[1]: Reached target slices.target - Slice Units.
+[   13.849385] faradayos systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[   13.849396] faradayos systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+[   13.849408] faradayos systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[   13.849419] faradayos systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[   13.849432] faradayos systemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.
+[   13.849444] faradayos systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[   13.849455] faradayos systemd[1]: Listening on systemd-cryptenroll.socket - Disk Encryption Enrollment Service Socket.
+[   13.849466] faradayos systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[   13.849480] faradayos systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[   13.849505] faradayos systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[   13.849519] faradayos systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+[   13.849531] faradayos systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[   13.849542] faradayos systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   13.849573] faradayos systemd[1]: Listening on systemd-repart.socket - Disk Repartitioning Service Socket.
+[   13.849584] faradayos systemd[1]: Listening on systemd-report-basic.socket - Report System Basic Metrics Socket.
+[   13.849598] faradayos systemd[1]: Listening on systemd-report-cgroup.socket - CGroup Report Varlink Socket.
+[   13.849612] faradayos systemd[1]: Listening on systemd-report-files.socket - Report Files Metrics Socket.
+[   13.849626] faradayos systemd[1]: Listening on systemd-report-sign-plain.socket - Report Signing Socket (Local Software Key).
+[   13.849640] faradayos systemd[1]: systemd-report-sign-tsm.socket - Report Signing Socket (configfs-tsm) skipped, unmet condition check ConditionSecurity=cvm
+[   13.849651] faradayos systemd[1]: Listening on systemd-report.socket - System Report Socket.
+[   13.849664] faradayos systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[   13.849675] faradayos systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[   13.849686] faradayos systemd[1]: Listening on systemd-storage-block.socket - Simple Block Device Backed Storage Provider.
+[   13.849703] faradayos systemd[1]: Listening on systemd-storage-fs.socket - Simple File System Backed Storage Provider.
+[   13.849714] faradayos systemd[1]: Listening on systemd-sysinstall.socket - System Install Tool.
+[   13.849727] faradayos systemd[1]: Listening on systemd-sysupdate.socket - System Updates.
+[   13.849743] faradayos systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[   13.849755] faradayos systemd[1]: Listening on systemd-userdbd.socket - User Database Manager Socket.
+[   13.849768] faradayos systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[   13.849779] faradayos systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[   13.849790] faradayos systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   13.849802] faradayos systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[   13.849817] faradayos systemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS skipped, unmet condition check ConditionPathExists=/etc/krb5.keytab
+[   13.849831] faradayos systemd[1]: fips-crypto-policy-overlay.service - Bind-mount FIPS crypto-policy in FIPS mode skipped, unmet condition check ConditionKernelCommand
+[   13.849844] faradayos systemd[1]: iscsi-starter.service skipped, unmet condition check ConditionDirectoryNotEmpty=/var/lib/iscsi/nodes
+[   13.849856] faradayos systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   13.849867] faradayos systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+[   13.849878] faradayos systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[   13.849890] faradayos systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   13.849901] faradayos systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[   13.849912] faradayos systemd[1]: modprobe@fuse.service - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[   13.849929] faradayos systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   13.849943] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[   13.849956] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[   13.849968] faradayos systemd[1]: systemd-boot-clear-sysfail.service - Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists
+[   13.849979] faradayos systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware
+[   13.849990] faradayos systemd[1]: Starting systemd-journald.service - Journal Service...
+[   13.850039] faradayos kernel: clocksource: Watchdog remote CPU 2 read timed out
+[   13.850051] faradayos systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   13.850062] faradayos systemd[1]: Starting systemd-network-generator.service - Generate Network Units from Kernel Command Line...
+[   13.850079] faradayos systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   13.850090] faradayos systemd[1]: systemd-pcrosseparator.service - TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[   13.850101] faradayos systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   13.850113] faradayos systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   13.850127] faradayos systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-rel
+[   13.850138] faradayos systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[   13.850149] faradayos systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   13.850162] faradayos systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   13.850176] faradayos systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   13.850208] faradayos systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[   13.850219] faradayos systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   13.850233] faradayos systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   13.850246] faradayos systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   13.850257] faradayos systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   13.850268] faradayos systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[   13.850280] faradayos systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   13.850371] faradayos systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   13.850383] faradayos systemd[1]: iscsi-onboot.service - Special handling of early boot iSCSI sessions skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/c
+[   13.850406] faradayos systemd[1]: Starting systemd-hwdb-update.service - Rebuild Hardware Database...
+[   13.850417] faradayos systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstor
+[   13.850430] faradayos systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   13.850441] faradayos systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   13.850459] faradayos systemd-journald[1046]: Journal started
+[   13.850481] faradayos systemd-journald[1046]: Runtime Journal (/run/log/journal/a6c2205c559943a0a332f7ec237695e8) is 8M, max 158.3M, 150.3M free.
+[   13.531695] faradayos systemd[1]: Queued start job for default target graphical.target.
+[   13.535638] faradayos systemd[1]: systemd-journald.service: Deactivated successfully.
+[   13.856043] faradayos systemd[1]: Finished systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[   13.858034] faradayos systemd[1]: Started systemd-journald.service - Journal Service.
+[   13.878814] faradayos systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   13.880134] faradayos systemd-modules-load[1048]: Using 4 probe threads
+[   13.884360] faradayos systemd-modules-load[1048]: Module 'msr' is built in
+[   13.909086] faradayos systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+[   13.920699] faradayos systemd-modules-load[1048]: Inserted module 'uinput'
+[   13.923284] faradayos systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   13.930845] faradayos systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   13.942685] faradayos systemd-journald[1046]: Time spent on flushing to /var/log/journal/a6c2205c559943a0a332f7ec237695e8 is 14.829ms for 964 entries.
+[   13.942685] faradayos systemd-journald[1046]: System Journal (/var/log/journal/a6c2205c559943a0a332f7ec237695e8) is 8M, max 158.3M, 150.3M free.
+[   13.995682] faradayos systemd-journald[1046]: Received client request to flush runtime journal.
+[   13.949800] faradayos systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[   13.995789] faradayos kernel: evm: overlay not supported
+[   13.976521] faradayos systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[   13.983675] faradayos systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[   14.017766] faradayos systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[   14.060598] faradayos systemd[1]: Finished lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling.
+[   14.072714] faradayos systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[   14.107706] faradayos systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[   14.125324] faradayos systemd[1]: Starting systemd-userdbd.service - User Database Manager...
+[   14.202937] faradayos systemd[1]: Started systemd-userdbd.service - User Database Manager.
+[   14.238952] faradayos systemd[1]: Finished systemd-sysusers.service - Create System Users.
+[   14.255583] faradayos systemd[1]: Starting systemd-journalctl-metrics.socket - Journal Metrics Report Socket...
+[   14.260131] faradayos systemd[1]: Starting systemd-journalctl.socket - Journal Log Access Socket...
+[   14.262971] faradayos systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+[   14.263952] faradayos systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[   14.264909] faradayos systemd[1]: Listening on systemd-journalctl-metrics.socket - Journal Metrics Report Socket.
+[   14.265236] faradayos systemd[1]: Listening on systemd-journalctl.socket - Journal Log Access Socket.
+[   14.285480] faradayos systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[   14.286497] faradayos systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[   14.288440] faradayos systemd[1]: systemd-repart.service - Repartition Root Disk skipped, no trigger condition checks were met.
+[   14.335240] faradayos systemd-resolved[1089]: Positive Trust Anchors:
+[   14.335263] faradayos systemd-resolved[1089]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+[   14.335269] faradayos systemd-resolved[1089]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+[   14.335297] faradayos systemd-resolved[1089]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-a
+[   14.337369] faradayos systemd-resolved[1089]: Using system hostname 'faradayos'.
+[   14.340870] faradayos systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+[   14.341234] faradayos systemd[1]: Reached target nss-lookup.target - Host and Network Name Lookups.
+[   14.523249] faradayos systemd[1]: Finished systemd-hwdb-update.service - Rebuild Hardware Database.
+[   14.525786] faradayos systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[   14.580828] faradayos systemd-udevd[1094]: Using default interface naming scheme 'v261'.
+[   14.739260] faradayos systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[   14.752518] faradayos systemd[1]: Found device dev-zram0.device - /dev/zram0.
+[   14.759750] faradayos systemd[1]: Starting systemd-zram-setup@zram0.service - Create swap on /dev/zram0...
+[   14.760439] faradayos systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[   14.769292] faradayos systemd[1]: modprobe@fuse.service - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[   14.770092] faradayos nfsrahead[1117]: skipping non-NFS device 251:0
+[   14.772661] faradayos kernel: zram0: detected capacity change from 0 to 16216064
+[   14.806214] faradayos systemd-makefs[1122]: Formatting /dev/zram0 as swap
+[   14.839321] faradayos systemd-makefs[1122]: /dev/zram0 successfully formatted as swap (label "zram0", uuid e38c5b70-142a-4626-9ea3-b82eacc5b96d)
+[   14.843090] faradayos systemd[1]: Finished systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[   14.850182] faradayos systemd[1]: Activating swap dev-zram0.swap - Compressed Swap on /dev/zram0...
+[   14.906115] faradayos systemd[1]: Condition check resulted in dev-ttyS0.device - /dev/ttyS0 being skipped.
+[   15.010060] faradayos kernel: Adding 8108028k swap on /dev/zram0.  Priority:100 extents:1 across:8108028k SSDsc
+[   15.015495] faradayos systemd[1]: Activated swap dev-zram0.swap - Compressed Swap on /dev/zram0.
+[   15.024138] faradayos systemd[1]: Reached target swap.target - Swaps.
+[   15.053506] faradayos systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[   15.081710] faradayos systemd[1]: Starting systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+[   15.089540] faradayos systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[   15.091303] faradayos systemd[1]: Reached target local-fs.target - Local File Systems.
+[   15.101650] faradayos mtp-probe[1134]: checking bus 1, device 2: "/sys/devices/pci0000:00/0000:00:02.0/usb1/1-1"
+[   15.101672] faradayos mtp-probe[1133]: checking bus 1, device 3: "/sys/devices/pci0000:00/0000:00:02.0/usb1/1-2"
+[   15.102111] faradayos mtp-probe[1133]: bus: 1, device: 3 was not an MTP device
+[   15.102802] faradayos mtp-probe[1134]: bus: 1, device: 2 was not an MTP device
+[   15.116445] faradayos systemd[1]: Listening on systemd-bootctl.socket - Boot Loader Control Service Socket.
+[   15.121569] faradayos systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[   15.129307] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[   15.129496] faradayos systemd[1]: selinux-autorelabel-mark.service - Mark the need to relabel after reboot skipped, unmet condition check ConditionSecurity=!selinux
+[   15.187046] faradayos kernel: parport_pc 00:02: reported by Plug and Play ACPI
+[   15.189053] faradayos kernel: parport0: PC-style at 0x378, irq 7 [PCSPP,TRISTATE]
+[   15.191762] faradayos systemd[1]: Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+[   15.192054] faradayos systemd[1]: systemd-boot-random-seed.service - Update Boot Loader Random Seed skipped, no trigger condition checks were met.
+[   15.194323] faradayos systemd[1]: systemd-confext.service - Merge System Configuration Images into /etc/ skipped, no trigger condition checks were met.
+[   15.195708] faradayos systemd[1]: systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+[   15.221106] faradayos systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[   15.242153] faradayos systemd[1]: Starting systemd-userdb-load-credentials.service - Load JSON user/group Records from Credentials...
+[   15.246698] faradayos systemd[1]: Started systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer.
+[   15.260709] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[   15.265047] faradayos kernel: lpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized
+[   15.283047] faradayos kernel: input: PC Speaker as /devices/platform/pcspkr/input/input7
+[   15.305635] faradayos systemd[1]: Received SIGRTMIN+20 from PID 617 (plymouthd).
+[   15.306501] faradayos systemd[1]: proc-sys-fs-binfmt_misc.automount: Got automount request for /proc/sys/fs/binfmt_misc, triggered by 1151 (systemd-binfmt)
+[   15.362700] faradayos systemd[1]: Finished systemd-userdb-load-credentials.service - Load JSON user/group Records from Credentials.
+[   15.382132] faradayos systemd[1]: Mounting proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System...
+[   15.393484] faradayos nfsrahead[1177]: skipping non-NFS device 251:0
+[   15.413188] faradayos nfsrahead[1179]: skipping non-NFS device 253:0
+[   15.416862] faradayos nfsrahead[1178]: skipping non-NFS device 11:0
+[   15.427265] faradayos nfsrahead[1188]: skipping non-NFS device 253:16
+[   15.436883] faradayos (udev-worker)[1097]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+[   15.471931] faradayos nfsrahead[1189]: skipping non-NFS device 7:0
+[   15.551286] faradayos kernel: i801_smbus 0000:00:1f.3: Enabling SMBus device
+[   15.576175] faradayos kernel: i801_smbus 0000:00:1f.3: SMBus using PCI interrupt
+[   15.596840] faradayos kernel: i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD
+[   15.631720] faradayos systemd[1]: Mounted proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System.
+[   15.660190] faradayos kernel: iTCO_wdt iTCO_wdt.1.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)
+[   15.660885] faradayos kernel: ACPI: \_SB_.GSIH: Enabled at IRQ 23
+[   15.660904] faradayos kernel: iTCO_wdt iTCO_wdt.1.auto: initialized. heartbeat=30 sec (nowayout=0)
+[   15.669297] faradayos kernel: ppdev: user-space parallel port driver
+[   15.665851] faradayos systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+[   15.666401] faradayos systemd[1]: Stopped systemd-vconsole-setup.service - Virtual Console Setup.
+[   15.666933] faradayos systemd[1]: Stopping systemd-vconsole-setup.service - Virtual Console Setup...
+[   15.671902] faradayos systemd[1]: Starting systemd-vconsole-setup.service - Virtual Console Setup...
+[   15.690543] faradayos systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[   15.701155] faradayos kernel: kvm_amd: TSC scaling supported
+[   15.701236] faradayos kernel: kvm_amd: Nested Virtualization enabled
+[   15.701251] faradayos kernel: kvm_amd: Nested Paging enabled
+[   15.701263] faradayos kernel: kvm_amd: Virtual VMLOAD VMSAVE supported
+[   15.701275] faradayos kernel: kvm_amd: PMU virtualization is disabled
+[   15.714349] faradayos systemd[1]: Mounting var-lib-nfs-rpc_pipefs.mount - RPC Pipe File System...
+[   15.748086] faradayos kernel: snd_hda_codec_generic hdaudioC0D0: autoconfig for Generic: line_outs=1 (0x3/0x0/0x0/0x0/0x0) type:line
+[   15.748487] faradayos kernel: snd_hda_codec_generic hdaudioC0D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[   15.748700] faradayos kernel: snd_hda_codec_generic hdaudioC0D0:    hp_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[   15.748889] faradayos kernel: snd_hda_codec_generic hdaudioC0D0:    mono: mono_out=0x0
+[   15.749110] faradayos kernel: snd_hda_codec_generic hdaudioC0D0:    inputs:
+[   15.749322] faradayos kernel: snd_hda_codec_generic hdaudioC0D0:      Line=0x5
+[   15.758717] faradayos systemd-vconsole-setup[1195]: All allocated virtual consoles are busy, will not configure key mapping and font.
+[   15.762270] faradayos systemd[1]: Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+[   15.765147] faradayos systemd[1]: Starting systemd-journal-catalog-update.service - Rebuild Journal Catalog...
+[   15.769135] faradayos systemd[1]: Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[   15.801263] faradayos systemd[1]: Finished systemd-vconsole-setup.service - Virtual Console Setup.
+[   15.803365] faradayos systemd[1]: Mounted var-lib-nfs-rpc_pipefs.mount - RPC Pipe File System.
+[   15.811754] faradayos systemd[1]: Reached target rpc_pipefs.target.
+[   15.811946] faradayos systemd[1]: systemd-firstboot.service - Initial Setup skipped, unmet condition check ConditionFirstBoot=yes
+[   15.811973] faradayos systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[   15.812058] faradayos systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/m
+[   15.844525] faradayos systemd[1]: Finished systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[   15.854320] faradayos systemd[1]: Starting systemd-update-utmp.service - Record System Boot/Shutdown in UTMP...
+[   15.926609] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPat
+[   15.926811] faradayos systemd[1]: fips-crypto-policy-overlay.service - Bind-mount FIPS crypto-policy in FIPS mode skipped, unmet condition check ConditionKernelCommand
+[   15.926882] faradayos systemd[1]: iscsi-onboot.service - Special handling of early boot iSCSI sessions skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/c
+[   15.926998] faradayos systemd[1]: iscsi-starter.service skipped, unmet condition check ConditionDirectoryNotEmpty=/var/lib/iscsi/nodes
+[   15.927120] faradayos systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[   15.927185] faradayos systemd[1]: selinux-autorelabel-mark.service - Mark the need to relabel after reboot skipped, unmet condition check ConditionSecurity=!selinux
+[   15.927307] faradayos systemd[1]: systemd-boot-clear-sysfail.service - Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists
+[   15.927388] faradayos systemd[1]: systemd-boot-random-seed.service - Update Boot Loader Random Seed skipped, no trigger condition checks were met.
+[   15.927639] faradayos systemd[1]: systemd-confext.service - Merge System Configuration Images into /etc/ skipped, no trigger condition checks were met.
+[   15.927721] faradayos systemd[1]: systemd-firstboot.service - Initial Setup skipped, unmet condition check ConditionFirstBoot=yes
+[   15.927771] faradayos systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[   15.927829] faradayos systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware
+[   15.927884] faradayos systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/m
+[   15.927900] faradayos systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   15.927921] faradayos systemd[1]: systemd-pcrosseparator.service - TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[   15.927982] faradayos systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstor
+[   15.928156] faradayos systemd[1]: systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+[   15.928185] faradayos systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   15.928227] faradayos systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-rel
+[   15.928242] faradayos systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   15.928273] faradayos systemd[1]: systemd-repart.service - Repartition Root Disk skipped, no trigger condition checks were met.
+[   15.928284] faradayos systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   15.950377] faradayos systemd[1]: Finished systemd-update-utmp.service - Record System Boot/Shutdown in UTMP.
+[   16.117308] faradayos augenrules[1214]: /usr/bin/augenrules: No change
+[   16.160276] faradayos augenrules[1231]: No rules
+[   44.340202] faradayos systemd[1]: Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+[   44.342375] faradayos systemd[1]: Starting systemd-update-done.service - Update is Completed...
+[   44.377143] faradayos systemd[1]: Finished systemd-update-done.service - Update is Completed.
+[   44.377519] faradayos systemd[1]: Reached target sysinit.target - System Initialization.
+[   44.378092] faradayos systemd[1]: Started cups.path - CUPS Scheduler.
+[   44.378232] faradayos systemd[1]: Started ryoku-snapshot-menu.path - Ryoku snapshot boot menu trigger.
+[   44.378395] faradayos systemd[1]: dnf-makecache.timer - dnf5 makecache skipped, unmet condition check ConditionKernelCommandLine=!rd.live.image
+[   44.378691] faradayos systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[   44.378909] faradayos systemd[1]: Started logrotate.timer - Daily rotation of log files.
+[   44.379165] faradayos systemd[1]: Started plocate-updatedb.timer - Update the plocate database daily.
+[   44.379411] faradayos systemd[1]: Started raid-check.timer - Weekly RAID setup health check.
+[   44.379520] faradayos systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[   44.379732] faradayos systemd[1]: Started unbound-anchor.timer - daily update of the root trust anchor for DNSSEC.
+[   44.379852] faradayos systemd[1]: Reached target paths.target - Path Units.
+[   44.379942] faradayos systemd[1]: Reached target timers.target - Timer Units.
+[   44.382312] faradayos systemd[1]: Listening on avahi-daemon.socket - Avahi mDNS/DNS-SD Stack Activation Socket.
+[   44.383701] faradayos systemd[1]: Listening on cups.socket - CUPS Scheduler.
+[   44.385716] faradayos systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[   44.386689] faradayos systemd[1]: Listening on iscsid.socket - Open-iSCSI iscsid Socket.
+[   44.387181] faradayos systemd[1]: Listening on iscsiuio.socket - Open-iSCSI iscsiuio Socket.
+[   44.390397] faradayos systemd[1]: Starting pcscd.socket - PC/SC Smart Card Daemon Activation Socket...
+[   44.409856] faradayos systemd[1]: Listening on sshd-unix-local.socket - OpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local).
+[   44.412187] faradayos systemd[1]: Listening on sssd-kcm.socket - SSSD Kerberos Cache Manager responder socket.
+[   44.413688] faradayos systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+[   44.416813] faradayos systemd[1]: Starting dbus-broker.service - D-Bus System Message Bus...
+[   44.419594] faradayos systemd[1]: rpmdb-rebuild.service - RPM database rebuild skipped, unmet condition check ConditionPathExists=/usr/lib/sysimage/rpm/.rebuilddb
+[   44.419716] faradayos systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-os
+[   44.421280] faradayos systemd[1]: Listening on pcscd.socket - PC/SC Smart Card Daemon Activation Socket.
+[   44.421510] faradayos systemd[1]: Reached target sockets.target - Socket Units.
+[   44.572845] faradayos systemd[1]: Started dbus-broker.service - D-Bus System Message Bus.
+[   44.573534] faradayos systemd[1]: Reached target basic.target - Basic System.
+[   44.576977] faradayos systemd[1]: Starting abrtd.service - ABRT Daemon...
+[   44.604255] faradayos systemd[1]: Starting akmods-keygen@akmods-keygen.service - Akmods Secure boot MOK Key Generation...
+[   44.606708] faradayos systemd[1]: Starting authselect-apply-changes.service - Apply authselect changes...
+[   44.609070] faradayos systemd[1]: Starting avahi-daemon.service - Avahi mDNS/DNS-SD Stack...
+[   44.612942] faradayos systemd[1]: Starting dkms.service - Builds and install new kernel modules through DKMS...
+[   44.615240] faradayos systemd[1]: Starting dracut-shutdown.service - Restore /run/initramfs on shutdown...
+[   44.624933] faradayos dbus-broker-launch[1240]: Ready
+[   44.639113] faradayos systemd[1]: Starting faraday-rebrand.service - FaradayOS branding...
+[   44.639857] faradayos systemd[1]: faraday-remove-liveuser.service - FaradayOS: remove the live session user and automatic login on installed systems skipped, unmet con
+[   44.687842] faradayos systemd[1]: Started firewalld.service - firewalld - dynamic firewall daemon.
+[   44.704029] faradayos authselect[1244]: Installed profiles did not change. No action is needed.
+[   44.749438] faradayos avahi-daemon[1245]: Found user 'avahi' (UID 70) and group 'avahi' (GID 70).
+[   44.754443] faradayos systemd[1]: Starting flatpak-add-fedora-repos.service - Add Fedora flatpak repositories...
+[   44.756373] faradayos systemd[1]: intel_lpmd.service - Intel Linux Energy Optimizer (lpmd) Service skipped, unmet condition check ConditionVirtualization=no
+[   44.764142] faradayos kmodgenca[1243]: WARNING: AUTOMATIC BUILD SELECTED. USING DEFAULT VALUES FOR CA/KEY PAIR CREATION.
+[   44.764553] faradayos kmodgenca[1243]: INFO: CHECKING FOR ELEVATED PRIVILEGES...
+[   44.806986] faradayos systemd[1]: Started irqbalance.service - irqbalance daemon.
+[   44.808977] faradayos flatpak[1257]: system: Added remote fedora to oci+https://registry.fedoraproject.org
+[   44.811173] faradayos systemd[1]: Starting livesys.service - Initialization for live environments...
+[   44.826826] faradayos systemd[1]: Starting lm_sensors.service - Hardware Monitoring Sensors...
+[   44.832286] faradayos systemd[1]: Starting mcelog.service - Machine Check Exception Logging Daemon...
+[   44.849834] faradayos kmodgenca[1243]: INFO: CHECKING FOR AN EXISTING KEY PAIR...
+[   44.851832] faradayos systemd[1]: mdmonitor.service - Software RAID monitoring and management skipped, unmet condition check ConditionPathExists=/etc/mdadm.conf
+[   44.853993] faradayos (dprobe-wrapper)[1287]: lm_sensors.service: Referenced but unset environment variable evaluates to an empty string: BUS_MODULES, HWMON_MODULES
+[   44.855407] faradayos kmodgenca[1243]: INFO: UPDATING CACERT CONFIGURATION FILE AT '/etc/pki/akmods/cacert.config'...
+[   44.858036] faradayos systemd[1]: Started nvidia-powerd.service - nvidia-powerd service.
+[   44.860647] faradayos lm_sensors-modprobe-wrapper[1287]: No sensors with loadable kernel modules configured.
+[   44.860647] faradayos lm_sensors-modprobe-wrapper[1287]: Please, run 'sensors-detect' as root in order to search for available sensors.
+[   44.876193] faradayos systemd[1]: Starting polkit.service - Authorization Manager...
+[   44.879468] faradayos systemd[1]: Starting rtkit-daemon.service - RealtimeKit Scheduling Policy Service...
+[   44.879777] faradayos systemd[1]: ryoku-snapshot-restored.service - Ryoku boot entries after a snapshot restore skipped, unmet condition check ConditionPathExists=/etc
+[   44.880341] faradayos systemd[1]: ryoku-wifi-regdom.service - Apply the configured Ryoku Wi-Fi regulatory domain skipped, unmet condition check ConditionPathExists=/et
+[   44.880455] faradayos systemd[1]: smartd.service - Self Monitoring and Reporting Technology (SMART) Daemon skipped, unmet condition check ConditionVirtualization=no
+[   44.881866] faradayos systemd[1]: sssd.service - System Security Services Daemon skipped, no trigger condition checks were met.
+[   44.883657] faradayos systemd[1]: Starting switcheroo-control.service - Switcheroo Control Proxy service...
+[   44.891104] faradayos systemd[1]: Starting systemd-homed.service - Home Area Manager...
+[   44.891286] faradayos systemd[1]: thermald.service - Thermal Daemon Service skipped, unmet condition check ConditionVirtualization=no
+[   44.914802] faradayos systemd[1]: Starting udisks2.service - Disk Manager...
+[   44.936953] faradayos systemd[1]: Starting upower.service - Daemon for power management...
+[   44.947883] faradayos kmodgenca[1243]: INFO: CREATING NEW KEY PAIR...
+[   44.937142] faradayos systemd[1]: vboxservice.service - VirtualBox guest services skipped, no trigger condition checks were met.
+[   44.937176] faradayos systemd[1]: vgauthd.service - VGAuth Service for open-vm-tools skipped, unmet condition check ConditionVirtualization=vmware
+[   44.937197] faradayos systemd[1]: vmtoolsd.service - Service for virtual machines hosted on VMware skipped, unmet condition check ConditionVirtualization=vmware
+[   44.939508] faradayos systemd[1]: Starting faraday-desktop-preload.service - Load the FaradayOS desktop into memory while the boot animation plays...
+[   44.950835] faradayos systemd[1]: Finished authselect-apply-changes.service - Apply authselect changes.
+[   44.952179] faradayos systemd[1]: Finished dracut-shutdown.service - Restore /run/initramfs on shutdown.
+[   44.997577] faradayos nvidia-powerd[1299]: nvidia-powerd version:2.0 (build 1)
+[   45.003515] faradayos systemd[1]: mcelog.service: Skipped due to 'exec-condition'.
+[   45.003835] faradayos systemd[1]: Condition check resulted in mcelog.service - Machine Check Exception Logging Daemon being skipped.
+[   45.013483] faradayos avahi-daemon[1245]: Successfully dropped root privileges.
+[   45.013777] faradayos avahi-daemon[1245]: avahi-daemon 0.8 starting up.
+[   45.017187] faradayos avahi-daemon[1245]: Successfully called chroot().
+[   45.017272] faradayos avahi-daemon[1245]: Successfully dropped remaining capabilities.
+[   45.018487] faradayos nvidia-powerd[1299]: ERROR! Allocate Root client failed 0x59
+[   45.021101] faradayos systemd[1]: nvidia-powerd.service: Deactivated successfully.
+[   45.048919] faradayos systemd[1]: Started avahi-daemon.service - Avahi mDNS/DNS-SD Stack.
+[   45.052381] faradayos systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[   45.062372] faradayos avahi-daemon[1245]: No service file found in /etc/avahi/services.
+[   45.063048] faradayos systemd[1]: Starting accounts-daemon.service - Accounts Service...
+[   45.082441] faradayos flatpak[1336]: system: Added remote fedora-testing to oci+https://registry.fedoraproject.org#testing
+[   45.098952] faradayos avahi-daemon[1245]: Joining mDNS multicast group on interface lo.IPv6 with address ::1.
+[   45.098980] faradayos avahi-daemon[1245]: New relevant interface lo.IPv6 for mDNS.
+[   45.098987] faradayos avahi-daemon[1245]: Joining mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+[   45.098998] faradayos avahi-daemon[1245]: New relevant interface lo.IPv4 for mDNS.
+[   45.099062] faradayos avahi-daemon[1245]: Network interface enumeration completed.
+[   45.099069] faradayos avahi-daemon[1245]: Registering new address record for ::1 on lo.*.
+[   45.099096] faradayos avahi-daemon[1245]: Registering new address record for 127.0.0.1 on lo.IPv4.
+[   45.100152] faradayos systemd[1]: Starting systemd-logind.service - User Login Management...
+[   45.165603] faradayos systemd[1]: Finished flatpak-add-fedora-repos.service - Add Fedora flatpak repositories.
+[   45.172976] faradayos systemd-homed[1321]: Watching /home.
+[   45.178769] faradayos systemd[1]: Started systemd-homed.service - Home Area Manager.
+[   45.179387] faradayos systemd[1]: Finished systemd-homed-activate.service - Home Area Activation.
+[   45.221833] faradayos lm_sensors-wrapper[1369]: No sensors found!
+[   45.221833] faradayos lm_sensors-wrapper[1369]: Make sure you loaded all the kernel drivers you need.
+[   45.221833] faradayos lm_sensors-wrapper[1369]: Try sensors-detect to find out which these are.
+[   45.230933] faradayos systemd[1]: Finished lm_sensors.service - Hardware Monitoring Sensors.
+[   45.234444] faradayos useradd[1337]: new group: name=liveuser, GID=1000
+[   45.234874] faradayos useradd[1337]: new user: name=liveuser, UID=1000, GID=1000, home=/home/liveuser, shell=/bin/bash, from=none
+[   45.319658] faradayos systemd[1]: Started switcheroo-control.service - Switcheroo Control Proxy service.
+[   45.320172] faradayos systemd[1]: alsa-restore.service - Save/Restore Sound Card State skipped, unmet condition check ConditionPathExists=!/etc/alsa/state-daemon.conf
+[   45.325826] faradayos systemd[1]: Started alsa-state.service - Manage Sound Card State (restore and store).
+[   45.334088] faradayos systemd[1]: Reached target sound.target - Sound Card.
+[   45.363345] faradayos alsactl[1399]: alsactl 1.2.16 daemon started
+[   45.363507] faradayos alsactl[1399]: /usr/sbin/alsactl: load_state:1745: Cannot open /var/lib/alsa/asound.state for reading: No such file or directory
+[   45.364592] faradayos alsactl[1399]: Found hardware: "HDA-Intel" "QEMU Generic" "HDA:1af40022,1af40022,00100101" "0x1af4" "0x1100"
+[   45.364592] faradayos alsactl[1399]: Hardware is initialized using a generic method
+[   45.372816] faradayos systemd[1]: Started rtkit-daemon.service - RealtimeKit Scheduling Policy Service.
+[   45.388824] faradayos systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   45.408244] faradayos irqbalance[1266]: thermal: failed to receive messages.
+[   45.408369] faradayos irqbalance[1266]: Failed to initialize thermal events.
+[   45.524484] faradayos accounts-daemon[1375]: Unable to open /etc/tcb: No such file or directory
+[   45.580347] faradayos kmodgenca[1332]: ..+............+..+..........+...+...........+.+.........+..............+......+++++++++++++++++++++++++++++++++++++++++++++*..+
+[   45.569253] faradayos systemd-logind[1376]: New seat seat0.
+[   45.593633] faradayos livesys-main[1283]: Adding live user [  OK  ]
+[   45.595887] faradayos systemd-logind[1376]: Watching system buttons on /dev/input/event5 (QEMU QEMU USB Keyboard)
+[   45.595916] faradayos systemd-logind[1376]: Watching system buttons on /dev/input/event0 (Power Button)
+[   45.595952] faradayos systemd-logind[1376]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+[   45.596920] faradayos systemd[1]: Started systemd-logind.service - User Login Management.
+[   45.618407] faradayos rtkit-daemon[1316]: Handling system-suspend using logind.
+[   45.627470] faradayos polkitd[1306]: Started polkitd version 127
+[   45.667890] faradayos passwd[1420]: password for 'liveuser' changed by 'root'
+[   45.736875] faradayos usermod[1443]: add 'liveuser' to group 'wheel'
+[   45.737127] faradayos usermod[1443]: add 'liveuser' to shadow group 'wheel'
+[   45.738208] faradayos kmodgenca[1332]: ..+..+++++++++++++++++++++++++++++++++++++++++++++*.+....+......+...+........+....+.....+......+..........+.....++++++++++++++++
+[   45.745470] faradayos systemd[1]: Started abrtd.service - ABRT Daemon.
+[   45.768960] faradayos kmodgenca[1332]: -----
+[   45.773412] faradayos passwd[1450]: password for 'root' changed by 'root'
+[   45.782905] faradayos kmodgenca[1243]: INFO: SETTING KEY PAIR PERMISSIONS...
+[   45.787768] faradayos systemd[1]: Started abrt-journal-core.service - ABRT coredumpctl message creator.
+[   45.789974] faradayos systemd[1]: Started abrt-oops.service - ABRT kernel log watcher.
+[   45.796604] faradayos systemd[1]: abrt-vmcore.service - ABRT kernel panic detection skipped, unmet condition check ConditionDirectoryNotEmpty=/var/crash
+[   45.799216] faradayos systemd[1]: Started abrt-xorg.service - ABRT Xorg log watcher.
+[   45.801885] faradayos systemd[1]: faraday-rebrand.service: Deactivated successfully.
+[   45.802205] faradayos systemd[1]: Finished faraday-rebrand.service - FaradayOS branding.
+[   45.894842] faradayos kmodgenca[1243]: INFO: UPDATING KEY PAIR SYMLINKS...
+[   45.962682] faradayos kmodgenca[1243]: SUCCESS!
+[   45.962770] faradayos kmodgenca[1243]: Public Key (Certificate) created at:    /etc/pki/akmods/certs/faradayos_1798275715_211afaa5.der
+[   45.962811] faradayos kmodgenca[1243]: Private Key created at:                 /etc/pki/akmods/private/faradayos_1798275715_211afaa5.priv
+[   45.962856] faradayos kmodgenca[1243]: Symlinks:
+[   45.962899] faradayos kmodgenca[1243]: faradayos_1798275715_211afaa5.der  -> /etc/pki/akmods/certs/public_key.der
+[   45.962933] faradayos kmodgenca[1243]: faradayos_1798275715_211afaa5.priv -> /etc/pki/akmods/private/private_key.priv
+[   45.964965] faradayos systemd[1]: akmods-keygen@akmods-keygen.service: Deactivated successfully.
+[   45.965356] faradayos systemd[1]: Finished akmods-keygen@akmods-keygen.service - Akmods Secure boot MOK Key Generation.
+[   45.967568] faradayos systemd[1]: Reached target akmods-keygen.target.
+[   45.970875] faradayos systemd[1]: Starting akmods.service - Builds and install new kmods from akmod packages...
+[   45.976718] faradayos avahi-daemon[1245]: Server startup complete. Host name is faradayos.local. Local service cookie is 1562522875.
+[   46.106995] faradayos abrt-dump-journal-core[1454]: Cannot save journal watch's position
+[   46.107739] faradayos abrt-dump-journal-xorg[1458]: abrt-dump-journal-xorg: Cannot save journal watch's position
+[   46.105616] faradayos systemd[1]: Stopping abrt-journal-core.service - ABRT coredumpctl message creator...
+[   46.106266] faradayos systemd[1]: Stopping abrt-oops.service - ABRT kernel log watcher...
+[   46.106846] faradayos systemd[1]: Stopping abrt-xorg.service - ABRT Xorg log watcher...
+[   46.118355] faradayos systemd[1]: abrt-oops.service: Deactivated successfully.
+[   46.118672] faradayos systemd[1]: Stopped abrt-oops.service - ABRT kernel log watcher.
+[   46.119485] faradayos systemd[1]: abrt-xorg.service: Deactivated successfully.
+[   46.119740] faradayos systemd[1]: Stopped abrt-xorg.service - ABRT Xorg log watcher.
+[   46.124074] faradayos systemd[1]: abrt-journal-core.service: Deactivated successfully.
+[   46.124429] faradayos systemd[1]: Stopped abrt-journal-core.service - ABRT coredumpctl message creator.
+[   46.129114] faradayos systemd[1]: Stopping abrtd.service - ABRT Daemon...
+[   46.146949] faradayos systemd[1]: abrtd.service: Deactivated successfully.
+[   46.147278] faradayos systemd[1]: Stopped abrtd.service - ABRT Daemon.
+[   46.183135] faradayos systemd[1]: Started polkit.service - Authorization Manager.
+[   46.193799] faradayos accounts-daemon[1375]: started daemon version 26.29.1
+[   46.187105] faradayos systemd[1]: Starting ModemManager.service - Modem Manager...
+[   46.205500] faradayos systemd[1]: Started accounts-daemon.service - Accounts Service.
+[   46.275817] faradayos systemd[1]: Started upower.service - Daemon for power management.
+[   46.284123] faradayos systemd[1]: Started udisks2.service - Disk Manager.
+[   46.304214] faradayos systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+[   46.402055] faradayos ModemManager[1532]: <msg> ModemManager (version 1.24.2-5.fc45) starting in system bus...
+[   46.698315] faradayos accounts-daemon[1375]: Unable to open /etc/tcb: No such file or directory
+[   46.810333] faradayos kernel: NET: Registered PF_QIPCRTR protocol family
+[   46.834135] faradayos systemd[1]: Started ModemManager.service - Modem Manager.
+[   46.858337] faradayos systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+[   46.870728] localhost-live systemd-hostnamed[1544]: Hostname set to <localhost-live> (static)
+[   46.871190] localhost-live systemd-hostnamed[1544]: Failed to remove "/run/systemd/default-hostname": Permission denied
+[   46.871502] localhost-live systemd-resolved[1089]: System hostname changed to 'localhost-live'.
+[   46.971975] localhost-live systemd[1]: Finished dkms.service - Builds and install new kernel modules through DKMS.
+[   46.972877] localhost-live systemd[1]: Reached target network-pre.target - Preparation for Network.
+[   46.977168] localhost-live systemd[1]: Starting NetworkManager.service - Network Manager...
+[   47.091555] localhost-live systemctl[1586]: Created symlink '/run/systemd/system/sddm.service' → '/dev/null'.
+[   47.092572] localhost-live systemctl[1586]: Created symlink '/run/systemd/system/ryoku-greeter-guard.service' → '/dev/null'.
+[   47.092701] localhost-live systemd[1]: Reload requested from client PID 1586 ('systemctl') (unit livesys.service)...
+[   47.092754] localhost-live systemd[1]: Reloading...
+[   47.095645] localhost-live akmods[1482]: Checking kmods exist for 7.3.11-300.fc45.x86_64 [  OK  ]
+[   47.355989] localhost-live NetworkManager[1577]: <info>  [1798275718.4342] NetworkManager (version 1.58.1-4.fc45) is starting... (boot:f4418745-bd6b-485f-a6f1-6959aa37
+[   47.356037] localhost-live NetworkManager[1577]: <info>  [1798275718.4345] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/{20-con
+[   47.363133] localhost-live NetworkManager[1577]: <info>  [1798275718.4416] manager[0x55b9b37fba80]: monitoring kernel firmware directory '/lib/firmware'.
+[   47.365891] localhost-live NetworkManager[1577]: <info>  [1798275718.4444] hostname: hostname: using hostnamed
+[   47.365913] localhost-live NetworkManager[1577]: <info>  [1798275718.4444] hostname: static hostname changed from (none) to "localhost-live"
+[   47.366220] localhost-live NetworkManager[1577]: <info>  [1798275718.4447] dns-mgr: init: dns=systemd-resolved rc-manager=unmanaged (auto), plugin=systemd-resolved
+[   47.390898] localhost-live NetworkManager[1577]: <info>  [1798275718.4694] manager[0x55b9b37fba80]: rfkill: Wi-Fi hardware radio set enabled
+[   47.390938] localhost-live NetworkManager[1577]: <info>  [1798275718.4695] manager[0x55b9b37fba80]: rfkill: WWAN hardware radio set enabled
+[   47.435811] localhost-live NetworkManager[1577]: <info>  [1798275718.5143] Loaded device plugin: NMBluezManager (/usr/lib64/NetworkManager/1.58.1-4.fc45/libnm-device-p
+[   47.437390] localhost-live NetworkManager[1577]: <info>  [1798275718.5159] Loaded device plugin: NMTeamFactory (/usr/lib64/NetworkManager/1.58.1-4.fc45/libnm-device-pl
+[   47.438157] localhost-live NetworkManager[1577]: <info>  [1798275718.5167] Loaded device plugin: NMWifiFactory (/usr/lib64/NetworkManager/1.58.1-4.fc45/libnm-device-pl
+[   47.438848] localhost-live NetworkManager[1577]: <info>  [1798275718.5174] Loaded device plugin: NMWwanFactory (/usr/lib64/NetworkManager/1.58.1-4.fc45/libnm-device-pl
+[   47.439363] localhost-live NetworkManager[1577]: <info>  [1798275718.5179] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[   47.439472] localhost-live NetworkManager[1577]: <info>  [1798275718.5180] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[   47.439560] localhost-live NetworkManager[1577]: <info>  [1798275718.5181] manager: Networking is enabled by state file
+[   47.439963] localhost-live NetworkManager[1577]: <info>  [1798275718.5185] settings: Loaded settings plugin: keyfile (internal)
+[   47.446837] localhost-live NetworkManager[1577]: <info>  [1798275718.5254] dhcp: init: Using DHCP client 'internal'
+[   47.447057] localhost-live NetworkManager[1577]: <info>  [1798275718.5256] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[   47.448146] localhost-live NetworkManager[1577]: <info>  [1798275718.5267] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-ty
+[   47.448440] localhost-live NetworkManager[1577]: <info>  [1798275718.5270] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed
+[   47.449333] localhost-live NetworkManager[1577]: <info>  [1798275718.5278] device (lo): Activation: starting connection 'lo' (282ee1c3-8e3d-49cf-a746-3753a97dd531)
+[   47.450142] localhost-live NetworkManager[1577]: <info>  [1798275718.5287] manager: (enp0s4): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+[   47.450825] localhost-live NetworkManager[1577]: <info>  [1798275718.5293] settings: (enp0s4): created default wired connection 'Wired connection 1'
+[   47.451178] localhost-live NetworkManager[1577]: <info>  [1798275718.5297] device (enp0s4): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'ex
+[   47.475506] localhost-live NetworkManager[1577]: <info>  [1798275718.5540] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[   47.476139] localhost-live NetworkManager[1577]: <info>  [1798275718.5547] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[   47.476263] localhost-live NetworkManager[1577]: <info>  [1798275718.5548] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+[   47.476374] localhost-live NetworkManager[1577]: <info>  [1798275718.5549] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[   47.476460] localhost-live NetworkManager[1577]: <info>  [1798275718.5550] device (enp0s4): carrier: link connected
+[   47.476664] localhost-live NetworkManager[1577]: <info>  [1798275718.5552] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[   47.476911] localhost-live NetworkManager[1577]: <info>  [1798275718.5554] device (enp0s4): state change: unavailable -> disconnected (reason 'carrier-changed', manage
+[   47.480393] localhost-live NetworkManager[1577]: <info>  [1798275718.5589] modem-manager: ModemManager available
+[   47.480421] localhost-live NetworkManager[1577]: <info>  [1798275718.5589] policy: auto-activating connection 'Wired connection 1' (250ca9ac-5ac3-3950-8d12-1e01bb25204
+[   47.480711] localhost-live NetworkManager[1577]: <info>  [1798275718.5592] device (enp0s4): Activation: starting connection 'Wired connection 1' (250ca9ac-5ac3-3950-8d
+[   47.480754] localhost-live NetworkManager[1577]: <info>  [1798275718.5593] device (enp0s4): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[   47.480843] localhost-live NetworkManager[1577]: <info>  [1798275718.5594] manager: NetworkManager state is now CONNECTING
+[   47.480899] localhost-live NetworkManager[1577]: <info>  [1798275718.5594] device (enp0s4): state change: prepare -> config (reason 'none', managed-type: 'full')
+[   47.481836] localhost-live NetworkManager[1577]: <info>  [1798275718.5604] device (enp0s4): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[   47.483185] localhost-live NetworkManager[1577]: <info>  [1798275718.5617] dhcp4 (enp0s4): activation: beginning transaction (timeout in 45 seconds)
+[   47.484614] localhost-live NetworkManager[1577]: <info>  [1798275718.5631] dhcp4 (enp0s4): state changed new lease, address=10.0.2.15, acd pending
+[   47.484828] localhost-live avahi-daemon[1245]: Joining mDNS multicast group on interface enp0s4.IPv6 with address fe80::aa38:5d79:e86f:fb30.
+[   47.486072] localhost-live avahi-daemon[1245]: New relevant interface enp0s4.IPv6 for mDNS.
+[   47.486081] localhost-live avahi-daemon[1245]: Registering new address record for fe80::aa38:5d79:e86f:fb30 on enp0s4.*.
+[   47.556520] localhost-live systemd[1]: Reloading finished in 462 ms.
+[   47.640909] localhost-live systemd[1]: Finished akmods.service - Builds and install new kmods from akmod packages.
+[   47.670452] localhost-live systemd[1]: Started NetworkManager.service - Network Manager.
+[   47.670792] localhost-live NetworkManager[1577]: <info>  [1798275718.7493] dhcp4 (enp0s4): state changed new lease, address=10.0.2.15
+[   47.672184] localhost-live NetworkManager[1577]: <info>  [1798275718.7507] policy: set 'Wired connection 1' (enp0s4) as default for IPv4 routing and DNS
+[   47.673453] localhost-live systemd-resolved[1089]: enp0s4: Bus client set default route setting: yes
+[   47.674062] localhost-live avahi-daemon[1245]: Joining mDNS multicast group on interface enp0s4.IPv4 with address 10.0.2.15.
+[   47.674079] localhost-live avahi-daemon[1245]: New relevant interface enp0s4.IPv4 for mDNS.
+[   47.674093] localhost-live avahi-daemon[1245]: Registering new address record for 10.0.2.15 on enp0s4.IPv4.
+[   47.674917] localhost-live systemd-resolved[1089]: enp0s4: Bus client set DNS server list to: 10.0.2.3
+[   47.675862] localhost-live NetworkManager[1577]: <info>  [1798275718.7543] device (enp0s4): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+[   47.680994] localhost-live systemd[1]: Reached target network.target - Network.
+[   47.681673] localhost-live systemd[1]: Listening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[   47.683922] localhost-live systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[   47.686286] localhost-live systemd[1]: Starting NetworkManager-wait-online.service - Network Manager Wait Online...
+[   47.715163] localhost-live systemd[1]: Starting gssproxy.service - GSSAPI Proxy Daemon...
+[   47.715429] localhost-live systemd[1]: ryoku-boot-guard.service - Ryoku boot guard (reverts an update whose boots fail) skipped, unmet condition check ConditionPathExi
+[   47.717426] localhost-live systemd[1]: Starting tuned.service - Dynamic System Tuning Daemon...
+[   47.765119] localhost-live systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[   47.795367] localhost-live NetworkManager[1577]: <info>  [1798275718.8737] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   47.795647] localhost-live NetworkManager[1577]: <info>  [1798275718.8742] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external'
+[   47.795963] localhost-live NetworkManager[1577]: <info>  [1798275718.8745] device (lo): Activation: successful, device activated.
+[   47.800917] localhost-live NetworkManager[1577]: <info>  [1798275718.8794] device (enp0s4): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+[   47.801117] localhost-live NetworkManager[1577]: <info>  [1798275718.8796] device (enp0s4): state change: secondaries -> activated (reason 'none', managed-type: 'full'
+[   47.801638] localhost-live NetworkManager[1577]: <info>  [1798275718.8802] manager: NetworkManager state is now CONNECTED_SITE
+[   47.802436] localhost-live NetworkManager[1577]: <info>  [1798275718.8810] device (enp0s4): Activation: successful, device activated.
+[   47.803047] localhost-live NetworkManager[1577]: <info>  [1798275718.8816] manager: startup complete
+[   47.890103] localhost-live systemd[1]: Finished NetworkManager-wait-online.service - Network Manager Wait Online.
+[   47.895660] localhost-live systemd[1]: Reached target network-online.target - Network is Online.
+[   47.903244] localhost-live systemd[1]: Starting faraday-vr-setup.service - FaradayOS VR setup (firewall ports for WiVRn/ALVR, SteamVR permissions)...
+[   47.909692] localhost-live systemd[1]: Starting rpc-statd-notify.service - Notify NFS peers of a restart...
+[   47.917755] localhost-live NetworkManager[1577]: <info>  [1798275718.9962] manager: NetworkManager state is now CONNECTED_GLOBAL
+[   47.922701] localhost-live systemd[1]: Starting rsyslog.service - System Logging Service...
+[   47.949629] localhost-live systemctl[1705]: Created symlink '/run/systemd/system/getty@tty1.service' → '/dev/null'.
+[   47.951084] localhost-live systemd[1]: Reload requested from client PID 1705 ('systemctl') (unit livesys.service)...
+[   47.951100] localhost-live systemd[1]: Reloading...
+[   47.963042] localhost-live sm-notify[1723]: Version 2.9.2 starting
+[   48.274533] localhost-live rsyslogd[1730]: [origin software="rsyslogd" swVersion="8.2604.0-4.fc45" x-pid="1730" x-info="https://www.rsyslog.com"] start
+[   48.274543] localhost-live rsyslogd[1730]: imjournal: No statefile exists, /var/lib/rsyslog/imjournal.state will be created (ignore if this is first run): No such file
+[   48.331253] localhost-live rsyslogd[1730]: imjournal: journal files changed, reloading...  [v8.2604.0-4.fc45 try https://www.rsyslog.com/e/0 ]
+[   48.478402] localhost-live systemd[1]: Reloading finished in 525 ms.
+[   48.575541] localhost-live systemd[1]: Started gssproxy.service - GSSAPI Proxy Daemon.
+[   48.576439] localhost-live systemd[1]: Started rsyslog.service - System Logging Service.
+[   48.577263] localhost-live systemd[1]: Started rpc-statd-notify.service - Notify NFS peers of a restart.
+[   48.594964] localhost-live systemd[1]: iscsi.service: Unit cannot be reloaded because it is inactive.
+[   48.595110] localhost-live systemd[1]: rpc-gssd.service - RPC security service for NFS client and server skipped, unmet condition check ConditionPathExists=/etc/krb5.k
+[   48.595442] localhost-live systemd[1]: Reached target nfs-client.target - NFS client services.
+[   48.595784] localhost-live systemd[1]: Reached target remote-fs-pre.target - Preparation for Remote File Systems.
+[   48.596227] localhost-live systemd[1]: Reached target remote-cryptsetup.target - Remote Encrypted Volumes.
+[   48.596589] localhost-live systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[   48.596929] localhost-live systemd[1]: Reached target remote-veritysetup.target - Remote Verity Protected Volumes.
+[   48.601062] localhost-live systemd[1]: Starting stratisd.service - Stratis daemon...
+[   48.601378] localhost-live systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-os
+[   48.604473] localhost-live systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[   48.618169] localhost-live systemd[1]: Reload requested from client PID 1837 ('systemctl') (unit livesys.service)...
+[   48.618239] localhost-live systemd[1]: Reloading...
+[   48.970396] localhost-live stratisd[1829]: [2026-12-26T09:02:00Z INFO  stratisd::stratis::run] stratis daemon version 3.9.5 started
+[   48.970396] localhost-live stratisd[1829]: [2026-12-26T09:02:00Z INFO  stratisd::stratis::run] Using StratEngine
+[   49.044944] localhost-live stratisd[1829]: [2026-12-26T09:02:00Z INFO  stratisd::engine::strat_engine::liminal::identify] Beginning initial search for Stratis block de
+[   49.061810] localhost-live stratisd[1829]: [2026-12-26T09:02:00Z INFO  stratisd::stratis::ipc_support::dbus_support] D-Bus API is available
+[   49.210527] localhost-live systemd[1]: Reloading finished in 590 ms.
+[   49.236949] localhost-live NetworkManager[1577]: <info>  [1798275720.3153] policy: set 'Wired connection 1' (enp0s4) as default for IPv6 routing and DNS
+[   49.237081] localhost-live avahi-daemon[1245]: Leaving mDNS multicast group on interface enp0s4.IPv6 with address fe80::aa38:5d79:e86f:fb30.
+[   49.237100] localhost-live avahi-daemon[1245]: Joining mDNS multicast group on interface enp0s4.IPv6 with address fec0::dcc3:e41d:d0e7:19c1.
+[   49.237110] localhost-live avahi-daemon[1245]: Registering new address record for fec0::dcc3:e41d:d0e7:19c1 on enp0s4.*.
+[   49.237135] localhost-live avahi-daemon[1245]: Withdrawing address record for fe80::aa38:5d79:e86f:fb30 on enp0s4.
+[   49.301267] localhost-live systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[   49.314554] localhost-live systemd[1]: Started stratisd.service - Stratis daemon.
+[   49.338961] localhost-live systemd[1]: iscsi.service: Unit cannot be reloaded because it is inactive.
+[   49.415184] localhost-live faraday-vr-check[1831]: Waiting on dbus connection...
+[   49.432578] localhost-live systemd[1]: livesys.service: Deactivated successfully.
+[   49.433055] localhost-live systemd[1]: Finished livesys.service - Initialization for live environments.
+[   49.445632] localhost-live systemd[1]: Starting faraday-splash-boot.service - Let the FaradayOS boot animation play to the end...
+[   49.448580] localhost-live systemd[1]: Starting livesys-late.service - Late Initialization for live environments...
+[   49.497986] localhost-live systemd[1]: livesys-late.service: Deactivated successfully.
+[   49.498406] localhost-live systemd[1]: Finished livesys-late.service - Late Initialization for live environments.
+[   49.520554] localhost-live systemd[1]: Starting chronyd.service - NTP client/server...
+[   49.649750] localhost-live chronyd[1950]: chronyd version 4.9 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 +DEBUG)
+[   49.661284] localhost-live chronyd[1950]: Using leap second list /usr/share/zoneinfo/leap-seconds.list
+[   49.661836] localhost-live systemd[1]: Started chronyd.service - NTP client/server.
+[   49.661500] localhost-live chronyd[1950]: Loaded seccomp filter (level 2)
+[   50.208548] localhost-live systemd[1]: Started tuned.service - Dynamic System Tuning Daemon.
+[   50.213087] localhost-live systemd[1]: Starting tuned-ppd.service - PPD-to-TuneD API Translation Daemon...
+[   50.555662] localhost-live splash-wait[1943]: splash-wait: playing the boot animation (11.8 s)
+[   50.922242] localhost-live ModemManager[1532]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:04.0': not supported by any plug
+[   50.945725] localhost-live systemd[1]: Started tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+[   52.445217] localhost-live systemd[1]: Reload requested from client PID 2660 ('systemctl') (unit faraday-vr-setup.service)...
+[   52.445243] localhost-live systemd[1]: Reloading...
+[   52.774138] localhost-live systemd[1]: Reloading finished in 327 ms.
+[   52.914641] localhost-live systemd[1]: Started avahi-daemon.service - Avahi mDNS/DNS-SD Stack.
+[   52.919642] localhost-live systemd[1]: faraday-vr-setup.service: Deactivated successfully.
+[   52.920089] localhost-live systemd[1]: Finished faraday-vr-setup.service - FaradayOS VR setup (firewall ports for WiVRn/ALVR, SteamVR permissions).
+[   52.920546] localhost-live systemd[1]: faraday-vr-setup.service: Consumed 1.311s CPU time over 5.016s wall clock time, 31.5M memory peak.
+[   55.352303] localhost-live chronyd[1950]: Selected source 98.115.43.239 (2.fedora.pool.ntp.org)
+[   55.352516] localhost-live chronyd[1950]: System clock TAI offset set to 37 seconds
+[   56.010730] localhost-live irqbalance[1266]: Cannot change IRQ 33 affinity: Permission denied
+[   56.010755] localhost-live irqbalance[1266]: IRQ 33 affinity is now unmanaged
+[   56.010783] localhost-live irqbalance[1266]: Cannot change IRQ 31 affinity: Permission denied
+[   56.010787] localhost-live irqbalance[1266]: IRQ 31 affinity is now unmanaged
+[   56.010894] localhost-live irqbalance[1266]: Cannot change IRQ 25 affinity: Permission denied
+[   56.010899] localhost-live irqbalance[1266]: IRQ 25 affinity is now unmanaged
+[   56.010924] localhost-live irqbalance[1266]: Cannot change IRQ 28 affinity: Permission denied
+[   56.010928] localhost-live irqbalance[1266]: IRQ 28 affinity is now unmanaged
+[   56.010952] localhost-live irqbalance[1266]: Cannot change IRQ 26 affinity: Permission denied
+[   56.010956] localhost-live irqbalance[1266]: IRQ 26 affinity is now unmanaged
+[   56.011039] localhost-live irqbalance[1266]: Cannot change IRQ 27 affinity: Permission denied
+[   56.011044] localhost-live irqbalance[1266]: IRQ 27 affinity is now unmanaged
+[   56.767868] localhost-live chronyd[1950]: Selected source 5.254.77.185 (2.fedora.pool.ntp.org)
+[   59.402775] localhost-live systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[   62.376149] localhost-live systemd[1]: faraday-splash-boot.service: Deactivated successfully.
+[   62.376534] localhost-live systemd[1]: Finished faraday-splash-boot.service - Let the FaradayOS boot animation play to the end.
+[   62.380000] localhost-live systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   62.381888] localhost-live systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   62.447174] localhost-live systemd[1]: Received SIGRTMIN+21 from PID 617 (plymouthd).
+[   62.448798] localhost-live systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   62.450605] localhost-live systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   62.459771] localhost-live systemd[1]: Started getty@tty2.service - Getty on tty2.
+[   62.462494] localhost-live systemd[1]: Started getty@tty4.service - Getty on tty4.
+[   62.465366] localhost-live systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[   62.465637] localhost-live systemd[1]: Reached target getty.target - Login Prompts.
+[   62.465824] localhost-live systemd[1]: Reached target multi-user.target - Multi-User System.
+[   68.199090] localhost-live systemd-logind[1376]: New session '1' of user 'liveuser' with class 'user' and type 'tty'.
+[   68.206287] localhost-live systemd[1]: Created slice user-1000.slice - User Slice of UID 1000.
+[   68.208705] localhost-live systemd[1]: Starting uresourced.service - User resource assignment daemon...
+[   68.210879] localhost-live systemd[1]: Starting user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[   68.250456] localhost-live systemd-user-runtime-dir[3179]: Successfully configured disk quota for UID 1000 on /tmp to 3G
+[   68.251357] localhost-live systemd-user-runtime-dir[3179]: Successfully configured disk quota for UID 1000 on /dev/shm to 3G
+[   68.256773] localhost-live systemd-logind[1376]: Watching system buttons on /dev/input/event5 (QEMU QEMU USB Keyboard)
+[   68.260111] localhost-live systemd-logind[1376]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+[   68.267173] localhost-live systemd[1]: Finished user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[   68.294852] localhost-live systemd[1]: Started uresourced.service - User resource assignment daemon.
+[   68.295176] localhost-live uresourced[3178]: Setting resources on user.slice (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: -, IOWeight: -)
+[   68.295228] localhost-live uresourced[3178]: Setting resources on user-1000.slice (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: 500, IOWeight: 500)
+[   68.295299] localhost-live uresourced[3178]: Setting resources on user@1000.service (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
+[   68.296860] localhost-live systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+[   68.371910] localhost-live systemd-logind[1376]: New session '2' of user 'liveuser' with class 'manager' and type 'unspecified'.
+[   68.373139] localhost-live (systemd)[3209]: pam_unix(systemd-user:session): session opened for user liveuser(uid=1000) by liveuser(uid=0)
+[   68.409619] localhost-live (udev-worker)[3187]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+[   68.762184] localhost-live systemd[3209]: Queued start job for default target default.target.
+[   68.763389] localhost-live rsyslogd[1730]: imjournal: journal files changed, reloading...  [v8.2604.0-4.fc45 try https://www.rsyslog.com/e/0 ]
+[   68.790669] localhost-live systemd[3209]: Created slice session.slice - User Core Session Slice.
+[   68.791218] localhost-live systemd[3209]: Created slice app.slice - User Application Slice.
+[   68.791270] localhost-live systemd[3209]: ryoku-profile-scope.path - Watch application menus for Ryoku profile scope changes skipped, unmet condition check ConditionPa
+[   68.791591] localhost-live systemd[3209]: Started grub-boot-success.timer - Mark boot as successful after the user session has run 2 minutes.
+[   68.791621] localhost-live systemd[3209]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of User's Temporary Directories.
+[   68.791638] localhost-live systemd[3209]: Reached target paths.target - Paths.
+[   68.791717] localhost-live systemd[3209]: Reached target timers.target - Timers.
+[   68.793793] localhost-live systemd[3209]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[   68.795617] localhost-live systemd[3209]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+[   68.795897] localhost-live systemd[3209]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+[   68.811225] localhost-live systemd[3209]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[   68.812526] localhost-live systemd[3209]: Listening on systemd-journalctl.socket - Journal Log Access Socket.
+[   68.814153] localhost-live systemd[3209]: Listening on systemd-storage-fs.socket - Simple File System Backed Storage Provider.
+[   68.814991] localhost-live systemd[3209]: Starting systemd-tmpfiles-setup.service - Create User Files and Directories...
+[   68.819787] localhost-live systemd[3209]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[   68.819887] localhost-live systemd[3209]: Reached target sockets.target - Sockets.
+[   68.841158] localhost-live systemd[3209]: Finished systemd-tmpfiles-setup.service - Create User Files and Directories.
+[   68.841293] localhost-live systemd[3209]: Reached target basic.target - Basic System.
+[   68.841719] localhost-live systemd[1]: Started user@1000.service - User Manager for UID 1000.
+[   68.842953] localhost-live systemd[3209]: Starting faraday-loading-cover.service - FaradayOS loading screen for the Ryoku desktop...
+[   68.844588] localhost-live systemd[1]: Started session-1.scope - Session 1 of User liveuser.
+[   68.845161] localhost-live systemd[3209]: Started ryoku-bt-agent.service - Ryoku Bluetooth pairing agent (BlueZ default agent).
+[   68.845194] localhost-live systemd[3209]: ryoku-profile-scope.service - Refresh Ryoku profile launcher scope skipped, unmet condition check ConditionPathExists=/home/l
+[   68.845214] localhost-live systemd[3209]: ryoku-profile-session.service - Manage Ryoku profile session resources skipped, unmet condition check ConditionPathExists=/ho
+[   68.848041] localhost-live systemd[3209]: Starting unity-gtk-module.service - Unity GTK Module Environment variables...
+[   68.848961] localhost-live login[3172]: pam_unix(login:session): session opened for user liveuser(uid=1000) by liveuser(uid=0)
+[   68.891536] localhost-live systemd[3209]: Starting dbus-broker.service - D-Bus User Message Bus...
+[   68.913746] localhost-live accounts-daemon[1375]: Unable to open /etc/tcb: No such file or directory
+[   68.928026] localhost-live login[3172]: gkr-pam: gnome-keyring-daemon started properly
+[   68.938450] localhost-live login[3172]: LOGIN ON tty2 BY liveuser
+[   68.950125] localhost-live systemd[3209]: Finished faraday-loading-cover.service - FaradayOS loading screen for the Ryoku desktop.
+[   69.056483] localhost-live dbus-broker-launch[3240]: Ignoring duplicate name 'org.freedesktop.secrets' in service file '/usr/share//dbus-1/services/org.freedesktop.sec
+[   69.105459] localhost-live dbus-broker-launch[3240]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 
+[   69.111878] localhost-live kernel: Bluetooth: Core ver 2.22
+[   69.105481] localhost-live dbus-broker-launch[3240]: Ignoring duplicate name 'org.freedesktop.FileManager1' in service file '/usr/share//dbus-1/services/org.kde.dolphi
+[   69.111967] localhost-live kernel: NET: Registered PF_BLUETOOTH protocol family
+[   69.111982] localhost-live kernel: Bluetooth: HCI device and connection manager initialized
+[   69.111995] localhost-live kernel: Bluetooth: HCI socket layer initialized
+[   69.112066] localhost-live kernel: Bluetooth: L2CAP socket layer initialized
+[   69.112080] localhost-live kernel: Bluetooth: SCO socket layer initialized
+[   69.148261] localhost-live dbus-broker-launch[3240]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 
+[   69.153264] localhost-live dbus-broker-launch[3240]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +31: Eavesdropping is deprecated and ignored
+[   69.153264] localhost-live dbus-broker-launch[3240]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +33: Eavesdropping is deprecated and ignored
+[   69.153050] localhost-live systemd[3209]: Started dbus-broker.service - D-Bus User Message Bus.
+[   69.159145] localhost-live dbus-broker-launch[3240]: Ready
+[   69.166239] localhost-live systemd[3209]: Finished unity-gtk-module.service - Unity GTK Module Environment variables.
+[   69.166656] localhost-live systemd[3209]: Reached target default.target - Main User Target.
+[   69.166882] localhost-live systemd[3209]: Startup finished in 787ms.
+[   70.281081] localhost-live kernel: fbcon: Taking over console
+[   70.297170] localhost-live systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+[   70.297516] localhost-live systemd[1]: Stopped systemd-vconsole-setup.service - Virtual Console Setup.
+[   70.297610] localhost-live systemd[1]: Stopping systemd-vconsole-setup.service - Virtual Console Setup...
+[   70.302888] localhost-live systemd[1]: Starting systemd-vconsole-setup.service - Virtual Console Setup...
+[   70.317060] localhost-live kernel: Console: switching to colour frame buffer device 240x67
+[   70.377374] localhost-live ryoku-profile[3315]: open /home/liveuser/.local/state/ryoku/profile/receipt.json: no such file or directory
+[   70.592366] localhost-live systemd[1]: Finished systemd-vconsole-setup.service - Virtual Console Setup.
+[   70.602140] localhost-live systemd[1]: Starting systemd-localed.service - Locale Service...
+[   70.670792] localhost-live systemd[1]: Started systemd-localed.service - Locale Service.
+[   71.006623] localhost-live systemd[3209]: Reload requested from client PID 3317 ('startplasma-way')...
+[   71.006733] localhost-live systemd[3209]: Reloading...
+[   71.121120] localhost-live systemd[3209]: Reloading finished in 111 ms.
+[   71.176229] localhost-live systemd[3209]: Started dbus-:1.2-org.kde.KSplash@0.service.
+[   71.250952] localhost-live systemd[3209]: Created slice background.slice - User Background Tasks Slice.
+[   71.251199] localhost-live systemd[3209]: Started drkonqi-sentry-postman.path - Submitting pending crash events (file monitor).
+[   71.251490] localhost-live systemd[3209]: Started drkonqi-coredump-cleanup.timer - Cleaning DrKonqi data.
+[   71.251588] localhost-live systemd[3209]: drkonqi-sentry-postman.timer - Submitting pending crash events skipped, unmet condition check ConditionPathExistsGlob=/home/l
+[   71.254171] localhost-live systemd[3209]: Listening on ssh-agent.socket - OpenSSH key agent.
+[   71.254336] localhost-live systemd[3209]: drkonqi-coredump-cleanup.service - Cleaning DrKonqi data skipped, no trigger condition checks were met.
+[   71.255618] localhost-live systemd[3209]: Starting plasma-kwin_wayland.service - KDE Wayland Compositor...
+[   71.256856] localhost-live systemd[3209]: Starting uresourced.service - User resource assignment daemon...
+[   71.267213] localhost-live systemd[3209]: Starting xdg-user-dirs.service - User folders update...
+[   71.327581] localhost-live systemd[3209]: Starting gcr-ssh-agent.socket - GCR ssh-agent wrapper...
+[   71.328627] localhost-live systemd[3209]: Finished xdg-user-dirs.service - User folders update.
+[   71.330174] localhost-live systemd[3209]: Reached target graphical-session-pre.target - Session services which should run early before the graphical session is brought
+[   71.345148] localhost-live systemd[3209]: Started plasma-kwin_wayland.service - KDE Wayland Compositor.
+[   71.362582] localhost-live systemd[3209]: Listening on drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash.
+[   71.363920] localhost-live systemd[3209]: Starting plasma-ksmserver.service - KDE Session Management Server...
+[   71.366104] localhost-live systemd[3209]: Starting plasma-ksplash.service - Splash screen shown during boot...
+[   71.373175] localhost-live systemd[3209]: Started plasma-kwallet-pam.service - Unlock kwallet from pam credentials.
+[   71.375548] localhost-live systemd[3209]: Starting plasma-kded6.service - KDE Daemon 6...
+[   71.387607] localhost-live systemd[3209]: Listening on gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+[   71.390733] localhost-live systemd[3209]: Starting gvfs-daemon.service - Virtual filesystem service...
+[   71.477513] localhost-live systemd[3209]: Started plasma-ksmserver.service - KDE Session Management Server.
+[   71.494465] localhost-live systemd[3209]: Starting plasma-plasmashell.service - KDE Plasma Workspace...
+[   71.533604] localhost-live systemd[3209]: Started gvfs-daemon.service - Virtual filesystem service.
+[   71.820676] localhost-live systemd[3209]: Started uresourced.service - User resource assignment daemon.
+[   71.823387] localhost-live uresourced[3178]: Setting resources on user-1000.slice (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: 500, IOWeight: 500)
+[   71.823527] localhost-live uresourced[3178]: Setting resources on user@1000.service (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: 500, IOWeight: 500)
+[   71.825576] localhost-live systemd[3209]: Started pipewire.service - PipeWire Multimedia Service.
+[   71.828179] localhost-live systemd[3209]: Started wireplumber.service - Multimedia Service Session Manager.
+[   71.963830] localhost-live rtkit-daemon[1316]: Successfully made thread 3381 of process 3381 owned by '1000' high priority at nice level -11.
+[   71.993183] localhost-live rtkit-daemon[1316]: Successfully made thread 3380 of process 3380 owned by '1000' high priority at nice level -11.
+[   72.018732] localhost-live rtkit-daemon[1316]: Successfully made thread 3391 of process 3380 owned by '1000' RT at priority 20.
+[   72.119260] localhost-live kwin_wayland[3346]: No backend specified, automatically choosing drm
+[   72.156321] localhost-live rtkit-daemon[1316]: Successfully made thread 3396 of process 3381 owned by '1000' RT at priority 20.
+[   72.589511] localhost-live rtkit-daemon[1316]: Successfully made thread 3381 of process 3381 owned by '1000' high priority at nice level -11.
+[   72.596887] localhost-live systemd[1]: Starting fprintd.service - Fingerprint Authentication Daemon...
+[   72.624648] localhost-live rtkit-daemon[1316]: Successfully made thread 3408 of process 3381 owned by '1000' RT at priority 20.
+[   72.920977] localhost-live wireplumber[3381]: spa.bluez5: BlueZ system service is not available
+[   73.096191] localhost-live systemd[1]: Started fprintd.service - Fingerprint Authentication Daemon.
+[   73.106745] localhost-live login[3174]: pam_unix(login:auth): user [root] has blank password; authenticated without it
+[   73.106789] localhost-live login[3174]: gkr-pam: no password is available for user
+[   73.113616] localhost-live wireplumber[3381]: [0:01:13.113577005] [3381]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2
+[   73.129639] localhost-live systemd[1]: Created slice user-0.slice - User Slice of UID 0.
+[   73.141428] localhost-live systemd[1]: Starting user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+[   73.168083] localhost-live systemd-logind[1376]: New session '3' of user 'root' with class 'user-early' and type 'tty'.
+[   73.202656] localhost-live systemd[1]: Finished user-runtime-dir@0.service - User Runtime Directory /run/user/0.
+[   73.206882] localhost-live systemd[1]: Starting user@0.service - User Manager for UID 0...
+[   73.220406] localhost-live systemd-logind[1376]: New session '4' of user 'root' with class 'manager-early' and type 'unspecified'.
+[   73.221541] localhost-live (systemd)[3430]: pam_unix(systemd-user:session): session opened for user root(uid=0) by root(uid=0)
+[   73.321812] localhost-live uresourced[3178]: Setting resources on user-0.slice (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
