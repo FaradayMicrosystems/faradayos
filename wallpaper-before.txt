@@ -1,0 +1,2 @@
+/home/liveuser/Pictures/Wallpapers/farnese-atlas.webp
+{"*":{"mute":true,"path":"~/Pictures/Wallpapers/farnese-atlas.webp","type":"static","volume":100}}
