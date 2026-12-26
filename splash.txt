@@ -1,0 +1,29 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo col s 250; dmesg -n 1
+$ initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb console=tty0 console=ttyS0,115200 plymouth.ignore-serial-consoles
+[    8.085201] faradayos kernel: Command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb console=tty0 
+[    8.086667] faradayos kernel: Kernel command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb consol
+[    8.141960] faradayos dracut-cmdline[292]: Using kernel command line parameters:    initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouvea
+[    9.050867] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    9.066144] faradayos systemd[1]: Received SIGRTMIN+20 from PID 616 (plymouthd).
+[    9.115591] faradayos systemd[1]: Received SIGRTMIN+20 from PID 616 (plymouthd).
+[    9.191077] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    9.193995] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    9.194217] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[   10.251229] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[   10.405522] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[   16.803779] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[   16.805153] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[   16.805167] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[   18.525359] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[   18.725967] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[   18.727069] faradayos systemd[1]: Received SIGRTMIN+20 from PID 616 (plymouthd).
+[   18.725895] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd"
+[   19.409336] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[   20.544967] faradayos splash-wait[1146]: splash-wait: playing the boot animation (11.8 s)
+[   63.568333] localhost-live systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   63.576794] localhost-live systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   63.627783] localhost-live systemd[1]: Received SIGRTMIN+21 from PID 616 (plymouthd).
+[   63.698102] localhost-live systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   63.699296] localhost-live systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   63.697895] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" 
+[   63.698895] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/syst

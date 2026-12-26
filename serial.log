@@ -1,0 +1,38 @@
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=6be4063b4d224f9e814d2ea26f2a9ae1;user=root;hostname=faradayos;machineid=3ae4356bcdf74dc9a5fc2e4e5fd94b77;bootid=84e8822b4dfa4f7ea6b840f174c585e0;pid=1;pidfdid=1;comm=systemd;type=boot\[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=6bca545aa1d348f0a9b5e9accaf2ab0f;user=root;hostname=localhost-live;machineid=846f6a8b10e0414198fe85214c5ad006;bootid=84e8822b4dfa4f7ea6b840f174c585e0;pid=2373;pidfdid=676;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a064785d8b114bc0b5d25f565df1a8f9;type=service\P+q6E616D65\
+FaradayOS v1.11a
+Kernel 7.3.11-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=d716f4d8c78e408aa2349c10d16ab3de;user=root;hostname=localhost-live;machineid=846f6a8b10e0414198fe85214c5ad006;bootid=84e8822b4dfa4f7ea6b840f174c585e0;pid=2373;pidfdid=676;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=c2c58d27-7be4-43c7-a007-2800f172903b;type=shell;machineid=846f6a8b10e0414198fe85214c5ad006;user=root;hostname=localhost-live;bootid=84e8822b-4dfa-4f7e-a6b8-40f174c585e0;pid=3243;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo col s 250; dmesg -n 1
+[?2004l]3008;start=30df3501-7c39-41ca-8d00-661ea5aaa959;type=command;machineid=846f6a8b10e0414198fe85214c5ad006;user=root;hostname=localhost-live;bootid=84e8822b-4dfa-4f7e-a6b8-40f174c585e0;pid=3243;cwd=/root\]3008;end=30df3501-7c39-41ca-8d00-661ea5aaa959;exit=success\]3008;start=c2c58d27-7be4-43c7-a007-2800f172903b;type=shell;machineid=846f6a8b10e0414198fe85214c5ad006;user=root;hostname=localhost-live;bootid=84e8822b-4dfa-4f7e-a6b8-40f174c585e0;pid=3243;cwd=/root\$ ]3008;start=819ce6e7-6e69-412b-b723-41d2dd66a54f;type=command;machineid=846f6a8b10e0414198fe85214c5ad006;user=root;hostname=localhost-live;bootid=84e8822b-4dfa-4f7e-a6b8-40f174c585e0;pid=3243;cwd=/root\initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb console=tty0 console=ttyS0,115200 plymouth.ignore-serial-consoles
+[    8.085201] faradayos kernel: Command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb console=tty0 
+[    8.086667] faradayos kernel: Kernel command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb consol
+[    8.141960] faradayos dracut-cmdline[292]: Using kernel command line parameters:    initrd=initrd root=live:CDLABEL=FaradayOSv1-11a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouvea
+[    9.050867] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    9.066144] faradayos systemd[1]: Received SIGRTMIN+20 from PID 616 (plymouthd).
+[    9.115591] faradayos systemd[1]: Received SIGRTMIN+20 from PID 616 (plymouthd).
+[    9.191077] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    9.193995] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    9.194217] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[   10.251229] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[   10.405522] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[   16.803779] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[   16.805153] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[   16.805167] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[   18.525359] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[   18.725967] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[   18.727069] faradayos systemd[1]: Received SIGRTMIN+20 from PID 616 (plymouthd).
+[   18.725895] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd"
+[   19.409336] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[   20.544967] faradayos splash-wait[1146]: splash-wait: playing the boot animation (11.8 s)
+[   63.568333] localhost-live systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   63.576794] localhost-live systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   63.627783] localhost-live systemd[1]: Received SIGRTMIN+21 from PID 616 (plymouthd).
+[   63.698102] localhost-live systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   63.699296] localhost-live systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   63.697895] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" 
+[   63.698895] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/syst
+]3008;end=819ce6e7-6e69-412b-b723-41d2dd66a54f;exit=success\]3008;start=c2c58d27-7be4-43c7-a007-2800f172903b;type=shell;machineid=846f6a8b10e0414198fe85214c5ad006;user=root;hostname=localhost-live;bootid=84e8822b-4dfa-4f7e-a6b8-40f174c585e0;pid=3243;cwd=/root\$ ]3008;start=44dd6546-d2b5-4725-a8ea-7eea6dcc283b;type=command;machineid=846f6a8b10e0414198fe85214c5ad006;user=root;hostname=localhost-live;bootid=84e8822b-4dfa-4f7e-a6b8-40f174c585e0;pid=3243;cwd=/root\__END1__
+]3008;end=44dd6546-d2b5-4725-a8ea-7eea6dc
