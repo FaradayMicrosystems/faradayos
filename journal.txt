@@ -1,0 +1,14 @@
+AVC avc:  denied  { unlink } for  pid=1634 comm="systemd-hostnam" name="default-hostname" dev="tmpfs" ino=830 scontext=system_u:system_r:systemd_hostnamed_t:s0 tcontext=system_u:object_r:init_var_run_t:s0 tclass=file permissive=0
+Failed to remove "/run/systemd/default-hostname": Permission denied
+Cannot change IRQ 25 affinity: Permission denied
+Cannot change IRQ 28 affinity: Permission denied
+A security policy denied :1.95 to send method call /org/freedesktop/DBus:org.freedesktop.DBus.Monitoring.BecomeMonitor to org.freedesktop.DBus.
+Started app-com.anthropic.Claude-7261.scope.
+/usr/bin/pcscd: error while loading shared libraries: libudev.so.1: cannot open shared object file: Permission denied
+/usr/bin/pcscd: error while loading shared libraries: libudev.so.1: cannot open shared object file: Permission denied
+/usr/bin/pcscd: error while loading shared libraries: libudev.so.1: cannot open shared object file: Permission denied
+/usr/bin/pcscd: error while loading shared libraries: libudev.so.1: cannot open shared object file: Permission denied
+/usr/bin/pcscd: error while loading shared libraries: libudev.so.1: cannot open shared object file: Permission denied
+app-com.anthropic.Claude-7261.scope: Consumed 6.923s CPU time over 39.104s wall clock time, 64.3M memory peak.
+Started app-com.anthropic.Claude-7508.scope.
+app-com.anthropic.Claude-7508.scope: Consumed 1.780s CPU time over 35.409s wall clock time, 49.5M memory peak.

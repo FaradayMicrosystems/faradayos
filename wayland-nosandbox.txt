@@ -1,0 +1,10 @@
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+---ps
+7504 runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 NIRI_SOCKET=/run/user/1000/niri.wayland-1.2994.sock DBUS_SESS
+7505 sh -c cd /tmp; ELECTRON_ENABLE_LOGGING=1 timeout -k 5 45 /usr/bin/claude-desktop --no-sandbox --ozone-platform=wayland </dev/null >/tmp/cd-waylan
+7506 timeout -k 5 45 /usr/bin/claude-desktop --no-sandbox --ozone-platform=wayland
+7508 /usr/lib/claude-desktop/claude-desktop --no-sandbox --ozone-platform=wayland
+7511 /usr/lib/claude-desktop/claude-desktop --type=zygote --no-zygote-sandbox --no-sandbox
+--- log
+[7558:1226/134259.180945:WARNING:sandbox/policy/linux/sandbox_linux.cc:406] InitializeSandbox() called with multiple threads in process gpu-process.

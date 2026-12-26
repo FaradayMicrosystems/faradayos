@@ -1,0 +1,4 @@
+  0      0   0      0   0      0      0      0                              0 29 182.2M  29 54.68M   0      0 53.03M      0   00:03   00:01   00:02 54.46M 60 182.2M  60 109.4M   0      0 53.88M      0   00:03   00:02   00:01 54.61M100 182.2M 100 182.2M   0      0 66.40M      0   00:02   00:02         54.61M100 182.2M 100 182.2M   0      0 66.40M      0   00:02   00:02         54.61M100 182.2M 100 182.2M   0      0 66.39M      0   00:02   00:02         54.61M
+== Installing Claude Desktop
+Claude Desktop installed. Open "Claude" from the app menu (needs a paid Claude plan). To update: sudo /usr/libexec/faraday/addon-claude-desktop
+@@RESULT claudedesk ok 0

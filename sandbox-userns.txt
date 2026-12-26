@@ -1,0 +1,6 @@
+-rwxr-xr-x root
+user.max_user_namespaces = 30979
+sysctl: cannot stat /proc/sys/kernel/unprivileged_userns_clone: No such file or directory
+Enforcing
+com.anthropic.Claude.desktop
+Debian 'dpkg-deb' package archive backend version 1.23.11 (amd64).

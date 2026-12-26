@@ -1,0 +1,6 @@
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+---ps
+7023 runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 NIRI_SOCKET=/run/user/1000/niri.wayland-1.2994.sock DBUS_SESS
+7024 sh -c cd /tmp; ELECTRON_ENABLE_LOGGING=1 timeout -k 5 45 /usr/bin/claude-desktop  </dev/null >/tmp/cd-plain.log 2>&1 & sleep 35; niri msg windows
+--- log
