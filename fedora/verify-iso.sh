@@ -68,6 +68,9 @@ check "Boot menu entries named FaradayOS"     "test -x $R/usr/lib/kernel/install
 MENU=$(cat /m/iso/EFI/BOOT/grub.cfg /m/iso/boot/grub2/grub.cfg 2>/dev/null | grep -E "^[[:space:]]*menuentry " | sed -E "s/^[[:space:]]*menuentry +//; s/ +--.*//; s/ *\{.*//" || true)
 echo "$MENU" | sed "s/^/      /"
 check "Live ISO boot menu says FaradayOS"     "echo \"\$MENU\" | grep -q FaradayOS && ! echo \"\$MENU\" | grep -qi fedora"
+# Without rhgb there is no boot animation. The default entry ("Test this media") lacked it until v1.11a.
+LIVE=$(cat /m/iso/EFI/BOOT/grub.cfg /m/iso/boot/grub2/grub.cfg 2>/dev/null | grep -E "^[[:space:]]*linux.*rd\.live\.image" || true)
+check "Every live boot menu entry plays the animation (rhgb)" "test -n \"\$LIVE\" && ! echo \"\$LIVE\" | grep -qv rhgb"
 check "NVIDIA kernel module built"           "find $R/usr/lib/modules -name \"nvidia.ko*\" | grep -q ."
 check "NVIDIA: nouveau kept off (modprobe + boot image)" "grep -qx \"blacklist nouveau\" $R/usr/lib/modprobe.d/faraday-nvidia.conf && grep -q nouveau $R/usr/lib/dracut/dracut.conf.d/90-faraday-nvidia.conf"
 check "NVIDIA: installed system boots without nouveau" "test -x $R/usr/share/faraday/nvidia-boot-setup.sh && grep -q nvidia-boot-setup.sh $R/usr/share/anaconda/post-scripts/91-faraday-nvidia.ks && grep -q modprobe.blacklist=nouveau $R/usr/share/faraday/nvidia-boot-setup.sh"
