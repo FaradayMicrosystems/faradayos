@@ -1,0 +1,23 @@
+Window ID 2:
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Is floating: yes
+  PID: 6860
+  Workspace ID: 1
+  Layout:
+    Tile size: 1184 x 764
+    Workspace-view position: 368, 149
+    Window size: 1180 x 760
+    Window offset in tile: 2 x 2
+
+Window ID 3: (focused)
+  Title: "Ryoku Settings"
+  App ID: "ryoku-hub"
+  Is floating: yes
+  PID: 8040
+  Workspace ID: 1
+  Layout:
+    Tile size: 1284 x 804
+    Workspace-view position: 318, 129
+    Window size: 1280 x 800
+    Window offset in tile: 2 x 2

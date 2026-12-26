@@ -1,0 +1,14 @@
+Dec 27 09:47:41 localhost-live systemd[1]: Starting faraday-ryoku-sync-update.service - Match every home folder's desktop files to the installed Ryoku (after an update)...
+Dec 27 09:48:10 localhost-live ryoku-sync[9199]: rebrand-ryoku: 1 files updated
+Dec 27 09:48:10 localhost-live runuser[9222]: pam_unix(runuser:session): session opened for user liveuser(uid=1000) by (uid=0)
+Dec 27 09:48:10 localhost-live ryoku-sync[9223]: materialized 3593 files -> /home/liveuser/.config
+Dec 27 09:48:10 localhost-live runuser[9222]: pam_unix(runuser:session): session closed for user liveuser
+Dec 27 09:48:10 localhost-live ryoku-sync[9086]: ryoku-sync: liveuser now matches 2.1.0-1.fc45
+Dec 27 09:48:10 localhost-live runuser[9244]: pam_unix(runuser:session): session opened for user liveuser(uid=1000) by (uid=0)
+Dec 27 09:48:11 localhost-live runuser[9244]: pam_unix(runuser:session): session closed for user liveuser
+Dec 27 09:48:11 localhost-live runuser[9274]: pam_unix(runuser:session): session opened for user liveuser(uid=1000) by (uid=0)
+Dec 27 09:48:11 localhost-live runuser[9274]: pam_unix(runuser:session): session closed for user liveuser
+Dec 27 09:48:11 localhost-live systemd[1]: faraday-ryoku-sync-update.service: Deactivated successfully.
+Dec 27 09:48:11 localhost-live systemd[1]: Finished faraday-ryoku-sync-update.service - Match every home folder's desktop files to the installed Ryoku (after an update).
+Dec 27 09:48:11 localhost-live systemd[1]: faraday-ryoku-sync-update.service: Consumed 4.453s CPU time over 29.831s wall clock time, 67M memory peak.
+2.1.0-1.fc45
