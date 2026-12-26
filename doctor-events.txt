@@ -1,0 +1,309 @@
+{"event":"start","total":153}
+{"event":"checking","at":1,"id":"shell-language","name":"interface language"}
+{"event":"finding","finding":{"id":"shell-language","name":"interface language","status":"ok","detail":"no shell.json yet; the shell seeds language on first run"}}
+{"event":"checking","at":2,"id":"fedora-release","name":"Fedora release"}
+{"event":"finding","finding":{"id":"fedora-release","name":"Fedora release","status":"ok","detail":"Ryoku publishes packages for Fedora 45"}}
+{"event":"checking","at":3,"id":"fedora-legacy-boot","name":"earlier Fedora boot-menu leftovers"}
+{"event":"finding","finding":{"id":"fedora-legacy-boot","name":"earlier Fedora boot-menu leftovers","status":"todo","detail":"the boot entries were not yet checked for Ryoku console twins (that needs sudo)","remedy":"ryoku doctor (removes them and turns the timer back on)"}}
+{"event":"checking","at":4,"id":"fedora-keyring","name":"Ryoku release key"}
+{"event":"finding","finding":{"id":"fedora-keyring","name":"Ryoku release key","status":"ok","detail":"not a packaged install (desktop runs from a checkout)"}}
+{"event":"checking","at":5,"id":"fedora-revoked-keys","name":"revoked Ryoku release keys"}
+{"event":"finding","finding":{"id":"fedora-revoked-keys","name":"revoked Ryoku release keys","status":"ok","detail":"ryoku-keyring is not installed, so there are no revoked Ryoku keys to check"}}
+{"event":"checking","at":6,"id":"snapper","name":"snapper configuration"}
+{"event":"finding","finding":{"id":"snapper","name":"snapper configuration","status":"warn","detail":"root filesystem is not btrfs; snapshot and rollback are unavailable on this machine"}}
+{"event":"checking","at":7,"id":"snapper-access","name":"snapshot read access"}
+{"event":"finding","finding":{"id":"snapper-access","name":"snapshot read access","status":"ok","detail":"root snapshots not configured, no access to grant"}}
+{"event":"checking","at":8,"id":"snapper-cleanup","name":"snapshot cleanup"}
+{"event":"finding","finding":{"id":"snapper-cleanup","name":"snapshot cleanup","status":"ok","detail":"root snapshots not configured, nothing to prune"}}
+{"event":"checking","at":9,"id":"stale-update-run","name":"stale update run-state"}
+{"event":"finding","finding":{"id":"stale-update-run","name":"stale update run-state","status":"ok","detail":"no update run-state"}}
+{"event":"checking","at":10,"id":"leaked-sleep-guard","name":"leaked update sleep guard"}
+{"event":"finding","finding":{"id":"leaked-sleep-guard","name":"leaked update sleep guard","status":"ok","detail":"no update sleep guard is holding suspend"}}
+{"event":"checking","at":11,"id":"stale-crypt-mapper","name":"stale install crypt mapper"}
+{"event":"finding","finding":{"id":"stale-crypt-mapper","name":"stale install crypt mapper","status":"ok","detail":"no crypt mappers present"}}
+{"event":"checking","at":12,"id":"ryoku-channel","name":"ryoku package channel"}
+{"event":"finding","finding":{"id":"ryoku-channel","name":"ryoku package channel","status":"ok","detail":"not a packaged install (desktop runs from a checkout)"}}
+{"event":"checking","at":13,"id":"ryoku-sync-db","name":"ryoku package database"}
+{"event":"finding","finding":{"id":"ryoku-sync-db","name":"ryoku package database","status":"ok","detail":"not a packaged install (desktop runs from a checkout)"}}
+{"event":"checking","at":14,"id":"channel-pin","name":"ryoku channel pin"}
+{"event":"finding","finding":{"id":"channel-pin","name":"ryoku channel pin","status":"ok","detail":"not a packaged install; no Ryoku channel pin to reconcile"}}
+{"event":"checking","at":15,"id":"boot-guard","name":"boot guard"}
+{"event":"finding","finding":{"id":"boot-guard","name":"boot guard","status":"ok","detail":"not a packaged install; the boot guard watches package updates only"}}
+{"event":"checking","at":16,"id":"update-channel","name":"update channel checkout"}
+{"event":"finding","finding":{"id":"update-channel","name":"update channel checkout","status":"ok","detail":"packaged install; no update-channel checkout to reconcile"}}
+{"event":"checking","at":17,"id":"repo-pointer","name":"update checkout pointer"}
+{"event":"finding","finding":{"id":"repo-pointer","name":"update checkout pointer","status":"ok","detail":"update-checkout pointer and state dir are healthy"}}
+{"event":"checking","at":18,"id":"dev-residue","name":"stale dev residue"}
+{"event":"finding","finding":{"id":"dev-residue","name":"stale dev residue","status":"ok","detail":"not a packaged install"}}
+{"event":"checking","at":19,"id":"ryostore-cache","name":"ryostore cache location"}
+{"event":"finding","finding":{"id":"ryostore-cache","name":"ryostore cache location","status":"ok","detail":"ryostore cache is on the current path"}}
+{"event":"checking","at":20,"id":"desktop-store","name":"desktop settings store"}
+{"event":"finding","finding":{"id":"desktop-store","name":"desktop settings store","status":"ok","detail":"settings store is on the neutral desktop.json"}}
+{"event":"checking","at":21,"id":"default-app-aliases","name":"default app aliases"}
+{"event":"finding","finding":{"id":"default-app-aliases","name":"default app aliases","status":"ok","detail":"no saved default app roles need repair"}}
+{"event":"checking","at":22,"id":"clickfinger-default","name":"clickfinger default"}
+{"event":"finding","finding":{"id":"clickfinger-default","name":"clickfinger default","status":"ok","detail":"no saved desktop input; clickfinger uses the current default"}}
+{"event":"checking","at":23,"id":"retired-cursor-leaf","name":"retired cursor keys"}
+{"event":"finding","finding":{"id":"retired-cursor-leaf","name":"retired cursor keys","status":"ok","detail":"no desktop settings store"}}
+{"event":"checking","at":24,"id":"retired-settings-window","name":"retired settings window size"}
+{"event":"finding","finding":{"id":"retired-settings-window","name":"retired settings window size","status":"ok","detail":"no retired Settings window size in the store or config"}}
+{"event":"checking","at":25,"id":"retired-hub-advanced","name":"retired Advanced switch"}
+{"event":"finding","finding":{"id":"retired-hub-advanced","name":"retired Advanced switch","status":"ok","detail":"no hub.toml yet"}}
+{"event":"checking","at":26,"id":"retired-hub-colours","name":"retired Settings colours"}
+{"event":"finding","finding":{"id":"retired-hub-colours","name":"retired Settings colours","status":"ok","detail":"no shell.json yet"}}
+{"event":"checking","at":27,"id":"session-target","name":"session target units"}
+{"event":"finding","finding":{"id":"session-target","name":"session target units","status":"ok","detail":"the runit session roster replaces systemd session targets"}}
+{"event":"checking","at":28,"id":"turnstile","name":"Turnstile session bus"}
+{"event":"finding","finding":{"id":"turnstile","name":"Turnstile session bus","status":"todo","detail":"Turnstile session setup needs repair: turnstile-boot-dbus: dbus is not enabled at boot -\u003e sudo ryoku-host session ensure --system\nturnstile-boot-turnstiled: turnstiled is not enabled at boot -\u003e sudo ryoku-host session ensure --system\nturnstile-dbus-export: Turnstile does not export the session bus address -\u003e set export_dbus_address = yes\nturnstile-not-running: turnstiled is not running -\u003e enable and start turnstiled\nturnstile-pam: system-login does not open a Turnstile session -\u003e sudo ryoku-host session ensure --system\nturnstile-ready-dbus: turnstile-ready does not wait for D-Bus -\u003e ryoku-host session ensure --user\nturnstile-rundir: Turnstile manages /run/user instead of elogind -\u003e set manage_rundir = no\nturnstile-user-dbus-check: the user D-Bus check link is missing -\u003e ryoku-host session ensure --user\nturnstile-user-dbus-run: the user D-Bus run link is missing -\u003e ryoku-host session ensure --user\nturnstile-user-env: the Turnstile service environment directory is missing -\u003e ryoku-host session ensure --user","remedy":"ryoku-host session ensure --user \u0026\u0026 sudo ryoku-host session ensure --system \u0026\u0026 ryoku-host session fix-wrappers"}}
+{"event":"checking","at":29,"id":"service-manifest","name":"user service activation"}
+{"event":"finding","finding":{"id":"service-manifest","name":"user service activation","status":"warn","detail":"could not inspect the user service activation manifest (exit 1)","remedy":"sudo ryoku-host svc reconcile --system \u0026\u0026 ryoku-host svc reconcile --user"}}
+{"event":"checking","at":30,"id":"session-components","name":"desktop session components"}
+{"event":"finding","finding":{"id":"session-components","name":"desktop session components","status":"ok","detail":"no running window manager provider"}}
+{"event":"checking","at":31,"id":"portal-routing","name":"desktop portal routing"}
+{"event":"finding","finding":{"id":"portal-routing","name":"desktop portal routing","status":"ok","detail":"no preferred portal backend to enforce"}}
+{"event":"checking","at":32,"id":"portal-session","name":"desktop portal session"}
+{"event":"finding","finding":{"id":"portal-session","name":"desktop portal session","status":"ok","detail":"no running session to compare against"}}
+{"event":"checking","at":33,"id":"audio-service","name":"audio service health"}
+{"event":"finding","finding":{"id":"audio-service","name":"audio service health","status":"ok","detail":"wpctl absent, nothing to check"}}
+{"event":"checking","at":34,"id":"audio-routing","name":"audio playback routing"}
+{"event":"finding","finding":{"id":"audio-routing","name":"audio playback routing","status":"ok","detail":"pactl absent, nothing to check"}}
+{"event":"checking","at":35,"id":"kb-layout-code","name":"keyboard layout code"}
+{"event":"finding","finding":{"id":"kb-layout-code","name":"keyboard layout code","status":"ok","detail":"no session keyboard layout recorded yet"}}
+{"event":"checking","at":36,"id":"keymap","name":"keyboard layout"}
+{"event":"finding","finding":{"id":"keymap","name":"keyboard layout","status":"ok","detail":"no session keyboard layout recorded yet"}}
+{"event":"checking","at":37,"id":"keyboard-seed","name":"keyboard layout detection"}
+{"event":"finding","finding":{"id":"keyboard-seed","name":"keyboard layout detection","status":"ok","detail":"no saved desktop input to seed a layout into"}}
+{"event":"checking","at":38,"id":"lockscreen","name":"in-session lockscreen"}
+{"event":"finding","finding":{"id":"lockscreen","name":"in-session lockscreen","status":"warn","detail":"the in-session lockscreen is missing and no bundle is available to install it; the lock button and lock-on-sleep do nothing","remedy":"ryoku update (ships the lockscreen bundle), then ryoku doctor"}}
+{"event":"checking","at":39,"id":"cursor-theme","name":"cursor theme"}
+{"event":"finding","finding":{"id":"cursor-theme","name":"cursor theme","status":"ok","detail":"no window manager provider"}}
+{"event":"checking","at":40,"id":"gtk-session","name":"GTK session theme"}
+{"event":"finding","finding":{"id":"gtk-session","name":"GTK session theme","status":"ok","detail":"no reachable settings bus; GTK theme reconciled at next login"}}
+{"event":"checking","at":41,"id":"icon-font","name":"Material Symbols icon font"}
+{"event":"finding","finding":{"id":"icon-font","name":"Material Symbols icon font","status":"ok","detail":"no window manager provider"}}
+{"event":"checking","at":42,"id":"frame-bars-style","name":"frame bar style name"}
+{"event":"finding","finding":{"id":"frame-bars-style","name":"frame bar style name","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":43,"id":"shell-config","name":"shell config schema"}
+{"event":"finding","finding":{"id":"shell-config","name":"shell config schema","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":44,"id":"shell-requirements","name":"selected shells and parts are installed"}
+{"event":"finding","finding":{"id":"shell-requirements","name":"selected shells and parts are installed","status":"warn","detail":"could not inspect selected shells and parts: exec: \"ryostore\": executable file not found in $PATH","remedy":"ryostore internal shells-require --install --fallback"}}
+{"event":"checking","at":45,"id":"login-shell","name":"login shell source"}
+{"event":"finding","finding":{"id":"login-shell","name":"login shell source","status":"ok","detail":"no session shell override; the session inherits the \"bash\" account login shell"}}
+{"event":"checking","at":46,"id":"zshrc","name":"zsh login config"}
+{"event":"finding","finding":{"id":"zshrc","name":"zsh login config","status":"ok","detail":"the account login shell does not need a .zshrc"}}
+{"event":"checking","at":47,"id":"legacy-style-knobs","name":"shell style knobs"}
+{"event":"finding","finding":{"id":"legacy-style-knobs","name":"shell style knobs","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":48,"id":"sumi-bar","name":"sumi bar simplification"}
+{"event":"finding","finding":{"id":"sumi-bar","name":"sumi bar simplification","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":49,"id":"dock-store","name":"dock config store"}
+{"event":"finding","finding":{"id":"dock-store","name":"dock config store","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":50,"id":"retired-menus","name":"retired shell menus"}
+{"event":"finding","finding":{"id":"retired-menus","name":"retired shell menus","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":51,"id":"retired-wallpaper-keys","name":"retired wallpaper keys"}
+{"event":"finding","finding":{"id":"retired-wallpaper-keys","name":"retired wallpaper keys","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":52,"id":"retired-paper-keys","name":"retired wallpaper-engine keys"}
+{"event":"finding","finding":{"id":"retired-paper-keys","name":"retired wallpaper-engine keys","status":"ok","detail":"no ryogami.json yet (seeded on first picker run)"}}
+{"event":"checking","at":53,"id":"retired-filter-bar-keys","name":"retired filter bar keys"}
+{"event":"finding","finding":{"id":"retired-filter-bar-keys","name":"retired filter bar keys","status":"ok","detail":"no ryogami.json yet (seeded on first picker run)"}}
+{"event":"checking","at":54,"id":"retired-matugen-mode","name":"retired matugen mode"}
+{"event":"finding","finding":{"id":"retired-matugen-mode","name":"retired matugen mode","status":"ok","detail":"the palette settings carry no retired matugen mode or old values"}}
+{"event":"checking","at":55,"id":"retired-perf-keys","name":"retired performance look switches"}
+{"event":"finding","finding":{"id":"retired-perf-keys","name":"retired performance look switches","status":"ok","detail":"no performance.json yet"}}
+{"event":"checking","at":56,"id":"retired-launcher-weather-unit","name":"retired launcher weather unit"}
+{"event":"finding","finding":{"id":"retired-launcher-weather-unit","name":"retired launcher weather unit","status":"ok","detail":"launcher.json carries no weather unit of its own"}}
+{"event":"checking","at":57,"id":"retired-temperature-unit","name":"retired temperature unit"}
+{"event":"finding","finding":{"id":"retired-temperature-unit","name":"retired temperature unit","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":58,"id":"retired-shell-matugen","name":"retired shell palette settings"}
+{"event":"finding","finding":{"id":"retired-shell-matugen","name":"retired shell palette settings","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":59,"id":"fixed-theme-name","name":"fixed colour scheme name"}
+{"event":"finding","finding":{"id":"fixed-theme-name","name":"fixed colour scheme name","status":"ok","detail":"no Ryogami settings yet"}}
+{"event":"checking","at":60,"id":"theme-colours-policy","name":"colour family mirror"}
+{"event":"finding","finding":{"id":"theme-colours-policy","name":"colour family mirror","status":"ok","detail":"waiting for Ryogami to finish the colour migration"}}
+{"event":"checking","at":61,"id":"retired-phone-mic-switch","name":"retired phone microphone switch"}
+{"event":"finding","finding":{"id":"retired-phone-mic-switch","name":"retired phone microphone switch","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":62,"id":"width-cycle","name":"window width cycle"}
+{"event":"finding","finding":{"id":"width-cycle","name":"window width cycle","status":"ok","detail":"no window width cycle recorded yet"}}
+{"event":"checking","at":63,"id":"ryogami-home","name":"Ryogami user paths"}
+{"event":"finding","finding":{"id":"ryogami-home","name":"Ryogami user paths","status":"ok","detail":"Ryogami state follows the current user home"}}
+{"event":"checking","at":64,"id":"ryogami-wallpaper","name":"ryogami wallpaper daemon"}
+{"event":"finding","finding":{"id":"ryogami-wallpaper","name":"ryogami wallpaper daemon","status":"ok","detail":"ryogami not installed yet (arrives with the ryoku-desktop update)"}}
+{"event":"checking","at":65,"id":"ryowalls-removal","name":"ryowalls app leftovers"}
+{"event":"finding","finding":{"id":"ryowalls-removal","name":"ryowalls app leftovers","status":"ok","detail":"no ryowalls leftovers to sweep"}}
+{"event":"checking","at":66,"id":"retired-cobalt","name":"retired download engine leftovers"}
+{"event":"finding","finding":{"id":"retired-cobalt","name":"retired download engine leftovers","status":"ok","detail":"no retired download engine leftovers"}}
+{"event":"checking","at":67,"id":"retired-voxtype","name":"retired Voxtype service"}
+{"event":"finding","finding":{"id":"retired-voxtype","name":"retired Voxtype service","status":"ok","detail":"no retired Voxtype service"}}
+{"event":"checking","at":68,"id":"launcher-duplicates","name":"duplicate launcher entries"}
+{"event":"finding","finding":{"id":"launcher-duplicates","name":"duplicate launcher entries","status":"ok","detail":"every app has one launcher entry"}}
+{"event":"checking","at":69,"id":"capture-module","name":"quick-settings capture tab"}
+{"event":"finding","finding":{"id":"capture-module","name":"quick-settings capture tab","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":70,"id":"stage-module","name":"quick-settings stage tab"}
+{"event":"finding","finding":{"id":"stage-module","name":"quick-settings stage tab","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":71,"id":"ryostage-cache","name":"ryostage cache"}
+{"event":"finding","finding":{"id":"ryostage-cache","name":"ryostage cache","status":"ok","detail":"no ryostage runtime yet; legacy caches left untouched"}}
+{"event":"checking","at":72,"id":"stage-leftovers","name":"stage migration leftovers"}
+{"event":"finding","finding":{"id":"stage-leftovers","name":"stage migration leftovers","status":"ok","detail":"stage migration has not run; superseded settings left untouched"}}
+{"event":"checking","at":73,"id":"ii-faces-store","name":"ii widget faces moved to RyoStore"}
+{"event":"finding","finding":{"id":"ii-faces-store","name":"ii widget faces moved to RyoStore","status":"ok","detail":"ii widget faces use the ii-p3drovfx item's stores"}}
+{"event":"checking","at":74,"id":"sidebar-rework","name":"retired sidebar settings"}
+{"event":"finding","finding":{"id":"sidebar-rework","name":"retired sidebar settings","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":75,"id":"quick-settings-layout","name":"Quick settings layout"}
+{"event":"finding","finding":{"id":"quick-settings-layout","name":"Quick settings layout","status":"ok","detail":"Quick settings layout is user-selected or already current"}}
+{"event":"checking","at":76,"id":"retired-clipboard-layout","name":"retired clipboard panel keys"}
+{"event":"finding","finding":{"id":"retired-clipboard-layout","name":"retired clipboard panel keys","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":77,"id":"retired-ask-bubble","name":"retired answer bubble keys"}
+{"event":"finding","finding":{"id":"retired-ask-bubble","name":"retired answer bubble keys","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":78,"id":"ask-keybind","name":"retired panel keybind"}
+{"event":"finding","finding":{"id":"ask-keybind","name":"retired panel keybind","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":79,"id":"shima-frame-music","name":"retired Shima frame music key"}
+{"event":"finding","finding":{"id":"shima-frame-music","name":"retired Shima frame music key","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":80,"id":"iris-battery-thresholds","name":"retired Shima battery warning thresholds"}
+{"event":"finding","finding":{"id":"iris-battery-thresholds","name":"retired Shima battery warning thresholds","status":"ok","detail":"no shell.json yet (seeded on first shell run)"}}
+{"event":"checking","at":81,"id":"shipped-apps","name":"shipped app packages"}
+{"event":"finding","finding":{"id":"shipped-apps","name":"shipped app packages","status":"todo","detail":"would install kitty, fish, blesh, starship, fastfetch, yazi, neovim, nautilus, nautilus-python, waifu2x-ncnn-vulkan, mpv, mpv-mpris, pavucontrol, songrec, openrgb, gamescope, gamemode, mangohud","remedy":"run `ryoku doctor` (or `ryoku update`) to apply"}}
+{"event":"checking","at":82,"id":"kernel-headers","name":"kernel header packages"}
+{"event":"finding","finding":{"id":"kernel-headers","name":"kernel header packages","status":"note","detail":"kernel header packages is not applicable on this host"}}
+{"event":"checking","at":83,"id":"retired-hyakki","name":"Hyakki and Rashin leftovers"}
+{"event":"finding","finding":{"id":"retired-hyakki","name":"Hyakki and Rashin leftovers","status":"ok","detail":"nothing of Hyakki or Rashin is left"}}
+{"event":"checking","at":84,"id":"retired-oni","name":"legacy Oni and Ryoni"}
+{"event":"finding","finding":{"id":"retired-oni","name":"legacy Oni and Ryoni","status":"ok","detail":"No legacy Oni installation found"}}
+{"event":"checking","at":85,"id":"retired-apps","name":"retired app packages"}
+{"event":"finding","finding":{"id":"retired-apps","name":"retired app packages","status":"ok","detail":"no retired app packages installed"}}
+{"event":"checking","at":86,"id":"retired-mjw","name":"retired MJW widgets"}
+{"event":"finding","finding":{"id":"retired-mjw","name":"retired MJW widgets","status":"ok","detail":"no retired MJW widgets are installed"}}
+{"event":"checking","at":87,"id":"retired-compositor","name":"retired compositor"}
+{"event":"finding","finding":{"id":"retired-compositor","name":"retired compositor","status":"ok","detail":"retired compositor package migration is not applicable on this host"}}
+{"event":"checking","at":88,"id":"manifest","name":"release control manifest"}
+{"event":"finding","finding":{"id":"manifest","name":"release control manifest","status":"todo","detail":"baseline: 136 manifest names not installed","remedy":"run `ryoku doctor` (or `ryoku update`) to apply"}}
+{"event":"checking","at":89,"id":"ghostty","name":"ghostty theme include"}
+{"event":"finding","finding":{"id":"ghostty","name":"ghostty theme include","status":"ok","detail":"no ghostty config to migrate"}}
+{"event":"checking","at":90,"id":"obsidian-snippet","name":"obsidian palette snippet"}
+{"event":"finding","finding":{"id":"obsidian-snippet","name":"obsidian palette snippet","status":"ok","detail":"Obsidian not installed"}}
+{"event":"checking","at":91,"id":"vesktop-palette","name":"Vesktop palette preservation"}
+{"event":"finding","finding":{"id":"vesktop-palette","name":"Vesktop palette preservation","status":"ok","detail":"no legacy Vesktop palette registration"}}
+{"event":"checking","at":92,"id":"discord-theme","name":"Ryoku Discord theme"}
+{"event":"finding","finding":{"id":"discord-theme","name":"Ryoku Discord theme","status":"ok","detail":"Discord clients show the Ryoku theme or one you picked"}}
+{"event":"checking","at":93,"id":"flatpak-remote","name":"flatpak app channel"}
+{"event":"finding","finding":{"id":"flatpak-remote","name":"flatpak app channel","status":"ok","detail":"no flatpak installed; the app channel is not needed"}}
+{"event":"checking","at":94,"id":"shelly-flatpak","name":"Shelly Flatpak support"}
+{"event":"finding","finding":{"id":"shelly-flatpak","name":"Shelly Flatpak support","status":"ok","detail":"Shelly is not installed; its Flatpak backend is not needed"}}
+{"event":"checking","at":95,"id":"browser-theme","name":"browser theme host"}
+{"event":"finding","finding":{"id":"browser-theme","name":"browser theme host","status":"ok","detail":"no supported browser present"}}
+{"event":"checking","at":96,"id":"zen","name":"zen browser policy"}
+{"event":"finding","finding":{"id":"zen","name":"zen browser policy","status":"ok","detail":"Zen not installed"}}
+{"event":"checking","at":97,"id":"zen-user-chrome","name":"zen browser animations"}
+{"event":"finding","finding":{"id":"zen-user-chrome","name":"zen browser animations","status":"ok","detail":"no Zen present"}}
+{"event":"checking","at":98,"id":"launcher-local-frost-default","name":"launcher local-frost default"}
+{"event":"finding","finding":{"id":"launcher-local-frost-default","name":"launcher local-frost default","status":"ok","detail":"no saved launcher config; local frost uses the current default"}}
+{"event":"checking","at":99,"id":"launcher-orpheus-default","name":"launcher Orpheus default"}
+{"event":"finding","finding":{"id":"launcher-orpheus-default","name":"launcher Orpheus default","status":"ok","detail":"launcher is user-selected or already current"}}
+{"event":"checking","at":100,"id":"user-edits","name":"user edits overlay"}
+{"event":"finding","finding":{"id":"user-edits","name":"user edits overlay","status":"todo","detail":"the overlay is missing its how-to guide","remedy":"ryoku doctor writes /home/tester/.config/ryoku/user_edits/README.md"}}
+{"event":"checking","at":101,"id":"mime-defaults","name":"default app map"}
+{"event":"finding","finding":{"id":"mime-defaults","name":"default app map","status":"ok","detail":"no user mimeapps.list; default apps come from the shipped map"}}
+{"event":"checking","at":102,"id":"keyring","name":"keyring unlock policy"}
+{"event":"finding","finding":{"id":"keyring","name":"keyring unlock policy","status":"todo","detail":"record the inferred mode (never-ask) in keyring.json"}}
+{"event":"checking","at":103,"id":"greeter-theme","name":"SDDM greeter theme"}
+{"event":"finding","finding":{"id":"greeter-theme","name":"SDDM greeter theme","status":"ok","detail":"no Ryoku greeter theme installed"}}
+{"event":"checking","at":104,"id":"greeter-display-server","name":"SDDM greeter display server"}
+{"event":"finding","finding":{"id":"greeter-display-server","name":"SDDM greeter display server","status":"ok","detail":"no Ryoku greeter installed"}}
+{"event":"checking","at":105,"id":"greeter-cursor","name":"login screen cursor"}
+{"event":"finding","finding":{"id":"greeter-cursor","name":"login screen cursor","status":"ok","detail":"no Ryoku greeter installed"}}
+{"event":"checking","at":106,"id":"fastfetch-emblem","name":"fastfetch readout emblem"}
+{"event":"finding","finding":{"id":"fastfetch-emblem","name":"fastfetch readout emblem","status":"ok","detail":"no Ryoku fastfetch logo configured"}}
+{"event":"checking","at":107,"id":"rice-emblem","name":"rice fastfetch emblem"}
+{"event":"finding","finding":{"id":"rice-emblem","name":"rice fastfetch emblem","status":"ok","detail":"no rice emblem to keep"}}
+{"event":"checking","at":108,"id":"ryotunes","name":"ryotunes"}
+{"event":"finding","finding":{"id":"ryotunes","name":"ryotunes","status":"ok","detail":"ryotunes is the packaged app"}}
+{"event":"checking","at":109,"id":"ryoport","name":"ryoport"}
+{"event":"finding","finding":{"id":"ryoport","name":"ryoport","status":"ok","detail":"ryoport is the packaged app"}}
+{"event":"checking","at":110,"id":"ryomanager-renderer","name":"RyoManager window rendering"}
+{"event":"finding","finding":{"id":"ryomanager-renderer","name":"RyoManager window rendering","status":"note","detail":"Ryoku does not manage RyoManager on this host"}}
+{"event":"checking","at":111,"id":"gpk-pin","name":"gpk version on a checkout"}
+{"event":"finding","finding":{"id":"gpk-pin","name":"gpk version on a checkout","status":"ok","detail":"packaged box: gpk comes with ryoku-desktop"}}
+{"event":"checking","at":112,"id":"fastfetch-os-line","name":"fastfetch OS line"}
+{"event":"finding","finding":{"id":"fastfetch-os-line","name":"fastfetch OS line","status":"ok","detail":"fastfetch's OS line names the release"}}
+{"event":"checking","at":113,"id":"brand-logo","name":"brand mark image"}
+{"event":"finding","finding":{"id":"brand-logo","name":"brand mark image","status":"ok","detail":"no brand override yet (seeded on first shell run)"}}
+{"event":"checking","at":114,"id":"account-seed","name":"this account's Ryoku files"}
+{"event":"finding","finding":{"id":"account-seed","name":"this account's Ryoku files","status":"ok","detail":"this account has its brand art, decor art and npm prefix"}}
+{"event":"checking","at":115,"id":"hyprland-config","name":"Hyprland config integrity"}
+{"event":"finding","finding":{"id":"hyprland-config","name":"Hyprland config integrity","status":"ok","detail":"no Hyprland config present"}}
+{"event":"checking","at":116,"id":"niri-config","name":"niri config integrity"}
+{"event":"finding","finding":{"id":"niri-config","name":"niri config integrity","status":"ok","detail":"no niri session"}}
+{"event":"checking","at":117,"id":"wm-plugins","name":"window manager plugin builds"}
+{"event":"finding","finding":{"id":"wm-plugins","name":"window manager plugin builds","status":"ok","detail":"the window manager has no plugin support"}}
+{"event":"checking","at":118,"id":"border-pin","name":"stale window-border pin"}
+{"event":"finding","finding":{"id":"border-pin","name":"stale window-border pin","status":"ok","detail":"no stale border pin; the palette drives the window border"}}
+{"event":"checking","at":119,"id":"theme-lua","name":"orphaned theme.lua"}
+{"event":"finding","finding":{"id":"theme-lua","name":"orphaned theme.lua","status":"ok","detail":"no orphaned theme.lua"}}
+{"event":"checking","at":120,"id":"follow-mouse-default","name":"follow-mouse default"}
+{"event":"finding","finding":{"id":"follow-mouse-default","name":"follow-mouse default","status":"ok","detail":"no saved desktop input; follow-mouse uses the base default"}}
+{"event":"checking","at":121,"id":"theme-follow-default","name":"follow-wallpaper default"}
+{"event":"finding","finding":{"id":"theme-follow-default","name":"follow-wallpaper default","status":"ok","detail":"no theme master; colours follow the wallpaper by default"}}
+{"event":"checking","at":122,"id":"quickshell","name":"quickshell runtime"}
+{"event":"finding","finding":{"id":"quickshell","name":"quickshell runtime","status":"warn","detail":"quickshell is not installed, so no Ryoku surface can render","remedy":"sudo dnf5 install quickshell"}}
+{"event":"checking","at":123,"id":"qml-cache","name":"QML disk cache size"}
+{"event":"finding","finding":{"id":"qml-cache","name":"QML disk cache size","status":"ok","detail":"no QML cache yet"}}
+{"event":"checking","at":124,"id":"compositor-variants","name":"compositor desktop variants"}
+{"event":"finding","finding":{"id":"compositor-variants","name":"compositor desktop variants","status":"ok","detail":"every compositor offered at login has its Ryoku desktop variant"}}
+{"event":"checking","at":125,"id":"config-tree","name":"compositor config tree"}
+{"event":"finding","finding":{"id":"config-tree","name":"compositor config tree","status":"ok","detail":"no packaged config tree on this box"}}
+{"event":"checking","at":126,"id":"shell-load","name":"desktop loads"}
+{"event":"finding","finding":{"id":"shell-load","name":"desktop loads","status":"ok","detail":"no desktop is running and no load error was reported"}}
+{"event":"checking","at":127,"id":"shell-daemon","name":"ryoku shell daemon"}
+{"event":"finding","finding":{"id":"shell-daemon","name":"ryoku shell daemon","status":"ok","detail":"not in a live session"}}
+{"event":"checking","at":128,"id":"shell-instances","name":"duplicate desktop instances"}
+{"event":"finding","finding":{"id":"shell-instances","name":"duplicate desktop instances","status":"ok","detail":"one desktop instance is running"}}
+{"event":"checking","at":129,"id":"vault","name":"Ryoku vault"}
+{"event":"finding","finding":{"id":"vault","name":"Ryoku vault","status":"todo","detail":"the Ryoku vault needs a refresh","remedy":"ryoku vault refresh"}}
+{"event":"checking","at":130,"id":"retired-vision-settings","name":"retired screen gestures"}
+{"event":"finding","finding":{"id":"retired-vision-settings","name":"retired screen gestures","status":"ok","detail":"no shell.json yet"}}
+{"event":"checking","at":131,"id":"recordings-dir","name":"recordings directory"}
+{"event":"finding","finding":{"id":"recordings-dir","name":"recordings directory","status":"todo","detail":"recordings directory ~/Videos/Recordings is missing"}}
+{"event":"checking","at":132,"id":"memory-health","name":"memory pressure"}
+{"event":"finding","finding":{"id":"memory-health","name":"memory pressure","status":"note","detail":"RAM: 15983 MiB total, 14390 MiB available; swap: 3072 MiB total, 0 MiB used; zram: none; vm.swappiness: 60"}}
+{"event":"checking","at":133,"id":"failed-units","name":"failed services"}
+{"event":"finding","finding":{"id":"failed-units","name":"failed services","status":"note","detail":"system service health could not be checked without passwordless sudo; no failed user services"}}
+{"event":"checking","at":134,"id":"btrfs-health","name":"btrfs device health"}
+{"event":"finding","finding":{"id":"btrfs-health","name":"btrfs device health","status":"ok","detail":"root is not btrfs"}}
+{"event":"checking","at":135,"id":"wifi-regdom","name":"wireless regulatory domain"}
+{"event":"finding","finding":{"id":"wifi-regdom","name":"wireless regulatory domain","status":"ok","detail":"this machine has no wireless device"}}
+{"event":"checking","at":136,"id":"wifi-bssid-pin","name":"Wi-Fi access-point pins"}
+{"event":"finding","finding":{"id":"wifi-bssid-pin","name":"Wi-Fi access-point pins","status":"warn","detail":"could not read the Wi-Fi profiles; leaving any access-point pin alone: exec: \"nmcli\": executable file not found in $PATH"}}
+{"event":"checking","at":137,"id":"asus-aura","name":"ASUS Aura lighting provider"}
+{"event":"finding","finding":{"id":"asus-aura","name":"ASUS Aura lighting provider","status":"ok","detail":"this machine has no supported ASUS Aura laptop controller"}}
+{"event":"checking","at":138,"id":"qmk","name":"QMK/VIA keyboard lighting provider"}
+{"event":"finding","finding":{"id":"qmk","name":"QMK/VIA keyboard lighting provider","status":"ok","detail":"this machine has no QMK/VIA keyboard for lighting"}}
+{"event":"checking","at":139,"id":"backlight","name":"display backlight"}
+{"event":"finding","finding":{"id":"backlight","name":"display backlight","status":"ok","detail":"no internal backlight (desktop or external display)"}}
+{"event":"checking","at":140,"id":"dgpu-panel","name":"discrete GPU idle drain"}
+{"event":"finding","finding":{"id":"dgpu-panel","name":"discrete GPU idle drain","status":"ok","detail":"desktop: no internal panel a discrete GPU could pin awake"}}
+{"event":"checking","at":141,"id":"gpu-pin","name":"stale GPU render pin"}
+{"event":"finding","finding":{"id":"gpu-pin","name":"stale GPU render pin","status":"ok","detail":"the active window manager has no render-pin capability"}}
+{"event":"checking","at":142,"id":"render-pin-panel","name":"render pin vs panel driver"}
+{"event":"finding","finding":{"id":"render-pin-panel","name":"render pin vs panel driver","status":"ok","detail":"the active window manager has no render-pin capability"}}
+{"event":"checking","at":143,"id":"ppd-amdgpu","name":"power profiles vs AMD GPU"}
+{"event":"finding","finding":{"id":"ppd-amdgpu","name":"power profiles vs AMD GPU","status":"ok","detail":"not applicable: the active power-profile provider does not expose power-profiles-daemon actions"}}
+{"event":"checking","at":144,"id":"display-modes","name":"display resolution"}
+{"event":"finding","finding":{"id":"display-modes","name":"display resolution","status":"ok","detail":"no live session; displays settle at the next login"}}
+{"event":"checking","at":145,"id":"phantom-output","name":"phantom Wayland output"}
+{"event":"finding","finding":{"id":"phantom-output","name":"phantom Wayland output","status":"ok","detail":"no live session; phantom outputs cannot be checked"}}
+{"event":"checking","at":146,"id":"fingerprint-module","name":"fingerprint unlock module"}
+{"event":"finding","finding":{"id":"fingerprint-module","name":"fingerprint unlock module","status":"ok","detail":"no fingerprint reader; the unlock module is not needed"}}
+{"event":"checking","at":147,"id":"kepler-nvidia","name":"Kepler NVIDIA recovery"}
+{"event":"finding","finding":{"id":"kepler-nvidia","name":"Kepler NVIDIA recovery","status":"ok","detail":"no Kepler NVIDIA GPU detected"}}
+{"event":"checking","at":148,"id":"nvidia-modeset","name":"NVIDIA boot reliability"}
+{"event":"finding","finding":{"id":"nvidia-modeset","name":"NVIDIA boot reliability","status":"ok","detail":"no NVIDIA GPU detected"}}
+{"event":"checking","at":149,"id":"nvidia-guard-hook","name":"NVIDIA update guard hook"}
+{"event":"finding","finding":{"id":"nvidia-guard-hook","name":"NVIDIA update guard hook","status":"ok","detail":"Fedora kernel-module packages manage their own update hooks"}}
+{"event":"checking","at":150,"id":"nvidia-sleep-units","name":"NVIDIA sleep units"}
+{"event":"finding","finding":{"id":"nvidia-sleep-units","name":"NVIDIA sleep units","status":"ok","detail":"no proprietary NVIDIA driver in use"}}
+{"event":"checking","at":151,"id":"pacnew","name":"pending package config updates"}
+{"event":"finding","finding":{"id":"pacnew","name":"pending package config updates","status":"ok","detail":"no pending package config updates"}}
+{"event":"checking","at":152,"id":"install-reason","name":"package install reasons"}
+{"event":"finding","finding":{"id":"install-reason","name":"package install reasons","status":"note","detail":"package install reasons is not applicable on this host"}}
+{"event":"checking","at":153,"id":"orphans","name":"orphaned packages"}
+{"event":"finding","finding":{"id":"orphans","name":"orphaned packages","status":"ok","detail":"no orphaned packages"}}
+{"event":"done","ok":true}
+rc=0

@@ -1,0 +1,104 @@
+Updating and loading repositories:
+ ryoku                                  100% | 223.2 KiB/s |  21.4 KiB |  00m00s
+Repositories loaded.
+Package                          Arch   Version           Repository                            Size
+Upgrading:
+ dnf5                            x86_64 0:5.4.10.0-1.fc45 updates                            3.8 MiB
+   replacing dnf5                x86_64 0:5.4.6.0-3.fc45  f18332a422324da9b45596b39ceaf28a   3.4 MiB
+ dnf5-plugins                    x86_64 0:5.4.10.0-1.fc45 updates                            2.0 MiB
+   replacing dnf5-plugins        x86_64 0:5.4.6.0-3.fc45  f18332a422324da9b45596b39ceaf28a   1.6 MiB
+ libdnf5                         x86_64 0:5.4.10.0-1.fc45 updates                            5.1 MiB
+   replacing libdnf5             x86_64 0:5.4.6.0-3.fc45  f18332a422324da9b45596b39ceaf28a   4.8 MiB
+ libdnf5-cli                     x86_64 0:5.4.10.0-1.fc45 updates                            1.2 MiB
+   replacing libdnf5-cli         x86_64 0:5.4.6.0-3.fc45  f18332a422324da9b45596b39ceaf28a   1.1 MiB
+Installing:
+ ryoku                           x86_64 1:2.1.0-1.fc45    ryoku                             23.6 MiB
+Installing dependencies:
+ boost-atomic                    x86_64 0:1.90.0-13.fc45  fedora                            20.7 KiB
+ boost-chrono                    x86_64 0:1.90.0-13.fc45  fedora                            37.3 KiB
+ boost-container                 x86_64 0:1.90.0-13.fc45  fedora                            69.3 KiB
+ boost-date-time                 x86_64 0:1.90.0-13.fc45  fedora                            12.1 KiB
+ boost-thread                    x86_64 0:1.90.0-13.fc45  fedora                           123.7 KiB
+ btrfs-progs                     x86_64 0:7.1-1.fc45      fedora                             6.5 MiB
+ dbus-libs                       x86_64 1:1.16.6-1.fc45   updates                          357.5 KiB
+ diffutils                       x86_64 0:3.12-6.fc45     fedora                             1.6 MiB
+ e2fsprogs-libs                  x86_64 0:1.47.4-2.fc45   fedora                           555.1 KiB
+ libbtrfs                        x86_64 0:7.1-1.fc45      fedora                            45.0 KiB
+ libbtrfsutil                    x86_64 0:7.1-1.fc45      fedora                            62.0 KiB
+ libdnf5-plugin-actions          x86_64 0:5.4.10.0-1.fc45 updates                          317.8 KiB
+ libfdisk                        x86_64 0:2.42.4-1.fc45   fedora                           392.3 KiB
+ liblastlog2                     x86_64 0:2.42.4-1.fc45   fedora                            37.6 KiB
+ lzo                             x86_64 0:2.10-17.fc45    fedora                           178.8 KiB
+ snapper                         x86_64 0:0.13.0-5.fc45   fedora                             1.9 MiB
+ snapper-libs                    x86_64 0:0.13.0-5.fc45   fedora                             1.0 MiB
+ util-linux                      x86_64 0:2.42.4-1.fc45   fedora                             3.7 MiB
+Installing weak dependencies:
+ libdnf5-plugin-expired-pgp-keys x86_64 0:5.4.10.0-1.fc45 updates                          113.7 KiB
+
+Transaction Summary:
+ Installing:        20 packages
+ Upgrading:          4 packages
+ Replacing:          4 packages
+
+Total size of inbound packages is 16 MiB. Need to download 16 MiB.
+After this operation, 42 MiB extra will be used (install 53 MiB, remove 11 MiB).
+[ 1/24] ryoku-1:2.1.0-1.fc45.x86_64     100% |  37.8 MiB/s |   7.8 MiB |  00m00s
+[ 2/24] boost-thread-0:1.90.0-13.fc45.x 100% | 767.9 KiB/s |  56.8 KiB |  00m00s
+[ 3/24] snapper-0:0.13.0-5.fc45.x86_64  100% |   5.0 MiB/s | 573.9 KiB |  00m00s
+[ 4/24] diffutils-0:3.12-6.fc45.x86_64  100% |   5.5 MiB/s | 396.6 KiB |  00m00s
+[ 5/24] snapper-libs-0:0.13.0-5.fc45.x8 100% |   4.6 MiB/s | 382.2 KiB |  00m00s
+[ 6/24] boost-atomic-0:1.90.0-13.fc45.x 100% | 353.1 KiB/s |  19.1 KiB |  00m00s
+[ 7/24] boost-chrono-0:1.90.0-13.fc45.x 100% | 876.0 KiB/s |  25.4 KiB |  00m00s
+[ 8/24] boost-container-0:1.90.0-13.fc4 100% |   1.2 MiB/s |  39.3 KiB |  00m00s
+[ 9/24] boost-date-time-0:1.90.0-13.fc4 100% | 408.6 KiB/s |  13.5 KiB |  00m00s
+[10/24] btrfs-progs-0:7.1-1.fc45.x86_64 100% |  26.7 MiB/s |   1.3 MiB |  00m00s
+[11/24] libbtrfs-0:7.1-1.fc45.x86_64    100% | 952.1 KiB/s |  27.6 KiB |  00m00s
+[12/24] libbtrfsutil-0:7.1-1.fc45.x86_6 100% | 553.5 KiB/s |  33.2 KiB |  00m00s
+[13/24] util-linux-0:2.42.4-1.fc45.x86_ 100% |  25.3 MiB/s |   1.3 MiB |  00m00s
+[14/24] e2fsprogs-libs-0:1.47.4-2.fc45. 100% |   5.7 MiB/s | 239.0 KiB |  00m00s
+[15/24] lzo-0:2.10-17.fc45.x86_64       100% |   3.1 MiB/s |  70.6 KiB |  00m00s
+[16/24] libfdisk-0:2.42.4-1.fc45.x86_64 100% |   9.7 MiB/s | 169.6 KiB |  00m00s
+[17/24] liblastlog2-0:2.42.4-1.fc45.x86 100% |   1.5 MiB/s |  24.8 KiB |  00m00s
+[18/24] libdnf5-plugin-expired-pgp-keys 100% | 629.7 KiB/s |  66.1 KiB |  00m00s
+[19/24] dbus-libs-1:1.16.6-1.fc45.x86_6 100% |   1.1 MiB/s | 156.2 KiB |  00m00s
+[20/24] libdnf5-plugin-actions-0:5.4.10 100% | 938.1 KiB/s | 140.7 KiB |  00m00s
+[21/24] libdnf5-cli-0:5.4.10.0-1.fc45.x 100% |   4.5 MiB/s | 383.0 KiB |  00m00s
+[22/24] dnf5-plugins-0:5.4.10.0-1.fc45. 100% |   5.4 MiB/s | 651.8 KiB |  00m00s
+[23/24] libdnf5-0:5.4.10.0-1.fc45.x86_6 100% |   8.5 MiB/s |   1.5 MiB |  00m00s
+[24/24] dnf5-0:5.4.10.0-1.fc45.x86_64   100% |  12.4 MiB/s |   1.1 MiB |  00m00s
+--------------------------------------------------------------------------------
+[24/24] Total                           100% |  18.3 MiB/s |  16.3 MiB |  00m01s
+Running transaction
+[ 1/30] Verify package files            100% | 393.0   B/s |  24.0   B |  00m00s
+[ 2/30] Prepare transaction             100% | 800.0   B/s |  28.0   B |  00m00s
+[ 3/30] Upgrading libdnf5-0:5.4.10.0-1. 100% | 214.4 MiB/s |   5.1 MiB |  00m00s
+[ 4/30] Upgrading libdnf5-cli-0:5.4.10. 100% | 194.1 MiB/s |   1.2 MiB |  00m00s
+[ 5/30] Upgrading dnf5-0:5.4.10.0-1.fc4 100% |  87.9 MiB/s |   3.9 MiB |  00m00s
+[ 6/30] Installing libdnf5-plugin-actio 100% |  79.6 MiB/s | 325.9 KiB |  00m00s
+[ 7/30] Installing dbus-libs-1:1.16.6-1 100% |  87.6 MiB/s | 358.7 KiB |  00m00s
+[ 8/30] Installing liblastlog2-0:2.42.4 100% |   2.6 MiB/s |  39.7 KiB |  00m00s
+[ 9/30] Installing libfdisk-0:2.42.4-1. 100% |  76.8 MiB/s | 393.2 KiB |  00m00s
+[10/30] Installing util-linux-0:2.42.4- 100% |  41.7 MiB/s |   3.8 MiB |  00m00s
+[11/30] Installing lzo-0:2.10-17.fc45.x 100% |  58.7 MiB/s | 180.4 KiB |  00m00s
+[12/30] Installing e2fsprogs-libs-0:1.4 100% | 135.9 MiB/s | 556.8 KiB |  00m00s
+[13/30] Installing btrfs-progs-0:7.1-1. 100% | 166.1 MiB/s |   6.5 MiB |  00m00s
+[14/30] Installing libbtrfsutil-0:7.1-1 100% |  30.9 MiB/s |  63.3 KiB |  00m00s
+[15/30] Installing libbtrfs-0:7.1-1.fc4 100% |  22.6 MiB/s |  46.2 KiB |  00m00s
+[16/30] Installing boost-date-time-0:1. 100% |   6.4 MiB/s |  13.1 KiB |  00m00s
+[17/30] Installing boost-container-0:1. 100% |  34.3 MiB/s |  70.3 KiB |  00m00s
+[18/30] Installing boost-chrono-0:1.90. 100% |  12.5 MiB/s |  38.3 KiB |  00m00s
+[19/30] Installing boost-atomic-0:1.90. 100% |  10.6 MiB/s |  21.7 KiB |  00m00s
+[20/30] Installing boost-thread-0:1.90. 100% |  10.1 MiB/s | 124.7 KiB |  00m00s
+[21/30] Installing snapper-libs-0:0.13. 100% | 114.7 MiB/s |   1.0 MiB |  00m00s
+[22/30] Installing diffutils-0:3.12-6.f 100% |  58.0 MiB/s |   1.6 MiB |  00m00s
+[23/30] Installing snapper-0:0.13.0-5.f 100% |  47.5 MiB/s |   1.9 MiB |  00m00s
+[24/30] Installing ryoku-1:2.1.0-1.fc45 100% | 248.2 MiB/s |  23.6 MiB |  00m00s
+[25/30] Upgrading dnf5-plugins-0:5.4.10 100% | 173.3 MiB/s |   2.1 MiB |  00m00s
+[26/30] Installing libdnf5-plugin-expir 100% |  38.0 MiB/s | 116.7 KiB |  00m00s
+[27/30] Removing dnf5-plugins-0:5.4.6.0 100% |   6.8 KiB/s | 277.0   B |  00m00s
+[28/30] Removing dnf5-0:5.4.6.0-3.fc45. 100% |   6.0 KiB/s | 177.0   B |  00m00s
+[29/30] Removing libdnf5-cli-0:5.4.6.0- 100% |   7.5 KiB/s |  46.0   B |  00m00s
+[30/30] Removing libdnf5-0:5.4.6.0-3.fc 100% |   1.1 KiB/s |  84.0   B |  00m00s
+Warning: skipped OpenPGP checks for 1 package from repository: ryoku
+Complete!
+install rc=0

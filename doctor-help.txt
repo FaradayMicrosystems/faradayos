@@ -1,0 +1,19 @@
+Usage: ryoku doctor [--check] [--verbose] [--report [file]] [--explain]
+
+  (no args)        check, and apply the safe automatic fixes
+  --check, -n      report what is wrong without changing anything
+  --verbose, -v    also list the checks that passed and advisory notes
+  --report [file]  write a shareable diagnostic report for the maintainers
+                   (default: /github/home/.local/state/ryoku/doctor-report.txt)
+  --explain        ask your cloud model (Groq/OpenRouter) to reason over the report
+  --json           emit findings as JSON (read-only; powers the Hub System Check)
+
+  --only <check>   run one check, by its id or name (repeat for more)
+  --ask            open what is wrong with Doctor in Ryoni
+  --events         stream the run as JSON lines, asking for the password on stdin
+
+  --dismiss <name>  dismiss a current warn or todo by its full check name
+  --restore <name>  restore a dismissed check
+  --dismissed       list saved dismissals (also accepts --json)
+  Dismissals expire when the status, detail or remedy changes beyond whitespace.
+rc=0
