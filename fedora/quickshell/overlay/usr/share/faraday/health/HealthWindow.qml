@@ -367,8 +367,8 @@ Rectangle {
             id: reportHead
             width: parent.width
             text: "This is exactly what a report contains. User names, computer and Wi-Fi names, serial numbers, "
-                + "e-mail, IP and MAC addresses are removed. Send on GitHub opens it in your browser as a public issue: "
-                + "nothing goes anywhere until you press Submit there (needs a GitHub account)."
+                + "e-mail, IP and MAC addresses are removed. Nothing is sent from this PC: copy or save it, "
+                + "then share it however you like, for example on the FaradayOS GitHub page."
             color: Tokens.inkDim
             font.family: Tokens.ui
             font.pixelSize: Tokens.fBody
@@ -491,10 +491,10 @@ Rectangle {
                 primary: true
                 onAct: Qt.quit()
             }
-            // Opens the same text as a GitHub issue in the browser; the user checks it and presses Submit there
+            // Opens the FaradayOS repository page in the browser; no report data goes with it
             Btn {
                 visible: root.page === "report"
-                text: "Send on GitHub"
+                text: "Open FaradayOS on GitHub"
                 primary: true
                 onAct: sender.running = true
             }
