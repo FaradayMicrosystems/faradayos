@@ -1,0 +1,16 @@
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Title: "Claude"
+  App ID: "com.anthropic.Claude"
+---
+6990 /usr/lib/claude-desktop/claude-desktop
+6998 /usr/lib/claude-desktop/claude-desktop --type=zygote --no-zygote-sandbox
+6999 /usr/lib/claude-desktop/claude-desktop --type=zygote
+7001 /usr/lib/claude-desktop/claude-desktop --type=zygote
+7034 /usr/lib/claude-desktop/chrome_crashpad_handler --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=/home/liveuser/.config/Claude/C
+7061 /usr/lib/claude-desktop/claude-desktop --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --
+7066 /usr/lib/claude-desktop/claude-desktop --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-nod
+7126 /usr/lib/claude-desktop/claude-desktop --type=renderer --crashpad-handler-pid=7034 --enable-crash-reporter=8201a8a1-0d9b-4c12-8dac-06eb94d99f30,no_channel 
+7127 /usr/lib/claude-desktop/claude-desktop --type=renderer --crashpad-handler-pid=7034 --enable-crash-reporter=8201a8a1-0d9b-4c12-8dac-06eb94d99f30,no_channel 
+Started app-niri-claude\x2ddesktop-6990.scope.
+Started app-com.anthropic.Claude-6990.scope.

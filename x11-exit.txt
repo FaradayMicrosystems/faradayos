@@ -1,0 +1,3 @@
+[6935:1226/135810.380832:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:257] Missing X server or $DISPLAY
+[6935:1226/135810.382696:ERROR:ui/aura/env.cc:253] The platform failed to initialize.  Exiting.
+rc=0

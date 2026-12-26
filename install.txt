@@ -1,0 +1,3 @@
+== Installing Claude Desktop
+Claude Desktop installed. Open "Claude" from the app menu (needs a paid Claude plan). To update: sudo /usr/libexec/faraday/addon-claude-desktop
+@@RESULT claudedesk ok 0

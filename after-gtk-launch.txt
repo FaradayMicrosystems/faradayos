@@ -1,0 +1,14 @@
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Title: "Claude"
+  App ID: "com.anthropic.Claude"
+---
+7371 /usr/lib/claude-desktop/claude-desktop
+7377 /usr/lib/claude-desktop/claude-desktop --type=zygote --no-zygote-sandbox
+7378 /usr/lib/claude-desktop/claude-desktop --type=zygote
+7380 /usr/lib/claude-desktop/claude-desktop --type=zygote
+7406 /usr/lib/claude-desktop/chrome_crashpad_handler --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=/home/liveuser/.config/Claude/C
+7431 /usr/lib/claude-desktop/claude-desktop --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --
+7434 /usr/lib/claude-desktop/claude-desktop --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-nod
+7495 /usr/lib/claude-desktop/claude-desktop --type=renderer --crashpad-handler-pid=7406 --enable-crash-reporter=8201a8a1-0d9b-4c12-8dac-06eb94d99f30,no_channel 
+7502 /usr/lib/claude-desktop/claude-desktop --type=renderer --crashpad-handler-pid=7406 --enable-crash-reporter=8201a8a1-0d9b-4c12-8dac-06eb94d99f30,no_channel 
