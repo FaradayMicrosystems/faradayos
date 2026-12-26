@@ -36,6 +36,7 @@ report(){
   U=faraday-splash-boot.service
   s=$(prop $U ExecMainStartTimestampMonotonic); e=$(prop $U ExecMainExitTimestampMonotonic); s=${s:-0}; e=${e:-0}
   if [ "$s" -eq 0 ]; then fail "The boot animation service did not run"
+  elif ! grep -qwE 'rhgb|splash' /proc/cmdline; then :   # its clock runs, but nothing is drawn; reported above
   elif [ "$((e-s))" -ge 11000000 ]; then pass "The boot animation ran for $(sec $((e-s))) s"
   else fail "The boot animation stopped after $(sec $((e-s))) s (it needs about 13 s)"; fi
 

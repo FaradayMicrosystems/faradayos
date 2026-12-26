@@ -15,7 +15,7 @@ def go(tag, logo):
     vm.login_root(); vm.wait_desktop(tries=30); time.sleep(10)
     vm.write_file("/tmp/hwtest", open(SRC).read())
     vm.run("chmod 755 /tmp/hwtest")
-    t = vm.as_user(f"HOME=/home/liveuser /tmp/hwtest --logo {logo}; echo exit=$?")
+    t = vm.as_user(f"HOME=/home/liveuser /tmp/hwtest --logo {logo} && echo exit=0 || echo exit=1")
     vm.report(tag, t)
     vm.report(tag + " privacy", vm.run("grep -nE \"liveuser|$(hostname)|UUID|serial\" /home/liveuser/faraday-hardware-test.txt && echo LEAK || echo CLEAN"))
     vm.stop()
