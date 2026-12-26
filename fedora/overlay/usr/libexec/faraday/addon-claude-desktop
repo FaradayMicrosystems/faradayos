@@ -41,9 +41,24 @@ curl -fL --retry 5 -o "$T/claude-desktop.deb" "$REPO/$FILE"
 echo "$SUM  $T/claude-desktop.deb" | sha256sum -c --quiet || { echo "Download checksum does not match"; false; }
 step "Installing Claude Desktop"
 mkdir "$T/x" && dpkg-deb -x "$T/claude-desktop.deb" "$T/x"
-[ -e "$T/x/usr/bin/claude-desktop" ] || { echo "Package has no usr/bin/claude-desktop; its layout changed"; false; }
+[ -x "$T/x/usr/lib/claude-desktop/claude-desktop" ] || { echo "Package has no usr/lib/claude-desktop/claude-desktop; its layout changed"; false; }
 (( CHECK )) && { echo "Check OK: $(basename "$FILE")"; exit 0; }
+rm -f /usr/bin/claude-desktop
 cp -a "$T/x/usr/." /usr/
+# Password storage: Claude picks it by desktop name and does not know niri, so on some sign-ins it fell back to
+# plain text and warned "With no system keyring ... Install and unlock GNOME Keyring". Start it through a small
+# launcher that names GNOME Keyring explicitly (KDE Plasma keeps its own choice, KWallet).
+rm -f /usr/bin/claude-desktop
+cat > /usr/bin/claude-desktop <<'WRAP'
+#!/bin/sh
+# FaradayOS launcher for Claude Desktop (written by /usr/libexec/faraday/addon-claude-desktop)
+case ":${XDG_CURRENT_DESKTOP:-}:" in
+  *:KDE:*) ;;
+  *) case " $* " in *" --password-store="*) ;; *) set -- --password-store=gnome-libsecret "$@" ;; esac ;;
+esac
+exec /usr/lib/claude-desktop/claude-desktop "$@"
+WRAP
+chmod 755 /usr/bin/claude-desktop
 chown -R root:root /usr/lib/claude-desktop 2>/dev/null || true
 # dpkg-deb -x on Fedora drops the setuid bit the .deb gives Chromium's sandbox helper (seen on v1.07a: 0755).
 # Without it Electron can refuse to start. Same mode as dpkg sets on Debian/Ubuntu.

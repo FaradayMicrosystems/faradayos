@@ -106,7 +106,7 @@ Never tell Aurora to clone a different branch or folder.
 - **Experimental installer will not start:** open kitty, run `liveinst 2>&1 | tee ~/liveinst.log`.
 - **No logo while the live USB starts (v1.10a and older):** in the boot menu pick "Start FaradayOS", not "Test this media & start". Fixed in the ISO from v1.11a.
 - **Claude Desktop update:** `sudo /usr/libexec/faraday/addon-claude-desktop`.
-- **Claude Desktop blank or asking for a "New keyring password" (live USB, v1.07a and older):** run as the normal user `curl -fsSL https://raw.githubusercontent.com/FaradayMicrosystems/faradayos/main/fedora/fix/fix-claude-desktop.sh | bash`. Fixed in the ISO from v1.09a.
+- **Claude Desktop blank, asking for a "New keyring password", or warning "With no system keyring" (v1.09a and older):** run as the normal user `curl -fsSL https://raw.githubusercontent.com/FaradayMicrosystems/faradayos/main/fedora/fix/fix-claude-desktop.sh | bash`. Fixed in the ISO from v1.12a. Sign in with the password (not fingerprint): a fingerprint cannot open the keyring.
 
 ## 9. Where things are
 
