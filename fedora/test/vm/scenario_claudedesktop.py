@@ -18,19 +18,15 @@ def install_and_open(user, uid, how):
         "ls /usr/share/icons/hicolor/*/apps/claude-desktop* | head; "
         "ldd /usr/lib/claude-desktop/claude-desktop | grep 'not found'; echo ldd-done; df -h / /usr | tail -2"))
     vm.report(f"{how}: menu entry seen by user", vm.as_user(
-        "for d in ${XDG_DATA_DIRS:-/usr/share}; do ls $d/applications 2>/dev/null | grep -i claude; done; echo XDG_DATA_DIRS=$XDG_DATA_DIRS",
+        "ls /usr/share/applications ~/.local/share/applications 2>/dev/null | grep -i claude; ls -la ~/.local/share/keyrings",
         user=user, uid=uid))
-    vm.as_user("nohup gtk-launch com.anthropic.Claude >/tmp/claude-gtk-launch.log 2>&1 &", user=user, uid=uid)
-    time.sleep(10)
-    vm.as_user("nohup /usr/bin/claude-desktop >/tmp/claude-direct.log 2>&1 &", user=user, uid=uid)
+    vm.as_user("niri msg action spawn -- claude-desktop", user=user, uid=uid)  # like the app menu: niri's environment
     time.sleep(50)
     vm.shot(f"{how}-claude-60s", user=None if how == "live" else user, uid=uid)
     w = vm.as_user("niri msg windows", user=user, uid=uid)
     vm.report(f"{how}: windows + logs", w + "\n--- ps\n" + vm.run(f"pgrep -u {user} -a claude | cut -c1-200 | head") +
-              "\n--- gtk-launch\n" + vm.run("tail -40 /tmp/claude-gtk-launch.log") +
-              "\n--- direct\n" + vm.run("tail -60 /tmp/claude-direct.log") +
               "\n--- journal\n" + vm.run("journalctl -b --no-pager -o cat | grep -iE 'claude|coredump|segfault' | tail -30"))
-    ok = "Claude" in w or "anthropic" in w.lower()
+    ok = "com.anthropic.Claude" in w and "keyring" not in vm.as_user("niri msg windows", user=user, uid=uid).lower()
     say("RESULT", how, "Claude window open:", ok)
     if not ok:
         vm.note(f"{how}: Claude Desktop window did not open")
