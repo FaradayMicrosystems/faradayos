@@ -4,7 +4,7 @@
 #   bash fix-splash.sh          apply        bash fix-splash.sh --undo   go back
 # Backs up first. Only the running kernel's boot image is rebuilt; the older kernel in the boot menu is the fallback.
 set -euo pipefail
-COMMIT=c4c794867be670e8001cf6f31ff9b13125111d00
+COMMIT=15fd956641da6b16ddc47556787a26ab486b0f67
 
 loading_screen() (
 URL="https://raw.githubusercontent.com/FaradayMicrosystems/faradayos/$COMMIT/fedora/quickshell/overlay/usr/share/faraday/brand"
