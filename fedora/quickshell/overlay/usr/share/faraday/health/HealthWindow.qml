@@ -23,7 +23,8 @@ Rectangle {
     property var data: null
     property bool busy: true
     property string message: ""
-    property string page: "checks"      // checks | report
+    // checks | report (FARADAY_HEALTH_PAGE=report opens the report preview first)
+    property string page: Quickshell.env("FARADAY_HEALTH_PAGE") === "report" ? "report" : "checks"
     property string reportText: ""
     readonly property var results: root.data ? root.data.results : []
     readonly property var open: root.results.filter(r => r.status === "fail" && !r.ignored)
@@ -57,7 +58,11 @@ Rectangle {
         reporter.running = true;
     }
 
-    Component.onCompleted: checker.running = true
+    Component.onCompleted: {
+        checker.running = true;
+        if (root.page === "report")
+            root.showReport();
+    }
     Keys.onEscapePressed: root.page === "report" ? root.page = "checks" : Qt.quit()
 
     Process {
