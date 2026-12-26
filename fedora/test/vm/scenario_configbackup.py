@@ -30,7 +30,7 @@ try:
     vm.start(live=True); vm.login_root()
     check("desktop starts", vm.wait_desktop())
     time.sleep(50)      # the loading picture covers the screen for up to 45 s on a slow computer
-    if "NEW" not in vm.run("test -x /usr/bin/faraday-config && echo NEW"):
+    if "NEW" not in vm.run("test -x /usr/bin/faraday-config && echo N''EW"):
         b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w:gz") as t:
             for p in ("usr/bin/faraday-config", "usr/share/faraday/config-backup", "usr/share/applications/faraday-config.desktop"):

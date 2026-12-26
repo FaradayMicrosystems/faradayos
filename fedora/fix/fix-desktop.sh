@@ -14,7 +14,7 @@ grep -q FaradayOS /etc/os-release || stop "this is not a FaradayOS computer."
 command -v ryoku >/dev/null || stop "ryoku is not installed. Send this to Claude."
 differ() { diff -rq "$SRC" "$C/quickshell" 2>/dev/null | wc -l || true; }
 shell_down() { systemctl --user stop ryoku-shell.service 2>/dev/null || true; pkill -u "$(id -u)" -f 'qs -c hub' 2>/dev/null || true; }
-shell_up() { systemctl --user reset-failed ryoku-shell.service 2>/dev/null || true; systemctl --user start ryoku-shell.service; }
+shell_up() { systemctl --user daemon-reload; systemctl --user reset-failed ryoku-shell.service 2>/dev/null || true; systemctl --user start ryoku-shell.service; }
 
 if [ "${1:-}" = "--undo" ]; then
   B=$(cat "$LAST" 2>/dev/null) || stop "no backup found."

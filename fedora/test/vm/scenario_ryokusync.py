@@ -29,15 +29,16 @@ try:
     n = left(); check("desktop files are out of step", n >= 3, n); vm.shot("broken")
     vm.run(f"echo mine > {H}/.config/ryoku/keepme.json; chown liveuser {H}/.config/ryoku/keepme.json")
     vm.write_file("/tmp/fix-desktop.sh", open(f"{REPO}/fedora/fix/fix-desktop.sh").read())
-    r = vm.as_user("bash /tmp/fix-desktop.sh; echo rc=$?", timeout=300); vm.report("fix-desktop", r)
-    check("fix-desktop.sh repairs it", "Ready." in r and "rc=0" in r, r)
+    # not on the console itself: sudo clears what is waiting there
+    vm.as_user("nohup bash /tmp/fix-desktop.sh </dev/null >/tmp/fix.log 2>&1 &"); time.sleep(75); r = vm.run("cat /tmp/fix.log"); vm.report("fix-desktop", r)
+    check("fix-desktop.sh repairs it", "Ready." in r, r)
     check("settings are kept", "mine" in vm.run(f"cat {H}/.config/ryoku/keepme.json"))
     vm.shot("repaired")
     vm.as_user("nohup qs -c hub >/tmp/hub.log 2>&1 &"); time.sleep(15)
     w = vm.as_user("niri msg windows"); vm.shot("settings-open"); vm.report("windows", w)
     check("Settings opens", "hub" in w.lower() or "settings" in w.lower(), w + vm.run("tail -5 /tmp/hub.log"))
-    u = vm.as_user("bash /tmp/fix-desktop.sh --undo; echo rc=$?", timeout=120)
-    check("undo puts the old files back", "rc=0" in u and left() >= 3, u)
+    vm.as_user("nohup bash /tmp/fix-desktop.sh --undo </dev/null >/tmp/undo.log 2>&1 &"); time.sleep(40); u = vm.run("cat /tmp/undo.log")
+    check("undo puts the old files back", "as they were" in u and left() >= 3, u)
     base = f"{REPO}/fedora/quickshell/overlay"
     vm.write_file("/usr/libexec/faraday/ryoku-sync", open(base + "/usr/libexec/faraday/ryoku-sync").read()); vm.run("chmod 755 /usr/libexec/faraday/ryoku-sync")
     for f in ("faraday-ryoku-sync.path", "faraday-ryoku-sync-update.service", "faraday-ryoku-sync.service"):

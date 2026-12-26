@@ -42,7 +42,7 @@ def windows():
 try:
     vm.start(live=True)
     vm.login_root()
-    old = "NEW" not in vm.run("test -x /usr/bin/faraday-harden && echo NEW")
+    old = "NEW" not in vm.run("test -x /usr/bin/faraday-harden && echo N''EW")
     say("ISO already has the feature:", not old)
     check("desktop starts", vm.wait_desktop())
     if old:

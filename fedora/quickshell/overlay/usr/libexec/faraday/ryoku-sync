@@ -27,6 +27,7 @@ for c in /home/*/.config/ryoku; do
     echo "ryoku-sync: $u now matches $now"
     if [ -n "$live" ]; then
       pkill -u "$u" -f 'qs -c hub' || true         # an open Settings window still runs the old files
+      runuser -u "$u" -- env "${e[@]}" systemctl --user daemon-reload || true
       runuser -u "$u" -- env "${e[@]}" systemctl --user try-restart ryoku-shell.service || true
     fi
   else echo "ryoku-sync: could not refresh $u" >&2; bad=1; fi
