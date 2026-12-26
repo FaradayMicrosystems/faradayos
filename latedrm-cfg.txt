@@ -1,0 +1,42 @@
+initrd=initrd root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb console=tty0 console=ttyS0,115200 plymouth.ignore-serial-consoles rd.driver.blacklist=bochs
+/run/initramfs/live/EFI/BOOT/grub.cfg:set default="1"
+/run/initramfs/live/EFI/BOOT/grub.cfg:set timeout=60
+/run/initramfs/live/EFI/BOOT/grub.cfg:### BEGIN /etc/grub.d/10_linux ###
+/run/initramfs/live/EFI/BOOT/grub.cfg:menuentry 'Start FaradayOS 45' --class fedora --class gnu-linux --class gnu --class os {
+/run/initramfs/live/EFI/BOOT/grub.cfg:	linux /images/pxeboot/vmlinuz root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb
+/run/initramfs/live/EFI/BOOT/grub.cfg:menuentry 'Test this media & start FaradayOS 45' --class fedora --class gnu-linux --class gnu --class os {
+/run/initramfs/live/EFI/BOOT/grub.cfg:	linux /images/pxeboot/vmlinuz root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image rd.live.check quiet
+/run/initramfs/live/EFI/BOOT/grub.cfg:	menuentry 'Start FaradayOS 45 in basic graphics mode' --class fedora --class gnu-linux --class gnu --class os {
+/run/initramfs/live/EFI/BOOT/grub.cfg:		linux /images/pxeboot/vmlinuz root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image nomodeset quiet rhgb
+/run/initramfs/live/boot/grub2/grub.cfg:set default="1"
+/run/initramfs/live/boot/grub2/grub.cfg:set timeout=60
+/run/initramfs/live/boot/grub2/grub.cfg:### BEGIN /etc/grub.d/10_linux ###
+/run/initramfs/live/boot/grub2/grub.cfg:menuentry 'Start FaradayOS 45' --class fedora --class gnu-linux --class gnu --class os {
+/run/initramfs/live/boot/grub2/grub.cfg:	linux /images/pxeboot/vmlinuz root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image quiet rhgb
+/run/initramfs/live/boot/grub2/grub.cfg:menuentry 'Test this media & start FaradayOS 45' --class fedora --class gnu-linux --class gnu --class os {
+/run/initramfs/live/boot/grub2/grub.cfg:	linux /images/pxeboot/vmlinuz root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image rd.live.check quiet
+/run/initramfs/live/boot/grub2/grub.cfg:	menuentry 'Start FaradayOS 45 in basic graphics mode' --class fedora --class gnu-linux --class gnu --class os {
+/run/initramfs/live/boot/grub2/grub.cfg:		linux /images/pxeboot/vmlinuz root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.image nomodeset vga=791 quiet rhgb
+/run/initramfs/live/boot/grub2/grub.cfg:	menuentry 'Boot first drive' --class fedora --class gnu-linux --class gnu --class os {
+/run/initramfs/live/boot/grub2/grub.cfg:	menuentry 'Boot second drive' --class fedora --class gnu-linux --class gnu --class os {
+drwxr-xr-x   2 root     root            0 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/amd/amdgpu
+-rw-r--r--   1 root     root      6555336 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/amd/amdgpu/amdgpu.ko.xz
+-rw-r--r--   1 root     root         8452 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/drm_exec.ko.xz
+drwxr-xr-x   2 root     root            0 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/i915
+-rw-r--r--   1 root     root      1868292 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/i915/i915.ko.xz
+drwxr-xr-x   2 root     root            0 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/radeon
+-rw-r--r--   1 root     root       792540 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/radeon/radeon.ko.xz
+-rw-r--r--   1 root     root        12836 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/tiny/bochs.ko.xz
+drwxr-xr-x   2 root     root            0 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/xe
+-rw-r--r--   1 root     root      1686200 Sep 30 10:00 usr/lib/modules/7.3.11-300.fc45.x86_64/kernel/drivers/gpu/drm/xe/xe.ko.xz
+[Daemon]
+Theme=faraday
+ShowDelay=0
+# Distribution defaults. Changes to this file will get overwritten during
+# upgrades.
+[Daemon]
+Theme=bgrt
+ShowDelay=0
+DeviceTimeout=8
+# XkbExtraEscButton=0x1008ff2a  # Power button (XKB_KEY_XF86PowerOff)
+UseSimpledrmNoLuks=1

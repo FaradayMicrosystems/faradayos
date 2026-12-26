@@ -1,0 +1,75 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+$ [    6.676306] faradayos kernel: Command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau rd.live.
+[    6.677515] faradayos kernel: Kernel command line: initrd=initrd root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nouveau modprobe.blacklist=nouveau r
+[    6.689107] faradayos kernel: ACPI: bus type drm_connector registered
+[    6.694785] faradayos kernel: simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    6.694792] faradayos kernel: [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    6.694932] faradayos kernel: simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    6.698489] faradayos systemd[1]: Reached target local-fs.target - Local File Systems.
+[    6.724207] faradayos dracut-cmdline[294]: Using kernel command line parameters:    initrd=initrd root=live:CDLABEL=FaradayOSv1-09a-performance rd.driver.blacklist=nou
+[    7.471893] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    7.483741] faradayos systemd[1]: Received SIGRTMIN+20 from PID 623 (plymouthd).
+[    7.519181] faradayos systemd[1]: Received SIGRTMIN+20 from PID 623 (plymouthd).
+[    7.614468] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    7.615401] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPat
+[    7.615638] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    8.821076] faradayos systemd[1]: Stopped target local-fs.target - Local File Systems.
+[    8.824387] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[    8.840740] faradayos systemd[1]: Starting initrd-udevadm-cleanup-db.service - Cleanup udev Database...
+[    8.855232] faradayos systemd[1]: initrd-udevadm-cleanup-db.service: Deactivated successfully.
+[    8.855484] faradayos systemd[1]: Finished initrd-udevadm-cleanup-db.service - Cleanup udev Database.
+[    8.855830] faradayos systemd[1]: Reached target initrd-switch-root.target - Switch Root.
+[    8.949413] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[    8.951120] faradayos systemd[1]: Starting initrd-switch-root.service - Switch Root...
+[    8.969278] faradayos systemd[1]: Switching root.
+[   14.448546] faradayos systemd[1]: initrd-switch-root.service: Deactivated successfully.
+[   14.448557] faradayos systemd[1]: Stopped initrd-switch-root.service - Switch Root.
+[   14.448736] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPat
+[   14.448845] faradayos systemd[1]: Stopped target initrd-switch-root.target - Switch Root.
+[   14.449250] faradayos systemd[1]: Listening on systemd-storage-block.socket - Simple Block Device Backed Storage Provider.
+[   14.449261] faradayos systemd[1]: Listening on systemd-storage-fs.socket - Simple File System Backed Storage Provider.
+[   14.449447] faradayos systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   14.449492] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[   14.449506] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[   15.813189] faradayos systemd[1]: Reached target local-fs.target - Local File Systems.
+[   15.853112] faradayos systemd[1]: Starting faraday-splash-boot.service - Let the FaradayOS boot animation play to the end...
+[   15.921793] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[   16.117218] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[   16.119149] faradayos systemd[1]: Received SIGRTMIN+20 from PID 623 (plymouthd).
+[   16.561864] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPat
+[   17.599856] faradayos splash-wait[1157]: splash-wait: playing the boot animation (11.8 s)
+[   29.435215] faradayos systemd[1]: faraday-splash-boot.service: Deactivated successfully.
+[   29.435663] faradayos systemd[1]: Finished faraday-splash-boot.service - Let the FaradayOS boot animation play to the end.
+[   45.562125] faradayos systemd[1]: Starting livesys.service - Initialization for live environments...
+[   45.921355] faradayos systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   46.232413] faradayos livesys-main[1758]: Adding live user [  OK  ]
+[   48.017993] localhost-live systemd[1]: Reload requested from client PID 2059 ('systemctl') (unit livesys.service)...
+[   48.735213] localhost-live systemd[1]: Reload requested from client PID 2183 ('systemctl') (unit livesys.service)...
+[   49.529454] localhost-live systemd[1]: Reload requested from client PID 2310 ('systemctl') (unit livesys.service)...
+[   50.234541] localhost-live systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   50.275610] localhost-live systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   50.362162] localhost-live systemd[1]: livesys.service: Deactivated successfully.
+[   50.362685] localhost-live systemd[1]: Finished livesys.service - Initialization for live environments.
+[   50.369679] localhost-live systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   50.374960] localhost-live systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   50.387368] localhost-live systemd[1]: Received SIGRTMIN+21 from PID 623 (plymouthd).
+[   50.394543] localhost-live systemd[1]: Started getty@tty2.service - Getty on tty2.
+[   50.421215] localhost-live systemd[1]: Starting livesys-late.service - Late Initialization for live environments...
+[   50.488810] localhost-live systemd[1]: livesys-late.service: Deactivated successfully.
+[   50.489200] localhost-live systemd[1]: Finished livesys-late.service - Late Initialization for live environments.
+[   57.236456] localhost-live systemd[3140]: Listening on systemd-storage-fs.socket - Simple File System Backed Storage Provider.
+[   60.551145] localhost-live kernel: Console: switching to colour frame buffer device 240x67
+[   61.553620] localhost-live systemd[3294]: Listening on systemd-storage-fs.socket - Simple File System Backed Storage Provider.
+[   62.016594] localhost-live systemd[3140]: Started dbus-:1.2-org.kde.KSplash@0.service.
+[   62.232380] localhost-live systemd[3140]: Starting plasma-ksplash.service - Splash screen shown during boot...
+[   63.028892] localhost-live kwin_wayland[3390]: No backend specified, automatically choosing drm
+[   69.427583] localhost-live kwin_wayland[3390]: Could not find edid for connector DrmConnector(id=39, gpu="/dev/dri/card0", name="Unknown-1", connection="Connected", co
+[   73.689407] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+[   73.689407] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   73.689407] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   73.689407] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   78.836489] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+[   78.836489] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   78.836489] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   78.836489] localhost-live kwin_wayland_wrapper[3527]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   80.695335] localhost-live ksplashqml[3396]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connecti
