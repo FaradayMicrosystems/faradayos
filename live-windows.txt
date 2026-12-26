@@ -1,0 +1,4 @@
+Error: error connecting to the niri socket
+
+Caused by:
+    Invalid argument (os error 22)

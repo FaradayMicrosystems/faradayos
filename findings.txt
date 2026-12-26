@@ -1,0 +1,7 @@
+desktop starts 
+installer page opens by itself Error: error connecting to the niri socket
+
+Caused by:
+    Invalid argument (os error 22)
+choice is saved cat: /run/faraday/install-profile: No such file or directory
+the installer itself opens 
