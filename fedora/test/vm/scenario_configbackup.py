@@ -29,6 +29,7 @@ def fc(*a, timeout=300):
 try:
     vm.start(live=True); vm.login_root()
     check("desktop starts", vm.wait_desktop())
+    time.sleep(50)      # the loading picture covers the screen for up to 45 s on a slow computer
     if "NEW" not in vm.run("test -x /usr/bin/faraday-config && echo NEW"):
         b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w:gz") as t:
@@ -45,8 +46,8 @@ try:
     wall = "cat /home/liveuser/.local/state/ryoku-wallpaper 2>/dev/null; cat /home/liveuser/.cache/ryogami/outputs.json 2>/dev/null"
     vm.report("wallpaper before", vm.run(wall))
     b = fc("backup"); check("backup is made", "path" in b, b)
-    z = b.get("path", "/nope").replace(" ", "\\\\ ")
-    vm.report("zip", vm.run(f"python3 -m zipfile -l {b.get('path', '/nope').replace(' ', chr(92) + ' ')}"))
+    z = "~/Config*/*.zip"
+    vm.report("zip", vm.as_user("python3 -m zipfile -l ~/Config*/*.zip"))
     c = fc("check", z); check("backup opens", "Wallpaper" in c.get("parts", []), c)
     h0 = vm.run(f"python3 -c \"import json;d=json.load(open('{S}'));print(json.dumps(d,sort_keys=True))\" | md5sum")
     # a different setup: another wallpaper, another window gap, another terminal font size

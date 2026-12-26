@@ -21,6 +21,7 @@ def left():
 try:
     vm.start(live=True); vm.login_root()
     check("desktop starts", vm.wait_desktop())
+    time.sleep(50)      # the loading picture covers the screen for up to 45 s on a slow computer
     vm.report("before", vm.run(f"rpm -q ryoku-desktop; diff -rq {S} {Q} | head"))
     # What the update left behind: an old set that no longer loads, plus a file the new version does not have
     vm.run(f"sed -i '1i import Not.There 1.0' {Q}/shell/ShellBody.qml {Q}/hub/shell.qml; echo x > {Q}/stage/Old.qml")
