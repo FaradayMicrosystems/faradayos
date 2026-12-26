@@ -1,0 +1,21 @@
+Window ID 2: (focused)
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Is floating: yes
+  PID: 5776
+  Workspace ID: 1
+  Layout:
+    Tile size: 1184 x 764
+    Workspace-view position: 368, 149
+    Window size: 1180 x 760
+    Window offset in tile: 2 x 2
+
+--- ps
+
+--- gtk-launch
+
+--- direct
+
+--- journal
+Listening on systemd-coredump.socket - Process Core Dump Socket.
+Started abrt-journal-core.service - ABRT coredumpctl message creator.

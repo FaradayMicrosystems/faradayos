@@ -1,0 +1,2 @@
+live: Claude Desktop window did not open
+installed: Claude Desktop window did not open

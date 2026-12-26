@@ -1,0 +1,25 @@
+[5/5] libayatana-ido-gtk3-0:0.10.4-8.fc 100% | 654.2 KiB/s |  87.7 KiB |  00m00s
+--------------------------------------------------------------------------------
+[5/5] Total                             100% |   1.7 MiB/s |   1.5 MiB |  00m01s
+Running transaction
+Importing OpenPGP key 0xF577861E:
+ UserID     : "Fedora (45) <fedora-45-primary@fedoraproject.org>"
+ Fingerprint: 4F50A6114CD5C6976A7F1179655A4B02F577861E
+ From       : file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-x86_64
+The key was successfully imported.
+[1/7] Verify package files              100% | 625.0   B/s |   5.0   B |  00m00s
+[2/7] Prepare transaction               100% |  13.0   B/s |   5.0   B |  00m00s
+[3/7] Installing libayatana-ido-gtk3-0: 100% |  14.8 MiB/s | 272.9 KiB |  00m00s
+[4/7] Installing libayatana-indicator-g 100% |   8.7 MiB/s | 124.1 KiB |  00m00s
+[5/7] Installing zlib-ng-0:2.3.3-6.fc45 100% |  91.5 MiB/s | 187.4 KiB |  00m00s
+[6/7] Installing dpkg-0:1.23.11-2.fc45. 100% |  50.0 MiB/s |   4.9 MiB |  00m00s
+[7/7] Installing libayatana-appindicato 100% |  43.6 KiB/s | 149.1 KiB |  00m03s
+Complete!
+== Checking Anthropic's signed package list
+== Downloading Claude Desktop (claude-desktop_20.3155.1_amd64.deb)
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0 182.2M   0  1.35M   0      0  1.27M      0   02:23   00:01   02:22  1.35M  9 182.2M   9 16.49M   0      0  8.00M      0   00:22   00:02   00:20  8.25M100 182.2M 100 182.2M   0      0 67.46M      0   00:02   00:02          8.25M100 182.2M 100 182.2M   0      0 67.46M      0   00:02   00:02          8.25M100 182.2M 100 182.2M   0      0 67.46M      0   00:02   00:02          8.25M
+== Installing Claude Desktop
+Claude Desktop installed. Open "Claude" from the app menu (needs a paid Claude plan). To update: sudo /usr/libexec/faraday/addon-claude-desktop
+@@RESULT claudedesk ok 0

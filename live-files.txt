@@ -1,0 +1,11 @@
+lrwxrwxrwx. 1 root root    36 Dec 25 03:39 /usr/bin/claude-desktop -> ../lib/claude-desktop/claude-desktop
+-rwxr-xr-x. 1 root root 15216 Dec 25 03:39 /usr/lib/claude-desktop/chrome-sandbox
+-rw-r--r--. 1 root root  1013 Dec 25 03:39 /usr/share/applications/com.anthropic.Claude.desktop
+/usr/share/icons/hicolor/128x128/apps/claude-desktop.png
+/usr/share/icons/hicolor/16x16/apps/claude-desktop.png
+/usr/share/icons/hicolor/256x256/apps/claude-desktop.png
+/usr/share/icons/hicolor/32x32/apps/claude-desktop.png
+/usr/share/icons/hicolor/48x48/apps/claude-desktop.png
+ldd-done
+LiveOS_rootfs   1.6G  1.1G  533M  67% /
+LiveOS_rootfs   1.6G  1.1G  533M  67% /
