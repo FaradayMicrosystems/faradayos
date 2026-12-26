@@ -79,6 +79,9 @@ build() {
       # Without this line the ISO inherits that: the installer finds no languages and crashes the live session.
       rm -f /etc/rpm/macros.image-language-conf
       ksvalidator /out/faradayos-$EDITION.ks
+      # Fedora's menu template leaves 'rhgb' (= show the boot splash) off 'Test this media & start', which is the
+      # default entry: the boot animation never played unless you picked 'Start FaradayOS'. Add it to every live entry.
+      find /usr/share/lorax -path '*/live/config_files/*' -type f -exec sed -i '/rd\.live\.image/{/rhgb/!s/\$/ rhgb/}' {} +
       livemedia-creator --make-iso --no-virt --iso-only --isfinal \
         --ks /out/faradayos-$EDITION.ks \
         --project FaradayOS --releasever $FEDORA --volid $VOLID \
