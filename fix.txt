@@ -1,0 +1,17 @@
+NAME    SIZE TYPE LABEL                       MOUNTPOINTS
+loop0   4.7G loop                             /run/rootfsbase
+sda     4.9G disk FaradayOSv1-09a-performance 
+├─sda1  4.8G part FaradayOSv1-09a-performance /run/initramfs/live
+├─sda2   13M part ANACONDA                    
+└─sda3  300K part                             
+sr0    1024M rom                              
+zram0   7.7G disk zram0                       [SWAP]
+vda      64G disk                             
+Live USB: /dev/sda (4.9G QEMU HARDDISK)
+Fixed: 4 copies of the boot menu now start 'Start FaradayOS'.
+Done. Restart, leave the boot menu alone, and watch for the logo.
+rc=0
+SECOND
+Live USB: /dev/sda (4.9G QEMU HARDDISK)
+Already fixed.
+rc=1
