@@ -368,7 +368,7 @@ Rectangle {
             width: parent.width
             text: "This is exactly what a report contains. User names, computer and Wi-Fi names, serial numbers, "
                 + "e-mail, IP and MAC addresses are removed. Nothing is sent from this PC: copy or save it, "
-                + "then share it however you like, for example on the FaradayOS GitHub page."
+                + "or press Copy and report on GitHub to paste it into a new issue there."
             color: Tokens.inkDim
             font.family: Tokens.ui
             font.pixelSize: Tokens.fBody
@@ -491,12 +491,17 @@ Rectangle {
                 primary: true
                 onAct: Qt.quit()
             }
-            // Opens the FaradayOS repository page in the browser; no report data goes with it
+            // Copies the report, then opens GitHub's new-issue page (plain link, no report data in it)
             Btn {
                 visible: root.page === "report"
-                text: "Open FaradayOS on GitHub"
+                text: "Copy and report on GitHub"
                 primary: true
-                onAct: sender.running = true
+                onAct: {
+                    reportEdit.selectAll();
+                    reportEdit.copy();
+                    reportEdit.deselect();
+                    sender.running = true;
+                }
             }
         }
     }

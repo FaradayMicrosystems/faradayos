@@ -12,7 +12,7 @@
 #   faraday-health --fix ID     run one fix (IDs come from --check --json); system fixes ask for the password
 #   faraday-health --ignore ID  stop showing one problem until it changes (--unignore ID undoes it)
 #   faraday-health --report     print the problem report with personal details removed (what "Report" shows)
-#   faraday-health --send       open the FaradayOS page on GitHub in the browser (nothing is sent from this PC)
+#   faraday-health --send       open the FaradayOS new-issue page on GitHub (plain link; nothing is sent from this PC)
 #   faraday-health --login      at sign-in: check quietly, open the window only when something new is red
 import glob
 import hashlib
@@ -36,7 +36,7 @@ SHIPPED_QS = os.environ.get("FARADAY_HEALTH_SHIPPED", "/usr/share/ryoku/config/q
 USER_QS = os.path.join(os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config", "quickshell")
 SYSTEM_HELPER = "/usr/libexec/faraday/health-system"
 UI_DIR = "/usr/share/faraday/health"
-REPO_PAGE = "https://github.com/FaradayMicrosystems/faradayos"
+NEW_ISSUE = "https://github.com/FaradayMicrosystems/faradayos/issues/new"
 LIVE = USER == "liveuser"
 
 # Ryoku Doctor findings that FaradayOS shows. Everything else Doctor reports is about parts of the full Ryoku
@@ -588,10 +588,11 @@ def main(argv):
             sys.stdout.write(read(path))
         return 0
     if a == "--send":
-        # Opens the FaradayOS repository page in the browser; no report data goes into the link
-        rc = subprocess.call(["xdg-open", REPO_PAGE], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        print("Opened FaradayOS on GitHub. Copy or save the report to add it there." if rc == 0
-              else "Could not open a browser. The page is " + REPO_PAGE)
+        # Opens GitHub's new-issue page for FaradayOS, a plain link with no report data in it. The window copies
+        # the report to the clipboard first, so it can be pasted straight in.
+        rc = subprocess.call(["xdg-open", NEW_ISSUE], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print("Report copied. Paste it into the GitHub page that just opened, then press Submit." if rc == 0
+              else "Report copied, but no browser opened. Go to " + NEW_ISSUE)
         return rc
     if a == "--login":
         return login()
