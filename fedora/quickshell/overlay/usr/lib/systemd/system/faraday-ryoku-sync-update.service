@@ -1,0 +1,6 @@
+[Unit]
+Description=Match every home folder's desktop files to the installed Ryoku (after an update)
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/faraday/ryoku-sync --wait
+TimeoutStartSec=900

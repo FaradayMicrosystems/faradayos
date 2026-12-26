@@ -6,7 +6,7 @@ from vmlib import VM, say
 
 iso, out = sys.argv[1], sys.argv[2]
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-vm = VM(out, iso=iso, gpu="std")
+vm = VM(out, iso=iso)
 bad = []
 S = "/home/liveuser/.config/ryoku/shell.json"
 

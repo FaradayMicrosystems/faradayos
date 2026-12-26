@@ -1,0 +1,35 @@
+#!/bin/bash
+# After any Ryoku update, refreshes the copy of the desktop in every home folder. The desktop runs from
+# ~/.config/quickshell; only Ryoku's own updater refreshed it, so an update through Discover or dnf left old files
+# next to new ones and Settings or the whole desktop stopped loading (Dec 2026).
+# Run by faraday-ryoku-sync.service: before the login screen, and by faraday-ryoku-sync.path when packages change.
+set -u
+STAMP=/var/lib/faraday/ryoku-synced
+now=$(rpm -q --qf '%{VERSION}-%{RELEASE}' ryoku-desktop 2>/dev/null) || exit 0
+[ "$now" = "$(cat $STAMP 2>/dev/null)" ] && exit 0
+if [ "${1:-}" = --wait ]; then      # packages are still being installed: wait until the package list is quiet
+  for _ in $(seq 90); do
+    m=$(stat -c %Y /usr/lib/sysimage/rpm/rpmdb.sqlite* 2>/dev/null | sort -n | tail -1)
+    [ $(( $(date +%s) - ${m:-0} )) -ge 15 ] && break
+    sleep 5
+  done
+  now=$(rpm -q --qf '%{VERSION}-%{RELEASE}' ryoku-desktop) || exit 0
+fi
+/usr/share/faraday/rebrand-ryoku.py || true     # Discover does not run the dnf hook that does this
+bad=0
+for c in /home/*/.config/ryoku; do
+  [ -d "$c" ] || continue
+  h=${c%/.config/ryoku}; u=$(stat -c %U "$h"); id=$(id -u "$u" 2>/dev/null) || continue
+  [ "$id" -ge 1000 ] || continue
+  e=(HOME="$h" USER="$u" LOGNAME="$u" XDG_CONFIG_HOME="$h/.config")
+  live=""; [ -S "/run/user/$id/bus" ] && { live=1; e+=(XDG_RUNTIME_DIR="/run/user/$id" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$id/bus"); }
+  if runuser -u "$u" -- env "${e[@]}" ryoku materialize; then
+    echo "ryoku-sync: $u now matches $now"
+    if [ -n "$live" ]; then
+      pkill -u "$u" -f 'qs -c hub' || true         # an open Settings window still runs the old files
+      runuser -u "$u" -- env "${e[@]}" systemctl --user try-restart ryoku-shell.service || true
+    fi
+  else echo "ryoku-sync: could not refresh $u" >&2; bad=1; fi
+done
+[ $bad = 0 ] || exit 1       # no stamp: tried again at the next start
+mkdir -p /var/lib/faraday; echo "$now" > $STAMP

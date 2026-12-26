@@ -7,7 +7,7 @@ from vmlib import VM, say, install_unattended
 
 iso, out = sys.argv[1], sys.argv[2]
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-vm = VM(out, iso=iso, gpu="std")
+vm = VM(out, iso=iso)
 bad = []
 
 
@@ -48,12 +48,11 @@ try:
     if old:
         vm.write_file("/root/overlay.tgz", overlay())
         vm.run("setenforce 0; tar -xzf /root/overlay.tgz -C / --no-same-owner; restorecon -RF /usr/bin/faraday-* /usr/share/faraday /etc/xdg/autostart; "
-               "install -d -o liveuser -g liveuser /run/faraday; systemctl restart getty@tty2.service")
-        # keep the first-run tour away, like livesys-ryoku does on a new ISO
-        vm.run("sed -i 's/^welcome_due() {$/&\\n\\treturn 1/' /usr/bin/ryoku-session-intro; loginctl terminate-user liveuser; sleep 5; systemctl restart getty@tty2.service")
+               "install -d -o liveuser -g liveuser /run/faraday; pkill -f 'qs -c welcome'")
+        time.sleep(3)
+        vm.as_user("nohup faraday-install --live >/tmp/fi.log 2>&1 &")
         vmlib.KS_INSTALL += "%post --nochroot\ntar -xzf /root/overlay.tgz -C \"${ANA_INSTALL_PATH:-/mnt/sysroot}\" --no-same-owner\n" \
                             "chroot \"${ANA_INSTALL_PATH:-/mnt/sysroot}\" systemctl enable faraday-harden-pending.service\n%end\n"
-        time.sleep(20); vm.wait_desktop()
     w = ""
     for _ in range(24):
         w = windows()

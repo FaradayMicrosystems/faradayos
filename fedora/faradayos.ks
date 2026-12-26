@@ -188,7 +188,7 @@ cp -L /etc/resolv.conf "$R"
 bash /src/fedora/apply-branding.sh "${ANA_INSTALL_PATH:-/mnt/sysimage}" /src
 # Quickshell edition files: Ryoku/Hyprland repos for updates, TTY2/TTY4 desktops, live session
 cp -a --no-preserve=ownership /src/fedora/quickshell/overlay/. "${ANA_INSTALL_PATH:-/mnt/sysimage}/"
-chmod 755 "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/livesys/sessions.d/livesys-ryoku" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/rebrand-ryoku.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/tty-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/desktop-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/niri-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryogami-quiet" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/loading-cover" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/no-ghost-popups.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/bin/faraday-config"
+chmod 755 "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/livesys/sessions.d/livesys-ryoku" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/rebrand-ryoku.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/tty-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/desktop-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/niri-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryogami-quiet" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/loading-cover" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/no-ghost-popups.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/bin/faraday-config" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryoku-sync"
 %end
 
 %post --erroronfail
@@ -294,6 +294,8 @@ systemctl --global disable ryoku-bootstrap.service 2>/dev/null || true
 # Ryoku v2 starts its shell (bar, dock) and wallpaper from ryoku-session.target; switch them on for every account
 # (on an updated v1 install the desktop came up with no shell until they were enabled, Dec 2026)
 systemctl --global enable ryoku-shell.service ryogami.service || exit 1
+# After any Ryoku update (Discover, dnf), refresh the desktop files in every home folder (usr/libexec/faraday/ryoku-sync)
+systemctl enable faraday-ryoku-sync.service faraday-ryoku-sync.path || exit 1
 mkdir -p /usr/share/icons/default
 [ -e /usr/share/icons/default/index.theme ] || printf '[Icon Theme]\nName=Default\nInherits=Bibata-Modern-Ice\n' > /usr/share/icons/default/index.theme
 # Graphical login screen: Ryoku's SDDM greeter (weston kiosk + its "orbital" skin, laid by ryoku-desktop),

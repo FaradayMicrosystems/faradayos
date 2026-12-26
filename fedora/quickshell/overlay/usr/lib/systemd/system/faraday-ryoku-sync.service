@@ -1,0 +1,10 @@
+[Unit]
+Description=Match every home folder's desktop files to the installed Ryoku
+After=local-fs.target
+Before=display-manager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/faraday/ryoku-sync
+TimeoutStartSec=180
+[Install]
+WantedBy=multi-user.target
