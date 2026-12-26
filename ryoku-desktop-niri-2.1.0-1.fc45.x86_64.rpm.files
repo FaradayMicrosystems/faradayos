@@ -1,0 +1,14 @@
+/usr/bin/ryoku-wm-niri
+/usr/lib/systemd/user/niri.service.d/ryoku-bootstrap.conf
+/usr/lib/systemd/user/niri.service.d/ryoku-wm-env.conf
+/usr/share/applications/niri-mimeapps.list
+/usr/share/ryoku/config/niri/autostart.kdl
+/usr/share/ryoku/config/niri/config.kdl
+/usr/share/ryoku/config/niri/gpu.kdl
+/usr/share/ryoku/config/niri/keyboard.kdl
+/usr/share/ryoku/config/niri/lid.kdl
+/usr/share/ryoku/config/niri/monitors.kdl
+/usr/share/ryoku/config/niri/monitors_user.kdl
+/usr/share/ryoku/config/niri/niri-portals.conf
+/usr/share/ryoku/config/niri/user.kdl
+/usr/share/ryoku/config/xdg-desktop-portal/niri-portals.conf

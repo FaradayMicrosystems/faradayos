@@ -1,0 +1,8 @@
+/__w/_temp/1d6a7c2a-b700-4287-8b7d-fa39c316bb01.sh: line 18: ryoku: command not found
+rc=127
+/__w/_temp/1d6a7c2a-b700-4287-8b7d-fa39c316bb01.sh: line 18: ryoku: command not found
+
+runuser: failed to execute ryoku: No such file or directory
+rc=1
+runuser: failed to execute ryoku: No such file or directory
+rc=1
