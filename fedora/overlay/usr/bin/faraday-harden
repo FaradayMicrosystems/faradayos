@@ -1,0 +1,163 @@
+#!/bin/bash
+# FaradayOS Standard / Hardened. The installer's Hardened choice runs "faraday-harden on" in the new system.
+#   sudo faraday-harden on       lock this computer down
+#   sudo faraday-harden off      back to Standard (undoes everything "on" changed)
+#   sudo faraday-harden trust    the network you are on now is trusted: phone link, file sync, printers, VR work there
+#   sudo faraday-harden untrust  stop trusting it
+#   faraday-harden status        what is on, checked against the system itself
+# "on --install": in the installer, inside the new system (no running services to talk to).
+set -uo pipefail
+SRC=/usr/share/faraday/hardened/etc
+CONF=/etc/faraday
+PROFILE=$CONF/profile            # standard | hardened
+PENDING=$CONF/harden-pending     # set by the installer until "on" has finished (faraday-harden-pending.service retries)
+S=/var/lib/faraday/hardened      # what was there before, for "off"
+KARGS="slab_nomerge init_on_alloc=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none"
+UNITS="avahi-daemon.socket avahi-daemon.service cups-browsed.service sshd.service kdump.service"
+INSTALL=0; [ "${2:-}" = --install ] && INSTALL=1
+fails=0
+step(){ local what=$1; shift; if "$@"; then echo "  OK      $what"; else echo "  FAILED  $what"; fails=$((fails+1)); fi; }
+root(){ [ "$(id -u)" -eq 0 ] || { echo "Run it with sudo: sudo faraday-harden $1"; exit 1; }; }
+files(){ (cd $SRC && find . -type f | sed 's|^\./|/etc/|'); }
+profile(){ cat $PROFILE 2>/dev/null || echo standard; }
+live_fw(){ [ $INSTALL = 0 ] && systemctl is-active -q firewalld; }
+fw_default(){ if live_fw; then firewall-cmd --get-default-zone; else firewall-offline-cmd --get-default-zone; fi 2>/dev/null; }
+fw_set(){ if live_fw; then firewall-cmd -q --reload && { [ "$(fw_default)" = "$1" ] || firewall-cmd -q --set-default-zone="$1"; }
+          else [ "$(fw_default)" = "$1" ] || firewall-offline-cmd --set-default-zone="$1" >/dev/null; fi; }
+
+put_files(){
+  local f m
+  for f in $(files); do
+    m=644; [[ $f == */dispatcher.d/* ]] && m=755
+    install -D -m $m "$SRC${f#/etc}" "$f" || return 1
+    restorecon -F "$f" 2>/dev/null
+  done; return 0
+}
+drop_files(){ local f; for f in $(files); do rm -f "$f"; done; }
+
+add_kargs(){
+  local a cur new="" g=/etc/default/grub
+  cur=$(grubby --info=DEFAULT 2>/dev/null | sed -n 's/^args="\(.*\)"$/\1/p')
+  for a in $KARGS; do case " $cur " in *" $a "*) ;; *) new="$new $a" ;; esac; done
+  [ -e $S/kargs ] || echo "$new" > $S/kargs
+  [ -z "$new" ] && return 0
+  grubby --update-kernel=ALL --args="$new" || return 1
+  if ! grep -q 'slab_nomerge' $g 2>/dev/null; then     # kernels installed later
+    if grep -q '^GRUB_CMDLINE_LINUX=' $g 2>/dev/null; then sed -i "s/^GRUB_CMDLINE_LINUX=\"\(.*\)\"/GRUB_CMDLINE_LINUX=\"\1$new\"/" $g
+    else echo "GRUB_CMDLINE_LINUX=\"${new# }\"" >> $g; fi
+  fi
+}
+del_kargs(){
+  local a k; k=$(cat $S/kargs 2>/dev/null); [ -n "${k// /}" ] || return 0
+  for a in $k; do sed -i "/^GRUB_CMDLINE_LINUX=/s/ \?$a//" /etc/default/grub; done
+  grubby --update-kernel=ALL --remove-args="$k"
+}
+
+units_off(){
+  local u st
+  [ -e $S/units ] || for u in $UNITS; do
+    st=$(systemctl is-enabled "$u" 2>/dev/null); [ "$st" = enabled ] && echo "$u"; done > $S/units
+  for u in $UNITS; do
+    [ -e /usr/lib/systemd/system/$u ] || continue
+    systemctl -q disable "$u" 2>/dev/null; systemctl -q mask "$u" || return 1
+    [ $INSTALL = 1 ] || systemctl stop "$u" 2>/dev/null
+  done; return 0
+}
+units_back(){
+  local u
+  for u in $UNITS; do [ -L /etc/systemd/system/$u ] && systemctl -q unmask "$u"; done
+  for u in $(cat $S/units 2>/dev/null); do systemctl -q enable --now "$u" 2>/dev/null || systemctl -q enable "$u" || return 1; done; return 0
+}
+
+updates_timer(){ local t; for t in dnf5-automatic.timer dnf-automatic.timer; do [ -e /usr/lib/systemd/system/$t ] && { echo $t; return 0; }; done; return 1; }
+updates_on(){
+  local t c=/etc/dnf/automatic.conf
+  updates_timer >/dev/null || { [ $INSTALL = 0 ] && dnf -y -q install dnf5-plugin-automatic; }
+  t=$(updates_timer) || return 1
+  [ -e $S/updates ] || { systemctl is-enabled -q $t 2>/dev/null && echo keep || echo off; } > $S/updates
+  [ -e $S/automatic.conf ] || [ ! -e $c ] || cp $c $S/automatic.conf
+  mkdir -p /etc/dnf
+  printf '# FaradayOS Hardened: security updates install by themselves, every day\n[commands]\nupgrade_type = security\ndownload_updates = yes\napply_updates = yes\nreboot = never\n' > $c
+  restorecon -F $c 2>/dev/null
+  if [ $INSTALL = 1 ]; then systemctl -q enable $t; else systemctl -q enable --now $t; fi
+}
+updates_back(){
+  local t; t=$(updates_timer) || return 0
+  if [ -e $S/automatic.conf ]; then cp $S/automatic.conf /etc/dnf/automatic.conf; else rm -f /etc/dnf/automatic.conf; fi
+  [ "$(cat $S/updates 2>/dev/null)" = keep ] || systemctl -q disable --now $t
+}
+
+lockout_on(){
+  [ -e $S/faillock ] || { if grep -q with-faillock <<<"$(authselect current 2>/dev/null)"; then echo keep; else echo off; fi; } > $S/faillock
+  authselect enable-feature with-faillock >/dev/null && authselect apply-changes >/dev/null
+}
+lockout_back(){ [ "$(cat $S/faillock 2>/dev/null)" = keep ] || { authselect disable-feature with-faillock >/dev/null && authselect apply-changes >/dev/null; }; }
+
+fw_on(){ [ -e $S/zone ] || fw_default > $S/zone; fw_set faraday-hardened; }
+fw_back(){ local z; z=$(cat $S/zone 2>/dev/null); fw_set "${z:-FedoraWorkstation}"; }
+reload_live(){ [ $INSTALL = 1 ] && return 0; sysctl -q --system >/dev/null 2>&1; systemctl try-restart systemd-resolved; systemctl try-reload-or-restart NetworkManager; return 0; }
+
+case ${1:-status} in
+  on)
+    root on
+    echo "Turning on FaradayOS Hardened"
+    mkdir -p $CONF $S; chmod 755 $CONF $S
+    step "Kernel, network and crash-dump settings" put_files
+    step "Firewall: nothing on the network can reach this computer" fw_on
+    step "Kernel start options" add_kargs
+    step "Network discovery and remote sign-in off" units_off
+    step "Security updates install by themselves" updates_on
+    step "Sign-in locks for 10 minutes after repeated wrong passwords" lockout_on
+    reload_live
+    echo hardened > $PROFILE; restorecon -RF $CONF 2>/dev/null
+    if [ $fails -eq 0 ]; then rm -f $PENDING; echo "Done. FaradayOS Hardened is on.$([ $INSTALL = 1 ] || echo ' Restart to finish.')"
+    else echo "$fails steps failed. The rest is on. Run it again: sudo faraday-harden on"; exit 1; fi ;;
+  off)
+    root off
+    [ -d $S ] || { echo "Hardened is not on."; exit 0; }
+    echo "Going back to FaradayOS Standard"
+    step "Firewall" fw_back
+    step "Settings files" drop_files
+    live_fw && firewall-cmd -q --reload
+    step "Kernel start options" del_kargs
+    step "Services" units_back
+    step "Automatic updates" updates_back
+    step "Sign-in lock" lockout_back
+    systemctl daemon-reload; reload_live
+    [ $fails -eq 0 ] || { echo "$fails steps failed. Run it again: sudo faraday-harden off"; exit 1; }
+    rm -rf $S $PENDING; echo standard > $PROFILE
+    echo "Done. Restart to finish." ;;
+  trust|untrust)
+    root "$1"
+    [ "$(profile)" = hardened ] || { echo "Hardened is not on, so there is nothing to trust."; exit 0; }
+    id=$(nmcli -t -f UUID,TYPE,DEVICE connection show --active | grep -E ':(802-11-wireless|802-3-ethernet):' | head -1)
+    [ -n "$id" ] || { echo "Connect to the network first."; exit 1; }
+    dev=${id##*:}; id=${id%%:*}; name=$(nmcli -g connection.id connection show "$id")
+    if [ "$1" = trust ]; then z=$(cat $S/zone 2>/dev/null); z=${z:-FedoraWorkstation}; else z=""; fi
+    nmcli connection modify "$id" connection.zone "$z" && nmcli -w 20 device reapply "$dev" >/dev/null || exit 1
+    # Phone link, file sync, printers and headsets find each other through network discovery. The dispatcher script
+    # (90-faraday-hardened) runs it only while on a trusted network.
+    if [ "$1" = trust ]; then
+      systemctl -q unmask avahi-daemon.socket avahi-daemon.service
+      /etc/NetworkManager/dispatcher.d/90-faraday-hardened "$dev" up
+      echo "\"$name\" is trusted. Phone link, file sync, printers and VR work on it."
+    else
+      /etc/NetworkManager/dispatcher.d/90-faraday-hardened "$dev" up
+      echo "\"$name\" is no longer trusted."
+    fi ;;
+  status)
+    echo "Profile: $(profile)"
+    [ -e $PENDING ] && echo "Hardening did not finish. Run: sudo faraday-harden on"
+    [ "$(profile)" = hardened ] || exit 0
+    bad=0; t(){ if eval "$2" >/dev/null 2>&1; then echo "  on   $1"; else echo "  OFF  $1"; bad=1; fi; }
+    t "Settings files"               '! { for f in $(files); do cmp -s "$f" "$SRC${f#/etc}" || echo "$f"; done; } | grep .'
+    t "Kernel settings in use"       '[ "$(sysctl -n kernel.kexec_load_disabled)" = 1 ] && [ "$(sysctl -n kernel.yama.ptrace_scope)" -ge 1 ]'
+    t "Kernel start options in use"  'grep -qw slab_nomerge /proc/cmdline && grep -qw vsyscall=none /proc/cmdline'
+    t "Firewall closed by default"   'grep -qx DefaultZone=faraday-hardened /etc/firewalld/firewalld.conf && systemctl is-active -q firewalld'
+    t "Remote sign-in off"           '! systemctl is-active -q sshd'
+    t "Automatic security updates"   'systemctl is-enabled -q $(updates_timer)'
+    t "Sign-in lock"                 'grep -q pam_faillock /etc/pam.d/system-auth'
+    t "SELinux enforcing"            '[ "$(getenforce)" = Enforcing ]'
+    exit $bad ;;
+  *) sed -n '2,8p' "$0" | sed 's/^# \?//'; exit 2 ;;
+esac

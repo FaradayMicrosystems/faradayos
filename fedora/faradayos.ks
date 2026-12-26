@@ -117,6 +117,8 @@ rpmfusion-free-release
 rpmfusion-nonfree-release
 fedora-workstation-repositories
 libdnf5-plugin-actions
+# FaradayOS Hardened (faraday-harden): security updates by themselves. Installed, but off in Standard.
+dnf5-plugin-automatic
 
 # Graphics: AMD and Intel use Mesa; NVIDIA uses RPM Fusion's driver
 mesa-dri-drivers
@@ -338,6 +340,8 @@ glib-compile-schemas /usr/share/glib-2.0/schemas
 systemctl enable faraday-rebrand.service
 # Installed systems start at the login screen: the installer and first boot remove the live user and its autologin
 systemctl enable faraday-remove-liveuser.service
+# Hardened installs: finishes the lockdown at first start if the installer could not (does nothing otherwise)
+systemctl enable faraday-harden-pending.service
 plymouth-set-default-theme faraday
 # Boot and shutdown animation plays to the end; the desktop loads into memory behind it (no automatic sign-in)
 systemctl enable faraday-splash-boot.service faraday-splash-shutdown.service faraday-desktop-preload.service

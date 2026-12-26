@@ -1,0 +1,11 @@
+#!/bin/bash
+# FaradayOS Hardened: network discovery (finding phones, printers, headsets) only runs while connected to a network
+# marked trusted with "sudo faraday-harden trust". It is masked until the first one is.
+case ${2:-} in up|down|reapply|connectivity-change|dhcp4-change) ;; *) exit 0 ;; esac
+on=""
+for u in $(nmcli -g UUID connection show --active); do
+  z=$(nmcli -g connection.zone connection show "$u" 2>/dev/null)
+  [ -z "$z" ] || [ "$z" = trusted ] || on=1
+done
+if [ -n "$on" ]; then systemctl start avahi-daemon.service 2>/dev/null; else systemctl stop avahi-daemon.socket avahi-daemon.service 2>/dev/null; fi
+exit 0

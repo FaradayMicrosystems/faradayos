@@ -1,0 +1,35 @@
+#!/bin/bash
+# "Install FaradayOS" on the live USB: first page (Standard or Hardened), then the installer itself (liveinst).
+#   faraday-install                     show the first page
+#   faraday-install --live              run at sign-in: opens the first page by itself, on the live USB only
+#   faraday-install --start standard|hardened   remember the choice and open the installer
+# The choice is read after the install by /usr/share/anaconda/post-scripts/92-faraday-hardened.ks.
+set -u
+PAGE=/usr/share/faraday/installer-welcome
+CHOICE=/run/faraday/install-profile
+live(){ grep -qw rd.live.image /proc/cmdline && [ "$(id -un)" = liveuser ]; }
+kd(){ env -u QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE=Fusion kdialog --title "Install FaradayOS" "$@"; }
+running(){ pgrep -f '/(s?bin)/(anaconda|liveinst)( |$)' >/dev/null; }
+
+case ${1:-} in
+  --live) live || exit 0; sleep 2 ;;
+  --start)
+    case ${2:-} in standard|hardened) ;; *) exit 2 ;; esac
+    if running; then kd --msgbox "The installer is already open."; exit 0; fi
+    # Hardened must never turn into Standard quietly: stop if the choice cannot be saved
+    if ! echo "$2" > $CHOICE; then
+      [ "$2" = standard ] || { kd --error "The Hardened choice could not be saved, so the installer was not opened."; exit 1; }
+    fi
+    exec liveinst ;;
+esac
+if running; then kd --msgbox "The installer is already open."; exit 0; fi
+export FI_EDITION; FI_EDITION=$(cat /usr/share/faraday/edition 2>/dev/null)
+if command -v qs >/dev/null && compgen -G "/usr/lib*/qt6/qml/Ryoku/Ui/qmldir" >/dev/null && [[ ${XDG_CURRENT_DESKTOP:-} != *KDE* ]]; then
+  qs -p $PAGE >/dev/null 2>&1 && exit 0
+fi
+# Plain windows if the styled page cannot open (KDE Plasma, or a Ryoku update moved its parts)
+C=$(kd --radiolist "Which FaradayOS do you want to install?" standard "Standard (recommended)" on hardened "Hardened: locked down, for people who know what they are doing" off) || exit 0
+if [ "$C" = hardened ]; then
+  kd --warningcontinuecancel "$(cat $PAGE/warning.txt)" --continue-label "I understand, continue" || exec "$0"
+fi
+exec "$0" --start "${C:-standard}"

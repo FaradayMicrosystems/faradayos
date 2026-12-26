@@ -75,6 +75,17 @@ window-rule {
 }
 """
 
+# The live USB's "Install FaradayOS" page (/usr/share/faraday/installer-welcome): float it the same way.
+INST_MARK = "// faradayos: installer first page"
+INST_RULE = INST_MARK + """ (managed by /usr/share/faraday/rebrand-ryoku.py)
+window-rule {
+    match title="^Install FaradayOS$"
+    open-floating true
+    default-column-width { fixed 980; }
+    default-window-height { fixed 680; }
+}
+"""
+
 # String literals that are not shown as text: notification app ids, a virtual
 # camera/mic/hotspot name other code matches on, log messages, paths.
 SKIP_LITERAL = re.compile(r"notify-send|app-name|Phone|Hotspot|Equalizer|did not load|"
@@ -379,6 +390,8 @@ def niri():
             new = new.rstrip("\n") + "\n\n" + NIRI_RULE
         if QS_MARK not in new:
             new = new.rstrip("\n") + "\n\n" + QS_RULE
+        if INST_MARK not in new:
+            new = new.rstrip("\n") + "\n\n" + INST_RULE
         write_if_changed(path, new, old)
 
 

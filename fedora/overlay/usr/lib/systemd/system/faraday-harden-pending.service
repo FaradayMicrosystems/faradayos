@@ -1,0 +1,10 @@
+[Unit]
+Description=Finish FaradayOS Hardened (the installer could not)
+ConditionPathExists=/etc/faraday/harden-pending
+ConditionKernelCommandLine=!rd.live.image
+After=firewalld.service NetworkManager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/faraday-harden on
+[Install]
+WantedBy=multi-user.target
