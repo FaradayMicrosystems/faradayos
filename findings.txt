@@ -1,0 +1,1 @@
+faraday-hardware-test gave the wrong verdict

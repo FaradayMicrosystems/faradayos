@@ -1,0 +1,75 @@
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=29e04dc9940944458470cbeb376579d0;user=root;hostname=faradayos;machineid=5c04988e4483402b86011f255c168c76;bootid=4481b23a47574c5eb207916e6e46864c;pid=1;pidfdid=1;comm=systemd;type=boot\         Starting [0;1;39mchronyd.service[0m - NTP client/server...
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit-wait.servic…[0mold until boot process finishes up.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=1be4f10995454e1f8c83f3346473965b;user=root;hostname=localhost-live;machineid=24af0905b0d340dbadb88cc177683fa8;bootid=4481b23a47574c5eb207916e6e46864c;pid=2374;pidfdid=637;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a0cbd65a16fe47fe9795a2d901ecedf6;type=service\P+q6E616D65\
+FaradayOS v1.12a
+Kernel 7.3.11-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=1b6b6517bd7c4ad3b57623512c940ca9;user=root;hostname=localhost-live;machineid=24af0905b0d340dbadb88cc177683fa8;bootid=4481b23a47574c5eb207916e6e46864c;pid=2374;pidfdid=637;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+[?2004l]3008;start=0636b6c6-bba2-4fab-b056-fb5652fd5bae;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\pgrep -u liveuser -f '^qs.-c.shell$' >/dev/null && pgrep -x niri >/dev/null && echo UP || echo DOWN
+echo __END''1__
+]3008;end=0636b6c6-bba2-4fab-b056-fb5652fd5bae;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=ce375c7a-aae7-4627-b921-545aa467cd16;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\DOWN
+]3008;end=ce375c7a-aae7-4627-b921-545aa467cd16;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=62f3af80-119c-40bb-9f75-1708699eaeb8;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\__END1__
+]3008;end=62f3af80-119c-40bb-9f75-1708699eaeb8;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=f50ecec2-029e-4a3f-add3-5a12983f1f1f;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\WROTE
+]3008;end=f50ecec2-029e-4a3f-add3-5a12983f1f1f;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=e38f61d7-22b5-4910-b43c-ab8d63830429;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\__END2__
+]3008;end=e38f61d7-22b5-4910-b43c-ab8d63830429;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=cc429508-5908-46d1-83d6-ed49a70d547d;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\]3008;end=cc429508-5908-46d1-83d6-ed49a70d547d;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=355241ee-5707-4f41-8686-8b597f4bd55a;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\__END3__
+]3008;end=355241ee-5707-4f41-8686-8b597f4bd55a;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=8e69a874-63dc-4a1c-a5d8-46fbd4f0b0fd;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\FaradayOS hardware test
+Version: FaradayOS v1.12a   Kernel: 7.3.11-300.fc45.x86_64
+Started from: live USB
+Processor: AMD EPYC 7763 64-Core Processor
+Graphics: VGA compatible controller: Device 1234:1111 (rev 02)
+Screen: Virtual-1 1920x1080
+
+PASS  Boot animation is switched on (rhgb)
+PASS  The boot animation ran for 13.7 s
+PASS  Graphics driver: bochs-drm
+PASS  No graphics driver took over the screen during the animation
+PASS  No failed services
+PASS  Seen on the screen: the logo played to the end
+
+RESULT: PASS (0 notes)
+Saved in /home/liveuser/faraday-hardware-test.txt
+exit=0
+]3008;end=8e69a874-63dc-4a1c-a5d8-46fbd4f0b0fd;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=3c37ed41-7547-43db-9906-79ef05cd1760;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\__END4__
+]3008;end=3c37ed41-7547-43db-9906-79ef05cd1760;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=32272a3c-6d05-49d6-ae57-95ca2816ec4a;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\CLEAN
+]3008;end=32272a3c-6d05-49d6-ae57-95ca2816ec4a;exit=success\]3008;start=d29a8e08-b4a2-4ed2-9787-726d09533905;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\$ ]3008;start=cd40bc11-9142-44f1-9ade-d7568b993554;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=4481b23a-4757-4c5e-b207-916e6e46864c;pid=3243;cwd=/root\__END5__
+]3008;end=cd40bc11-9142-44f1-9ade-d7568b993554;exit=success\]3008;start=d29a8e08-bP+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=73171eceaae04125b95e5173075fe55a;user=root;hostname=faradayos;machineid=1e4c18fb7ef24181b3cb8da0aad954b3;bootid=c22b4adc104141f6b6fbf0f35d269c10;pid=1;pidfdid=1;comm=systemd;type=boot\         Starting [0;1;39mchronyd.service[0m - NTP client/server...
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit-wait.servic…[0mold until boot process finishes up.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=4c5acf3a6071422a84b49c90b857fe4c;user=root;hostname=localhost-live;machineid=24af0905b0d340dbadb88cc177683fa8;bootid=c22b4adc104141f6b6fbf0f35d269c10;pid=2431;pidfdid=12959;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=e60ed85639ea456cb512d29704e50fc3;type=service\P+q6E616D65\
+FaradayOS v1.12a
+Kernel 7.3.11-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=16042ac2303141b09c71d86a2500cad0;user=root;hostname=localhost-live;machineid=24af0905b0d340dbadb88cc177683fa8;bootid=c22b4adc104141f6b6fbf0f35d269c10;pid=2431;pidfdid=12959;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+[?2004l]3008;start=82f8b928-134b-453f-af6f-26130fc6b92d;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\pgrep -u liveuser -f '^qs.-c.shell$' >/dev/null && pgrep -x niri >/dev/null && echo UP || echo DOWN
+]3008;end=82f8b928-134b-453f-af6f-26130fc6b92d;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=0e765a94-8684-499c-a771-fbba723f7a8f;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\DOWN
+]3008;end=0e765a94-8684-499c-a771-fbba723f7a8f;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=e8d4503e-2ced-470f-a265-6c18136ab21c;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\__END6__
+]3008;end=e8d4503e-2ced-470f-a265-6c18136ab21c;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=40d09819-d6fe-4fcb-ba10-d46dfaac6187;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\WROTE
+]3008;end=40d09819-d6fe-4fcb-ba10-d46dfaac6187;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=97ecd23d-e333-40fd-af7c-514df03a061a;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\__END7__
+]3008;end=97ecd23d-e333-40fd-af7c-514df03a061a;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=79832887-4674-47b5-bb0b-910e738d0316;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\]3008;end=79832887-4674-47b5-bb0b-910e738d0316;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=a85e7264-3352-46cd-90f5-315f6df1e5b5;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\__END8__
+]3008;end=a85e7264-3352-46cd-90f5-315f6df1e5b5;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=b9f7a229-f344-4f35-9f91-c58677558adb;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\FaradayOS hardware test
+Version: FaradayOS v1.12a   Kernel: 7.3.11-300.fc45.x86_64
+Started from: live USB
+Processor: AMD EPYC 7763 64-Core Processor
+Graphics: VGA compatible controller: Device 1234:1111 (rev 02)
+Screen: Virtual-1 1920x1080
+
+FAIL  Boot animation is switched off: this boot menu entry has no rhgb
+PASS  The boot animation ran for 13.7 s
+PASS  Graphics driver: bochs-drm
+PASS  No graphics driver took over the screen during the animation
+PASS  No failed services
+FAIL  Seen on the screen: the logo did not play to the end
+
+RESULT: 2 FAILED (0 notes)
+Saved in /home/liveuser/faraday-hardware-test.txt
+exit=0
+]3008;end=b9f7a229-f344-4f35-9f91-c58677558adb;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=871476e2-b90a-44dc-92b8-b2aaea5dbcac;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\__END9__
+]3008;end=871476e2-b90a-44dc-92b8-b2aaea5dbcac;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=7269ad41-580a-4396-bb00-0f910d68373c;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\CLEAN
+]3008;end=7269ad41-580a-4396-bb00-0f910d68373c;exit=success\]3008;start=0a7b2b6a-03bf-4e0a-8ed6-2213f602251b;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\$ ]3008;start=f2194723-08c1-4497-88e6-07f57af45c92;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=c22b4adc-1041-41f6-b6fb-f0f35d269c10;pid=3298;cwd=/root\__END10__

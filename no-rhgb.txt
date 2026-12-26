@@ -1,0 +1,17 @@
+FaradayOS hardware test
+Version: FaradayOS v1.12a   Kernel: 7.3.11-300.fc45.x86_64
+Started from: live USB
+Processor: AMD EPYC 7763 64-Core Processor
+Graphics: VGA compatible controller: Device 1234:1111 (rev 02)
+Screen: Virtual-1 1920x1080
+
+FAIL  Boot animation is switched off: this boot menu entry has no rhgb
+PASS  The boot animation ran for 13.7 s
+PASS  Graphics driver: bochs-drm
+PASS  No graphics driver took over the screen during the animation
+PASS  No failed services
+FAIL  Seen on the screen: the logo did not play to the end
+
+RESULT: 2 FAILED (0 notes)
+Saved in /home/liveuser/faraday-hardware-test.txt
+exit=0
