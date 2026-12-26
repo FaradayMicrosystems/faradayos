@@ -1,0 +1,12 @@
+as-is: no answer cc:210] Failed to connect to Wayland display: No such file or directory (2)
+[10978:1226/174608.870508:ERROR:ui/ozone/platform/wayland/ozone_platform_wayland.cc:288] Failed to initialize Wayland platform
+[10978:1226/174608.870517:ERROR:ui/aura/env.cc:253] The platform failed to initialize.  Exiting.
+no-gnome-id: no answer cc:210] Failed to connect to Wayland display: No such file or directory (2)
+[11007:1226/174609.003081:ERROR:ui/ozone/platform/wayland/ozone_platform_wayland.cc:288] Failed to initialize Wayland platform
+[11007:1226/174609.003088:ERROR:ui/aura/env.cc:253] The platform failed to initialize.  Exiting.
+niri-gnome: no answer cc:210] Failed to connect to Wayland display: No such file or directory (2)
+[11035:1226/174609.130355:ERROR:ui/ozone/platform/wayland/ozone_platform_wayland.cc:288] Failed to initialize Wayland platform
+[11035:1226/174609.130362:ERROR:ui/aura/env.cc:253] The platform failed to initialize.  Exiting.
+flag: no answer cc:210] Failed to connect to Wayland display: No such file or directory (2)
+[11063:1226/174609.265585:ERROR:ui/ozone/platform/wayland/ozone_platform_wayland.cc:288] Failed to initialize Wayland platform
+[11063:1226/174609.265592:ERROR:ui/aura/env.cc:253] The platform failed to initialize.  Exiting.
