@@ -1,0 +1,10 @@
+export XDG_RUNTIME_DIR=/run/user/1000
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+export DESKTOP_SESSION=faradayos
+export GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+export XDG_CURRENT_DESKTOP=niri
+export XDG_SESSION_CLASS=user
+export XDG_SESSION_DESKTOP=niri
+export XDG_SESSION_ID=4
+export XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session1
+export XDG_SESSION_TYPE=wayland

@@ -1,0 +1,12 @@
+total 8
+drwx------. 1 tester tester  52 Dec 26 17:19 .
+drwxr-xr-x. 1 tester tester 136 Dec 26 17:19 ..
+-rw-------. 1 tester tester 105 Dec 26 17:19 login.keyring
+-rw-------. 1 tester tester 207 Dec 26 17:19 user.keystore
+2351 /usr/bin/gnome-keyring-daemon --daemonize --login
+VERSION="1.08a (Fedora 45)"
+VERSION_ID=45
+VERSION_CODENAME=""
+REDHAT_BUGZILLA_PRODUCT_VERSION=45
+REDHAT_SUPPORT_PRODUCT_VERSION=45
+IMAGE_VERSION=1.08a
