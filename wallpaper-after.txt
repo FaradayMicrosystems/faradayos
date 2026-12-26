@@ -1,0 +1,2 @@
+/tmp/other.png
+{"*":{"mute":true,"path":"/tmp/other.png","type":"static","volume":100}}
