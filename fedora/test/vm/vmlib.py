@@ -105,7 +105,11 @@ class VM:
                 subprocess.run(["7z", "x", "-y", f"-o{b}", self.iso, "images/pxeboot/vmlinuz",
                                 "images/pxeboot/initrd.img", "EFI/BOOT/grub.cfg"], check=True, stdout=subprocess.DEVNULL)
             cfg = open(f"{b}/EFI/BOOT/grub.cfg").read()
-            cmdline = re.search(r"^\s*linux\s+/images/pxeboot/vmlinuz\s+(.*)$", cfg, re.M).group(1)
+            # The menu's default entry, as a person gets it who just waits (tests used the first entry before, and so
+            # missed that the default one had no boot animation)
+            entries = re.findall(r"^\s*linux\s+/images/pxeboot/vmlinuz\s+(.*)$", cfg, re.M)
+            default = re.search(r'^\s*set default="(\d+)"', cfg, re.M)
+            cmdline = entries[int(default.group(1)) if default else 0]
             cmdline = re.sub(r"\b(rd\.live\.check)\b", "", cmdline)  # keep quiet/rhgb: what a person sees
             cmdline = " ".join(cmdline.split()) + " console=tty0 console=ttyS0,115200 " + extra_append
             say("live boot options:", cmdline)
