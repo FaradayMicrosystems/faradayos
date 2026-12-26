@@ -1,0 +1,108 @@
+[   78.907969] localhost-live ksplashqml[3426]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an 
+[   80.339750] localhost-live systemd-logind[1900]: soft-reboot requested from client PID 4459 ('systemctl') (unit session-3.scope)...
+[   80.475443] localhost-live systemd[1]: Stopping getty@tty2.service - Getty on tty2...
+[   80.484505] localhost-live systemd[1]: plymouth-quit.service: Deactivated successfully.
+[   80.484664] localhost-live systemd[1]: Stopped plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   80.482621] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" h
+[   80.625408] localhost-live rsyslogd[2411]: [origin software="rsyslogd" swVersion="8.2604.0-4.fc45" x-pid="2411" x-info="https://www.rsyslog.com"] exiting on signal 15.
+[   81.059104] localhost-live systemd[1]: getty@tty2.service: Deactivated successfully.
+[   81.059515] localhost-live systemd[1]: Stopped getty@tty2.service - Getty on tty2.
+[   81.057621] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=getty@tty2 comm="systemd" exe="/usr/lib/systemd/systemd" host
+[   81.128621] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/syste
+[   81.130348] localhost-live systemd[1]: plymouth-quit-wait.service: Deactivated successfully.
+[   81.130444] localhost-live systemd[1]: Stopped plymouth-quit-wait.service - Hold until boot process finishes up.
+[   81.143688] localhost-live ksplashqml[3426]: There are no outputs - creating placeholder screen
+[   81.244921] localhost-live systemd[1]: Requested transaction contradicts existing jobs: Transaction for sound.target/start is destructive (systemd-soft-reboot.service has 'start' job queued, but 's
+[   81.244953] localhost-live systemd[1]: sys-devices-pci0000:00-0000:00:03.0-sound-card0-controlC0.device: Failed to enqueue SYSTEMD_WANTS job, ignoring: Transaction for sound.target/start is destruc
+[   81.278138] localhost-live systemd[1]: Requested transaction contradicts existing jobs: Transaction for systemd-rfkill.socket/start is destructive (soft-reboot.target has 'start' job queued, but 's
+[   81.278148] localhost-live systemd[1]: sys-devices-virtual-misc-rfkill.device: Failed to enqueue SYSTEMD_WANTS job, ignoring: Transaction for systemd-rfkill.socket/start is destructive (soft-reboot
+[   81.292841] localhost-live systemd[3199]: plasma-ksplash.service: Main process exited, code=killed, status=15/TERM
+[   81.293044] localhost-live systemd[3199]: plasma-ksplash.service: Failed with result 'signal'.
+[   81.293363] localhost-live systemd[3199]: Stopped plasma-ksplash.service - Splash screen shown during boot.
+[   81.293511] localhost-live systemd[3199]: plasma-ksplash.service: Consumed 1.206s CPU time over 20.280s wall clock time, 130.9M memory peak.
+[   81.540842] localhost-live systemd[1]: Requested transaction contradicts existing jobs: Transaction for polkit.service/start is destructive (systemd-soft-reboot.service has 'start' job queued, but 
+[  122.216832] localhost-live systemd[1]: systemd-ask-password-plymouth.path: Deactivated successfully.
+[  122.217711] localhost-live systemd[1]: Stopped systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[  122.224226] localhost-live systemd[1]: Closed systemd-report-sign-plain.socket - Report Signing Socket (Local Software Key).
+[  123.828868] localhost-live systemd[1]: systemd-soft-reboot.service: Deactivated successfully.
+[  123.828877] localhost-live systemd[1]: Finished systemd-soft-reboot.service - Reboot System Userspace.
+[  123.828885] localhost-live systemd[1]: Reached target soft-reboot.target - Reboot System Userspace.
+[  123.828893] localhost-live systemd[1]: Soft-rebooting.
+[  123.829188] localhost-live systemd[1]: systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch skipped, unmet condition check ConditionPathExists=/run/plymouth/pi
+[  123.829254] localhost-live systemd[1]: Stopped target soft-reboot.target - Reboot System Userspace.
+[  123.829387] localhost-live systemd[1]: Listening on systemd-report-sign-plain.socket - Report Signing Socket (Local Software Key).
+[  122.393620] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-soft-reboot comm="systemd" exe="/usr/lib/systemd/sys
+[  122.393621] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-soft-reboot comm="systemd" exe="/usr/lib/systemd/syst
+[  124.837398] localhost-live systemd[1]: Starting faraday-splash-boot.service - Let the FaradayOS boot animation play to the end...
+[  124.852831] localhost-live systemd[1]: faraday-splash-boot.service: Deactivated successfully.
+[  124.853358] localhost-live systemd[1]: Finished faraday-splash-boot.service - Let the FaradayOS boot animation play to the end.
+[  124.851621] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/sys
+[  124.851621] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/syst
+[  124.994713] localhost-live systemd[1]: Starting livesys.service - Initialization for live environments...
+[  125.084153] localhost-live systemd[1]: livesys.service: Deactivated successfully.
+[  125.086796] localhost-live systemd[1]: Finished livesys.service - Initialization for live environments.
+[  125.084621] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys comm="systemd" exe="/usr/lib/systemd/systemd" hostna
+[  125.084621] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys comm="systemd" exe="/usr/lib/systemd/systemd" hostnam
+[  125.173406] localhost-live systemd[1]: Starting livesys-late.service - Late Initialization for live environments...
+[  125.198536] localhost-live systemd[1]: livesys-late.service: Deactivated successfully.
+[  125.198856] localhost-live systemd[1]: Finished livesys-late.service - Late Initialization for live environments.
+[  125.198621] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys-late comm="systemd" exe="/usr/lib/systemd/systemd" h
+[  125.198621] localhost-live audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=livesys-late comm="systemd" exe="/usr/lib/systemd/systemd" ho
+[  125.565416] localhost-live rsyslogd[5171]: [origin software="rsyslogd" swVersion="8.2604.0-4.fc45" x-pid="5171" x-info="https://www.rsyslog.com"] start
+[  125.867530] localhost-live systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[  125.869682] localhost-live systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[  125.879717] localhost-live systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[  125.877621] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/syst
+[  125.879621] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=getty@tty2 comm="systemd" exe="/usr/lib/systemd/systemd" hos
+[  125.881597] localhost-live systemd[1]: Started getty@tty2.service - Getty on tty2.
+[  125.929621] localhost-live audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" 
+[  125.931506] localhost-live systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[  131.907362] localhost-live (systemd)[5417]: pam_unix(systemd-user:session): session opened for user liveuser(uid=1000) by liveuser(uid=0)
+[  132.067661] localhost-live login[5392]: pam_unix(login:session): session opened for user liveuser(uid=1000) by liveuser(uid=0)
+[  132.490894] localhost-live systemd[5417]: Started dbus-:1.2-org.kde.KSplash@0.service.
+[  132.642304] localhost-live systemd[5417]: Starting plasma-ksplash.service - Splash screen shown during boot...
+[  132.834102] localhost-live kwin_wayland_wrapper[5567]: MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+[  136.788259] localhost-live systemd[5417]: Finished plasma-ksplash.service - Splash screen shown during boot.
+[  136.788372] localhost-live systemd[5417]: plasma-ksplash.service: Consumed 730ms CPU time over 4.145s wall clock time, 112.5M memory peak.
+[  136.997556] localhost-live systemd[5417]: Started dbus-:1.2-org.kde.KSplash@1.service.
+[  143.476625] localhost-live systemd[1]: Soft-reboot finished in 1min 3.112s, counter is now at 1.
+[  197.062948] localhost-live systemd[5417]: dbus-:1.2-org.kde.KSplash@1.service: Main process exited, code=exited, status=1/FAILURE
+[  197.062966] localhost-live systemd[5417]: dbus-:1.2-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+Id=faraday-splash-boot.service
+InactiveExitTimestampMonotonic=124837386
+ActiveEnterTimestampMonotonic=0
+Result=success
+ExecMainStartTimestampMonotonic=124837146
+
+Id=livesys.service
+InactiveExitTimestampMonotonic=124994694
+ActiveEnterTimestampMonotonic=0
+Result=success
+ExecMainStartTimestampMonotonic=124992144
+
+Id=plymouth-quit.service
+InactiveExitTimestampMonotonic=125869636
+ActiveEnterTimestampMonotonic=125931493
+Result=success
+ExecMainStartTimestampMonotonic=125868514
+
+Id=getty@tty2.service
+InactiveExitTimestampMonotonic=125881510
+ActiveEnterTimestampMonotonic=125881510
+Result=success
+ExecMainStartTimestampMonotonic=131729360
+2
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+[Unit]
+Description=Initialization for live environments
+Before=display-manager.service chronyd.service
+ConditionKernelCommandLine=rd.live.image
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/livesys/livesys-main
+
+[Install]
+WantedBy=multi-user.target
