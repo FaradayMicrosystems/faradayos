@@ -25,6 +25,8 @@ Rectangle {
     }
 
     Process { id: starter }
+    // Exo 2 thin italic, the font of the boot logo's tagline (SIL Open Font License, Exo2-OFL.txt)
+    FontLoader { id: thin; source: "Exo2-ExtraLightItalic.ttf" }
 
     Keys.onEscapePressed: Qt.quit()
     Keys.onLeftPressed: hardened = false
@@ -125,9 +127,9 @@ Rectangle {
         Text {
             text: "Which FaradayOS do you want?"
             color: Tokens.ink
-            font.family: Tokens.display
-            font.pixelSize: 34
-            font.weight: Font.DemiBold
+            font.family: thin.name
+            font.pixelSize: 40
+            font.letterSpacing: 1.5
         }
 
         Row {
