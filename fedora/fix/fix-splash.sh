@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# FaradayOS v1.12a and older: just the logo at startup, at shutdown and while the desktop loads.
+# FaradayOS v1.12a and older: just the logo at startup and shutdown, just the icon while the desktop loads.
 # No loading bar and no "LOADING DESKTOP" text.
 #   bash fix-splash.sh          apply        bash fix-splash.sh --undo   go back
 # Backs up first. Only the running kernel's boot image is rebuilt; the older kernel in the boot menu is the fallback.
 set -euo pipefail
-COMMIT=6eb81b39c89bf20613d0b8f7dd16a5b54ad93986
+COMMIT=1d5c8bdf2f50005c4bbdec2715be715116904105
 
 loading_screen() (
 URL="https://raw.githubusercontent.com/FaradayMicrosystems/faradayos/$COMMIT/fedora/quickshell/overlay/usr/share/faraday/brand"
