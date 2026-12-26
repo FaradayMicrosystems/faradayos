@@ -1,6 +1,6 @@
 import QtQuick
 
-// Just the FaradayOS logo on black, like the end of the boot animation: no loading bar.
+// Just the FaradayOS icon on black, half the screen high, centred: no loading bar.
 Rectangle {
     id: root
     color: "black"
@@ -9,7 +9,7 @@ Rectangle {
     Image {
         source: "images/logo.png"
         anchors.centerIn: parent
-        width: parent.width * 2 / 3
+        width: parent.width / 2; height: parent.height / 2
         fillMode: Image.PreserveAspectFit
         smooth: true
         mipmap: true
