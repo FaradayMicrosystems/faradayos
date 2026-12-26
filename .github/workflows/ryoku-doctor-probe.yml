@@ -1,0 +1,41 @@
+name: Ryoku Doctor probe (temporary)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-vmc4dh']
+    paths: ['.github/workflows/ryoku-doctor-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    container: fedora:45
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ryoku and dump its doctor
+        run: |
+          set +e
+          dnf -y -q install git rsync rpm-build cpio >/dev/null
+          printf '[ryoku]\nname=ryoku\nbaseurl=https://repo.ryoku.dev/stable/fedora/45/x86_64\ngpgcheck=0\n' > /etc/yum.repos.d/ryoku.repo
+          mkdir -p out/rpms && cd out/rpms
+          dnf -q download ryoku ryoku-desktop ryoku-desktop-niri 2>&1 | tail -3
+          cd ..
+          for r in rpms/*.rpm; do rpm -qpl "$r" > "$(basename $r).files"; rpm -qp --scripts "$r" > "$(basename $r).scripts"; done
+          mkdir x && cd x && for r in ../rpms/*.rpm; do rpm2cpio "$r" | cpio -idm 2>/dev/null; done; cd ..
+          grep -rIl -i 'doctor' x > doctor-files.txt
+          mkdir doctor && while read -r f; do s=$(stat -c %s "$f"); [ "$s" -lt 400000 ] && { mkdir -p "doctor/$(dirname "$f")"; cp "$f" "doctor/$f"; }; done < doctor-files.txt
+          ls -la x/usr/bin > usr-bin.txt
+          find x/usr/share/ryoku -maxdepth 3 | head -400 > share-tree.txt
+          find x/usr/share/ryoku/config/quickshell -type f | wc -l > qs-count.txt
+          rpm -qp --qf '%{name} %{version}-%{release}\n' rpms/*.rpm > versions.txt
+          rm -rf x rpms
+          useradd -m tester; cp -r /dev/null /tmp 2>/dev/null
+          dnf -y -q install ryoku ryoku-desktop ryoku-desktop-niri >/dev/null 2>&1
+          (ryoku doctor --help; echo "rc=$?"; ryoku --help; echo; runuser -u tester -- ryoku doctor; echo "rc=$?"; runuser -u tester -- ryoku doctor --json; echo "rc=$?") > doctor-run.txt 2>&1
+      - name: Push
+        if: always()
+        run: |
+          git config --global --add safe.directory '*'
+          bash fedora/test/vm/push-results.sh ryoku-doctor
