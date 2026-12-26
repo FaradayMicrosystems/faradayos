@@ -1,0 +1,207 @@
+Repositories loaded.
+Downloading Packages:
+ ryoku-desktop-1:2.1.0-1.fc45.x86_64    100% |  96.4 MiB/s | 511.2 MiB |  00m05s
+./usr/share/ryostore/subshells/ii-p3drovfx/qml/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                            enabled: !Appearance.reducedMotion
+                            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+                        }
+                        onClicked: root.zoomTo(WallpaperFraming.zoomMin)
+
+                        contentItem: Item {
+                            Row {
+                                anchors.centerIn: parent
+                                spacing: 1
+
+                                StyledText {
+                                    anchors.baseline: percentSign.baseline
+                                    text: String(Math.round(WallpaperLayout.liveZoom * 100))
+                                    font.family: Appearance.font.family.main
+                                    font.pixelSize: 26
+                                    font.variableAxes: ({
+                                        "wght": Appearance.font.variableAxes.blend(560, 760, readout.boldness),
+                                        "wdth": Appearance.font.variableAxes.blend(30, 40, readout.boldness),
+                                        "ROND": 100
+                                    })
+                                    color: Appearance.colors.colOnSecondaryContainer
+                                }
+                                StyledText {
+                                    id: percentSign
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    anchors.verticalCenterOffset: 3
+./usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml:51:        RyokuMark {
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-52-            id: mark
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-53-            height: 64
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-54-            width: Math.round(height * implicitWidth / implicitHeight)
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-55-            transformOrigin: Item.Left
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-56-            ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-57-            accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-58-        }
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-59-
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-60-        Head {
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-61-            id: head
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-62-            width: column.width
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-63-            number: "01"
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-64-            title: I18n.tr("Welcome to Ryoku")
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-65-            titleSize: page.width >= 1040 ? 64 : 56
+--
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml:336:            RyokuMark {
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-337-                anchors.verticalCenter: parent.verticalCenter
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-338-                height: 24
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-339-                width: Math.round(24 * 556 / 482)
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-340-                ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-341-                accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-342-            }
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-343-
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-344-            Column {
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-345-                anchors.verticalCenter: parent.verticalCenter
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-346-                spacing: 2
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-347-
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-348-                Label {
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-349-                    text: I18n.tr("RYOKU")
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-350-                    typeRole: "mono"
+--
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml:37:            RyokuMark {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-38-                Layout.preferredHeight: 20 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-39-                Layout.preferredWidth: 24 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-40-                ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-41-                accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-42-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-43-            Label { Layout.fillWidth: true; typeRole: "group"; stamp: true; text: "Ryoku Hub" }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-44-            HubAndroidButton {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-45-                compact: parent.width < 330 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-46-                enabled: !root.store.busy
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-47-                onClicked: root.panel.act("install")
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-48-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-49-        }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-50-        Column {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-51-            width: parent.width
+--
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml:195:                RyokuMark {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-196-                    anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-197-                    width: parent.width * 0.32
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-198-                    height: width
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-199-                    ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-200-                    accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-201-                }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-202-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-203-            CutRect {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-204-                x: art.width * 0.34
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-205-                y: art.height * 0.74
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-206-                width: art.width * 0.24
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-207-                height: art.height * 0.1
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-208-                fill: Lithic.fg3
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-209-                part: "row"
+--
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml:33:            RyokuMark {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-34-                anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-35-                width: 27 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-36-                height: width
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-37-                ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-38-                accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-39-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-40-            CutRect {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-41-                anchors.horizontalCenter: parent.horizontalCenter
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-42-                anchors.bottom: parent.bottom
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-43-                anchors.bottomMargin: LithicTokens.space.s2 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-44-                width: parent.width * 0.34
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-45-                height: 2 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-46-                part: "progress"
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-47-                fill: Lithic.fg2
+--
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml:201:            RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-202-                ink: Lithic.onSel
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-203-                accent: Lithic.jasper
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-204-            }
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-205-        }
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-206-        Binding on currentIndex {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-207-            value: root.places.indexOf(root.place)
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-208-        }
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-209-        onDestinationTriggered: index => {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-210-            const place = root.places[index];
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-211-            if (place.sections[0] === "share" && studioProject.video && (root.editsProject || wear.worn)) {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-212-                root.previewing = false;
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-213-                shareOut.open();
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-214-                return;
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-215-            }
+--
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml:33:        RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-34-            id: brand
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-35-            anchors.left: parent.left
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-36-            anchors.leftMargin: Tone.engraved ? 2 : Tone.nav.navInset
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-37-            anchors.verticalCenter: parent.verticalCenter
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-38-            width: 20
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-39-            height: 18
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-40-            ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-41-            accent: Tone.accent
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-42-        }
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-43-        Label {
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-44-            anchors.left: brand.right
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-45-            anchors.leftMargin: 10
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-46-            anchors.right: collapse.left
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-47-            anchors.rightMargin: 6
+--
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml:169:    RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-170-        visible: root.showText
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-171-        anchors.horizontalCenter: parent.horizontalCenter
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-172-        y: root.size * 0.07
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-173-        width: root.size * 0.085
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-174-        height: width
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-175-        ink: Qt.rgba(root.paper.r, root.paper.g, root.paper.b, 0.55)
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-176-        accent: root.accent
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-177-    }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-178-    // stops between the top and bottom words
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-179-    Repeater {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-180-        model: root.showText ? [180, 0] : []
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-181-        delegate: Rectangle {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-182-            required property var modelData
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-183-            readonly property real rad: modelData * Math.PI / 180
+--
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml:278:        RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-279-            anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-280-            width: parent.width * 0.78
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-281-            height: width
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-282-            ink: root.disc
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-283-            accent: root.paper
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-284-        }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-285-    }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-286-    // a hanko: the role's kanji knocked out of a cut plate in the role's ink
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-287-    CutRect {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-288-        visible: !root.ownMark && !root.founder
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-289-        anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-290-        width: root.size * 0.24
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-291-        height: width
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-292-        cut: root.size * 0.035
+--
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml:68:                RyokuMark { width: 27; height: 26; ink: Lithic.fg; accent: seal.accent }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-69-                Label { text: "RYOKU"; typeRole: "mono"; font.pixelSize: 20; font.letterSpacing: 6 }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-70-            }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-71-            Label {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-72-                x: 682; y: 58; width: 330
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-73-                horizontalAlignment: Text.AlignRight

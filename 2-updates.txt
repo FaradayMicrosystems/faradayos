@@ -1,0 +1,23 @@
+Updating and loading repositories:
+ FaradayOS desktop (Ryoku packages)     100% |   1.7 KiB/s |   1.7 KiB |  00m01s
+ Fedora 45 - x86_64 - Updates           100% |   4.1 MiB/s |   8.9 MiB |  00m02s
+ RPM Fusion for Fedora 45 - Nonfree - U 100% |  17.5 KiB/s |  41.1 KiB |  00m02s
+ RPM Fusion for Fedora 45 - Nonfree - S 100% |   4.5 KiB/s |  10.5 KiB |  00m02s
+ FaradayOS desktop dependency: sdegler/ 100% |  48.4 KiB/s |  98.0 KiB |  00m02s
+ RPM Fusion for Fedora 45 - Free - Upda 100% |  23.4 KiB/s |  59.2 KiB |  00m03s
+ RPM Fusion for Fedora 45 - Nonfree     100% |  38.6 KiB/s |  98.7 KiB |  00m03s
+ RPM Fusion for Fedora 45 - Free        100% |  57.6 KiB/s | 145.1 KiB |  00m03s
+ Fedora 45 openh264 (From Cisco) - x86_ 100% |   1.8 KiB/s |   5.3 KiB |  00m03s
+ Fedora 45 - x86_64                     100% |  11.5 MiB/s |  36.9 MiB |  00m03s
+ Copr repo for xrizer owned by @xr-sig  100% |   8.1 KiB/s |  20.3 KiB |  00m03s
+Importing OpenPGP key 0x025DD6E3:
+ UserID     : "Ryoku Releases <releases@ryoku.dev>"
+ Fingerprint: EB6D3C0F55A7B3CABA6B2838847B274F025DD6E3
+ From       : file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ryoku
+The key was successfully imported.
+ FaradayOS desktop (Ryoku packages)     100% |  68.5 KiB/s |  21.7 KiB |  00m00s
+Repositories loaded.
+Updating and loading repositories:
+Last metadata expiration check: 0:00:06 ago on 2026-12-26 20:26:04.
+Repositories loaded.
+Nothing to do.

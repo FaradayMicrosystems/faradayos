@@ -1,0 +1,84 @@
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: EGL setup failed, disabling glamor
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: Failed to initialize glamor, falling back to sw
+Dec 27 06:24:52 localhost-live kded6[3429]: Failed to connect to Bolt manager DBus interface: 
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.backlighthelper.brightness failed -1
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/applet_dirlist’ to ‘/home/liveuser/.cache/abrt/applet_dirlist’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/spool’ to ‘/home/liveuser/.cache/abrt/spool’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/settings’ to ‘/home/liveuser/.config/abrt/settings’: No such file or directory
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: VmCheck_IsVirtualWorld failed
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: failed to start vmware-user
+Dec 27 06:24:53 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live ksplashqml[3427]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xdg-desktop-portal-kde[4189]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xwaylandvideobridge[3956]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live kaccess[3555]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live plasma-keyboard[3528]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live DiscoverNotifier[3933]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:58 localhost-live kded6[3429]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:59 localhost-live kdeconnectd[3828]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:00 localhost-live plasma-welcome[3779]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: Member focusPolicy of the object CarouselPageIndicator_QMLTYPE_301 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: qrc:/qt/qml/org/kde/discover/qml/DiscoverWindow.qml:130:9: Unable to assign int to QVariantList
+Dec 27 06:25:04 localhost-live plasmashell[3440]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:26:02 localhost-live systemd[3183]: dbus-:1.2-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+Id=irqbalance.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 28 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 26 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 26 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 27 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 27 affinity is now unmanaged
+Id=ModemManager.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:22 faradayos systemd[1]: Starting ModemManager.service - Modem Manager...
+Dec 27 06:24:22 faradayos ModemManager[2018]: <msg> ModemManager (version 1.24.2-5.fc45) starting in system bus...
+Dec 27 06:24:22 faradayos systemd[1]: Started ModemManager.service - Modem Manager.
+Dec 27 06:24:27 localhost-live ModemManager[2018]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:04.0': not supported by any plugin
+Id=NetworkManager-dispatcher.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:24 localhost-live systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 27 06:24:24 localhost-live systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 27 06:24:36 localhost-live systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Id=pcscd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+-- No entries --
+Id=switcheroo-control.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:21 faradayos systemd[1]: Starting switcheroo-control.service - Switcheroo Control Proxy service...
+Dec 27 06:24:21 faradayos systemd[1]: Started switcheroo-control.service - Switcheroo Control Proxy service.
+Id=tuned-ppd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:26 localhost-live systemd[1]: Starting tuned-ppd.service - PPD-to-TuneD API Translation Daemon...
+Dec 27 06:24:27 localhost-live systemd[1]: Started tuned-ppd.service - PPD-to-TuneD API Translation Daemon.

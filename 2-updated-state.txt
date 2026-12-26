@@ -1,0 +1,154 @@
+quickshell-0.3.2-3.qt6.12.1.fc45.x86_64
+ryogami-2.1.0-1.fc45.x86_64
+ryoku-2.1.0-1.fc45.x86_64
+ryoku-blobs-2.1.0-1.fc45.x86_64
+ryoku-cursor-material-1.0.0-3.fc45.noarch
+ryoku-desktop-2.1.0-1.fc45.x86_64
+ryoku-desktop-niri-2.1.0-1.fc45.x86_64
+ryoku-dictation-2.1.0-1.fc45.x86_64
+ryoku-extras-2.1.0-1.fc45.x86_64
+ryoku-hub-2.1.0-1.fc45.x86_64
+ryoku-keyring-2.1.0-1.fc45.noarch
+ryoku-palette-bridge-2.1.0-1.fc45.x86_64
+ryoku-shell-2.1.0-1.fc45.x86_64
+ryomanager-0.6.31-1.fc45.x86_64
+$ == /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 root root 33373 2026-12-25 02:41:53.000000000 +1000 /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+== /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 liveuser liveuser 33373 2026-12-27 06:24:36.234222560 +1000 /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+$ == uses of motionEnabled near our picture
+/usr/share/ryoku/config/quickshell/hub/components/about/CardPin.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardReverse.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardSticker.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/TradingCard.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml
+/usr/share/ryoku/config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml
+/usr/share/ryoku/config/quickshell/hub/components/terminal/TerminalStore.qml
+/usr/share/ryoku/config/quickshell/hub/pages/About.qml
+/usr/share/ryoku/config/quickshell/hub/pages/KeepsakePage.qml
+/usr/share/ryoku/config/quickshell/hub/pages/SubshellSettings.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Terminal.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Updates.qml
+/usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml
+/usr/share/ryoku/config/quickshell/shell/modules/components/ComponentHost.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/usr/share/ryoku/config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/usr/share/ryoku/config/quickshell/shell/modules/overview/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/phone/KdeConnectService.qml
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/usr/share/ryoku/config/quickshell/shell/services/Config.qml
+/usr/share/ryoku/config/quickshell/shell/services/Dock.qml
+/usr/share/ryoku/config/quickshell/shell/services/Shells.qml
+/usr/share/ryoku/config/quickshell/welcome/Welcome.qml
+/usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/Welcome.qml
+/home/liveuser/.config/quickshell/shell/services/Shells.qml
+/home/liveuser/.config/quickshell/shell/services/Dock.qml
+/home/liveuser/.config/quickshell/shell/services/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/home/liveuser/.config/quickshell/shell/modules/phone/KdeConnectService.qml
+/home/liveuser/.config/quickshell/shell/modules/overview/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/components/ComponentHost.qml
+/home/liveuser/.config/quickshell/hub/studio/StudioWindow.qml
+/home/liveuser/.config/quickshell/hub/pages/Updates.qml
+/home/liveuser/.config/quickshell/hub/pages/Terminal.qml
+/home/liveuser/.config/quickshell/hub/pages/SubshellSettings.qml
+/home/liveuser/.config/quickshell/hub/pages/KeepsakePage.qml
+/home/liveuser/.config/quickshell/hub/pages/About.qml
+/home/liveuser/.config/quickshell/hub/components/terminal/TerminalStore.qml
+/home/liveuser/.config/quickshell/hub/components/nav/HubSidebar.qml
+/home/liveuser/.config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Emblem.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Certificate.qml
+/home/liveuser/.config/quickshell/hub/components/about/TradingCard.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardSticker.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardReverse.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardPin.qml
+$ /usr/share/ryoku/config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+$ == RyokuMark type
+$ == home vs shipped
+hub <- /usr/share/ryoku/config/quickshell/hub
+keys-hint <- /usr/share/ryoku/config/quickshell/keys-hint
+plugins <- /usr/share/ryoku/config/quickshell/plugins
+reload-cover <- /usr/share/ryoku/config/quickshell/reload-cover
+ryopin <- /usr/share/ryoku/config/quickshell/ryopin
+ryoshot <- /usr/share/ryoku/config/quickshell/ryoshot
+shell <- /usr/share/ryoku/config/quickshell/shell
+stage <- /usr/share/ryoku/config/quickshell/stage
+welcome <- /usr/share/ryoku/config/quickshell/welcome

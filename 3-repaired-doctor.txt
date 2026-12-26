@@ -1,0 +1,335 @@
+  ✓ interface language
+      no shell.json yet; the shell seeds language on first run
+  ✓ Fedora release
+      Ryoku publishes packages for Fedora 45
+  ✓ earlier Fedora boot-menu leftovers
+      no boot-menu leftovers from earlier Fedora packages
+  ✓ Ryoku release key
+      ryoku-keyring is installed and rpm trusts the Ryoku release key
+  ✓ revoked Ryoku release keys
+      no Ryoku release key has been revoked
+  ! snapper configuration
+      root filesystem is not btrfs; snapshot and rollback are unavailable on
+      this machine
+  ✓ snapshot read access
+      root snapshots not configured, no access to grant
+  ✓ snapshot cleanup
+      root snapshots not configured, nothing to prune
+  ✓ stale update run-state
+      no update run-state
+  ✓ leaked update sleep guard
+      no update sleep guard is holding suspend
+  ✓ stale install crypt mapper
+      no crypt mappers present
+  ✓ ryoku package channel
+      ryoku channel: stable packages (named releases); `ryoku track unstable`
+      follows unstable-dev from source
+  ✓ ryoku package database
+      the Ryoku RPM repository metadata loads and verifies
+  ✓ ryoku channel pin
+      channel pin matches the installed version
+  ✓ boot guard
+      boot guard enabled
+  ✓ update channel checkout
+      packaged install; no update-channel checkout to reconcile
+  ✓ update checkout pointer
+      update-checkout pointer and state dir are healthy
+  ✓ stale dev residue
+      no home-deployed artifacts shadowing the packages
+  ✓ ryostore cache location
+      ryostore cache is on the current path
+  ✓ desktop settings store
+      settings store is on the neutral desktop.json
+  ✓ default app aliases
+      no saved default app roles need repair
+  ✓ clickfinger default
+      clickfinger default already reconciled
+  ✓ retired cursor keys
+      no desktop settings store
+  ✓ retired settings window size
+      no retired Settings window size in the store or config
+  ✓ retired Advanced switch
+      no hub.toml yet
+  ✓ retired Settings colours
+      no shell.json yet
+  ✓ session target units
+      session units are wanted by the current target
+  ✓ Turnstile session bus
+      systemd owns the user session bus
+  › user service activation
+      user or system-wide service activation needs reconciliation
+      ↳ sudo ryoku-host svc reconcile --system && ryoku-host svc reconcile
+      --user
+  ✓ desktop session components
+      no running window manager provider
+  ✓ desktop portal routing
+      portal routing follows
+      /home/liveuser/.config/xdg-desktop-portal/niri-portals.conf
+  ✓ desktop portal session
+      screen share can offer a source picker
+  ✓ audio service health
+      PipeWire is responding
+  ✓ audio playback routing
+      nothing playing
+  ✓ keyboard layout code
+      no session keyboard layout recorded yet
+  ✓ keyboard layout
+      no session keyboard layout recorded yet
+  ✓ keyboard layout detection
+      keyboard layout already adopted once
+  › in-session lockscreen
+      the in-session lockscreen is missing; the lock button and lock-on-sleep do
+      nothing
+      ↳ ryoku doctor
+  ✓ cursor theme
+      configured cursor theme "Bibata-Modern-Ice" is installed
+  ✓ GTK session theme
+      GTK session theme is adw-gtk3-dark and the settings.ini baselines are
+      present
+  ✓ Material Symbols icon font
+      Material Symbols icon font installed
+  ✓ frame bar style name
+      no shell.json yet (seeded on first shell run)
+  ✓ shell config schema
+      no shell.json yet (seeded on first shell run)
+  ✓ selected shells and parts are installed
+      selected shells and parts are installed
+  ✓ login shell source
+      no session shell override; the session inherits the "bash" account login
+      shell
+  ✓ zsh login config
+      the account login shell does not need a .zshrc
+  ✓ shell style knobs
+      no shell.json yet (seeded on first shell run)
+  ✓ sumi bar simplification
+      no shell.json yet (seeded on first shell run)
+  ✓ dock config store
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell menus
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper-engine keys
+      ryogami.json carries no retired wallpaper-engine keys
+  ✓ retired filter bar keys
+      ryogami.json carries no retired filter bar keys
+  ✓ retired matugen mode
+      the palette settings carry no retired matugen mode or old values
+  ✓ retired performance look switches
+      no performance.json yet
+  ✓ retired launcher weather unit
+      launcher.json carries no weather unit of its own
+  ✓ retired temperature unit
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell palette settings
+      no shell.json yet (seeded on first shell run)
+  ✓ fixed colour scheme name
+      no fixed palette name to check
+  ✓ colour family mirror
+      no shell settings yet
+  ✓ retired phone microphone switch
+      no shell.json yet (seeded on first shell run)
+  ✓ window width cycle
+      no window width cycle recorded yet
+  ✓ Ryogami user paths
+      Ryogami state follows the current user home
+  ✓ ryogami wallpaper daemon
+      ryogami wallpaper daemon enabled and running
+  ✓ ryowalls app leftovers
+      no ryowalls leftovers to sweep
+  ✓ retired download engine leftovers
+      no retired download engine leftovers
+  ✓ retired Voxtype service
+      no retired Voxtype service
+  ✓ duplicate launcher entries
+      every app has one launcher entry
+  ✓ quick-settings capture tab
+      no shell.json yet (seeded on first shell run)
+  ✓ quick-settings stage tab
+      no shell.json yet (seeded on first shell run)
+  ✓ ryostage cache
+      no ryostage runtime yet; legacy caches left untouched
+  ✓ stage migration leftovers
+      stage migration has not run; superseded settings left untouched
+  ✓ ii widget faces moved to RyoStore
+      ii widget faces use the ii-p3drovfx item's stores
+  ✓ retired sidebar settings
+      no shell.json yet (seeded on first shell run)
+  ✓ Quick settings layout
+      Quick settings layout already reconciled
+  ✓ retired clipboard panel keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired answer bubble keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired panel keybind
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima frame music key
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima battery warning thresholds
+      no shell.json yet (seeded on first shell run)
+  › shipped app packages
+      would install blesh, starship, yazi, neovim, waifu2x-ncnn-vulkan,
+      mpv-mpris, songrec, openrgb; would take ownership of 1 present app(s)
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  · kernel header packages
+      kernel header packages is not applicable on this host
+  ✓ Hyakki and Rashin leftovers
+      Hyakki and Rashin were already moved aside
+  ✓ legacy Oni and Ryoni
+      No legacy Oni installation found
+  ✓ retired app packages
+      no retired app packages installed
+  ✓ retired MJW widgets
+      no retired MJW widgets are installed
+  ✓ retired compositor
+      retired compositor package migration is not applicable on this host
+  › release control manifest
+      install broadcom-bt-firmware, edk2-ovmf, eza, fd-find, fzf,
+      game-devices-udev, gh, git, google-rubik-fonts, iwd, khal, lazygit,
+      qemu-kvm, qt6ct, rust, translate-shell, ttf-firacode-nerd, ttf-hack-nerd,
+      ttf-maple-mono-nf, ttf-readex-pro, vdirsyncer, vimix-cursors,
+      virglrenderer, xpadneo-dkms, zoxide
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  ✓ ghostty theme include
+      ghostty config includes the Ryoku palette
+  ✓ obsidian palette snippet
+      Obsidian not installed
+  ✓ Vesktop palette preservation
+      no legacy Vesktop palette registration
+  ✓ Ryoku Discord theme
+      Discord clients show the Ryoku theme or one you picked
+  ✓ flatpak app channel
+      the flathub remote is configured
+  ✓ Shelly Flatpak support
+      Shelly is not installed; its Flatpak backend is not needed
+  ✓ browser theme host
+      no supported browser present
+  ✓ zen browser policy
+      Zen not installed
+  ✓ zen browser animations
+      no Zen present
+  ✓ launcher local-frost default
+      launcher local-frost default already reconciled
+  ✓ launcher Orpheus default
+      launcher default already reconciled
+  ✓ user edits overlay
+      overlay is set up
+  ✓ default app map
+      no user mimeapps.list; default apps come from the shipped map
+  ✓ keyring unlock policy
+      keyring mode unlock-on-login is consistent with the system wiring
+  ✓ SDDM greeter theme
+      greeter theme readable by the sddm greeter
+  ✓ SDDM greeter display server
+      SDDM greeter runs on Wayland (weston kiosk)
+  ✓ login screen cursor
+      the "default" cursor theme resolves; the login screen has a pointer
+  ✓ fastfetch readout emblem
+      fastfetch logo is user-customized
+  ✓ rice fastfetch emblem
+      no rice emblem to keep
+  ✓ ryotunes
+      ryotunes is the packaged app
+  ✓ ryoport
+      ryoport is the packaged app
+  ✓ RyoManager window rendering
+      RyoManager 0:0.6.31-1.fc45 uses the native interface
+  ✓ gpk version on a checkout
+      packaged box: gpk comes with ryoku-desktop
+  ✓ fastfetch OS line
+      fastfetch's OS line names the release
+  ✓ brand mark image
+      brand mark image resolves (/usr/share/faraday/brand/mark.png)
+  ✓ this account's Ryoku files
+      this account has its brand art, decor art and npm prefix
+  ✓ Hyprland config integrity
+      no Hyprland session
+  ✓ niri config integrity
+      niri config loads cleanly
+  ✓ window manager plugin builds
+      the window manager has no plugin support
+  ✓ stale window-border pin
+      no stale border pin; the palette drives the window border
+  ✓ orphaned theme.lua
+      no orphaned theme.lua
+  ✓ follow-mouse default
+      follow-mouse default already reconciled
+  ✓ follow-wallpaper default
+      follow-wallpaper default already reconciled
+  ✓ quickshell runtime
+      quickshell runs
+  ✓ QML disk cache size
+      no QML cache yet
+  ✓ compositor desktop variants
+      every compositor offered at login has its Ryoku desktop variant
+  ✓ compositor config tree
+      the compositor config is laid down for every installed desktop
+  ! desktop loads
+      the desktop cannot load (shell did not load), and every file under
+      quickshell/shell matches the shipped one
+      ↳ ryoku update takes a release with the fix; ryoku rollback returns to
+      the last working snapshot
+  ✓ ryoku shell daemon
+      not in a live session
+  ✓ duplicate desktop instances
+      one desktop instance is running
+  ✓ Ryoku vault
+      the Ryoku vault is current and wired into installed harnesses
+  ✓ retired screen gestures
+      no shell.json yet
+  ✓ recordings directory
+      everything records into ~/Videos/Recordings
+  · memory pressure
+      RAM: 7918 MiB total, 4019 MiB available; swap: 7918 MiB total, 0 MiB used;
+      zram: 7918 MiB total, 0 MiB used (1 device(s)); vm.swappiness: 10;
+      systemd-oomd: active; ryoku-shell.service memory: unavailable; kernel OOM
+      kills this boot: 0
+  ✓ failed services
+      no failed services
+  ✓ btrfs device health
+      root is not btrfs
+  ✓ wireless regulatory domain
+      this machine has no wireless device
+  ✓ Wi-Fi access-point pins
+      no Wi-Fi profile is pinned to one access point or band
+  ✓ ASUS Aura lighting provider
+      this machine has no supported ASUS Aura laptop controller
+  ✓ QMK/VIA keyboard lighting provider
+      this machine has no QMK/VIA keyboard for lighting
+  ✓ display backlight
+      no internal backlight (desktop or external display)
+  ✓ discrete GPU idle drain
+      desktop: no internal panel a discrete GPU could pin awake
+  ✓ stale GPU render pin
+      the active window manager has no render-pin capability
+  ✓ render pin vs panel driver
+      the active window manager has no render-pin capability
+  ✓ power profiles vs AMD GPU
+      not applicable: the active power-profile provider does not expose
+      power-profiles-daemon actions
+  ✓ display resolution
+      no live session; displays settle at the next login
+  ✓ phantom Wayland output
+      no live session; phantom outputs cannot be checked
+  ✓ fingerprint unlock module
+      no fingerprint reader; the unlock module is not needed
+  ✓ Kepler NVIDIA recovery
+      no Kepler NVIDIA GPU detected
+  ✓ NVIDIA boot reliability
+      no NVIDIA GPU detected
+  ✓ NVIDIA update guard hook
+      Fedora kernel-module packages manage their own update hooks
+  ✓ NVIDIA sleep units
+      the NVIDIA sleep units are enabled
+  ✓ pending package config updates
+      no pending package config updates
+  · package install reasons
+      package install reasons is not applicable on this host
+  ✓ orphaned packages
+      no orphaned packages
+
+  ➜ 4 of these can be repaired for you: run ryoku doctor
+
+  ➜ found 2 issues
+    ryoku doctor --ask     work on them with Doctor in Ryoni
+    ryoku doctor --report  write a report for the maintainers

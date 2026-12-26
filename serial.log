@@ -1,0 +1,2487 @@
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=142e9712ed6a4e1aa9a64535445dbad7;user=root;hostname=faradayos;machineid=79cd86f6fb2841f7b25fd111518950ba;bootid=82b14f55399d49faac3fafbeaf9767dc;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+         Starting [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+         Mounting [0;1;39msysroot.mount[0m - /sysroot...
+[[0;32m  OK  [0m] Mounted [0;1;39msysroot.mount[0m - /sysroot.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+         Starting [0;1;39minitrd-parse-etc.service[0m …ints Configured in the Real Root...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-parse-etc.service[0m …points Configured in the Real Root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd.target[0m - Initrd Default Target.
+         Starting [0;1;39mdracut-mount.service[0m - dracut mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-mount.service[0m - dracut mount hook.
+         Starting [0;1;39mdracut-pre-pivot.service[0m …racut pre-pivot and cleanup hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+         Starting [0;1;39minitrd-cleanup.service[0m - …ing Up and Shutting Down Daemons...
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd.target[0m - Initrd Default Target.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Closed [0;1;39miscsid.socket[0m - Open-iSCSI iscsid Socket.
+[[0;32m  OK  [0m] Closed [0;1;39miscsiuio.socket[0m - Open-iSCSI iscsiuio Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-mount.service[0m - dracut mount hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+         Starting [0;1;39mplymouth-switch-root.serv…e[0m - Plymouth switch root service...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
+         Stopping [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-cleanup.service[0m - …aning Up and Shutting Down Daemons.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Stopped [0;1;39mkmod-static-nodes.service[0m …Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+         Starting [0;1;39minitrd-switch-root.service[0m - Switch Root...
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=469e915278dd4f9aa81e07ebe4fda4b4;user=root;hostname=faradayos;machineid=24af0905b0d340dbadb88cc177683fa8;bootid=82b14f55399d49faac3fafbeaf9767dc;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39minitrd-switch-root.service[0m - Switch Root.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-akmods\x2dkey…lice[0m - Slice /system/akmods-keygen.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-kmsconvt.slice[0m - Slice /system/kmsconvt.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+         Expecting device [0;1;39mdev-zram0.device[0m - /dev/zram0...
+[[0;32m  OK  [0m] Reached target [0;1;39mclonesetup.target[0m - Local dm-clone Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mimports.target[0m - Image Downloads.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-ask-password.…[0m User Interactively for a Password.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-cryptenroll.s…[0mcryption Enrollment Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-factory-reset.socket[0m - Factory Reset Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-audit.socket[0m - Journal Audit Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-mute-console.…[0mnsole Output Muting Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-oomd.socket[0m -… Out-Of-Memory (OOM) Killer Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-repart.socket[0m…Disk Repartitioning Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-basic.…[0mReport System Basic Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-cgroup…ket[0m - CGroup Report Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-files.…cket[0m - Report Files Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-sign-p…[0migning Socket (Local Software Key).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report.socket[0m - System Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-moni…t[0m - Resolve Monitor Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-varl…t[0m - Resolve Service Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-block…[0mock Device Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-fs.so…[0mile System Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysinstall.socket[0m - System Install Tool.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate.socket[0m - System Updates.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-userdbd.socket[0m - User Database Manager Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-network-generator…[0mk Units from Kernel Command Line...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+         Starting [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-network-generator…[0mork Units from Kernel Command Line.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39mlvm2-monitor.service[0m - Mo…using dmeventd or progress polling.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-userdbd.service[0m - User Database Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-journalctl-metric…[0m - Journal Metrics Report Socket...
+         Starting [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket...
+         Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl-me…et[0m - Journal Metrics Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-zram0.device[0m - /dev/zram0.
+         Starting [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+         Activating swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0...
+[[0;32m  OK  [0m] Activated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-bootctl.socke…[0mBoot Loader Control Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39mfaraday-splash-boot.servi…[0mS boot animation play to the end...
+         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
+         Starting [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-userdb-load-crede…[0mr/group Records from Credentials...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-userdb-load-crede…[0mser/group Records from Credentials.
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Mounting [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System...
+         Starting [0;1;39mauditd.service[0m - Security Audit Logging Service...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Mounted [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mrpc_pipefs.target[0m.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Started [0;1;39mauditd.service[0m - Security Audit Logging Service.
+         Starting [0;1;39maudit-rules.service[0m - Load Audit Rules...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Finished [0;1;39maudit-rules.service[0m - Load Audit Rules.
+[[0m[0;31m*     [0m] (1 of 2) Job ldconfig.service/start running (2s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job ldconfig.service/start running (3s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job ldconfig.service/start running (3s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job faraday-splash-boot.service/start running (6s / 1min 1s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job faraday-splash-boot.service/start running (7s / 1min 1s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job faraday-splash-boot.service/start running (8s / 1min 1s)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job ldconfig.service/start running (6s / no limit)
+M[K[     [0;31m*[0m] (1 of 2) Job ldconfig.service/start running (6s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job ldconfig.service/start running (7s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job faraday-splash-boot.service/start running (10s / 1min 1s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job faraday-splash-boot.service/start running (11s / 1min 1s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job faraday-splash-boot.service/start running (11s / 1min 1s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job ldconfig.service/start running (9s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job ldconfig.service/start running (10s / no limit)
+M[K[[0m[0;31m*     [0m] (1 of 2) Job ldconfig.service/start running (10s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) Job faraday-splash-boot.service/start running (13s / 1min 1s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 2) Job faraday-splash-boot.service/start running (14s / 1min 1s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job faraday-splash-boot.service/start running (15s / 1min 1s)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mfaraday-splash-boot.servi…[0myOS boot animation play to the end.
+[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (14s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (15s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (15s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (16s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (16s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (17s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (17s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (18s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (18s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (19s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (19s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (20s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (20s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (21s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (21s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (22s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (22s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (23s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (23s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (24s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (24s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (25s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (25s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (27s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (27s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (28s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[K         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mcups.path[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Started [0;1;39mryoku-snapshot-menu.path[0m - Ryoku snapshot boot menu trigger.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39mplocate-updatedb.timer[0m - Update the plocate database daily.
+[[0;32m  OK  [0m] Started [0;1;39mraid-check.timer[0m - Weekly RAID setup health check.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39munbound-anchor.timer[0m - dai…f the root trust anchor for DNSSEC.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mavahi-daemon.socket[0m -…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mcups.socket[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39miscsid.socket[0m - Open-iSCSI iscsid Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39miscsiuio.socket[0m - Open-iSCSI iscsiuio Socket.
+         Starting [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket...
+[[0;32m  OK  [0m] Listening on [0;1;39msshd-unix-local.socke…[0mtemd-ssh-generator, AF_UNIX Local).
+[[0;32m  OK  [0m] Listening on [0;1;39msssd-kcm.socket[0m - SSS…ros Cache Manager responder socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-logind-varlin…[0mer Login Management Varlink Socket.
+         Starting [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus...
+[[0;32m  OK  [0m] Listening on [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Started [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mabrtd.service[0m - ABRT Daemon...
+         Starting [0;1;39makmods-keygen@akmods-keyg…[0ms Secure boot MOK Key Generation...
+         Starting [0;1;39mauthselect-apply-changes.…rvice[0m - Apply authselect changes...
+         Starting [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack...
+         Starting [0;1;39mdkms.service[0m - Builds and… new kernel modules through DKMS...
+         Starting [0;1;39mdracut-shutdown.service[0m -…store /run/initramfs on shutdown...
+         Starting [0;1;39mfaraday-rebrand.service[0m - FaradayOS branding...
+[[0;32m  OK  [0m] Started [0;1;39mfirewalld.service[0m - firewalld - dynamic firewall daemon.
+         Starting [0;1;39mflatpak-add-fedora-repos.…[0m Add Fedora flatpak repositories...
+[[0;32m  OK  [0m] Started [0;1;39mirqbalance.service[0m - irqbalance daemon.
+         Starting [0;1;39mlivesys.service[0m - Initialization for live environments...
+         Starting [0;1;39mlm_sensors.service[0m - Hardware Monitoring Sensors...
+         Starting [0;1;39mmcelog.service[0m - Machine Check Exception Logging Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mnvidia-powerd.service[0m - nvidia-powerd service.
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+         Starting [0;1;39mrtkit-daemon.service[0m - Re…imeKit Scheduling Policy Service...
+         Starting [0;1;39mswitcheroo-control.servic…[0mSwitcheroo Control Proxy service...
+         Starting [0;1;39msystemd-homed.service[0m - Home Area Manager...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+         Starting [0;1;39mupower.service[0m - Daemon for power management...
+         Starting [0;1;39mfaraday-desktop-preload.s…[0my while the boot animation plays...
+[[0;32m  OK  [0m] Finished [0;1;39mauthselect-apply-changes.service[0m - Apply authselect changes.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-shutdown.service[0m - Restore /run/initramfs on shutdown.
+[[0;32m  OK  [0m] Started [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
+[[0;32m  OK  [0m] Started [0;1;39malsa-state.service[0m - Manag…und Card State (restore and store).
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+[[0;32m  OK  [0m] Finished [0;1;39mflatpak-add-fedora-repos.…[0m - Add Fedora flatpak repositories.
+[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+[[0;32m  OK  [0m] Finished [0;1;39mlm_sensors.service[0m - Hardware Monitoring Sensors.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39mabrtd.service[0m - ABRT Daemon.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-journal-core.service[0m - ABRT coredumpctl message creator.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher.
+[[0;32m  OK  [0m] Finished [0;1;39mfaraday-rebrand.service[0m - FaradayOS branding.
+[[0;32m  OK  [0m] Finished [0;1;39makmods-keygen@akmods-keyg…[0mods Secure boot MOK Key Generation.
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39makmods-keygen.target[0m.
+         Starting [0;1;39mModemManager.service[0m - Modem Manager...
+         Starting [0;1;39makmods.service[0m - Builds a…ll new kmods from akmod packages...
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+         Stopping [0;1;39mabrt-journal-core.service[0m…ABRT coredumpctl message creator...
+         Stopping [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher...
+         Stopping [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher...
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-journal-core.service[0m - ABRT coredumpctl message creator.
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher.
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher.
+         Stopping [0;1;39mabrtd.service[0m - ABRT Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[[0;32m  OK  [0m] Stopped [0;1;39mabrtd.service[0m - ABRT Daemon.
+[[0;32m  OK  [0m] Started [0;1;39mupower.service[0m - Daemon for power management.
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Started [0;1;39mModemManager.service[0m - Modem Manager.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[[0;32m  OK  [0m] Finished [0;1;39mdkms.service[0m - Builds and…ll new kernel modules through DKMS.
+[[0;32m  OK  [0m] Finished [0;1;39makmods.service[0m - Builds a…tall new kmods from akmod packages.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mryoku-greeter-guard.service[0m.
+See 'systemctl status ryoku-greeter-guard.service' for details.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+         Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
+         Starting [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon...
+         Starting [0;1;39mtuned.service[0m - Dynamic System Tuning Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon.
+[[0;32m  OK  [0m] Finished [0;1;39mNetworkManager-wait-onlin…vice[0m - Network Manager Wait Online.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-online.target[0m - Network is Online.
+         Starting [0;1;39mfaraday-vr-setup.service[0m …WiVRn/ALVR, SteamVR permissions)...
+[[0;32m  OK  [0m] Reached target [0;1;39mnfs-client.target[0m - NFS client services.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-veritysetup.…[0m - Remote Verity Protected Volumes.
+         Starting [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart...
+         Starting [0;1;39mrsyslog.service[0m - System Logging Service...
+         Starting [0;1;39mstratisd.service[0m - Stratis daemon...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+         Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=c2a903a74089439c8c00dfe472543932;user=root;hostname=localhost-live;machineid=24af0905b0d340dbadb88cc177683fa8;bootid=82b14f55399d49faac3fafbeaf9767dc;pid=2440;pidfdid=4784;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=ee6b29dcbe78455ab15d61aaf28be737;type=service\P+q6E616D65\
+FaradayOS v1.12a
+Kernel 7.3.11-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=9d053df8060d4c2bbcf3cfb2e7189f11;user=root;hostname=localhost-live;machineid=24af0905b0d340dbadb88cc177683fa8;bootid=82b14f55399d49faac3fafbeaf9767dc;pid=2440;pidfdid=4784;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+[?2004l]3008;start=99984868-690d-4888-8e0d-4ff69240cb05;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\pgrep -u liveuser -f '^qs.-c.shell$' >/dev/null && pgrep -x niri >/dev/null && echo UP || echo D]3008;end=99984868-690d-4888-8e0d-4ff69240cb05;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=a06dab49-81cb-4a0b-bb22-1f91c3d8959b;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\DOWN
+]3008;end=a06dab49-81cb-4a0b-bb22-1f91c3d8959b;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=390c97c8-9d51-43a0-9fa8-791706575343;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END1__
+]3008;end=390c97c8-9d51-43a0-9fa8-791706575343;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=7c7dbeab-7b45-490e-ab93-b49c20b1fcc6;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\quickshell-0.3.2-3.qt6.12.1.fc45.x86_64
+ryogami-2.1.0-1.fc45.x86_64
+ryoku-2.1.0-1.fc45.x86_64
+ryoku-blobs-2.1.0-1.fc45.x86_64
+ryoku-cursor-material-1.0.0-3.fc45.noarch
+ryoku-desktop-2.1.0-1.fc45.x86_64
+ryoku-desktop-niri-2.1.0-1.fc45.x86_64
+ryoku-dictation-2.1.0-1.fc45.x86_64
+ryoku-extras-2.1.0-1.fc45.x86_64
+ryoku-hub-2.1.0-1.fc45.x86_64
+ryoku-keyring-2.1.0-1.fc45.noarch
+ryoku-palette-bridge-2.1.0-1.fc45.x86_64
+ryoku-shell-2.1.0-1.fc45.x86_64
+ryomanager-0.6.31-1.fc45.x86_64
+]3008;end=7c7dbeab-7b45-490e-ab93-b49c20b1fcc6;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=3242830d-be84-4177-9243-d0ac90d25fe7;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 root root 33373 2026-12-25 02:41:53.000000000 +1000 /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+== /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 liveuser liveuser 33373 2026-12-27 06:24:36.234222560 +1000 /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+]3008;end=3242830d-be84-4177-9243-d0ac90d25fe7;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=f4d943d3-cca6-4747-8125-244b86cd2181;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== uses of motionEnabled near our picture
+/usr/share/ryoku/config/quickshell/hub/components/about/CardPin.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardReverse.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardSticker.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/TradingCard.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml
+/usr/share/ryoku/config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml
+/usr/share/ryoku/config/quickshell/hub/components/terminal/TerminalStore.qml
+/usr/share/ryoku/config/quickshell/hub/pages/About.qml
+/usr/share/ryoku/config/quickshell/hub/pages/KeepsakePage.qml
+/usr/share/ryoku/config/quickshell/hub/pages/SubshellSettings.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Terminal.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Updates.qml
+/usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml
+/usr/share/ryoku/config/quickshell/shell/modules/components/ComponentHost.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/usr/share/ryoku/config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/usr/share/ryoku/config/quickshell/shell/modules/overview/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/phone/KdeConnectService.qml
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/usr/share/ryoku/config/quickshell/shell/services/Config.qml
+/usr/share/ryoku/config/quickshell/shell/services/Dock.qml
+/usr/share/ryoku/config/quickshell/shell/services/Shells.qml
+/usr/share/ryoku/config/quickshell/welcome/Welcome.qml
+/usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/Welcome.qml
+/home/liveuser/.config/quickshell/shell/services/Shells.qml
+/home/liveuser/.config/quickshell/shell/services/Dock.qml
+/home/liveuser/.config/quickshell/shell/services/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/home/liveuser/.config/quickshell/shell/modules/phone/KdeConnectService.qml
+/home/liveuser/.config/quickshell/shell/modules/overview/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/components/ComponentHost.qml
+/home/liveuser/.config/quickshell/hub/studio/StudioWindow.qml
+/home/liveuser/.config/quickshell/hub/pages/Updates.qml
+/home/liveuser/.config/quickshell/hub/pages/Terminal.qml
+/home/liveuser/.config/quickshell/hub/pages/SubshellSettings.qml
+/home/liveuser/.config/quickshell/hub/pages/KeepsakePage.qml
+/home/liveuser/.config/quickshell/hub/pages/About.qml
+/home/liveuser/.config/quickshell/hub/components/terminal/TerminalStore.qml
+/home/liveuser/.config/quickshell/hub/components/nav/HubSidebar.qml
+/home/liveuser/.config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Emblem.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Certificate.qml
+/home/liveuser/.config/quickshell/hub/components/about/TradingCard.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardSticker.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardReverse.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardPin.qml
+]3008;end=f4d943d3-cca6-4747-8125-244b86cd2181;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=119a8194-ebea-45bf-9edb-eba8df10be61;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\/usr/share/ryoku/config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+]3008;end=119a8194-ebea-45bf-9edb-eba8df10be61;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=9cee623f-a10c-4820-a268-170f561f619b;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== RyokuMark type
+]3008;end=9cee623f-a10c-4820-a268-170f561f619b;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=002773eb-9cbf-4c73-8e2b-20dd483cf8aa;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== home vs shipped
+hub <- /usr/share/ryoku/config/quickshell/hub
+keys-hint <- /usr/share/ryoku/config/quickshell/keys-hint
+plugins <- /usr/share/ryoku/config/quickshell/plugins
+reload-cover <- /usr/share/ryoku/config/quickshell/reload-cover
+ryopin <- /usr/share/ryoku/config/quickshell/ryopin
+ryoshot <- /usr/share/ryoku/config/quickshell/ryoshot
+shell <- /usr/share/ryoku/config/quickshell/shell
+stage <- /usr/share/ryoku/config/quickshell/stage
+welcome <- /usr/share/ryoku/config/quickshell/welcome
+]3008;end=002773eb-9cbf-4c73-8e2b-20dd483cf8aa;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=e6bbedf7-c09d-4c5b-a37f-5e74686a2779;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\]3008;end=e6bbedf7-c09d-4c5b-a37f-5e74686a2779;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=b499a125-8e8e-410d-b9d0-5f0a84166dbf;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END2__
+]3008;end=b499a125-8e8e-410d-b9d0-5f0a84166dbf;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=c9ab2898-2fb9-4a41-9e9f-9aebfc8c1883;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\  ✓ interface language
+      no shell.json yet; the shell seeds language on first run
+  ✓ Fedora release
+      Ryoku publishes packages for Fedora 45
+  ✓ earlier Fedora boot-menu leftovers
+      no boot-menu leftovers from earlier Fedora packages
+  ! Ryoku release key
+      could not verify ryoku-keyring: exit status 1
+      ↳ rpm -V ryoku-keyring
+  ✓ revoked Ryoku release keys
+      no Ryoku release key has been revoked
+  ! snapper configuration
+      root filesystem is not btrfs; snapshot and rollback are unavailable on
+      this machine
+  ✓ snapshot read access
+      root snapshots not configured, no access to grant
+  ✓ snapshot cleanup
+      root snapshots not configured, nothing to prune
+  ✓ stale update run-state
+      no update run-state
+  ✓ leaked update sleep guard
+      no update sleep guard is holding suspend
+  ✓ stale install crypt mapper
+      no crypt mappers present
+  ✓ ryoku package channel
+      ryoku channel: stable packages (named releases); `ryoku track unstable`
+      follows unstable-dev from source
+  ✓ ryoku package database
+      the Ryoku RPM repository metadata loads and verifies
+  ✓ ryoku channel pin
+      channel pin matches the installed version
+  ✓ boot guard
+      boot guard enabled
+  ✓ update channel checkout
+      packaged install; no update-channel checkout to reconcile
+  ✓ update checkout pointer
+      update-checkout pointer and state dir are healthy
+  ✓ stale dev residue
+      no home-deployed artifacts shadowing the packages
+  ✓ ryostore cache location
+      ryostore cache is on the current path
+  ✓ desktop settings store
+      settings store is on the neutral desktop.json
+  ✓ default app aliases
+      no saved default app roles need repair
+  ✓ clickfinger default
+      no saved desktop input; clickfinger uses the current default
+  ✓ retired cursor keys
+      no desktop settings store
+  ✓ retired settings window size
+      no retired Settings window size in the store or config
+  ✓ retired Advanced switch
+      no hub.toml yet
+  ✓ retired Settings colours
+      no shell.json yet
+  ✓ session target units
+      session units are wanted by the current target
+  ✓ Turnstile session bus
+      systemd owns the user session bus
+  › user service activation
+      user or system-wide service activation needs reconciliation
+      ↳ sudo ryoku-host svc reconcile --system && ryoku-host svc reconcile
+      --user
+  ✓ desktop session components
+      no running window manager provider
+  ✓ desktop portal routing
+      portal routing follows
+      /home/liveuser/.config/xdg-desktop-portal/niri-portals.conf
+  ✓ desktop portal session
+      screen share can offer a source picker
+  ✓ audio service health
+      PipeWire is responding
+  ✓ audio playback routing
+      nothing playing
+  ✓ keyboard layout code
+      no session keyboard layout recorded yet
+  ✓ keyboard layout
+      no session keyboard layout recorded yet
+  ✓ keyboard layout detection
+      no saved desktop input to seed a layout into
+  › in-session lockscreen
+      the in-session lockscreen is missing; the lock button and lock-on-sleep do
+      nothing
+      ↳ ryoku doctor
+  ✓ cursor theme
+      configured cursor theme "Bibata-Modern-Ice" is installed
+  › GTK session theme
+      GTK theme is "Adwaita", want "adw-gtk3-dark" for the current mode
+      ↳ ryoku doctor
+  ✓ Material Symbols icon font
+      Material Symbols icon font installed
+  ✓ frame bar style name
+      no shell.json yet (seeded on first shell run)
+  ✓ shell config schema
+      no shell.json yet (seeded on first shell run)
+  ✓ selected shells and parts are installed
+      selected shells and parts are installed
+  ✓ login shell source
+      no session shell override; the session inherits the "bash" account login
+      shell
+  ✓ zsh login config
+      the account login shell does not need a .zshrc
+  ✓ shell style knobs
+      no shell.json yet (seeded on first shell run)
+  ✓ sumi bar simplification
+      no shell.json yet (seeded on first shell run)
+  ✓ dock config store
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell menus
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper-engine keys
+      no ryogami.json yet (seeded on first picker run)
+  ✓ retired filter bar keys
+      no ryogami.json yet (seeded on first picker run)
+  ✓ retired matugen mode
+      the palette settings carry no retired matugen mode or old values
+  ✓ retired performance look switches
+      no performance.json yet
+  ✓ retired launcher weather unit
+      launcher.json carries no weather unit of its own
+  ✓ retired temperature unit
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell palette settings
+      no shell.json yet (seeded on first shell run)
+  ✓ fixed colour scheme name
+      no Ryogami settings yet
+  ✓ colour family mirror
+      waiting for Ryogami to finish the colour migration
+  ✓ retired phone microphone switch
+      no shell.json yet (seeded on first shell run)
+  ✓ window width cycle
+      no window width cycle recorded yet
+  ✓ Ryogami user paths
+      Ryogami state follows the current user home
+  › ryogami wallpaper daemon
+      the ryogami wallpaper daemon is down in this session; the desktop has no
+      wallpaper
+      ↳ ryoku doctor starts the ryogami unit
+  ✓ ryowalls app leftovers
+      no ryowalls leftovers to sweep
+  ✓ retired download engine leftovers
+      no retired download engine leftovers
+  ✓ retired Voxtype service
+      no retired Voxtype service
+  ✓ duplicate launcher entries
+      every app has one launcher entry
+  ✓ quick-settings capture tab
+      no shell.json yet (seeded on first shell run)
+  ✓ quick-settings stage tab
+      no shell.json yet (seeded on first shell run)
+  ✓ ryostage cache
+      no ryostage runtime yet; legacy caches left untouched
+  ✓ stage migration leftovers
+      stage migration has not run; superseded settings left untouched
+  ✓ ii widget faces moved to RyoStore
+      ii widget faces use the ii-p3drovfx item's stores
+  ✓ retired sidebar settings
+      no shell.json yet (seeded on first shell run)
+  ✓ Quick settings layout
+      Quick settings layout is user-selected or already current
+  ✓ retired clipboard panel keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired answer bubble keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired panel keybind
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima frame music key
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima battery warning thresholds
+      no shell.json yet (seeded on first shell run)
+  › shipped app packages
+      would install blesh, starship, yazi, neovim, waifu2x-ncnn-vulkan, mpv,
+      mpv-mpris, songrec, openrgb; would take ownership of 9 present app(s)
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  · kernel header packages
+      kernel header packages is not applicable on this host
+  ✓ Hyakki and Rashin leftovers
+      nothing of Hyakki or Rashin is left
+  ✓ legacy Oni and Ryoni
+      No legacy Oni installation found
+  ✓ retired app packages
+      no retired app packages installed
+  ✓ retired MJW widgets
+      no retired MJW widgets are installed
+  ✓ retired compositor
+      retired compositor package migration is not applicable on this host
+  › release control manifest
+      baseline: 34 manifest names not installed
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  ✓ ghostty theme include
+      ghostty config includes the Ryoku palette
+  ✓ obsidian palette snippet
+      Obsidian not installed
+  ✓ Vesktop palette preservation
+      no legacy Vesktop palette registration
+  ✓ Ryoku Discord theme
+      Discord clients show the Ryoku theme or one you picked
+  ✓ flatpak app channel
+      the flathub remote is configured
+  ✓ Shelly Flatpak support
+      Shelly is not installed; its Flatpak backend is not needed
+  ✓ browser theme host
+      no supported browser present
+  ✓ zen browser policy
+      Zen not installed
+  ✓ zen browser animations
+      no Zen present
+  ✓ launcher local-frost default
+      no saved launcher config; local frost uses the current default
+  ✓ launcher Orpheus default
+      launcher is user-selected or already current
+  › user edits overlay
+      the overlay is missing its how-to guide
+      ↳ ryoku doctor writes /home/liveuser/.config/ryoku/user_edits/README.md,
+      the hand-edit guide for this box (niri/user.kdl, niri/monitors_user.kdl)
+  ✓ default app map
+      no user mimeapps.list; default apps come from the shipped map
+  › keyring unlock policy
+      record the inferred mode (unlock-on-login) in keyring.json; point the
+      default keyring at login
+  ✓ SDDM greeter theme
+      greeter theme readable by the sddm greeter
+  ✓ SDDM greeter display server
+      SDDM greeter runs on Wayland (weston kiosk)
+  ✓ login screen cursor
+      the "default" cursor theme resolves; the login screen has a pointer
+  ✓ fastfetch readout emblem
+      fastfetch logo is user-customized
+  ✓ rice fastfetch emblem
+      no rice emblem to keep
+  › ryotunes
+      the ryotunes package is not installed
+      ↳ sudo dnf5 install ryotunes
+  › ryoport
+      the ryoport package is not installed
+      ↳ sudo dnf5 install ryoport
+  ✓ RyoManager window rendering
+      RyoManager 0:0.6.31-1.fc45 uses the native interface
+  ✓ gpk version on a checkout
+      packaged box: gpk comes with ryoku-desktop
+  ✓ fastfetch OS line
+      fastfetch's OS line names the release
+  ✓ brand mark image
+      brand mark uses the text seal
+  ✓ this account's Ryoku files
+      this account has its brand art, decor art and npm prefix
+  ✓ Hyprland config integrity
+      no Hyprland session
+  ✓ niri config integrity
+      niri config loads cleanly
+  ✓ window manager plugin builds
+      the window manager has no plugin support
+  ✓ stale window-border pin
+      no stale border pin; the palette drives the window border
+  ✓ orphaned theme.lua
+      no orphaned theme.lua
+  ✓ follow-mouse default
+      no saved desktop input; follow-mouse uses the base default
+  ✓ follow-wallpaper default
+      no theme master; colours follow the wallpaper by default
+  ✓ quickshell runtime
+      quickshell runs
+  ✓ QML disk cache size
+      no QML cache yet
+  ✓ compositor desktop variants
+      every compositor offered at login has its Ryoku desktop variant
+  ✓ compositor config tree
+      the compositor config is laid down for every installed desktop
+  ! desktop loads
+      the desktop cannot load (shell did not load), and every file under
+      quickshell/shell matches the shipped one
+      ↳ ryoku update takes a release with the fix; ryoku rollback returns to
+      the last working snapshot
+  ✓ ryoku shell daemon
+      not in a live session
+  ✓ duplicate desktop instances
+      one desktop instance is running
+  › Ryoku vault
+      the Ryoku vault needs a refresh
+      ↳ ryoku vault refresh
+  ✓ retired screen gestures
+      no shell.json yet
+  › recordings directory
+      recordings directory ~/Videos/Recordings is missing
+  · memory pressure
+      RAM: 7918 MiB total, 5586 MiB available; swap: 7918 MiB total, 0 MiB used;
+      zram: 7918 MiB total, 0 MiB used (1 device(s)); vm.swappiness: 10;
+      systemd-oomd: active; ryoku-shell.service memory: unavailable; kernel OOM
+      kills this boot: 0
+  ✓ failed services
+      no failed services
+  ✓ btrfs device health
+      root is not btrfs
+  ✓ wireless regulatory domain
+      this machine has no wireless device
+  ✓ Wi-Fi access-point pins
+      no Wi-Fi profile is pinned to one access point or band
+  ✓ ASUS Aura lighting provider
+      this machine has no supported ASUS Aura laptop controller
+  ✓ QMK/VIA keyboard lighting provider
+      this machine has no QMK/VIA keyboard for lighting
+  ✓ display backlight
+      no internal backlight (desktop or external display)
+  ✓ discrete GPU idle drain
+      desktop: no internal panel a discrete GPU could pin awake
+  ✓ stale GPU render pin
+      the active window manager has no render-pin capability
+  ✓ render pin vs panel driver
+      the active window manager has no render-pin capability
+  ✓ power profiles vs AMD GPU
+      not applicable: the active power-profile provider does not expose
+      power-profiles-daemon actions
+  ✓ display resolution
+      no live session; displays settle at the next login
+  ✓ phantom Wayland output
+      no live session; phantom outputs cannot be checked
+  ✓ fingerprint unlock module
+      no fingerprint reader; the unlock module is not needed
+  ✓ Kepler NVIDIA recovery
+      no Kepler NVIDIA GPU detected
+  ✓ NVIDIA boot reliability
+      no NVIDIA GPU detected
+  ✓ NVIDIA update guard hook
+      Fedora kernel-module packages manage their own update hooks
+  ✓ NVIDIA sleep units
+      the NVIDIA sleep units are enabled
+  ✓ pending package config updates
+      no pending package config updates
+  · package install reasons
+      package install reasons is not applicable on this host
+  ✓ orphaned packages
+      no orphaned packages
+
+  ➜ 12 of these can be repaired for you: run ryoku doctor
+
+  ➜ found 3 issues
+    ryoku doctor --ask     work on them with Doctor in Ryoni
+    ryoku doctor --report  write a report for the maintainers
+]3008;end=c9ab2898-2fb9-4a41-9e9f-9aebfc8c1883;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=9575ae75-1475-455a-874f-99fd95473a3d;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END3__
+]3008;end=9575ae75-1475-455a-874f-99fd95473a3d;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=9ad0f6e5-3d59-4cf7-b536-6f911ef8281e;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: EGL setup failed, disabling glamor
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: Failed to initialize glamor, falling back to sw
+Dec 27 06:24:52 localhost-live kded6[3429]: Failed to connect to Bolt manager DBus interface: 
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.backlighthelper.brightness failed -1
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/applet_dirlist’ to ‘/home/liveuser/.cache/abrt/applet_dirlist’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/spool’ to ‘/home/liveuser/.cache/abrt/spool’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/settings’ to ‘/home/liveuser/.config/abrt/settings’: No such file or directory
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: VmCheck_IsVirtualWorld failed
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: failed to start vmware-user
+Dec 27 06:24:53 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live ksplashqml[3427]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xdg-desktop-portal-kde[4189]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xwaylandvideobridge[3956]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live kaccess[3555]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live plasma-keyboard[3528]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live DiscoverNotifier[3933]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:58 localhost-live kded6[3429]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:59 localhost-live kdeconnectd[3828]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:00 localhost-live plasma-welcome[3779]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: Member focusPolicy of the object CarouselPageIndicator_QMLTYPE_301 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: qrc:/qt/qml/org/kde/discover/qml/DiscoverWindow.qml:130:9: Unable to assign int to QVariantList
+Dec 27 06:25:04 localhost-live plasmashell[3440]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+Id=irqbalance.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 28 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 26 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 26 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 27 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 27 affinity is now unmanaged
+Id=ModemManager.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:22 faradayos systemd[1]: Starting ModemManager.service - Modem Manager...
+Dec 27 06:24:22 faradayos ModemManager[2018]: <msg> ModemManager (version 1.24.2-5.fc45) starting in system bus...
+Dec 27 06:24:22 faradayos systemd[1]: Started ModemManager.service - Modem Manager.
+Dec 27 06:24:27 localhost-live ModemManager[2018]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:04.0': not supported by any plugin
+Id=NetworkManager-dispatcher.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:24 localhost-live systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 27 06:24:24 localhost-live systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 27 06:24:36 localhost-live systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Id=pcscd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+-- No entries --
+Id=switcheroo-control.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:21 faradayos systemd[1]: Starting switcheroo-control.service - Switcheroo Control Proxy service...
+Dec 27 06:24:21 faradayos systemd[1]: Started switcheroo-control.service - Switcheroo Control Proxy service.
+Id=tuned-ppd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:26 localhost-live systemd[1]: Starting tuned-ppd.service - PPD-to-TuneD API Translation Daemon...
+Dec 27 06:24:27 localhost-live systemd[1]: Started tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+]3008;end=9ad0f6e5-3d59-4cf7-b536-6f911ef8281e;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=03886c36-e387-4d61-bd11-579ad11a3f63;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END4__
+]3008;end=03886c36-e387-4d61-bd11-579ad11a3f63;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=1be7c257-f64c-42ef-afd8-929d45c7bbdc;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\Updating and loading repositories:
+ FaradayOS desktop (Ryoku packages)     100% |   1.7 KiB/s |   1.7 KiB |  00m01s
+ Fedora 45 - x86_64 - Updates           100% |   4.1 MiB/s |   8.9 MiB |  00m02s
+ RPM Fusion for Fedora 45 - Nonfree - U 100% |  17.5 KiB/s |  41.1 KiB |  00m02s
+ RPM Fusion for Fedora 45 - Nonfree - S 100% |   4.5 KiB/s |  10.5 KiB |  00m02s
+ FaradayOS desktop dependency: sdegler/ 100% |  48.4 KiB/s |  98.0 KiB |  00m02s
+ RPM Fusion for Fedora 45 - Free - Upda 100% |  23.4 KiB/s |  59.2 KiB |  00m03s
+ RPM Fusion for Fedora 45 - Nonfree     100% |  38.6 KiB/s |  98.7 KiB |  00m03s
+ RPM Fusion for Fedora 45 - Free        100% |  57.6 KiB/s | 145.1 KiB |  00m03s
+ Fedora 45 openh264 (From Cisco) - x86_ 100% |   1.8 KiB/s |   5.3 KiB |  00m03s
+ Fedora 45 - x86_64                     100% |  11.5 MiB/s |  36.9 MiB |  00m03s
+ Copr repo for xrizer owned by @xr-sig  100% |   8.1 KiB/s |  20.3 KiB |  00m03s
+Importing OpenPGP key 0x025DD6E3:
+ UserID     : "Ryoku Releases <releases@ryoku.dev>"
+ Fingerprint: EB6D3C0F55A7B3CABA6B2838847B274F025DD6E3
+ From       : file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ryoku
+The key was successfully imported.
+ FaradayOS desktop (Ryoku packages)     100% |  68.5 KiB/s |  21.7 KiB |  00m00s
+Repositories loaded.
+Updating and loading repositories:
+Last metadata expiration check: 0:00:06 ago on 2026-12-26 20:26:04.
+Repositories loaded.
+Nothing to do.
+]3008;end=1be7c257-f64c-42ef-afd8-929d45c7bbdc;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=b4cd3f13-075b-4623-930d-dbdf994334e9;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END5__
+]3008;end=b4cd3f13-075b-4623-930d-dbdf994334e9;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=77ffe4ea-87c3-4f6e-afc5-2073da2f3a0b;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\quickshell-0.3.2-3.qt6.12.1.fc45.x86_64
+ryogami-2.1.0-1.fc45.x86_64
+ryoku-2.1.0-1.fc45.x86_64
+ryoku-blobs-2.1.0-1.fc45.x86_64
+ryoku-cursor-material-1.0.0-3.fc45.noarch
+ryoku-desktop-2.1.0-1.fc45.x86_64
+ryoku-desktop-niri-2.1.0-1.fc45.x86_64
+ryoku-dictation-2.1.0-1.fc45.x86_64
+ryoku-extras-2.1.0-1.fc45.x86_64
+ryoku-hub-2.1.0-1.fc45.x86_64
+ryoku-keyring-2.1.0-1.fc45.noarch
+ryoku-palette-bridge-2.1.0-1.fc45.x86_64
+ryoku-shell-2.1.0-1.fc45.x86_64
+ryomanager-0.6.31-1.fc45.x86_64
+]3008;end=77ffe4ea-87c3-4f6e-afc5-2073da2f3a0b;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=ca232496-f6f2-4693-8b70-be6d4a278cf5;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 root root 33373 2026-12-25 02:41:53.000000000 +1000 /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+== /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 liveuser liveuser 33373 2026-12-27 06:24:36.234222560 +1000 /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+]3008;end=ca232496-f6f2-4693-8b70-be6d4a278cf5;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=176f0a9a-353e-4813-81b5-35fb67cdd7f6;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== uses of motionEnabled near our picture
+/usr/share/ryoku/config/quickshell/hub/components/about/CardPin.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardReverse.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardSticker.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/TradingCard.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml
+/usr/share/ryoku/config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml
+/usr/share/ryoku/config/quickshell/hub/components/terminal/TerminalStore.qml
+/usr/share/ryoku/config/quickshell/hub/pages/About.qml
+/usr/share/ryoku/config/quickshell/hub/pages/KeepsakePage.qml
+/usr/share/ryoku/config/quickshell/hub/pages/SubshellSettings.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Terminal.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Updates.qml
+/usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml
+/usr/share/ryoku/config/quickshell/shell/modules/components/ComponentHost.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/usr/share/ryoku/config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/usr/share/ryoku/config/quickshell/shell/modules/overview/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/phone/KdeConnectService.qml
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/usr/share/ryoku/config/quickshell/shell/services/Config.qml
+/usr/share/ryoku/config/quickshell/shell/services/Dock.qml
+/usr/share/ryoku/config/quickshell/shell/services/Shells.qml
+/usr/share/ryoku/config/quickshell/welcome/Welcome.qml
+/usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/Welcome.qml
+/home/liveuser/.config/quickshell/shell/services/Shells.qml
+/home/liveuser/.config/quickshell/shell/services/Dock.qml
+/home/liveuser/.config/quickshell/shell/services/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/home/liveuser/.config/quickshell/shell/modules/phone/KdeConnectService.qml
+/home/liveuser/.config/quickshell/shell/modules/overview/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/components/ComponentHost.qml
+/home/liveuser/.config/quickshell/hub/studio/StudioWindow.qml
+/home/liveuser/.config/quickshell/hub/pages/Updates.qml
+/home/liveuser/.config/quickshell/hub/pages/Terminal.qml
+/home/liveuser/.config/quickshell/hub/pages/SubshellSettings.qml
+/home/liveuser/.config/quickshell/hub/pages/KeepsakePage.qml
+/home/liveuser/.config/quickshell/hub/pages/About.qml
+/home/liveuser/.config/quickshell/hub/components/terminal/TerminalStore.qml
+/home/liveuser/.config/quickshell/hub/components/nav/HubSidebar.qml
+/home/liveuser/.config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Emblem.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Certificate.qml
+/home/liveuser/.config/quickshell/hub/components/about/TradingCard.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardSticker.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardReverse.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardPin.qml
+]3008;end=176f0a9a-353e-4813-81b5-35fb67cdd7f6;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=4c0f1428-421b-4208-be9a-02abac196a18;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\/usr/share/ryoku/config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+]3008;end=4c0f1428-421b-4208-be9a-02abac196a18;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=0544c6b6-3ee3-4dea-a6a2-86eb582f4acd;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== RyokuMark type
+]3008;end=0544c6b6-3ee3-4dea-a6a2-86eb582f4acd;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=f5e7d46c-574e-452a-8b00-335068f461d2;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\== home vs shipped
+hub <- /usr/share/ryoku/config/quickshell/hub
+keys-hint <- /usr/share/ryoku/config/quickshell/keys-hint
+plugins <- /usr/share/ryoku/config/quickshell/plugins
+reload-cover <- /usr/share/ryoku/config/quickshell/reload-cover
+ryopin <- /usr/share/ryoku/config/quickshell/ryopin
+ryoshot <- /usr/share/ryoku/config/quickshell/ryoshot
+shell <- /usr/share/ryoku/config/quickshell/shell
+stage <- /usr/share/ryoku/config/quickshell/stage
+welcome <- /usr/share/ryoku/config/quickshell/welcome
+]3008;end=f5e7d46c-574e-452a-8b00-335068f461d2;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=636c208c-6fd9-44c4-aa9e-69670f4bd516;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\]3008;end=636c208c-6fd9-44c4-aa9e-69670f4bd516;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=ccea0483-913e-451f-b4fc-031652577743;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END6__
+]3008;end=ccea0483-913e-451f-b4fc-031652577743;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=36d75cc4-1666-41ee-8cc4-f6a802949c9b;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\  ✓ interface language
+      no shell.json yet; the shell seeds language on first run
+  ✓ Fedora release
+      Ryoku publishes packages for Fedora 45
+  ✓ earlier Fedora boot-menu leftovers
+      no boot-menu leftovers from earlier Fedora packages
+  ! Ryoku release key
+      could not verify ryoku-keyring: exit status 1
+      ↳ rpm -V ryoku-keyring
+  ✓ revoked Ryoku release keys
+      no Ryoku release key has been revoked
+  ! snapper configuration
+      root filesystem is not btrfs; snapshot and rollback are unavailable on
+      this machine
+  ✓ snapshot read access
+      root snapshots not configured, no access to grant
+  ✓ snapshot cleanup
+      root snapshots not configured, nothing to prune
+  ✓ stale update run-state
+      no update run-state
+  ✓ leaked update sleep guard
+      no update sleep guard is holding suspend
+  ✓ stale install crypt mapper
+      no crypt mappers present
+  ✓ ryoku package channel
+      ryoku channel: stable packages (named releases); `ryoku track unstable`
+      follows unstable-dev from source
+  ✓ ryoku package database
+      the Ryoku RPM repository metadata loads and verifies
+  ✓ ryoku channel pin
+      channel pin matches the installed version
+  ✓ boot guard
+      boot guard enabled
+  ✓ update channel checkout
+      packaged install; no update-channel checkout to reconcile
+  ✓ update checkout pointer
+      update-checkout pointer and state dir are healthy
+  ✓ stale dev residue
+      no home-deployed artifacts shadowing the packages
+  ✓ ryostore cache location
+      ryostore cache is on the current path
+  ✓ desktop settings store
+      settings store is on the neutral desktop.json
+  ✓ default app aliases
+      no saved default app roles need repair
+  ✓ clickfinger default
+      no saved desktop input; clickfinger uses the current default
+  ✓ retired cursor keys
+      no desktop settings store
+  ✓ retired settings window size
+      no retired Settings window size in the store or config
+  ✓ retired Advanced switch
+      no hub.toml yet
+  ✓ retired Settings colours
+      no shell.json yet
+  ✓ session target units
+      session units are wanted by the current target
+  ✓ Turnstile session bus
+      systemd owns the user session bus
+  › user service activation
+      user or system-wide service activation needs reconciliation
+      ↳ sudo ryoku-host svc reconcile --system && ryoku-host svc reconcile
+      --user
+  ✓ desktop session components
+      no running window manager provider
+  ✓ desktop portal routing
+      portal routing follows
+      /home/liveuser/.config/xdg-desktop-portal/niri-portals.conf
+  ✓ desktop portal session
+      screen share can offer a source picker
+  ✓ audio service health
+      PipeWire is responding
+  ✓ audio playback routing
+      nothing playing
+  ✓ keyboard layout code
+      no session keyboard layout recorded yet
+  ✓ keyboard layout
+      no session keyboard layout recorded yet
+  ✓ keyboard layout detection
+      no saved desktop input to seed a layout into
+  › in-session lockscreen
+      the in-session lockscreen is missing; the lock button and lock-on-sleep do
+      nothing
+      ↳ ryoku doctor
+  ✓ cursor theme
+      configured cursor theme "Bibata-Modern-Ice" is installed
+  › GTK session theme
+      GTK theme is "Adwaita", want "adw-gtk3-dark" for the current mode
+      ↳ ryoku doctor
+  ✓ Material Symbols icon font
+      Material Symbols icon font installed
+  ✓ frame bar style name
+      no shell.json yet (seeded on first shell run)
+  ✓ shell config schema
+      no shell.json yet (seeded on first shell run)
+  ✓ selected shells and parts are installed
+      selected shells and parts are installed
+  ✓ login shell source
+      no session shell override; the session inherits the "bash" account login
+      shell
+  ✓ zsh login config
+      the account login shell does not need a .zshrc
+  ✓ shell style knobs
+      no shell.json yet (seeded on first shell run)
+  ✓ sumi bar simplification
+      no shell.json yet (seeded on first shell run)
+  ✓ dock config store
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell menus
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper-engine keys
+      no ryogami.json yet (seeded on first picker run)
+  ✓ retired filter bar keys
+      no ryogami.json yet (seeded on first picker run)
+  ✓ retired matugen mode
+      the palette settings carry no retired matugen mode or old values
+  ✓ retired performance look switches
+      no performance.json yet
+  ✓ retired launcher weather unit
+      launcher.json carries no weather unit of its own
+  ✓ retired temperature unit
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell palette settings
+      no shell.json yet (seeded on first shell run)
+  ✓ fixed colour scheme name
+      no Ryogami settings yet
+  ✓ colour family mirror
+      waiting for Ryogami to finish the colour migration
+  ✓ retired phone microphone switch
+      no shell.json yet (seeded on first shell run)
+  ✓ window width cycle
+      no window width cycle recorded yet
+  ✓ Ryogami user paths
+      Ryogami state follows the current user home
+  › ryogami wallpaper daemon
+      the ryogami wallpaper daemon is down in this session; the desktop has no
+      wallpaper
+      ↳ ryoku doctor starts the ryogami unit
+  ✓ ryowalls app leftovers
+      no ryowalls leftovers to sweep
+  ✓ retired download engine leftovers
+      no retired download engine leftovers
+  ✓ retired Voxtype service
+      no retired Voxtype service
+  ✓ duplicate launcher entries
+      every app has one launcher entry
+  ✓ quick-settings capture tab
+      no shell.json yet (seeded on first shell run)
+  ✓ quick-settings stage tab
+      no shell.json yet (seeded on first shell run)
+  ✓ ryostage cache
+      no ryostage runtime yet; legacy caches left untouched
+  ✓ stage migration leftovers
+      stage migration has not run; superseded settings left untouched
+  ✓ ii widget faces moved to RyoStore
+      ii widget faces use the ii-p3drovfx item's stores
+  ✓ retired sidebar settings
+      no shell.json yet (seeded on first shell run)
+  ✓ Quick settings layout
+      Quick settings layout is user-selected or already current
+  ✓ retired clipboard panel keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired answer bubble keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired panel keybind
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima frame music key
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima battery warning thresholds
+      no shell.json yet (seeded on first shell run)
+  › shipped app packages
+      would install blesh, starship, yazi, neovim, waifu2x-ncnn-vulkan, mpv,
+      mpv-mpris, songrec, openrgb; would take ownership of 9 present app(s)
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  · kernel header packages
+      kernel header packages is not applicable on this host
+  ✓ Hyakki and Rashin leftovers
+      nothing of Hyakki or Rashin is left
+  ✓ legacy Oni and Ryoni
+      No legacy Oni installation found
+  ✓ retired app packages
+      no retired app packages installed
+  ✓ retired MJW widgets
+      no retired MJW widgets are installed
+  ✓ retired compositor
+      retired compositor package migration is not applicable on this host
+  › release control manifest
+      baseline: 34 manifest names not installed
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  ✓ ghostty theme include
+      ghostty config includes the Ryoku palette
+  ✓ obsidian palette snippet
+      Obsidian not installed
+  ✓ Vesktop palette preservation
+      no legacy Vesktop palette registration
+  ✓ Ryoku Discord theme
+      Discord clients show the Ryoku theme or one you picked
+  ✓ flatpak app channel
+      the flathub remote is configured
+  ✓ Shelly Flatpak support
+      Shelly is not installed; its Flatpak backend is not needed
+  ✓ browser theme host
+      no supported browser present
+  ✓ zen browser policy
+      Zen not installed
+  ✓ zen browser animations
+      no Zen present
+  ✓ launcher local-frost default
+      no saved launcher config; local frost uses the current default
+  ✓ launcher Orpheus default
+      launcher is user-selected or already current
+  › user edits overlay
+      the overlay is missing its how-to guide
+      ↳ ryoku doctor writes /home/liveuser/.config/ryoku/user_edits/README.md,
+      the hand-edit guide for this box (niri/user.kdl, niri/monitors_user.kdl)
+  ✓ default app map
+      no user mimeapps.list; default apps come from the shipped map
+  › keyring unlock policy
+      record the inferred mode (unlock-on-login) in keyring.json; point the
+      default keyring at login
+  ✓ SDDM greeter theme
+      greeter theme readable by the sddm greeter
+  ✓ SDDM greeter display server
+      SDDM greeter runs on Wayland (weston kiosk)
+  ✓ login screen cursor
+      the "default" cursor theme resolves; the login screen has a pointer
+  ✓ fastfetch readout emblem
+      fastfetch logo is user-customized
+  ✓ rice fastfetch emblem
+      no rice emblem to keep
+  › ryotunes
+      the ryotunes package is not installed
+      ↳ sudo dnf5 install ryotunes
+  › ryoport
+      the ryoport package is not installed
+      ↳ sudo dnf5 install ryoport
+  ✓ RyoManager window rendering
+      RyoManager 0:0.6.31-1.fc45 uses the native interface
+  ✓ gpk version on a checkout
+      packaged box: gpk comes with ryoku-desktop
+  ✓ fastfetch OS line
+      fastfetch's OS line names the release
+  ✓ brand mark image
+      brand mark uses the text seal
+  ✓ this account's Ryoku files
+      this account has its brand art, decor art and npm prefix
+  ✓ Hyprland config integrity
+      no Hyprland session
+  ✓ niri config integrity
+      niri config loads cleanly
+  ✓ window manager plugin builds
+      the window manager has no plugin support
+  ✓ stale window-border pin
+      no stale border pin; the palette drives the window border
+  ✓ orphaned theme.lua
+      no orphaned theme.lua
+  ✓ follow-mouse default
+      no saved desktop input; follow-mouse uses the base default
+  ✓ follow-wallpaper default
+      no theme master; colours follow the wallpaper by default
+  ✓ quickshell runtime
+      quickshell runs
+  ✓ QML disk cache size
+      no QML cache yet
+  ✓ compositor desktop variants
+      every compositor offered at login has its Ryoku desktop variant
+  ✓ compositor config tree
+      the compositor config is laid down for every installed desktop
+  ! desktop loads
+      the desktop cannot load (shell did not load), and every file under
+      quickshell/shell matches the shipped one
+      ↳ ryoku update takes a release with the fix; ryoku rollback returns to
+      the last working snapshot
+  ✓ ryoku shell daemon
+      not in a live session
+  ✓ duplicate desktop instances
+      one desktop instance is running
+  › Ryoku vault
+      the Ryoku vault needs a refresh
+      ↳ ryoku vault refresh
+  ✓ retired screen gestures
+      no shell.json yet
+  › recordings directory
+      recordings directory ~/Videos/Recordings is missing
+  · memory pressure
+      RAM: 7918 MiB total, 5484 MiB available; swap: 7918 MiB total, 0 MiB used;
+      zram: 7918 MiB total, 0 MiB used (1 device(s)); vm.swappiness: 10;
+      systemd-oomd: active; ryoku-shell.service memory: unavailable; kernel OOM
+      kills this boot: 0
+  ✓ failed services
+      no failed services
+  ✓ btrfs device health
+      root is not btrfs
+  ✓ wireless regulatory domain
+      this machine has no wireless device
+  ✓ Wi-Fi access-point pins
+      no Wi-Fi profile is pinned to one access point or band
+  ✓ ASUS Aura lighting provider
+      this machine has no supported ASUS Aura laptop controller
+  ✓ QMK/VIA keyboard lighting provider
+      this machine has no QMK/VIA keyboard for lighting
+  ✓ display backlight
+      no internal backlight (desktop or external display)
+  ✓ discrete GPU idle drain
+      desktop: no internal panel a discrete GPU could pin awake
+  ✓ stale GPU render pin
+      the active window manager has no render-pin capability
+  ✓ render pin vs panel driver
+      the active window manager has no render-pin capability
+  ✓ power profiles vs AMD GPU
+      not applicable: the active power-profile provider does not expose
+      power-profiles-daemon actions
+  ✓ display resolution
+      no live session; displays settle at the next login
+  ✓ phantom Wayland output
+      no live session; phantom outputs cannot be checked
+  ✓ fingerprint unlock module
+      no fingerprint reader; the unlock module is not needed
+  ✓ Kepler NVIDIA recovery
+      no Kepler NVIDIA GPU detected
+  ✓ NVIDIA boot reliability
+      no NVIDIA GPU detected
+  ✓ NVIDIA update guard hook
+      Fedora kernel-module packages manage their own update hooks
+  ✓ NVIDIA sleep units
+      the NVIDIA sleep units are enabled
+  ✓ pending package config updates
+      no pending package config updates
+  · package install reasons
+      package install reasons is not applicable on this host
+  ✓ orphaned packages
+      no orphaned packages
+
+  ➜ 12 of these can be repaired for you: run ryoku doctor
+
+  ➜ found 3 issues
+    ryoku doctor --ask     work on them with Doctor in Ryoni
+    ryoku doctor --report  write a report for the maintainers
+]3008;end=36d75cc4-1666-41ee-8cc4-f6a802949c9b;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=a1c7f3dd-93ea-4fbb-8214-130a84d67725;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END7__
+]3008;end=a1c7f3dd-93ea-4fbb-8214-130a84d67725;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=b9493a20-bc3f-4668-b46d-983fc5e1e407;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: EGL setup failed, disabling glamor
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: Failed to initialize glamor, falling back to sw
+Dec 27 06:24:52 localhost-live kded6[3429]: Failed to connect to Bolt manager DBus interface: 
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.backlighthelper.brightness failed -1
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/applet_dirlist’ to ‘/home/liveuser/.cache/abrt/applet_dirlist’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/spool’ to ‘/home/liveuser/.cache/abrt/spool’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/settings’ to ‘/home/liveuser/.config/abrt/settings’: No such file or directory
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: VmCheck_IsVirtualWorld failed
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: failed to start vmware-user
+Dec 27 06:24:53 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live ksplashqml[3427]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xdg-desktop-portal-kde[4189]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xwaylandvideobridge[3956]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live kaccess[3555]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live plasma-keyboard[3528]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live DiscoverNotifier[3933]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:58 localhost-live kded6[3429]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:59 localhost-live kdeconnectd[3828]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:00 localhost-live plasma-welcome[3779]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: Member focusPolicy of the object CarouselPageIndicator_QMLTYPE_301 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: qrc:/qt/qml/org/kde/discover/qml/DiscoverWindow.qml:130:9: Unable to assign int to QVariantList
+Dec 27 06:25:04 localhost-live plasmashell[3440]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:26:02 localhost-live systemd[3183]: dbus-:1.2-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+Id=irqbalance.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 28 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 26 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 26 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 27 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 27 affinity is now unmanaged
+Id=ModemManager.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:22 faradayos systemd[1]: Starting ModemManager.service - Modem Manager...
+Dec 27 06:24:22 faradayos ModemManager[2018]: <msg> ModemManager (version 1.24.2-5.fc45) starting in system bus...
+Dec 27 06:24:22 faradayos systemd[1]: Started ModemManager.service - Modem Manager.
+Dec 27 06:24:27 localhost-live ModemManager[2018]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:04.0': not supported by any plugin
+Id=NetworkManager-dispatcher.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:24 localhost-live systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 27 06:24:24 localhost-live systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 27 06:24:36 localhost-live systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Id=pcscd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+-- No entries --
+Id=switcheroo-control.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:21 faradayos systemd[1]: Starting switcheroo-control.service - Switcheroo Control Proxy service...
+Dec 27 06:24:21 faradayos systemd[1]: Started switcheroo-control.service - Switcheroo Control Proxy service.
+Id=tuned-ppd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:26 localhost-live systemd[1]: Starting tuned-ppd.service - PPD-to-TuneD API Translation Daemon...
+Dec 27 06:24:27 localhost-live systemd[1]: Started tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+]3008;end=b9493a20-bc3f-4668-b46d-983fc5e1e407;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=8d13a117-99e1-4c1c-8f24-a6ba774410f6;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\__END8__
+]3008;end=8d13a117-99e1-4c1c-8f24-a6ba774410f6;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\$ ]3008;start=06056d29-cf05-40dc-ae8d-aa4174284d12;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/root\Repositories loaded.
+Downloading Packages:
+ ryoku-desktop-1:2.1.0-1.fc45.x86_64    100% |  96.4 MiB/s | 511.2 MiB |  00m05s
+./usr/share/ryostore/subshells/ii-p3drovfx/qml/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                            enabled: !Appearance.reducedMotion
+                            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+                        }
+                        onClicked: root.zoomTo(WallpaperFraming.zoomMin)
+
+                        contentItem: Item {
+                            Row {
+                                anchors.centerIn: parent
+                                spacing: 1
+
+                                StyledText {
+                                    anchors.baseline: percentSign.baseline
+                                    text: String(Math.round(WallpaperLayout.liveZoom * 100))
+                                    font.family: Appearance.font.family.main
+                                    font.pixelSize: 26
+                                    font.variableAxes: ({
+                                        "wght": Appearance.font.variableAxes.blend(560, 760, readout.boldness),
+                                        "wdth": Appearance.font.variableAxes.blend(30, 40, readout.boldness),
+                                        "ROND": 100
+                                    })
+                                    color: Appearance.colors.colOnSecondaryContainer
+                                }
+                                StyledText {
+                                    id: percentSign
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    anchors.verticalCenterOffset: 3
+./usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml:51:        RyokuMark {
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-52-            id: mark
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-53-            height: 64
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-54-            width: Math.round(height * implicitWidth / implicitHeight)
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-55-            transformOrigin: Item.Left
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-56-            ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-57-            accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-58-        }
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-59-
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-60-        Head {
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-61-            id: head
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-62-            width: column.width
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-63-            number: "01"
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-64-            title: I18n.tr("Welcome to Ryoku")
+./usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml-65-            titleSize: page.width >= 1040 ? 64 : 56
+--
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml:336:            RyokuMark {
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-337-                anchors.verticalCenter: parent.verticalCenter
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-338-                height: 24
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-339-                width: Math.round(24 * 556 / 482)
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-340-                ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-341-                accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-342-            }
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-343-
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-344-            Column {
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-345-                anchors.verticalCenter: parent.verticalCenter
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-346-                spacing: 2
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-347-
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-348-                Label {
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-349-                    text: I18n.tr("RYOKU")
+./usr/share/ryoku/config/quickshell/welcome/Welcome.qml-350-                    typeRole: "mono"
+--
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml:37:            RyokuMark {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-38-                Layout.preferredHeight: 20 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-39-                Layout.preferredWidth: 24 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-40-                ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-41-                accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-42-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-43-            Label { Layout.fillWidth: true; typeRole: "group"; stamp: true; text: "Ryoku Hub" }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-44-            HubAndroidButton {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-45-                compact: parent.width < 330 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-46-                enabled: !root.store.busy
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-47-                onClicked: root.panel.act("install")
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-48-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-49-        }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-50-        Column {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-51-            width: parent.width
+--
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml:195:                RyokuMark {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-196-                    anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-197-                    width: parent.width * 0.32
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-198-                    height: width
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-199-                    ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-200-                    accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-201-                }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-202-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-203-            CutRect {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-204-                x: art.width * 0.34
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-205-                y: art.height * 0.74
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-206-                width: art.width * 0.24
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-207-                height: art.height * 0.1
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-208-                fill: Lithic.fg3
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml-209-                part: "row"
+--
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml:33:            RyokuMark {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-34-                anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-35-                width: 27 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-36-                height: width
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-37-                ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-38-                accent: Lithic.sel
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-39-            }
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-40-            CutRect {
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-41-                anchors.horizontalCenter: parent.horizontalCenter
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-42-                anchors.bottom: parent.bottom
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-43-                anchors.bottomMargin: LithicTokens.space.s2 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-44-                width: parent.width * 0.34
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-45-                height: 2 * root.s
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-46-                part: "progress"
+./usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml-47-                fill: Lithic.fg2
+--
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml:201:            RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-202-                ink: Lithic.onSel
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-203-                accent: Lithic.jasper
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-204-            }
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-205-        }
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-206-        Binding on currentIndex {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-207-            value: root.places.indexOf(root.place)
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-208-        }
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-209-        onDestinationTriggered: index => {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-210-            const place = root.places[index];
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-211-            if (place.sections[0] === "share" && studioProject.video && (root.editsProject || wear.worn)) {
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-212-                root.previewing = false;
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-213-                shareOut.open();
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-214-                return;
+./usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml-215-            }
+--
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml:33:        RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-34-            id: brand
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-35-            anchors.left: parent.left
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-36-            anchors.leftMargin: Tone.engraved ? 2 : Tone.nav.navInset
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-37-            anchors.verticalCenter: parent.verticalCenter
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-38-            width: 20
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-39-            height: 18
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-40-            ink: Lithic.fg
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-41-            accent: Tone.accent
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-42-        }
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-43-        Label {
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-44-            anchors.left: brand.right
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-45-            anchors.leftMargin: 10
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-46-            anchors.right: collapse.left
+./usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml-47-            anchors.rightMargin: 6
+--
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml:169:    RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-170-        visible: root.showText
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-171-        anchors.horizontalCenter: parent.horizontalCenter
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-172-        y: root.size * 0.07
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-173-        width: root.size * 0.085
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-174-        height: width
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-175-        ink: Qt.rgba(root.paper.r, root.paper.g, root.paper.b, 0.55)
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-176-        accent: root.accent
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-177-    }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-178-    // stops between the top and bottom words
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-179-    Repeater {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-180-        model: root.showText ? [180, 0] : []
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-181-        delegate: Rectangle {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-182-            required property var modelData
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-183-            readonly property real rad: modelData * Math.PI / 180
+--
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml:278:        RyokuMark {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-279-            anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-280-            width: parent.width * 0.78
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-281-            height: width
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-282-            ink: root.disc
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-283-            accent: root.paper
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-284-        }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-285-    }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-286-    // a hanko: the role's kanji knocked out of a cut plate in the role's ink
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-287-    CutRect {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-288-        visible: !root.ownMark && !root.founder
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-289-        anchors.centerIn: parent
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-290-        width: root.size * 0.24
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-291-        height: width
+./usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml-292-        cut: root.size * 0.035
+--
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml:68:                RyokuMark { width: 27; height: 26; ink: Lithic.fg; accent: seal.accent }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-69-                Label { text: "RYOKU"; typeRole: "mono"; font.pixelSize: 20; font.letterSpacing: 6 }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-70-            }
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-71-            Label {
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-72-                x: 682; y: 58; width: 330
+./usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml-73-                horizontalAlignment: Text.AlignRight
+]3008;end=06056d29-cf05-40dc-ae8d-aa4174284d12;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=b6ec65c5-4a09-4b64-99c3-e10dde375b49;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\__END9__
+]3008;end=b6ec65c5-4a09-4b64-99c3-e10dde375b49;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=21917058-8228-48db-b6dc-209003e681a9;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\]3008;end=21917058-8228-48db-b6dc-209003e681a9;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=50efe13d-6049-4597-87df-b24738f0d8cb;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\__END10__
+]3008;end=50efe13d-6049-4597-87df-b24738f0d8cb;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=93963777-9722-4022-aeff-efd5cc294868;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\Failed to enable unit: Unit /run/systemd/system/ryoku-greeter-guard.service is masked
+Failed to reset failed state of unit ryogami.service: Unit ryogami.service not loaded.
+Updating and loading repositories:
+Last metadata expiration check: 0:01:26 ago on 2026-12-26 20:26:04.
+Repositories loaded.
+Failed to resolve the transaction:
+No match for argument: starship
+No match for argument: yazi
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+Updating and loading repositories:
+Last metadata expiration check: 0:01:28 ago on 2026-12-26 20:26:04.
+Repositories loaded.
+Package           Arch   Version          Repository      Size
+Installing:
+ ryotunes         x86_64 1:2.13.59-1.fc45 ryoku       66.5 MiB
+Installing dependencies:
+ compat-lua-libs  x86_64 0:5.1.5-32.fc45  fedora     498.0 KiB
+ libXpresent      x86_64 0:1.0.0-29.fc45  fedora      24.1 KiB
+ mpv              x86_64 0:0.41.0-10.fc45 fedora       4.6 MiB
+ mpv-libs         x86_64 0:0.41.0-10.fc45 fedora       3.0 MiB
+ mujs             x86_64 0:1.3.7-3.fc45   fedora       1.1 MiB
+ vapoursynth-libs x86_64 0:79-3.fc45      fedora       6.6 MiB
+
+Transaction Summary:
+ Installing:         7 packages
+
+Total size of inbound packages is 24 MiB. Need to download 24 MiB.
+After this operation, 82 MiB extra will be used (install 82 MiB, remove 0 B).
+[1/7] ryotunes-1:2.13.59-1.fc45.x86_64  100% |  38.7 MiB/s |  19.0 MiB |  00m00s
+[2/7] mpv-libs-0:0.41.0-10.fc45.x86_64  100% |   2.4 MiB/s |   1.1 MiB |  00m00s
+[3/7] mpv-0:0.41.0-10.fc45.x86_64       100% |   3.2 MiB/s |   1.6 MiB |  00m01s
+[4/7] libXpresent-0:1.0.0-29.fc45.x86_6 100% | 275.5 KiB/s |  17.1 KiB |  00m00s
+[5/7] mujs-0:1.3.7-3.fc45.x86_64        100% |   4.7 MiB/s | 336.4 KiB |  00m00s
+[6/7] vapoursynth-libs-0:79-3.fc45.x86_ 100% |  11.6 MiB/s |   1.7 MiB |  00m00s
+[7/7] compat-lua-libs-0:5.1.5-32.fc45.x 100% | 554.1 KiB/s | 167.3 KiB |  00m00s
+--------------------------------------------------------------------------------
+[7/7] Total                             100% |  18.1 MiB/s |  24.0 MiB |  00m01s
+Running transaction
+Importing OpenPGP key 0xF577861E:
+ UserID     : "Fedora (45) <fedora-45-primary@fedoraproject.org>"
+ Fingerprint: 4F50A6114CD5C6976A7F1179655A4B02F577861E
+ From       : file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-x86_64
+The key was successfully imported.
+[1/9] Verify package files              100% |  85.0   B/s |   7.0   B |  00m00s
+[2/9] Prepare transaction               100% |  15.0   B/s |   7.0   B |  00m00s
+[3/9] Installing vapoursynth-libs-0:79- 100% | 206.5 MiB/s |   6.6 MiB |  00m00s
+[4/9] Installing mujs-0:1.3.7-3.fc45.x8 100% |  36.8 MiB/s |   1.1 MiB |  00m00s
+[5/9] Installing libXpresent-0:1.0.0-29 100% |   1.4 MiB/s |  25.8 KiB |  00m00s
+[6/9] Installing compat-lua-libs-0:5.1. 100% |  44.5 MiB/s | 501.2 KiB |  00m00s
+[7/9] Installing mpv-0:0.41.0-10.fc45.x 100% | 109.5 MiB/s |   4.6 MiB |  00m00s
+[8/9] Installing mpv-libs-0:0.41.0-10.f 100% | 230.9 MiB/s |   3.0 MiB |  00m00s
+[9/9] Installing ryotunes-1:2.13.59-1.f 100% |  11.4 MiB/s |  66.5 MiB |  00m06s
+>>> Running %post scriptlet: ryotunes-1:2.13.59-1.fc45.x86_64
+>>> Finished %post scriptlet: ryotunes-1:2.13.59-1.fc45.x86_64
+>>> Scriptlet output:
+>>> Created symlink '/etc/systemd/user/sockets.target.wants/ryotunesd.socket' → '/usr/lib/systemd/user/ryotunesd.socket'.
+>>> 
+Complete!
+Updating and loading repositories:
+Last metadata expiration check: 0:01:59 ago on 2026-12-26 20:26:04.
+Repositories loaded.
+Package  Arch   Version        Repository      Size
+Installing:
+ ryoport x86_64 0:2.2.3-1.fc45 ryoku       21.2 MiB
+
+Transaction Summary:
+ Installing:         1 package
+
+Total size of inbound packages is 7 MiB. Need to download 7 MiB.
+After this operation, 21 MiB extra will be used (install 21 MiB, remove 0 B).
+[1/1] ryoport-0:2.2.3-1.fc45.x86_64     100% |  30.6 MiB/s |   6.6 MiB |  00m00s
+--------------------------------------------------------------------------------
+[1/1] Total                             100% |  28.0 MiB/s |   6.6 MiB |  00m00s
+Running transaction
+[1/3] Verify package files              100% |  41.0   B/s |   1.0   B |  00m00s
+[2/3] Prepare transaction               100% |   4.0   B/s |   1.0   B |  00m00s
+[3/3] Installing ryoport-0:2.2.3-1.fc45 100% |   6.1 MiB/s |  21.2 MiB |  00m03s
+Complete!
+  ! snapper configuration
+      root filesystem is not btrfs; snapshot and rollback are unavailable on
+      this machine
+  ✗ user service activation
+      could not reconcile system-wide service activation: exit status 1
+      ↳ sudo ryoku-host svc reconcile --system && ryoku-host svc reconcile
+      --user
+  ! in-session lockscreen
+      the repair ran, but the problem is still there: the in-session lockscreen
+      is missing; the lock button and lock-on-sleep do nothing
+      ↳ ryoku doctor
+  ✓ GTK session theme (fixed)
+      GTK session reconciled: set gtk-theme to adw-gtk3-dark
+  ✓ ryogami wallpaper daemon (fixed)
+      cut the wallpaper over to Ryogami: started the wallpaper daemon
+  ! shipped app packages
+      blesh, starship, yazi, neovim, waifu2x-ncnn-vulkan, mpv, mpv-mpris,
+      songrec, openrgb could not be installed
+      ↳ sudo dnf5 install blesh starship yazi neovim waifu2x-ncnn-vulkan mpv
+      mpv-mpris songrec openrgb
+  ✓ user edits overlay (fixed)
+      wrote the guide
+  ✓ keyring unlock policy (fixed)
+      recorded the inferred mode (unlock-on-login) in keyring.json; pointed the
+      default keyring at login
+  ✓ ryotunes (fixed)
+      ryotunes opens the packaged app (the ryotunes package is not installed)
+  ✓ ryoport (fixed)
+      ryoport opens the packaged app (the ryoport package is not installed)
+  ! desktop loads
+      the desktop cannot load (shell did not load), and every file under
+      quickshell/shell matches the shipped one
+      ↳ ryoku update takes a release with the fix; ryoku rollback returns to
+      the last working snapshot
+  ✓ Ryoku vault (fixed)
+      refreshed and wired the Ryoku vault
+  ✓ recordings directory (fixed)
+      created ~/Videos/Recordings
+
+  ➜ found 5 issues
+    ryoku doctor --ask     work on them with Doctor in Ryoni
+    ryoku doctor --report  write a report for the maintainers
+ryoku: 1 check(s) failed
+]3008;end=93963777-9722-4022-aeff-efd5cc294868;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=2aa36ae7-f35c-42e7-952a-c6a38bfa9b2c;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\__END11__
+]3008;end=2aa36ae7-f35c-42e7-952a-c6a38bfa9b2c;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=15b20909-e40d-4ad3-8d83-a9cb351bce85;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\quickshell-0.3.2-3.qt6.12.1.fc45.x86_64
+ryogami-2.1.0-1.fc45.x86_64
+ryoku-2.1.0-1.fc45.x86_64
+ryoku-blobs-2.1.0-1.fc45.x86_64
+ryoku-cursor-material-1.0.0-3.fc45.noarch
+ryoku-desktop-2.1.0-1.fc45.x86_64
+ryoku-desktop-niri-2.1.0-1.fc45.x86_64
+ryoku-dictation-2.1.0-1.fc45.x86_64
+ryoku-extras-2.1.0-1.fc45.x86_64
+ryoku-hub-2.1.0-1.fc45.x86_64
+ryoku-keyring-2.1.0-1.fc45.noarch
+ryoku-palette-bridge-2.1.0-1.fc45.x86_64
+ryoku-shell-2.1.0-1.fc45.x86_64
+ryomanager-0.6.31-1.fc45.x86_64
+]3008;end=15b20909-e40d-4ad3-8d83-a9cb351bce85;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=8c501f4b-8495-44eb-8e7f-97cb2801c37f;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\== /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 root root 33373 2026-12-25 02:41:53.000000000 +1000 /usr/share/ryoku/config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+== /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+-rw-r--r--. 1 liveuser liveuser 33373 2026-12-27 06:24:36.234222560 +1000 /home/liveuser/.config/quickshell/stage/modules/ii/editMode/EditWallpaperFramingOverlay.qml
+                DockDivider {}
+
+                DockButton {
+                    symbol: "center_focus_strong"
+                    tooltip: Translation.tr("Centre")
+                    enabled: Math.abs(root.target.x) > 0.0005 || Math.abs(root.target.y) > 0.0005
+                    onClicked: WallpaperLayout.centre(root.screenName)
+                }
+
+                RyokuUi.Btn {
+                    Layout.leftMargin: Tokens.s1
+                    Layout.preferredHeight: root.controlHeight
+                    text: Translation.tr("Reset")
+                    armed: !root.identity
+                    onAct: WallpaperLayout.resetFraming(root.screenName)
+                }
+            }
+        }
+    }
+
+    component DockDivider: Rectangle {
+        Layout.leftMargin: Tokens.s1
+        Layout.rightMargin: Tokens.s1
+        Layout.preferredWidth: Tokens.border
+        Layout.preferredHeight: root.controlHeight - Tokens.s2
+        color: Tokens.lineSoft
+]3008;end=8c501f4b-8495-44eb-8e7f-97cb2801c37f;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=92038fc1-daea-446f-9f3a-63b86bb6c1ca;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\== uses of motionEnabled near our picture
+/usr/share/ryoku/config/quickshell/hub/components/about/CardPin.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardReverse.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/CardSticker.qml
+/usr/share/ryoku/config/quickshell/hub/components/about/TradingCard.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Certificate.qml
+/usr/share/ryoku/config/quickshell/hub/components/badge/Emblem.qml
+/usr/share/ryoku/config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/usr/share/ryoku/config/quickshell/hub/components/nav/HubSidebar.qml
+/usr/share/ryoku/config/quickshell/hub/components/terminal/TerminalStore.qml
+/usr/share/ryoku/config/quickshell/hub/pages/About.qml
+/usr/share/ryoku/config/quickshell/hub/pages/KeepsakePage.qml
+/usr/share/ryoku/config/quickshell/hub/pages/SubshellSettings.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Terminal.qml
+/usr/share/ryoku/config/quickshell/hub/pages/Updates.qml
+/usr/share/ryoku/config/quickshell/hub/studio/StudioWindow.qml
+/usr/share/ryoku/config/quickshell/shell/modules/components/ComponentHost.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/usr/share/ryoku/config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/usr/share/ryoku/config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/usr/share/ryoku/config/quickshell/shell/modules/overview/Singletons/Config.qml
+/usr/share/ryoku/config/quickshell/shell/modules/phone/KdeConnectService.qml
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/usr/share/ryoku/config/quickshell/shell/services/Config.qml
+/usr/share/ryoku/config/quickshell/shell/services/Dock.qml
+/usr/share/ryoku/config/quickshell/shell/services/Shells.qml
+/usr/share/ryoku/config/quickshell/welcome/Welcome.qml
+/usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/pages/Hello.qml
+/home/liveuser/.config/quickshell/welcome/Welcome.qml
+/home/liveuser/.config/quickshell/shell/services/Shells.qml
+/home/liveuser/.config/quickshell/shell/services/Dock.qml
+/home/liveuser/.config/quickshell/shell/services/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/stage/StageWidgetProvider.qml
+/home/liveuser/.config/quickshell/shell/modules/phone/KdeConnectService.qml
+/home/liveuser/.config/quickshell/shell/modules/overview/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/notifications/NotificationColumn.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubPair.qml
+/home/liveuser/.config/quickshell/shell/modules/kit/sections/phone/HubDevice.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/WidgetInspector.qml
+/home/liveuser/.config/quickshell/shell/modules/desktop/Singletons/Config.qml
+/home/liveuser/.config/quickshell/shell/modules/components/ComponentHost.qml
+/home/liveuser/.config/quickshell/hub/studio/StudioWindow.qml
+/home/liveuser/.config/quickshell/hub/pages/Updates.qml
+/home/liveuser/.config/quickshell/hub/pages/Terminal.qml
+/home/liveuser/.config/quickshell/hub/pages/SubshellSettings.qml
+/home/liveuser/.config/quickshell/hub/pages/KeepsakePage.qml
+/home/liveuser/.config/quickshell/hub/pages/About.qml
+/home/liveuser/.config/quickshell/hub/components/terminal/TerminalStore.qml
+/home/liveuser/.config/quickshell/hub/components/nav/HubSidebar.qml
+/home/liveuser/.config/quickshell/hub/components/desktop-dock/ReloadCoverStore.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Emblem.qml
+/home/liveuser/.config/quickshell/hub/components/badge/Certificate.qml
+/home/liveuser/.config/quickshell/hub/components/about/TradingCard.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardSticker.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardReverse.qml
+/home/liveuser/.config/quickshell/hub/components/about/CardPin.qml
+]3008;end=92038fc1-daea-446f-9f3a-63b86bb6c1ca;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=a21aa903-6148-4564-b369-c64a640564f9;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\/usr/share/ryoku/config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/usr/share/ryoku/config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:14:// reaction are global too. Depth is this same renderer with motionEnabled off:
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:32:    readonly property bool motionEnabled: root.mode === "parallax"
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:63:    readonly property real _pointerGain: (root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:68:    readonly property real _nearGain: root.spatial && root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:81:        if (!root.motionEnabled || root.motion.music !== true) return 0;
+/home/liveuser/.config/quickshell/shell/modules/stage/StageLayer.qml:87:    readonly property bool _idleOn: root.motionEnabled
+/home/liveuser/.config/quickshell/shell/modules/capture/KeypressOverlay.qml:70:        motionEnabled: !Motion.reduce
+]3008;end=a21aa903-6148-4564-b369-c64a640564f9;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=0cda52c0-fb70-4154-8002-eb61788964a3;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\== RyokuMark type
+]3008;end=0cda52c0-fb70-4154-8002-eb61788964a3;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=c617b0f5-883e-4d82-bfe3-1b89f56e7bf2;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\== home vs shipped
+hub <- /usr/share/ryoku/config/quickshell/hub
+keys-hint <- /usr/share/ryoku/config/quickshell/keys-hint
+plugins <- /usr/share/ryoku/config/quickshell/plugins
+reload-cover <- /usr/share/ryoku/config/quickshell/reload-cover
+ryopin <- /usr/share/ryoku/config/quickshell/ryopin
+ryoshot <- /usr/share/ryoku/config/quickshell/ryoshot
+shell <- /usr/share/ryoku/config/quickshell/shell
+stage <- /usr/share/ryoku/config/quickshell/stage
+welcome <- /usr/share/ryoku/config/quickshell/welcome
+]3008;end=c617b0f5-883e-4d82-bfe3-1b89f56e7bf2;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=c3c58b97-1639-4a00-8f92-f7f54bbcb750;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\]3008;end=c3c58b97-1639-4a00-8f92-f7f54bbcb750;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=ea4cfb83-7671-413c-b977-51082a3a1271;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\__END12__
+]3008;end=ea4cfb83-7671-413c-b977-51082a3a1271;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=77dc9ad6-4065-485d-b7b9-f1f52c8121a2;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\  ✓ interface language
+      no shell.json yet; the shell seeds language on first run
+  ✓ Fedora release
+      Ryoku publishes packages for Fedora 45
+  ✓ earlier Fedora boot-menu leftovers
+      no boot-menu leftovers from earlier Fedora packages
+  ✓ Ryoku release key
+      ryoku-keyring is installed and rpm trusts the Ryoku release key
+  ✓ revoked Ryoku release keys
+      no Ryoku release key has been revoked
+  ! snapper configuration
+      root filesystem is not btrfs; snapshot and rollback are unavailable on
+      this machine
+  ✓ snapshot read access
+      root snapshots not configured, no access to grant
+  ✓ snapshot cleanup
+      root snapshots not configured, nothing to prune
+  ✓ stale update run-state
+      no update run-state
+  ✓ leaked update sleep guard
+      no update sleep guard is holding suspend
+  ✓ stale install crypt mapper
+      no crypt mappers present
+  ✓ ryoku package channel
+      ryoku channel: stable packages (named releases); `ryoku track unstable`
+      follows unstable-dev from source
+  ✓ ryoku package database
+      the Ryoku RPM repository metadata loads and verifies
+  ✓ ryoku channel pin
+      channel pin matches the installed version
+  ✓ boot guard
+      boot guard enabled
+  ✓ update channel checkout
+      packaged install; no update-channel checkout to reconcile
+  ✓ update checkout pointer
+      update-checkout pointer and state dir are healthy
+  ✓ stale dev residue
+      no home-deployed artifacts shadowing the packages
+  ✓ ryostore cache location
+      ryostore cache is on the current path
+  ✓ desktop settings store
+      settings store is on the neutral desktop.json
+  ✓ default app aliases
+      no saved default app roles need repair
+  ✓ clickfinger default
+      clickfinger default already reconciled
+  ✓ retired cursor keys
+      no desktop settings store
+  ✓ retired settings window size
+      no retired Settings window size in the store or config
+  ✓ retired Advanced switch
+      no hub.toml yet
+  ✓ retired Settings colours
+      no shell.json yet
+  ✓ session target units
+      session units are wanted by the current target
+  ✓ Turnstile session bus
+      systemd owns the user session bus
+  › user service activation
+      user or system-wide service activation needs reconciliation
+      ↳ sudo ryoku-host svc reconcile --system && ryoku-host svc reconcile
+      --user
+  ✓ desktop session components
+      no running window manager provider
+  ✓ desktop portal routing
+      portal routing follows
+      /home/liveuser/.config/xdg-desktop-portal/niri-portals.conf
+  ✓ desktop portal session
+      screen share can offer a source picker
+  ✓ audio service health
+      PipeWire is responding
+  ✓ audio playback routing
+      nothing playing
+  ✓ keyboard layout code
+      no session keyboard layout recorded yet
+  ✓ keyboard layout
+      no session keyboard layout recorded yet
+  ✓ keyboard layout detection
+      keyboard layout already adopted once
+  › in-session lockscreen
+      the in-session lockscreen is missing; the lock button and lock-on-sleep do
+      nothing
+      ↳ ryoku doctor
+  ✓ cursor theme
+      configured cursor theme "Bibata-Modern-Ice" is installed
+  ✓ GTK session theme
+      GTK session theme is adw-gtk3-dark and the settings.ini baselines are
+      present
+  ✓ Material Symbols icon font
+      Material Symbols icon font installed
+  ✓ frame bar style name
+      no shell.json yet (seeded on first shell run)
+  ✓ shell config schema
+      no shell.json yet (seeded on first shell run)
+  ✓ selected shells and parts are installed
+      selected shells and parts are installed
+  ✓ login shell source
+      no session shell override; the session inherits the "bash" account login
+      shell
+  ✓ zsh login config
+      the account login shell does not need a .zshrc
+  ✓ shell style knobs
+      no shell.json yet (seeded on first shell run)
+  ✓ sumi bar simplification
+      no shell.json yet (seeded on first shell run)
+  ✓ dock config store
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell menus
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired wallpaper-engine keys
+      ryogami.json carries no retired wallpaper-engine keys
+  ✓ retired filter bar keys
+      ryogami.json carries no retired filter bar keys
+  ✓ retired matugen mode
+      the palette settings carry no retired matugen mode or old values
+  ✓ retired performance look switches
+      no performance.json yet
+  ✓ retired launcher weather unit
+      launcher.json carries no weather unit of its own
+  ✓ retired temperature unit
+      no shell.json yet (seeded on first shell run)
+  ✓ retired shell palette settings
+      no shell.json yet (seeded on first shell run)
+  ✓ fixed colour scheme name
+      no fixed palette name to check
+  ✓ colour family mirror
+      no shell settings yet
+  ✓ retired phone microphone switch
+      no shell.json yet (seeded on first shell run)
+  ✓ window width cycle
+      no window width cycle recorded yet
+  ✓ Ryogami user paths
+      Ryogami state follows the current user home
+  ✓ ryogami wallpaper daemon
+      ryogami wallpaper daemon enabled and running
+  ✓ ryowalls app leftovers
+      no ryowalls leftovers to sweep
+  ✓ retired download engine leftovers
+      no retired download engine leftovers
+  ✓ retired Voxtype service
+      no retired Voxtype service
+  ✓ duplicate launcher entries
+      every app has one launcher entry
+  ✓ quick-settings capture tab
+      no shell.json yet (seeded on first shell run)
+  ✓ quick-settings stage tab
+      no shell.json yet (seeded on first shell run)
+  ✓ ryostage cache
+      no ryostage runtime yet; legacy caches left untouched
+  ✓ stage migration leftovers
+      stage migration has not run; superseded settings left untouched
+  ✓ ii widget faces moved to RyoStore
+      ii widget faces use the ii-p3drovfx item's stores
+  ✓ retired sidebar settings
+      no shell.json yet (seeded on first shell run)
+  ✓ Quick settings layout
+      Quick settings layout already reconciled
+  ✓ retired clipboard panel keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired answer bubble keys
+      no shell.json yet (seeded on first shell run)
+  ✓ retired panel keybind
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima frame music key
+      no shell.json yet (seeded on first shell run)
+  ✓ retired Shima battery warning thresholds
+      no shell.json yet (seeded on first shell run)
+  › shipped app packages
+      would install blesh, starship, yazi, neovim, waifu2x-ncnn-vulkan,
+      mpv-mpris, songrec, openrgb; would take ownership of 1 present app(s)
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  · kernel header packages
+      kernel header packages is not applicable on this host
+  ✓ Hyakki and Rashin leftovers
+      Hyakki and Rashin were already moved aside
+  ✓ legacy Oni and Ryoni
+      No legacy Oni installation found
+  ✓ retired app packages
+      no retired app packages installed
+  ✓ retired MJW widgets
+      no retired MJW widgets are installed
+  ✓ retired compositor
+      retired compositor package migration is not applicable on this host
+  › release control manifest
+      install broadcom-bt-firmware, edk2-ovmf, eza, fd-find, fzf,
+      game-devices-udev, gh, git, google-rubik-fonts, iwd, khal, lazygit,
+      qemu-kvm, qt6ct, rust, translate-shell, ttf-firacode-nerd, ttf-hack-nerd,
+      ttf-maple-mono-nf, ttf-readex-pro, vdirsyncer, vimix-cursors,
+      virglrenderer, xpadneo-dkms, zoxide
+      ↳ run `ryoku doctor` (or `ryoku update`) to apply
+  ✓ ghostty theme include
+      ghostty config includes the Ryoku palette
+  ✓ obsidian palette snippet
+      Obsidian not installed
+  ✓ Vesktop palette preservation
+      no legacy Vesktop palette registration
+  ✓ Ryoku Discord theme
+      Discord clients show the Ryoku theme or one you picked
+  ✓ flatpak app channel
+      the flathub remote is configured
+  ✓ Shelly Flatpak support
+      Shelly is not installed; its Flatpak backend is not needed
+  ✓ browser theme host
+      no supported browser present
+  ✓ zen browser policy
+      Zen not installed
+  ✓ zen browser animations
+      no Zen present
+  ✓ launcher local-frost default
+      launcher local-frost default already reconciled
+  ✓ launcher Orpheus default
+      launcher default already reconciled
+  ✓ user edits overlay
+      overlay is set up
+  ✓ default app map
+      no user mimeapps.list; default apps come from the shipped map
+  ✓ keyring unlock policy
+      keyring mode unlock-on-login is consistent with the system wiring
+  ✓ SDDM greeter theme
+      greeter theme readable by the sddm greeter
+  ✓ SDDM greeter display server
+      SDDM greeter runs on Wayland (weston kiosk)
+  ✓ login screen cursor
+      the "default" cursor theme resolves; the login screen has a pointer
+  ✓ fastfetch readout emblem
+      fastfetch logo is user-customized
+  ✓ rice fastfetch emblem
+      no rice emblem to keep
+  ✓ ryotunes
+      ryotunes is the packaged app
+  ✓ ryoport
+      ryoport is the packaged app
+  ✓ RyoManager window rendering
+      RyoManager 0:0.6.31-1.fc45 uses the native interface
+  ✓ gpk version on a checkout
+      packaged box: gpk comes with ryoku-desktop
+  ✓ fastfetch OS line
+      fastfetch's OS line names the release
+  ✓ brand mark image
+      brand mark image resolves (/usr/share/faraday/brand/mark.png)
+  ✓ this account's Ryoku files
+      this account has its brand art, decor art and npm prefix
+  ✓ Hyprland config integrity
+      no Hyprland session
+  ✓ niri config integrity
+      niri config loads cleanly
+  ✓ window manager plugin builds
+      the window manager has no plugin support
+  ✓ stale window-border pin
+      no stale border pin; the palette drives the window border
+  ✓ orphaned theme.lua
+      no orphaned theme.lua
+  ✓ follow-mouse default
+      follow-mouse default already reconciled
+  ✓ follow-wallpaper default
+      follow-wallpaper default already reconciled
+  ✓ quickshell runtime
+      quickshell runs
+  ✓ QML disk cache size
+      no QML cache yet
+  ✓ compositor desktop variants
+      every compositor offered at login has its Ryoku desktop variant
+  ✓ compositor config tree
+      the compositor config is laid down for every installed desktop
+  ! desktop loads
+      the desktop cannot load (shell did not load), and every file under
+      quickshell/shell matches the shipped one
+      ↳ ryoku update takes a release with the fix; ryoku rollback returns to
+      the last working snapshot
+  ✓ ryoku shell daemon
+      not in a live session
+  ✓ duplicate desktop instances
+      one desktop instance is running
+  ✓ Ryoku vault
+      the Ryoku vault is current and wired into installed harnesses
+  ✓ retired screen gestures
+      no shell.json yet
+  ✓ recordings directory
+      everything records into ~/Videos/Recordings
+  · memory pressure
+      RAM: 7918 MiB total, 4019 MiB available; swap: 7918 MiB total, 0 MiB used;
+      zram: 7918 MiB total, 0 MiB used (1 device(s)); vm.swappiness: 10;
+      systemd-oomd: active; ryoku-shell.service memory: unavailable; kernel OOM
+      kills this boot: 0
+  ✓ failed services
+      no failed services
+  ✓ btrfs device health
+      root is not btrfs
+  ✓ wireless regulatory domain
+      this machine has no wireless device
+  ✓ Wi-Fi access-point pins
+      no Wi-Fi profile is pinned to one access point or band
+  ✓ ASUS Aura lighting provider
+      this machine has no supported ASUS Aura laptop controller
+  ✓ QMK/VIA keyboard lighting provider
+      this machine has no QMK/VIA keyboard for lighting
+  ✓ display backlight
+      no internal backlight (desktop or external display)
+  ✓ discrete GPU idle drain
+      desktop: no internal panel a discrete GPU could pin awake
+  ✓ stale GPU render pin
+      the active window manager has no render-pin capability
+  ✓ render pin vs panel driver
+      the active window manager has no render-pin capability
+  ✓ power profiles vs AMD GPU
+      not applicable: the active power-profile provider does not expose
+      power-profiles-daemon actions
+  ✓ display resolution
+      no live session; displays settle at the next login
+  ✓ phantom Wayland output
+      no live session; phantom outputs cannot be checked
+  ✓ fingerprint unlock module
+      no fingerprint reader; the unlock module is not needed
+  ✓ Kepler NVIDIA recovery
+      no Kepler NVIDIA GPU detected
+  ✓ NVIDIA boot reliability
+      no NVIDIA GPU detected
+  ✓ NVIDIA update guard hook
+      Fedora kernel-module packages manage their own update hooks
+  ✓ NVIDIA sleep units
+      the NVIDIA sleep units are enabled
+  ✓ pending package config updates
+      no pending package config updates
+  · package install reasons
+      package install reasons is not applicable on this host
+  ✓ orphaned packages
+      no orphaned packages
+
+  ➜ 4 of these can be repaired for you: run ryoku doctor
+
+  ➜ found 2 issues
+    ryoku doctor --ask     work on them with Doctor in Ryoni
+    ryoku doctor --report  write a report for the maintainers
+]3008;end=77dc9ad6-4065-485d-b7b9-f1f52c8121a2;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=c6aeb472-ee0f-40cd-8aff-2deae36076d4;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\__END13__
+]3008;end=c6aeb472-ee0f-40cd-8aff-2deae36076d4;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=c39c75ef-0691-43b4-9be4-540cdd24c7cc;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: EGL setup failed, disabling glamor
+Dec 27 06:24:50 localhost-live kwin_wayland_wrapper[3553]: Failed to initialize glamor, falling back to sw
+Dec 27 06:24:52 localhost-live kded6[3429]: Failed to connect to Bolt manager DBus interface: 
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:52 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.backlighthelper.brightness failed -1
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/applet_dirlist’ to ‘/home/liveuser/.cache/abrt/applet_dirlist’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/spool’ to ‘/home/liveuser/.cache/abrt/spool’: No such file or directory
+Dec 27 06:24:53 localhost-live abrt-applet[3825]: Failed to rename ‘/home/liveuser/.abrt/settings’ to ‘/home/liveuser/.config/abrt/settings’: No such file or directory
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: VmCheck_IsVirtualWorld failed
+Dec 27 06:24:53 localhost-live vmware-user-suid-wrapper[3900]: vmware-user: failed to start vmware-user
+Dec 27 06:24:53 localhost-live org_kde_powerdevil[3557]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:55 localhost-live kwin_wayland_wrapper[3553]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live ksplashqml[3427]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xdg-desktop-portal-kde[4189]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xwaylandvideobridge[3956]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live kaccess[3555]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live polkit-kde-authentication-agent-1[3556]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3556/root")
+Dec 27 06:24:57 localhost-live org_kde_powerdevil[3557]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live gmenudbusmenuproxy[3554]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 27 06:24:57 localhost-live kactivitymanagerd[3538]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 27 06:24:57 localhost-live plasma-keyboard[3528]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live xembedsniproxy[3558]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 27 06:24:57 localhost-live DiscoverNotifier[3933]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:58 localhost-live kded6[3429]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:24:59 localhost-live kdeconnectd[3828]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:00 localhost-live plasma-welcome[3779]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: Member focusPolicy of the object CarouselPageIndicator_QMLTYPE_301 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 27 06:25:04 localhost-live plasma-discover[4345]: qrc:/qt/qml/org/kde/discover/qml/DiscoverWindow.qml:130:9: Unable to assign int to QVariantList
+Dec 27 06:25:04 localhost-live plasmashell[3440]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 27 06:26:02 localhost-live systemd[3183]: dbus-:1.2-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+Id=irqbalance.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 28 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 26 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 26 affinity is now unmanaged
+Dec 27 06:24:33 localhost-live irqbalance[1787]: Cannot change IRQ 27 affinity: Permission denied
+Dec 27 06:24:33 localhost-live irqbalance[1787]: IRQ 27 affinity is now unmanaged
+Id=ModemManager.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:22 faradayos systemd[1]: Starting ModemManager.service - Modem Manager...
+Dec 27 06:24:22 faradayos ModemManager[2018]: <msg> ModemManager (version 1.24.2-5.fc45) starting in system bus...
+Dec 27 06:24:22 faradayos systemd[1]: Started ModemManager.service - Modem Manager.
+Dec 27 06:24:27 localhost-live ModemManager[2018]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:04.0': not supported by any plugin
+Id=NetworkManager-dispatcher.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:24 localhost-live systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 27 06:24:24 localhost-live systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 27 06:24:36 localhost-live systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Id=pcscd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+-- No entries --
+Id=switcheroo-control.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:21 faradayos systemd[1]: Starting switcheroo-control.service - Switcheroo Control Proxy service...
+Dec 27 06:24:21 faradayos systemd[1]: Started switcheroo-control.service - Switcheroo Control Proxy service.
+Id=tuned-ppd.service
+StatusErrno=0
+Result=success
+ExecMainStatus=0
+Dec 27 06:24:26 localhost-live systemd[1]: Starting tuned-ppd.service - PPD-to-TuneD API Translation Daemon...
+Dec 27 06:24:27 localhost-live systemd[1]: Started tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+]3008;end=c39c75ef-0691-43b4-9be4-540cdd24c7cc;exit=success\]3008;start=3f3080e2-7c93-44e5-8ae0-318c0675ae90;type=shell;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\$ ]3008;start=7bf3b6e0-3a77-4155-aa1b-a18d8f51c48c;type=command;machineid=24af0905b0d340dbadb88cc177683fa8;user=root;hostname=localhost-live;bootid=82b14f55-399d-49fa-ac3f-afbeaf9767dc;pid=3345;cwd=/tmp/o\__END14__
