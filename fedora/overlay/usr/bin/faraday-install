@@ -20,7 +20,7 @@ case ${1:-} in
     if ! echo "$2" > $CHOICE; then
       [ "$2" = standard ] || { kd --error "The Hardened choice could not be saved, so the installer was not opened."; exit 1; }
     fi
-    exec liveinst ;;
+    exec liveinst > "${XDG_RUNTIME_DIR:-/tmp}/faraday-install.log" 2>&1 ;;
 esac
 if running; then kd --msgbox "The installer is already open."; exit 0; fi
 export FI_EDITION; FI_EDITION=$(cat /usr/share/faraday/edition 2>/dev/null)

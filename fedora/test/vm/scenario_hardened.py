@@ -50,7 +50,8 @@ try:
         vm.run("setenforce 0; tar -xzf /root/overlay.tgz -C / --no-same-owner; restorecon -RF /usr/bin/faraday-* /usr/share/faraday /etc/xdg/autostart; "
                "install -d -o liveuser -g liveuser /run/faraday; pkill -f 'qs -c welcome'")
         time.sleep(3)
-        vm.as_user("nohup faraday-install --live >/tmp/fi.log 2>&1 &")
+        # inside the signed-in session, like the autostart entry (elsewhere it gets no admin rights)
+        vm.run("systemd-run --user -M liveuser@.host --collect -p ExitType=cgroup --unit=app-faraday-install faraday-install --live")
         vmlib.KS_INSTALL += "%post --nochroot\ntar -xzf /root/overlay.tgz -C \"${ANA_INSTALL_PATH:-/mnt/sysroot}\" --no-same-owner\n" \
                             "chroot \"${ANA_INSTALL_PATH:-/mnt/sysroot}\" systemctl enable faraday-harden-pending.service\n%end\n"
     w = ""
@@ -71,7 +72,7 @@ try:
             ok = True; break
     c = vm.run("cat /run/faraday/install-profile")
     check("choice is saved", c.strip() == "hardened", c)
-    check("the installer itself opens", ok)
+    check("the installer itself opens", ok, "" if ok else vm.run("cat /run/user/1000/faraday-install.log; pgrep -af liveinst; journalctl -b --no-pager | grep -iE 'pkexec|polkit|liveinst' | tail -8"))
     time.sleep(25); vm.shot("installer-open")
     vm.report("live windows", windows())
     vm.run("pkill -f webui-desktop; pkill -f bin/anaconda; pkill -f liveinst; sleep 5; pkill -9 -f bin/anaconda; rm -rf /run/anaconda /tmp/anaconda*; anaconda-cleanup >/dev/null 2>&1", 180)
