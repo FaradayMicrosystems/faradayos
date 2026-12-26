@@ -12,6 +12,8 @@
 #   faraday-health --fix ID     run one fix (IDs come from --check --json); system fixes ask for the password
 #   faraday-health --ignore ID  stop showing one problem until it changes (--unignore ID undoes it)
 #   faraday-health --report     print the problem report with personal details removed (what "Report" shows)
+#   faraday-health --send       open that same report as a new GitHub issue in the browser (the user presses
+#                               Submit there; needs a GitHub account). Nothing is sent from this PC by itself.
 #   faraday-health --login      at sign-in: check quietly, open the window only when something new is red
 import glob
 import hashlib
@@ -23,6 +25,7 @@ import socket
 import subprocess
 import sys
 import time
+import urllib.parse
 
 HOME = os.path.expanduser("~")
 USER = os.environ.get("USER") or os.path.basename(HOME)
@@ -35,6 +38,7 @@ SHIPPED_QS = os.environ.get("FARADAY_HEALTH_SHIPPED", "/usr/share/ryoku/config/q
 USER_QS = os.path.join(os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config", "quickshell")
 SYSTEM_HELPER = "/usr/libexec/faraday/health-system"
 UI_DIR = "/usr/share/faraday/health"
+ISSUES = "https://github.com/FaradayMicrosystems/faradayos/issues/new"
 LIVE = USER == "liveuser"
 
 # Ryoku Doctor findings that FaradayOS shows. Everything else Doctor reports is about parts of the full Ryoku
@@ -585,6 +589,21 @@ def main(argv):
         else:
             sys.stdout.write(read(path))
         return 0
+    if a == "--send":
+        path = os.path.join(RUNTIME, "faraday-health-report.txt")
+        text = read(path) or report()
+        first = next((l for l in text.splitlines() if l.startswith("[FAIL]")), "[OK] health report")
+        title = "Health report: " + first.split("] ", 1)[-1][:90]
+        body = "```\n" + text + "\n```"
+        # Browsers and GitHub refuse very long addresses: cut the details, keep the summary at the top
+        url = ISSUES + "?" + urllib.parse.urlencode({"title": title, "labels": "health-report", "body": body})
+        while len(url) > 7500 and len(body) > 500:
+            body = body[:int(len(body) * 0.85)] + "\n... (cut; the full report is saved on the PC)\n```"
+            url = ISSUES + "?" + urllib.parse.urlencode({"title": title, "labels": "health-report", "body": body})
+        rc = subprocess.call(["xdg-open", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print("Opened the report in your browser. Check it, then press Submit there." if rc == 0
+              else "Could not open a browser. Use Copy instead.")
+        return rc
     if a == "--login":
         return login()
     print(__doc__ or open(__file__).read().split("import glob")[0])

@@ -103,6 +103,14 @@ Rectangle {
         }
     }
     Process {
+        id: sender
+        command: ["/usr/bin/faraday-health", "--send"]
+        stdout: StdioCollector {
+            id: sendOut
+            onStreamFinished: root.message = sendOut.text.trim()
+        }
+    }
+    Process {
         id: saver
         command: ["/usr/bin/faraday-health", "--report", "--save"]
         stdout: StdioCollector {
@@ -359,7 +367,8 @@ Rectangle {
             id: reportHead
             width: parent.width
             text: "This is exactly what a report contains. User names, computer and Wi-Fi names, serial numbers, "
-                + "e-mail, IP and MAC addresses are replaced with [removed]. Nothing is sent unless you press Send."
+                + "e-mail, IP and MAC addresses are removed. Send on GitHub opens it in your browser as a public issue: "
+                + "nothing goes anywhere until you press Submit there (needs a GitHub account)."
             color: Tokens.inkDim
             font.family: Tokens.ui
             font.pixelSize: Tokens.fBody
@@ -482,12 +491,12 @@ Rectangle {
                 primary: true
                 onAct: Qt.quit()
             }
-            // Sending needs a small hosted form that files the report; not switched on yet (needs Aurora's OK)
+            // Opens the same text as a GitHub issue in the browser; the user checks it and presses Submit there
             Btn {
                 visible: root.page === "report"
-                text: "Send (not set up yet)"
-                enabled: false
-                opacity: 0.5
+                text: "Send on GitHub"
+                primary: true
+                onAct: sender.running = true
             }
         }
     }
