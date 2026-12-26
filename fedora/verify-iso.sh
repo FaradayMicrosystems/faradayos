@@ -42,6 +42,7 @@ check "Boot splash inside live initramfs"    "lsinitrd \$(find /m/iso -name init
 check "Plymouth script plugin installed"     "ls $R/usr/lib64/plymouth/script.so"
 check "Boot animation plays to the end"       "test -L $R/etc/systemd/system/multi-user.target.wants/faraday-splash-boot.service -a -x $R/usr/libexec/faraday/splash-wait"
 check "Shutdown animation plays to the end"   "test -L $R/etc/systemd/system/poweroff.target.wants/faraday-splash-shutdown.service -a -L $R/etc/systemd/system/reboot.target.wants/faraday-splash-shutdown.service"
+check "Boot animation follows splash-wait clock" "grep -q faraday-t $R/usr/share/plymouth/themes/faraday/faraday.script && grep -q faraday-t $R/usr/libexec/faraday/splash-wait"
 check "Desktop preloads behind the animation" "test -L $R/etc/systemd/system/graphical.target.wants/faraday-desktop-preload.service -a -x $R/usr/libexec/faraday/desktop-preload"
 check "Loading-desktop screen shows the FaradayOS logo" "f=\$(find $R/usr/share/ryoku -path '*reload-cover*' -name logo.png | head -1); test -n \"\$f\" && cmp -s $R/usr/share/faraday/brand/wordmark.png \"\$f\""
 check "Loading-desktop screen is the FaradayOS picture" "test -s $R/usr/share/faraday/brand/loading-desktop.png -a -x $R/usr/libexec/faraday/loading-cover -a -L $R/etc/systemd/user/default.target.wants/faraday-loading-cover.service"
