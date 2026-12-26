@@ -68,7 +68,14 @@ def patch(path):
     if MARK in old:
         return "already patched"
     new = old
-    for a, b in (EDITS_V2 if path.endswith("NotificationColumn.qml") else EDITS_V1):
+    edits = EDITS_V2 if path.endswith("NotificationColumn.qml") else EDITS_V1
+    # Ryoku (24 Dec 2026, "choose which display pop-ups show on") reads the list from its host window
+    # instead of Notifs.popups; the card checks still go by Notifs, so only the first anchor differs.
+    HOST = "    readonly property var popups: win.host.popups\n"
+    if edits is EDITS_V2 and new.count(HOST) == 1:
+        a, b = edits[0]
+        edits = [(HOST, b.replace(a, HOST, 1))] + edits[1:]
+    for a, b in edits:
         if new.count(a) != 1:
             return "SKIPPED (Ryoku changed this file; needs a new patch)"
         new = new.replace(a, b)
