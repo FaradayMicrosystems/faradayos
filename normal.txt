@@ -1,0 +1,17 @@
+FaradayOS hardware test
+Version: FaradayOS v1.12a   Kernel: 7.3.11-300.fc45.x86_64
+Started from: live USB
+Processor: Intel(R) Xeon(R) 6975P-C
+Graphics: VGA compatible controller: Device 1234:1111 (rev 02)
+Screen: Virtual-1 1920x1080
+
+PASS  Boot animation is switched on (rhgb)
+PASS  The boot animation ran for 13.9 s
+PASS  Graphics driver: bochs-drm
+PASS  No graphics driver took over the screen during the animation
+PASS  No failed services
+PASS  Seen on the screen: the logo played to the end
+
+RESULT: PASS (0 notes)
+Saved in /home/liveuser/faraday-hardware-test.txt
+exit=0
