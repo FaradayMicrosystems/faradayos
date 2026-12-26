@@ -24,6 +24,18 @@ if [ -f /usr/share/applications/liveinst.desktop ]; then
   chmod +x ~liveuser/Desktop/liveinst.desktop
   chown -R liveuser:liveuser ~liveuser/.local ~liveuser/Desktop
 fi
+# Password storage on the live USB: liveuser has no password, so the keyring cannot be opened at sign-in and
+# the first app that saves a login (Claude Desktop, browsers, mail) stopped behind a "New keyring password"
+# prompt. Give liveuser an open, passwordless default keyring (gnome-keyring keeps it as a plain file). Live
+# USB only: this runs from livesys, and liveuser is removed on installed systems.
+K=~liveuser/.local/share/keyrings
+if [ ! -e $K/default ]; then
+  mkdir -p $K
+  printf '[keyring]\ndisplay-name=Default keyring\nctime=0\nmtime=0\nlock-on-idle=false\nlock-after=false\n' > $K/Default_keyring.keyring
+  printf 'Default_keyring' > $K/default
+  chmod 700 $K; chmod 600 $K/Default_keyring.keyring $K/default
+  chown -R liveuser:liveuser ~liveuser/.local
+fi
 # The live USB has no login screen: liveuser is already signed in. Turn the installed system's login
 # screen off for this boot only (/run), before it starts (livesys runs before the display manager).
 systemctl mask --runtime sddm.service ryoku-greeter-guard.service
