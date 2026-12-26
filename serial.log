@@ -1,0 +1,468 @@
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=d7af90611a5541eba73564590eeb507d;user=root;hostname=faradayos;machineid=0b39aa8ad2074904bd6814853478712f;bootid=c9e2aa0516b442d5a53909dd3eac598a;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+         Starting [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+         Mounting [0;1;39msysroot.mount[0m - /sysroot...
+[[0;32m  OK  [0m] Mounted [0;1;39msysroot.mount[0m - /sysroot.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+         Starting [0;1;39minitrd-parse-etc.service[0m …ints Configured in the Real Root...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-parse-etc.service[0m …points Configured in the Real Root.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd.target[0m - Initrd Default Target.
+         Starting [0;1;39mdracut-mount.service[0m - dracut mount hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-mount.service[0m - dracut mount hook.
+         Starting [0;1;39mdracut-pre-pivot.service[0m …racut pre-pivot and cleanup hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+         Starting [0;1;39minitrd-cleanup.service[0m - …ing Up and Shutting Down Daemons...
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd.target[0m - Initrd Default Target.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Closed [0;1;39miscsid.socket[0m - Open-iSCSI iscsid Socket.
+[[0;32m  OK  [0m] Closed [0;1;39miscsiuio.socket[0m - Open-iSCSI iscsiuio Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-mount.service[0m - dracut mount hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+         Starting [0;1;39mplymouth-switch-root.serv…e[0m - Plymouth switch root service...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
+         Stopping [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-cleanup.service[0m - …aning Up and Shutting Down Daemons.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Stopped [0;1;39mkmod-static-nodes.service[0m …Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+         Starting [0;1;39minitrd-switch-root.service[0m - Switch Root...
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=03508609090f4b998928588eeb3143dc;user=root;hostname=faradayos;machineid=29c19b7982794f8c9ef0c980b79a1179;bootid=c9e2aa0516b442d5a53909dd3eac598a;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39minitrd-switch-root.service[0m - Switch Root.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-akmods\x2dkey…lice[0m - Slice /system/akmods-keygen.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-kmsconvt.slice[0m - Slice /system/kmsconvt.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+         Expecting device [0;1;39mdev-zram0.device[0m - /dev/zram0...
+[[0;32m  OK  [0m] Reached target [0;1;39mclonesetup.target[0m - Local dm-clone Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39mimports.target[0m - Image Downloads.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-switch-root.target[0m - Switch Root.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-ask-password.…[0m User Interactively for a Password.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-cryptenroll.s…[0mcryption Enrollment Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-factory-reset.socket[0m - Factory Reset Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-audit.socket[0m - Journal Audit Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-mute-console.…[0mnsole Output Muting Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-oomd.socket[0m -… Out-Of-Memory (OOM) Killer Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-repart.socket[0m…Disk Repartitioning Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-basic.…[0mReport System Basic Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-cgroup…ket[0m - CGroup Report Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-files.…cket[0m - Report Files Metrics Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report-sign-p…[0migning Socket (Local Software Key).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-report.socket[0m - System Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-moni…t[0m - Resolve Monitor Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-varl…t[0m - Resolve Service Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-block…[0mock Device Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-storage-fs.so…[0mile System Backed Storage Provider.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysinstall.socket[0m - System Install Tool.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysupdate.socket[0m - System Updates.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-userdbd.socket[0m - User Database Manager Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-network-generator…[0mk Units from Kernel Command Line...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-network-generator…[0mork Units from Kernel Command Line.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+         Starting [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39mlvm2-monitor.service[0m - Mo…using dmeventd or progress polling.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-userdbd.service[0m - User Database Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-journalctl-metric…[0m - Journal Metrics Report Socket...
+         Starting [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket...
+         Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl-me…et[0m - Journal Metrics Report Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journalctl.socket[0m - Journal Log Access Socket.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-zram0.device[0m - /dev/zram0.
+         Starting [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+         Activating swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0...
+[[0;32m  OK  [0m] Activated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-bootctl.socke…[0mBoot Loader Control Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39mfaraday-splash-boot.servi…[0mS boot animation play to the end...
+         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
+         Starting [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-userdb-load-crede…[0mr/group Records from Credentials...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-userdb-load-crede…[0mser/group Records from Credentials.
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Mounting [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System...
+         Starting [0;1;39mauditd.service[0m - Security Audit Logging Service...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Mounted [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System.
+[[0;32m  OK  [0m] Reached target [0;1;39mrpc_pipefs.target[0m.
+[[0;32m  OK  [0m] Started [0;1;39mauditd.service[0m - Security Audit Logging Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+         Starting [0;1;39maudit-rules.service[0m - Load Audit Rules...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Finished [0;1;39maudit-rules.service[0m - Load Audit Rules.
+[[0m[0;31m*     [0m] (1 of 2) Job faraday-splash-boot.service/start running (6s / 1min 2s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job faraday-splash-boot.service/start running (7s / 1min 2s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job faraday-splash-boot.service/start running (7s / 1min 2s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job ldconfig.service/start running (3s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job ldconfig.service/start running (4s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job ldconfig.service/start running (4s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job faraday-splash-boot.service/start running (9s / 1min 2s)
+M[K[     [0;31m*[0m] (1 of 2) Job faraday-splash-boot.service/start running (10s / 1min 2s)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job faraday-splash-boot.service/start running (10s / 1min 2s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job ldconfig.service/start running (6s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job ldconfig.service/start running (7s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job ldconfig.service/start running (7s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job faraday-splash-boot.service/start running (12s / 1min 2s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job faraday-splash-boot.service/start running (13s / 1min 2s)
+M[K[[0m[0;31m*     [0m] (1 of 2) Job faraday-splash-boot.service/start running (13s / 1min 2s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) Job ldconfig.service/start running (9s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 2) Job ldconfig.service/start running (10s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job ldconfig.service/start running (10s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) Job faraday-splash-boot.service/start running (15s / 1min 2s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 2) Job faraday-splash-boot.service/start running (16s / 1min 2s)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job faraday-splash-boot.service/start running (16s / 1min 2s)
+M[K[     [0;31m*[0m] (2 of 2) Job ldconfig.service/start running (12s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (2 of 2) Job ldconfig.service/start running (13s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job ldconfig.service/start running (13s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mfaraday-splash-boot.servi…[0myOS boot animation play to the end.
+[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (16s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (16s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (17s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (17s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (18s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (18s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (19s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (19s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (20s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (20s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (21s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (21s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (22s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (22s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (23s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (23s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (24s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (24s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (25s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (25s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (26s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (27s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (27s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (28s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (28s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (29s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (29s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (30s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (30s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (31s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (31s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (32s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (32s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (33s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (33s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (34s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (34s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (35s / no limit)
+M[K[     [0;31m*[0m] Job ldconfig.service/start running (35s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (36s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (36s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (37s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (37s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[K         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mcups.path[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Started [0;1;39mryoku-snapshot-menu.path[0m - Ryoku snapshot boot menu trigger.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39mplocate-updatedb.timer[0m - Update the plocate database daily.
+[[0;32m  OK  [0m] Started [0;1;39mraid-check.timer[0m - Weekly RAID setup health check.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39munbound-anchor.timer[0m - dai…f the root trust anchor for DNSSEC.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mavahi-daemon.socket[0m -…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mcups.socket[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39miscsid.socket[0m - Open-iSCSI iscsid Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39miscsiuio.socket[0m - Open-iSCSI iscsiuio Socket.
+         Starting [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket...
+[[0;32m  OK  [0m] Listening on [0;1;39msshd-unix-local.socke…[0mtemd-ssh-generator, AF_UNIX Local).
+[[0;32m  OK  [0m] Listening on [0;1;39msssd-kcm.socket[0m - SSS…ros Cache Manager responder socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-logind-varlin…[0mer Login Management Varlink Socket.
+         Starting [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus...
+[[0;32m  OK  [0m] Listening on [0;1;39mpcscd.socket[0m - PC/SC Smart Card Daemon Activation Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Started [0;1;39mdbus-broker.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mabrtd.service[0m - ABRT Daemon...
+         Starting [0;1;39makmods-keygen@akmods-keyg…[0ms Secure boot MOK Key Generation...
+         Starting [0;1;39mauthselect-apply-changes.…rvice[0m - Apply authselect changes...
+         Starting [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack...
+         Starting [0;1;39mdkms.service[0m - Builds and… new kernel modules through DKMS...
+         Starting [0;1;39mdracut-shutdown.service[0m -…store /run/initramfs on shutdown...
+         Starting [0;1;39mfaraday-rebrand.service[0m - FaradayOS branding...
+[[0;32m  OK  [0m] Started [0;1;39mfirewalld.service[0m - firewalld - dynamic firewall daemon.
+         Starting [0;1;39mflatpak-add-fedora-repos.…[0m Add Fedora flatpak repositories...
+[[0;32m  OK  [0m] Started [0;1;39mirqbalance.service[0m - irqbalance daemon.
+         Starting [0;1;39mlivesys.service[0m - Initialization for live environments...
+         Starting [0;1;39mlm_sensors.service[0m - Hardware Monitoring Sensors...
+         Starting [0;1;39mmcelog.service[0m - Machine Check Exception Logging Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mnvidia-powerd.service[0m - nvidia-powerd service.
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+         Starting [0;1;39mrtkit-daemon.service[0m - Re…imeKit Scheduling Policy Service...
+         Starting [0;1;39mswitcheroo-control.servic…[0mSwitcheroo Control Proxy service...
+         Starting [0;1;39msystemd-homed.service[0m - Home Area Manager...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+         Starting [0;1;39mupower.service[0m - Daemon for power management...
+         Starting [0;1;39mfaraday-desktop-preload.s…[0my while the boot animation plays...
+[[0;32m  OK  [0m] Finished [0;1;39mauthselect-apply-changes.service[0m - Apply authselect changes.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-shutdown.service[0m - Restore /run/initramfs on shutdown.
+[[0;32m  OK  [0m] Started [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[[0;32m  OK  [0m] Finished [0;1;39mflatpak-add-fedora-repos.…[0m - Add Fedora flatpak repositories.
+[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
+[[0;32m  OK  [0m] Started [0;1;39malsa-state.service[0m - Manag…und Card State (restore and store).
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
+[[0;32m  OK  [0m] Finished [0;1;39mlm_sensors.service[0m - Hardware Monitoring Sensors.
+[[0;32m  OK  [0m] Started [0;1;39mabrtd.service[0m - ABRT Daemon.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-journal-core.service[0m - ABRT coredumpctl message creator.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher.
+[[0;32m  OK  [0m] Started [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Finished [0;1;39mfaraday-rebrand.service[0m - FaradayOS branding.
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+         Starting [0;1;39mModemManager.service[0m - Modem Manager...
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[[0;32m  OK  [0m] Started [0;1;39mupower.service[0m - Daemon for power management.
+         Stopping [0;1;39mabrt-journal-core.service[0m…ABRT coredumpctl message creator...
+         Stopping [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher...
+         Stopping [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher...
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-oops.service[0m - ABRT kernel log watcher.
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-journal-core.service[0m - ABRT coredumpctl message creator.
+[[0;32m  OK  [0m] Stopped [0;1;39mabrt-xorg.service[0m - ABRT Xorg log watcher.
+         Stopping [0;1;39mabrtd.service[0m - ABRT Daemon...
+[[0;32m  OK  [0m] Stopped [0;1;39mabrtd.service[0m - ABRT Daemon.
+[[0;32m  OK  [0m] Finished [0;1;39makmods-keygen@akmods-keyg…[0mods Secure boot MOK Key Generation.
+[[0;32m  OK  [0m] Reached target [0;1;39makmods-keygen.target[0m.
+         Starting [0;1;39makmods.service[0m - Builds a…ll new kmods from akmod packages...
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Started [0;1;39mModemManager.service[0m - Modem Manager.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[[0;32m  OK  [0m] Finished [0;1;39mdkms.service[0m - Builds and…ll new kernel modules through DKMS.
+[[0;32m  OK  [0m] Finished [0;1;39makmods.service[0m - Builds a…tall new kmods from akmod packages.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mryoku-greeter-guard.service[0m.
+See 'systemctl status ryoku-greeter-guard.service' for details.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+         Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
+         Starting [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon...
+         Starting [0;1;39mtuned.service[0m - Dynamic System Tuning Daemon...
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Started [0;1;39mgssproxy.service[0m - GSSAPI Proxy Daemon.
+[[0;32m  OK  [0m] Finished [0;1;39mNetworkManager-wait-onlin…vice[0m - Network Manager Wait Online.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-online.target[0m - Network is Online.
+         Starting [0;1;39mfaraday-vr-setup.service[0m …WiVRn/ALVR, SteamVR permissions)...
+[[0;32m  OK  [0m] Reached target [0;1;39mnfs-client.target[0m - NFS client services.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-veritysetup.…[0m - Remote Verity Protected Volumes.
+         Starting [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart...
+         Starting [0;1;39mrsyslog.service[0m - System Logging Service...
+         Starting [0;1;39mstratisd.service[0m - Stratis daemon...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart.
+[[0;32m  OK  [0m] Finished [0;1;39mlivesys.service[0m - Initialization for live environments.
+         Starting [0;1;39mlivesys-late.service[0m - La…ialization for live environments...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+         Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[[0;32m  OK  [0m] Finished [0;1;39mlivesys-late.service[0m - La…itialization for live environments.
+         Starting [0;1;39mchronyd.service[0m - NTP client/server...
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=2f7a896cb274402b89ac6cbecbf342d1;user=root;hostname=localhost-live;machineid=29c19b7982794f8c9ef0c980b79a1179;bootid=c9e2aa0516b442d5a53909dd3eac598a;pid=2013;pidfdid=4535;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=2ea67f90e9aa445da38b5ec2eac190a4;type=service\P+q6E616D65\
+FaradayOS v1.07a
+Kernel 7.3.10-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=c1025d5614df43f280ff1d2b2a2c54f9;user=root;hostname=localhost-live;machineid=29c19b7982794f8c9ef0c980b79a1179;bootid=c9e2aa0516b442d5a53909dd3eac598a;pid=2013;pidfdid=4535;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+[?2004l]3008;start=3dd8d91a-8898-4ad9-aa61-d8f3035b1bea;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\pgrep -u liveuser -f '^qs.-c.shell$' >/dev/null && pgrep -x niri >/dev/null && echo UP || echo DOWN
+echo __END''1__
+]3008;end=3dd8d91a-8898-4ad9-aa61-d8f3035b1bea;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=9d699d06-65fc-4459-a9cc-79a817fdeda2;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\DOWN
+]3008;end=9d699d06-65fc-4459-a9cc-79a817fdeda2;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=7be3cac3-2c95-4ea9-a83a-caa1d0e75da8;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END1__
+]3008;end=7be3cac3-2c95-4ea9-a83a-caa1d0e75da8;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=837ebdf5-b986-4c11-8d07-7b590624c753;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\Claude Desktop installed. Open "Claude" from the app menu (needs a paid Claude plan). To update: sudo /usr/libexec/faraday/addon-claude-desktop
+@@RESULT claudedesk ok 0
+]3008;end=837ebdf5-b986-4c11-8d07-7b590624c753;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=a33be393-1727-4406-a599-d833c1f2600e;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END2__
+]3008;end=a33be393-1727-4406-a599-d833c1f2600e;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=865850fb-cb53-445d-acd5-d56310eca52a;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\total 0
+drwx------. 2 liveuser liveuser  40 Dec 26 14:11 [0m[01;34m.[0m
+drwxr-xr-x. 9 liveuser liveuser 180 Dec 26 14:12 [01;34m..[0m
+2806 /usr/bin/gnome-keyring-daemon --daemonize --login
+2892 /usr/bin/gnome-keyring-daemon --daemonize --login
+]3008;end=865850fb-cb53-445d-acd5-d56310eca52a;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=94ecb127-bfe9-4d73-a2c0-82f2a8be5679;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END3__
+]3008;end=94ecb127-bfe9-4d73-a2c0-82f2a8be5679;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=19b261d9-7fd7-49ff-aab2-aebe2d018dc3;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\]3008;end=19b261d9-7fd7-49ff-aab2-aebe2d018dc3;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=68cee793-7faf-4710-a23d-6d41ccbb9158;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END4__
+]3008;end=68cee793-7faf-4710-a23d-6d41ccbb9158;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=a2c84ba3-954b-49d8-afd5-6bf07363b001;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\]3008;end=a2c84ba3-954b-49d8-afd5-6bf07363b001;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=c31337a8-045e-4de2-867b-d90726444eb0;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END5__
+]3008;end=c31337a8-045e-4de2-867b-d90726444eb0;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=60072553-b471-4e92-b81a-175f6e8d8488;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\/usr/sbin/grim
+/usr/sbin/grim
+]3008;end=60072553-b471-4e92-b81a-175f6e8d8488;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=5c04f98a-1d68-4408-8bff-e95b51f4e0e2;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END6__
+]3008;end=5c04f98a-1d68-4408-8bff-e95b51f4e0e2;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=9440c6a5-e1ee-40a0-94cc-a2e0e12ecd9e;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\]3008;end=9440c6a5-e1ee-40a0-94cc-a2e0e12ecd9e;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=46013a82-5e1e-4b44-8c3b-33698c0a1d5e;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END7__
+]3008;end=46013a82-5e1e-4b44-8c3b-33698c0a1d5e;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=5c797e70-42b6-4c7d-b09a-e011ff13fa53;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\]3008;end=5c797e70-42b6-4c7d-b09a-e011ff13fa53;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=cd938557-2ea8-4e0c-b994-8e3544a21bdc;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END8__
+]3008;end=cd938557-2ea8-4e0c-b994-8e3544a21bdc;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=d77caa20-e551-43a6-8d19-1d8759b7ca91;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Title: "Claude"
+  App ID: "com.anthropic.Claude"
+]3008;end=d77caa20-e551-43a6-8d19-1d8759b7ca91;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=f36272ad-8497-4615-9341-7ba8654226f1;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END9__
+]3008;end=f36272ad-8497-4615-9341-7ba8654226f1;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=40f10597-2fa1-4fbd-b436-69af862b1d33;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\total 8
+drwx------.  2 liveuser liveuser   80 Dec 26 14:12 [0m[01;34m.[0m
+drwxr-xr-x. 11 liveuser liveuser  220 Dec 26 14:12 [01;34m..[0m
+-rw-------.  1 liveuser liveuser   15 Dec 26 14:12 default
+-rw-------.  1 liveuser liveuser 1104 Dec 26 14:12 Default_keyring.keyring
+[keyring]
+display-name=Default keyring
+ctime=0
+mtime=0
+lock-on-idle=false
+lock-after=false
+
+[2]
+item-type=0
+display-name=Secret Portal token for com.anthropic.Claude
+binary-secret=534E5B3B13F4747F736A74DC217F5B78AD4B77D11DB1C1C574B6F4E73C0D1F1CA654B1DD7AB4739BA04B1C200AC27AA4D3BBC96482EE8881643DE71E637DC17C
+mtime=1798258360
+ctime=1798258360
+
+[2:attribute0]
+name=app_id
+type=string
+value=com.anthropic.Claude
+
+[3]
+7036 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+]3008;end=40f10597-2fa1-4fbd-b436-69af862b1d33;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=2ed8971b-299e-4251-b3a9-a35664c81fc5;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END10__
+]3008;end=2ed8971b-299e-4251-b3a9-a35664c81fc5;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=54626f05-9d57-4447-8539-148eec2fdb9a;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\rc=0
+x
+]3008;end=54626f05-9d57-4447-8539-148eec2fdb9a;exit=success\]3008;start=e9fef6ab-b35a-434e-9f2e-5a87816ebebb;type=shell;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\$ ]3008;start=18105218-8a32-4fe0-9f15-9713c9555631;type=command;machineid=29c19b7982794f8c9ef0c980b79a1179;user=root;hostname=localhost-live;bootid=c9e2aa05-16b4-42d5-a539-09dd3eac598a;pid=2897;cwd=/root\__END11__

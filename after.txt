@@ -1,0 +1,31 @@
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Title: "Claude"
+  App ID: "com.anthropic.Claude"
+---
+total 8
+drwx------.  2 liveuser liveuser   80 Dec 26 14:12 .
+drwxr-xr-x. 11 liveuser liveuser  220 Dec 26 14:12 ..
+-rw-------.  1 liveuser liveuser   15 Dec 26 14:12 default
+-rw-------.  1 liveuser liveuser 1104 Dec 26 14:12 Default_keyring.keyring
+[keyring]
+display-name=Default keyring
+ctime=0
+mtime=0
+lock-on-idle=false
+lock-after=false
+
+[2]
+item-type=0
+display-name=Secret Portal token for com.anthropic.Claude
+binary-secret=534E5B3B13F4747F736A74DC217F5B78AD4B77D11DB1C1C574B6F4E73C0D1F1CA654B1DD7AB4739BA04B1C200AC27AA4D3BBC96482EE8881643DE71E637DC17C
+mtime=1798258360
+ctime=1798258360
+
+[2:attribute0]
+name=app_id
+type=string
+value=com.anthropic.Claude
+
+[3]
+7036 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring

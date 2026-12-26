@@ -1,0 +1,5 @@
+total 0
+drwx------. 2 liveuser liveuser  40 Dec 26 14:11 .
+drwxr-xr-x. 9 liveuser liveuser 180 Dec 26 14:12 ..
+2806 /usr/bin/gnome-keyring-daemon --daemonize --login
+2892 /usr/bin/gnome-keyring-daemon --daemonize --login
