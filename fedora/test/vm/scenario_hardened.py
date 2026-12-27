@@ -96,7 +96,7 @@ try:
     check("NVIDIA boot options are set", "modprobe.blacklist=nouveau" in vm.run("cat /proc/cmdline"))
     vm.report("harden log", vm.run("cat /var/log/faraday-harden.log; journalctl -b -u faraday-harden-pending --no-pager | tail -30; ls /etc/faraday"))
     if "LEFT" in vm.run("test -e /etc/faraday/harden-pending && echo LEFT"): check("lockdown finished", False)
-    vm.run("systemctl reboot"); time.sleep(20); vm.buf = b""
+    vm.send("systemctl reboot\r"); vm.read_until("Linux version|Command line", 300); vm.buf = b""
     vm.login_root(user="root", password="faraday")
     time.sleep(40)
     st = vm.run("faraday-harden status; echo rc=$?")
