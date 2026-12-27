@@ -1,0 +1,77 @@
+Window ID 2:
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Is floating: yes
+  PID: 5894
+  Workspace ID: 1
+  Layout:
+    Tile size: 1188 x 768
+    Workspace-view position: 366, 187
+    Window size: 1180 x 760
+    Window offset in tile: 4 x 4
+
+Window ID 6:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 9874
+  Workspace ID: 1
+  Layout:
+    Tile size: 673 x 180
+    Workspace-view position: 624, 468
+    Window size: 665 x 172
+    Window offset in tile: 4 x 4
+
+Window ID 7:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 9878
+  Workspace ID: 1
+  Layout:
+    Tile size: 673 x 180
+    Workspace-view position: 624, 468
+    Window size: 665 x 172
+    Window offset in tile: 4 x 4
+
+Window ID 10:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 11333
+  Workspace ID: 1
+  Layout:
+    Tile size: 673 x 180
+    Workspace-view position: 624, 468
+    Window size: 665 x 172
+    Window offset in tile: 4 x 4
+
+Window ID 11:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 12106
+  Workspace ID: 1
+  Layout:
+    Tile size: 673 x 180
+    Workspace-view position: 624, 468
+    Window size: 665 x 172
+    Window offset in tile: 4 x 4
+
+Window ID 12: (focused)
+  Title: "FaradayOS Health"
+  App ID: "org.quickshell"
+  Is floating: yes
+  PID: 13209
+  Workspace ID: 1
+  Layout:
+    Tile size: 908 x 688
+    Workspace-view position: 506, 214
+    Window size: 900 x 680
+    Window offset in tile: 4 x 4
+
+2026-12-27 10:39:45 login check: keyring, graphics
+2026-12-27 10:43:03 shell-restore: 1 restored, 1 removed, backup /home/liveuser/.config/quickshell.backup-20261227-104302
+2026-12-27 10:43:03 fix shell-restore: rc=0 Restored 1 file and removed 1 old one. Your copies are in ~/.config/quickshell.backup-20261227-104302. The bar and dock restart now.
+2026-12-27 10:43:06 fix restart-user:faraday-test-userfail.service: rc=1 faraday-test-userfail.service failed again. Send a report so it can be looked at.
+2026-12-27 10:43:53 login check: keyring, graphics, services

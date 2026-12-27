@@ -1,0 +1,23 @@
+total 8
+drwx------. 2 liveuser liveuser  80 Dec 27 10:38 .
+drwxr-xr-x. 8 liveuser liveuser 160 Dec 27 10:38 ..
+-rw-------. 1 liveuser liveuser  15 Dec 27 10:38 default
+-rw-------. 1 liveuser liveuser  91 Dec 27 10:38 Default_keyring.keyring
+Default_keyring
+└─ /org
+  ├─ /org/freedesktop
+  │ ├─ /org/freedesktop/portal
+  │ │ └─ /org/freedesktop/portal/desktop
+  │ └─ /org/freedesktop/secrets
+  │   └─ /org/freedesktop/secrets/collection
+  │     ├─ /org/freedesktop/secrets/collection/Default_5fkeyring
+  │     └─ /org/freedesktop/secrets/collection/session
+  └─ /org/gnome
+    └─ /org/gnome/keyring
+      └─ /org/gnome/keyring/daemon
+b true
+ao 2 "/org/freedesktop/secrets/collection/session" "/org/freedesktop/secrets/collection/Default_5fkeyring"
+Failed to get property Locked on interface org.freedesktop.Secret.Collection: Object does not exist at path “/org/freedesktop/secrets/collection/login”
+b true
+3226 /usr/bin/gnome-keyring-daemon --daemonize --login
+3376 /usr/bin/gnome-keyring-daemon --daemonize --login

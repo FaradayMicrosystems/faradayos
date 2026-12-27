@@ -1,0 +1,16 @@
+  INFO: Launching config: "/usr/share/faraday/health/shell.qml"
+  INFO: Shell ID: "57f52e0277291041fb14566e144fdb65" Path ID "57f52e0277291041fb14566e144fdb65"
+  INFO: Saving logs to "/run/user/1000/quickshell/by-id/ax4nshoqt/log.qslog"
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  INFO: Configuration Loaded

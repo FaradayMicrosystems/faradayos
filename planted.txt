@@ -1,0 +1,2 @@
+Files /usr/share/ryoku/config/quickshell/hub/Hub.qml and /home/liveuser/.config/quickshell/hub/Hub.qml differ
+Only in /home/liveuser/.config/quickshell/hub: OldPanel.qml

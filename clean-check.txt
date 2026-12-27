@@ -1,0 +1,7 @@
+FAIL  Keyring              The keyring is locked.
+      Your keyring did not open when you signed in, so apps will keep asking for its password. If you changed your password recently, the keyring still uses the old one.
+FAIL  3D graphics          No 3D acceleration.
+      The graphics driver is not working, so the FaradayOS desktop and games will be slow or show a black screen. In a virtual machine, turn on 3D acceleration. KDE Plasma (on TTY4) still works.
+OK    Desktop shell files  Match the version FaradayOS ships.
+OK    Services             Nothing has failed.
+OK    Ryoku Doctor         No problems. (11 other Doctor notes do not apply to FaradayOS and are hidden.)

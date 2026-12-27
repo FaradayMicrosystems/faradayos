@@ -1,0 +1,38 @@
+FaradayOS health report
+=======================
+FaradayOS v1.13a (live USB), kernel 7.3.11-300.fc45.x86_64, x86_64
+Session: unknown
+Graphics: Red Hat, Inc. Virtio 1.0 GPU
+
+[FAIL] Keyring: The keyring is locked.
+    Your keyring did not open when you signed in, so apps will keep asking for its password. If you changed your password recently, the keyring still uses the old one.
+[FAIL] 3D graphics: No 3D acceleration.
+    The graphics driver is not working, so the FaradayOS desktop and games will be slow or show a black screen. In a virtual machine, turn on 3D acceleration. KDE Plasma (on TTY4) still works.
+[FAIL] Desktop shell files: 2 files in your home folder differ from the shipped version.
+    They are probably left over from another Ryoku version, and can make the bar, dock or settings misbehave. Some of them use settings this version does not have (such as "motion enabled"). The fix keeps a backup of your copies.
+[FAIL] Services: 2 services failed: faraday-test-broken.service, faraday-test-userfail.service (your account).
+    faraday-test-broken.service
+    faraday-test-userfail.service (your account)
+[OK] Ryoku Doctor: No problems. (12 other Doctor notes do not apply to FaradayOS and are hidden.)
+
+--- 3D graphics details ---
+GPUs: Red Hat, Inc. Virtio 1.0 GPU
+Drivers: 0x1af4=virtio-pci
+Render nodes: /dev/dri/renderD128
+OpenGL: could not start
+Vulkan: llvmpipe (LLVM 23.1.6, 256 bits) (PHYSICAL_DEVICE_TYPE_CPU)
+
+--- Desktop shell files details ---
+changed: hub/Hub.qml
+not in this version: hub/OldPanel.qml
+
+--- Services details ---
+[system] faraday-test-broken.service
+Started faraday-test-broken.service.
+faraday-test-broken.service: Main process exited, code=exited, status=1/FAILURE
+faraday-test-broken.service: Failed with result 'exit-code'.
+
+[user] faraday-test-userfail.service
+Started faraday-test-userfail.service.
+faraday-test-userfail.service: Main process exited, code=exited, status=1/FAILURE
+faraday-test-userfail.service: Failed with result 'exit-code'.

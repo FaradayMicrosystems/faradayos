@@ -1,0 +1,15 @@
+  WARN scene: QML BusIpcHandler at file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[1284:5]: Signal detected: "activeChanged"
+  WARN scene: QML BusIpcHandler at file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[1268:5]: Signal detected: "activeChanged"
+  WARN scene: QML BusIpcHandler at file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[1268:5]: Signal detected: "statusChanged"
+  WARN scene: QML BusIpcHandler at file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[1268:5]: Signal detected: "lastEventChanged"
+  WARN scene: QML BusIpcHandler at file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[1268:5]: Signal detected: "themeChanged"
+  WARN scene: QML BusIpcHandler at file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[1268:5]: Signal detected: "modeChanged"
+  WARN scene: QML BusIpcHandler at file:///home/liveuser/.config/quickshell/shell/ShellBody.qml[1268:5]: Signal detected: "revisionChanged"
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/modules/common/Config.qml[2354:5]: Read of /home/liveuser/.config/ryoku/stage/stage-editor.json failed: File does not exist.
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/modules/common/Persistent.qml[202:5]: Read of /home/liveuser/.local/state/quickshell/states.json failed: File does not exist.
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/modules/common/Config.qml[2354:5]: Read of /home/liveuser/.config/ryoku/stage/stage-editor.json failed: File does not exist.
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/modules/common/Persistent.qml[202:5]: Read of /home/liveuser/.local/state/quickshell/states.json failed: File does not exist.
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/modules/common/Config.qml[2354:5]: Read of /home/liveuser/.config/ryoku/stage/stage-editor.json failed: File does not exist.
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/services/Notifications.qml[695:5]: Read of /home/liveuser/.local/state/quickshell/stage/notifications.json failed: File does not exist.
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/services/Notifications.qml[695:5]: Read of /home/liveuser/.local/state/quickshell/stage/notifications.json failed: File does not exist.
+  WARN scene: QML FileView at file:///home/liveuser/.config/quickshell/stage/services/Notifications.qml[695:5]: Read of /home/liveuser/.local/state/quickshell/stage/notifications.json failed: File does not exist.
