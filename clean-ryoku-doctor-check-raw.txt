@@ -1,0 +1,40 @@
+      this machine has no supported ASUS Aura laptop controller
+  ✓ QMK/VIA keyboard lighting provider
+      this machine has no QMK/VIA keyboard for lighting
+  ✓ display backlight
+      no internal backlight (desktop or external display)
+  ✓ discrete GPU idle drain
+      desktop: no internal panel a discrete GPU could pin awake
+  ✓ stale GPU render pin
+      the active window manager has no render-pin capability
+  ✓ render pin vs panel driver
+      the active window manager has no render-pin capability
+  ✓ power profiles vs AMD GPU
+      not applicable: the active power-profile provider does not expose
+      power-profiles-daemon actions
+  ✓ display resolution
+      ryoku-monitor not installed
+  ✓ phantom Wayland output
+      no phantom outputs; every enabled display reports a real EDID
+  ✓ fingerprint unlock module
+      no fingerprint reader; the unlock module is not needed
+  ✓ Kepler NVIDIA recovery
+      no Kepler NVIDIA GPU detected
+  ✓ NVIDIA boot reliability
+      no NVIDIA GPU detected
+  ✓ NVIDIA update guard hook
+      Fedora kernel-module packages manage their own update hooks
+  ✓ NVIDIA sleep units
+      the NVIDIA sleep units are enabled
+  ✓ pending package config updates
+      no pending package config updates
+  · package install reasons
+      package install reasons is not applicable on this host
+  ✓ orphaned packages
+      no orphaned packages
+
+  ➜ 10 of these can be repaired for you: run ryoku doctor
+
+  ➜ found 2 issues
+    ryoku doctor --ask     work on them with Doctor in Ryoni
+    ryoku doctor --report  write a report for the maintainers

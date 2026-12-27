@@ -1,0 +1,77 @@
+Window ID 2:
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Is floating: yes
+  PID: 6617
+  Workspace ID: 1
+  Layout:
+    Tile size: 1184 x 764
+    Workspace-view position: 368, 169
+    Window size: 1180 x 760
+    Window offset in tile: 2 x 2
+
+Window ID 5:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 9744
+  Workspace ID: 1
+  Layout:
+    Tile size: 669 x 176
+    Workspace-view position: 626, 443
+    Window size: 665 x 172
+    Window offset in tile: 2 x 2
+
+Window ID 6:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 9764
+  Workspace ID: 1
+  Layout:
+    Tile size: 669 x 176
+    Workspace-view position: 626, 443
+    Window size: 665 x 172
+    Window offset in tile: 2 x 2
+
+Window ID 9:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 11242
+  Workspace ID: 1
+  Layout:
+    Tile size: 669 x 176
+    Workspace-view position: 626, 443
+    Window size: 665 x 172
+    Window offset in tile: 2 x 2
+
+Window ID 10:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 12004
+  Workspace ID: 1
+  Layout:
+    Tile size: 669 x 176
+    Workspace-view position: 626, 443
+    Window size: 665 x 172
+    Window offset in tile: 2 x 2
+
+Window ID 11: (focused)
+  Title: "FaradayOS Health"
+  App ID: "org.quickshell"
+  Is floating: yes
+  PID: 13225
+  Workspace ID: 1
+  Layout:
+    Tile size: 904 x 684
+    Workspace-view position: 508, 189
+    Window size: 900 x 680
+    Window offset in tile: 2 x 2
+
+2026-12-27 10:05:50 login check: keyring, graphics
+2026-12-27 10:08:53 shell-restore: 1 restored, 1 removed, backup /home/liveuser/.config/quickshell.backup-20261227-100853
+2026-12-27 10:08:54 fix shell-restore: rc=0 Restored 1 file and removed 1 old one. Your copies are in ~/.config/quickshell.backup-20261227-100853. The bar and dock restart now.
+2026-12-27 10:08:54 fix restart-user:faraday-test-userfail.service: rc=0 Restarted faraday-test-userfail.service.
+2026-12-27 10:09:32 login check: keyring, graphics, services
