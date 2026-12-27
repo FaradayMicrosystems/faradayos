@@ -1,0 +1,29 @@
+usr/share/ryoku/config/quickshell/welcome/parts/art.js:8:        credit: "Hannya mask, Hayashi Kihei · Tokyo National Museum · public domain",
+usr/share/ryoku/config/quickshell/welcome/parts/art.js:9:        source: "https://commons.wikimedia.org/wiki/File:Noh_Mask,_%22Hannya%22_type,_%E8%83%BD%E9%9D%A2_%E8%88%AC%E8%8B%A5.jpg" },
+usr/share/ryoku/config/quickshell/welcome/shell.qml:14:import Ryoku.Ui as RyokuUi
+usr/share/ryoku/config/quickshell/welcome/shell.qml:15:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/shell.qml:29:    RyokuUi.ShellSetting {
+usr/share/ryoku/config/quickshell/welcome/shell.qml:79:        title: I18n.tr("Welcome to Ryoku")
+usr/share/ryoku/config/quickshell/welcome/pages/Keys.qml:4:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/pages/Wallpaper.qml:8:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/pages/Wallpaper.qml:17:    // Ryoku's own picture comes with the tour, so it is here for an account older than it; the
+usr/share/ryoku/config/quickshell/welcome/pages/Wallpaper.qml:78:    // where the colours come from: Ryoku's own or the picture chosen here
+usr/share/ryoku/config/quickshell/welcome/pages/Wallpaper.qml:97:            model: [I18n.tr("Ryoku"), I18n.tr("Wallpaper")]
+usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml:4:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml:7:// step one: the Hannya mask develops on the right, the Ryoku mark stamps in on the left and
+usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml:51:        RyokuMark {
+usr/share/ryoku/config/quickshell/welcome/pages/Hello.qml:64:            title: I18n.tr("Welcome to Ryoku")
+usr/share/ryoku/config/quickshell/welcome/pages/Style.qml:6:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/pages/Style.qml:9:// the four looks every Ryoku app wears, each tile a small window of real controls drawn in its
+usr/share/ryoku/config/quickshell/welcome/pages/Style.qml:72:            lead: I18n.tr("Four looks for every Ryoku app.")
+usr/share/ryoku/config/quickshell/welcome/pages/Ready.qml:4:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/pages/Ready.qml:77:                  + "  ·  " + I18n.tr("Colours") + " " + (page.host.colours === "wallpaper" ? I18n.tr("Wallpaper") : I18n.tr("Ryoku"))
+usr/share/ryoku/config/quickshell/welcome/pages/Subshell.qml:7:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:7:import Ryoku.Ui as RyokuUi
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:8:import Ryoku.Ui.Singletons
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:124:        root.notify(id === "wallpaper" ? I18n.tr("Colours follow your wallpaper") : I18n.tr("Ryoku's colours"),
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:195:    RyokuUi.ShellSetting {
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:201:    RyokuUi.ShellSetting {
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:336:            RyokuMark {
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:349:                    text: I18n.tr("RYOKU")
+usr/share/ryoku/config/quickshell/welcome/Welcome.qml:358:                    text: I18n.tr("First run")

@@ -1,0 +1,342 @@
+427-import Quickshell
+428-import Quickshell.Io
+429:// The Profile plate's customization, kept in ~/.config/ryoku/profile.json and
+430-// watched, so an edit shows on the plate at once and survives a reopen. A single
+431-// object: preset, heroSide, per-block visibility (blocks.<id>), the hero
+--
+442-    property var outcome: null
+443-    property string unsaved: ""
+444:    // bumped when the picture beside profile.json is replaced in place: Qt keeps an image it
+445-    // has loaded by its URL, so figures add this to theirs to load the new picture
+446-    property int pictureRevision: 0
+--
+460-    FileView {
+461-        id: file
+462:        path: store.profileDir + "/profile.json"
+463-        blockLoading: true
+464-        // a write finishes inside setText, so each one reports its own outcome:
+--
+486-        // the edit never reached disk: report it and show what the file still holds
+487-        onSaveFailed: error => {
+488:            store.unsaved = I18n.tr("The system card could not be saved: %1").arg(FileViewError.toString(error));
+489-            store.outcome = { ok: false, error: store.unsaved };
+490-            reload();
+--
+559-// Resolution order, matching ryoku-cmd-record's recordings_dir():
+560-// the RYOKU_SHELL_RECORDINGS_DIR env override, then the Hub's own setting in
+561:// recording.json, then ${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings.
+562-Singleton {
+563-    id: paths
+--
+604-    FileView {
+605-        id: cfgFile
+606:        path: (Quickshell.env("XDG_CONFIG_HOME") || (paths.home + "/.config")) + "/ryoku/recording.json"
+607-        blockLoading: true
+608-        watchChanges: true
+--
+675-    FileView {
+676-        id: file
+677:        path: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/shell.json"
+678-        blockLoading: true
+679-        printErrors: false
+--
+698-// The one translation lookup, shared by every Ryoku surface (Hub, shell, apps,
+699-// the wallpaper picker, the greeter). Source-string-as-key:
+700:// `I18n.tr("Power limit")` returns the current language's string, or the English
+701-// key itself when there is no translation, so the UI is never broken and
+702-// translating is purely additive. English is the source of truth in code; the
+703:// per-language files are generated (see ryoku/i18n/sync.py), so a developer only
+704-// ever writes English.
+705:// The language is a global shell setting (shell.json "language"), set from the
+706:// Settings' Time & language page and read off the settings frame, so changing it
+707:// retranslates every open surface live -- no relogin. The same catalog serves
+708:// the Go installers and the installer's shell (ryoku/i18n/i18n.go,
+709:// installation/backend/lib/i18n.sh), so there is one set of strings for the
+710:// whole system, at /usr/share/ryoku/i18n
+711:// (a dev checkout points RYOKU_I18N_DIR at ryoku/i18n/catalog). Brand kana
+712-// (
+713-, seals) are never wrapped, so they stay put.
+714-Singleton {
+715:    id: i18n
+716:    // the language table, langs.json, shipped next to the catalogs. It is the
+717-    // same file sync.py, the Hub's picker and the Go runtime read, so a new
+718:    // language is added in exactly one place.
+719:    property var langs: []
+720:    // shell.json stores a human-readable choice ("Polski"); this maps any of
+721-    // the table's spellings -- code, English name, native name -- to a file code.
+722-    readonly property var names: {
+723-        var m = { "Auto": "auto" };
+724:        for (var i = 0; i < i18n.langs.length; i++) {
+725:            var l = i18n.langs[i];
+726-            m[l.code] = l.code;
+727-            m[l.name] = l.code;
+--
+730-        return m;
+731-    }
+732:    property string configLang: "auto"     // raw value from shell.json (name or code)
+733:    // A stored value may be a code, a name, or a regional spelling the catalog has no file
+734-    // for ("es-ES", "zh-CN"). Fold it to a shipped code: exact, then hyphen-as-underscore
+735:    // (zh_CN is a real catalog), then the base language (es-ES -> es).
+736-    function _code(v) {
+737-        if (!v || v === "auto")
+738-            return "";
+739:        if (i18n.names[v])
+740:            return i18n.names[v];
+741-        var under = v.replace(/-/g, "_");
+742:        if (i18n.names[under])
+743:            return i18n.names[under];
+744-        var base = v.split(/[-_]/)[0];
+745:        return i18n.names[base] || "";
+746-    }
+747:    readonly property string lang: {
+748:        var sel = i18n._code(i18n.configLang);
+749-        if (sel)
+750-            return sel;
+751:        var n = Qt.locale().name;           // es_ES, pt_BR, pt_PT, fr_FR, en_US, ...
+752:        if (i18n.names[n])
+753:            return i18n.names[n];           // an exact regional catalog (pt_BR)
+754-        var base = n.split("_")[0];
+755:        return i18n.names[base] || "en";
+756-    }
+757-    // text direction. Arabic, Hebrew and Persian read right to left, so a
+--
+759-    // alignment for everything below it.
+760-    readonly property bool rtl: {
+761:        for (var i = 0; i < i18n.langs.length; i++)
+762:            if (i18n.langs[i].code === i18n.lang)
+763:                return i18n.langs[i].dir === "rtl";
+764-        return false;
+765-    }
+766:    readonly property int dir: i18n.rtl ? Qt.RightToLeft : Qt.LeftToRight
+767:    // What a language picker shows. "Auto" first, then every shipped language
+768:    // under its own name, so someone who cannot read the current UI language
+769-    // still recognises theirs. The stored value is the code, and the shell's
+770-    // older human-name values ("Espa
+--
+772-    readonly property var pickerOptions: {
+773-        var out = ["auto"];
+774:        for (var i = 0; i < i18n.langs.length; i++)
+775:            out.push(i18n.langs[i].code);
+776-        return out;
+777-    }
+778-    readonly property var pickerLabels: {
+779:        var m = { "auto": "Auto (system locale)" };
+780:        for (var i = 0; i < i18n.langs.length; i++) {
+781:            var l = i18n.langs[i];
+782-            m[l.code] = l.native === l.name ? l.native : l.native + "  " + l.name;
+783-        }
+784-        return m;
+785-    }
+786:    // The regional-format choices, from the same table: every locale a shipped
+787:    // language implies, plus the two English variants people actually pick.
+788:    readonly property var localeOptions: {
+789-        var out = ["", "en_US", "en_GB"];
+790:        for (var i = 0; i < i18n.langs.length; i++) {
+791:            var code = i18n.langs[i].locale.split(".")[0];
+792-            if (code && out.indexOf(code) < 0)
+793-                out.push(code);
+--
+795-        return out;
+796-    }
+797:    // Where the shipped catalog lives, most specific first: an explicit
+798:    // override (tests, a CI run), a dev checkout's `ryoku/i18n/install.sh`
+799:    // drop, then the packaged location every runtime shares. langs.json sits in
+800:    // the same directory, so probing for it settles the catalog too: a failed
+801-    // load steps to the next candidate rather than needing a stat call QML
+802-    // cannot make.
+803:    readonly property var catalogDirs: [
+804:        Quickshell.env("RYOKU_I18N_DIR") || "",
+805:        (Quickshell.env("XDG_DATA_HOME") || (Quickshell.env("HOME") + "/.local/share")) + "/ryoku/i18n",
+806:        "/usr/share/ryoku/i18n"
+807-    ].filter((d) => d !== "")
+808-    property int dirIndex: 0
+809:    readonly property string catalogDir: i18n.catalogDirs[Math.min(i18n.dirIndex, i18n.catalogDirs.length - 1)]
+810-    function _trPath(l) {
+811:        return i18n.catalogDir + "/" + l + ".json";
+812-    }
+813:    // user/AI-generated translations live in the config dir, so a language the
+814-    // shell did not ship (or a better LLM pass) can be dropped in and layered.
+815-    function _genPath(l) {
+816:        return (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/i18n/" + l + ".json";
+817-    }
+818:    // the global config; language lives under "language".
+819-    Connections {
+820-        target: ShellSettings
+821-        function onChanged(paths) {
+822:            if (BusPath.touches("language", paths))
+823:                i18n._loadCfg();
+824-        }
+825-    }
+826:    // the language table. Loaded before anything else needs it (blockLoading),
+827:    // so `lang` resolves against the real list on the first evaluation.
+828-    FileView {
+829-        id: table
+830:        path: i18n.catalogDir + "/langs.json"
+831-        blockLoading: true
+832-        watchChanges: true
+833-        printErrors: false
+834:        onLoaded: i18n._loadLangs()
+835:        onFileChanged: { reload(); i18n._loadLangs(); }
+836-        // not here: try the next candidate directory, and only give up (empty
+837-        // table, English UI) once the list is exhausted.
+--
+841-            // read once the binding settles. Without this the step never
+842-            // happens on a packaged install (no user drop), /usr/share/ryoku/
+843:            // i18n is never reached, and the picker lists only "Auto" (#241).
+844:            if (i18n.dirIndex < i18n.catalogDirs.length - 1) {
+845:                i18n.dirIndex = i18n.dirIndex + 1;
+846:                Qt.callLater(i18n._loadLangs);
+847-            } else
+848:                i18n.langs = [];
+849-        }
+850-    }
+851:    // the active language's string map; path rebinds when `lang` changes.
+852:    // en.json maps every string to itself, and parsing it cost ~20 MB in every
+853-    // QML process, so English skips the file and tr() hands keys back as-is.
+854:    TextCatalog {
+855-        id: shipped
+856:        path: i18n.lang === "en" ? "" : i18n._trPath(i18n.lang)
+857-    }
+858:    // the user/AI-generated overlay for the active language; empty when absent.
+859:    TextCatalog {
+860-        id: generated
+861:        path: i18n._genPath(i18n.lang)
+862-    }
+863:    Component.onCompleted: { i18n._loadLangs(); i18n._loadCfg(); }
+864:    function _loadLangs() {
+865-        try {
+866-            var t = table.text();
+867:            i18n.langs = t ? ((JSON.parse(t) || {}).languages || []) : [];
+868-        } catch (e) {
+869:            i18n.langs = [];
+870-        }
+871-    }
+872-    function _loadCfg() {
+873:        const v = ShellSettings.get("language", "auto");
+874:        i18n.configLang = typeof v === "string" && v ? v : "auto";
+875-    }
+876-    // the lookup. English key in, translated (or the key) out. A user/AI-generated
+--
+881-            return s;
+882-        var k = "" + s;
+883:        var v = i18n._find(k);
+884-        if (v !== "")
+885-            return v;
+886-        // sync.py strips its keys: look up the words and keep the padding
+887-        var words = k.trim();
+888:        v = words === k || words === "" ? "" : i18n._find(words);
+889-        return v === "" ? s : k.replace(words, function () { return v; });
+890-    }
+--
+927-                + 'copy) printf %s "$1" | wl-copy >/dev/null 2>&1 & ;; esac',
+928-            "sh", target, text, detail,
+929:            I18n.tr("Open"), I18n.tr("Show in folder"), I18n.tr("Copy path")]);
+930-    }
+931-pragma Singleton
+--
+975-    id: root
+976-    property bool is24h: false
+977:    property string formatLocale: ""
+978:    readonly property var locale: formatLocale
+979:        ? Qt.locale(formatLocale.split(".")[0].replace("-", "_")) : Qt.locale()
+980-    function pattern(seconds = false) {
+981-        return root.is24h ? (seconds ? "HH:mm:ss" : "HH:mm")
+--
+1003-    }
+1004-    function format(date, seconds = false) {
+1005:        return date.toLocaleTimeString(root.locale, root.pattern(seconds));
+1006-    }
+1007-    function digits(date) {
+--
+1014-    function load() {
+1015-        root.is24h = ShellSettings.get("general.clock_format_24_h", false) === true;
+1016:        const fl = ShellSettings.get("formatLocale", "");
+1017:        root.formatLocale = typeof fl === "string" ? fl.trim() : "";
+1018-    }
+1019-    Connections {
+1020-        target: ShellSettings
+1021-        function onChanged(paths) {
+1022:            if (BusPath.touches("general.clock_format_24_h", paths) || BusPath.touches("formatLocale", paths))
+1023-                root.load();
+1024-        }
+--
+1413-    // 
+1414- matugen's tonal ramps 
+1415:    // ramp -> tone -> hex. Empty under a fixed named theme (a catalog theme has
+1416-    // no ramps) and before the first write.
+1417-    property var tones: ({})
+--
+1480-    FileView {
+1481-        id: wallFile
+1482:        path: ink.cacheDir + "wallpaper-tone.json"
+1483-        blockLoading: true
+1484-        watchChanges: true
+--
+1489-    FileView {
+1490-        id: tonesFile
+1491:        path: ink.cacheDir + "tones.json"
+1492-        blockLoading: true
+1493-        watchChanges: true
+--
+1588-// 27 pages: adding a setting is a data change, not a placement problem.
+1589-// The bands come from counting the real Hub: 14 controls have 2 options, 21
+1590:// have 3, 9 have 4-6, one has 7, the font catalogue has 25, and islandModules
+1591-// is a true set. Five or more options is never a segmented; nine or more is
+1592-// never inline.
+--
+1658-    }
+1659-    // the control taxonomy, chosen from the option set rather than by taste.
+1660:    // kind: bool | int | ratio | enum | set | catalogue | visual
+1661-    function controlFor(kind, options) {
+1662-        var o = options || 0;
+--
+1666-        if (kind === "set") return "multi";
+1667-        if (kind === "visual") return "gallery";
+1668:        if (kind === "enum" || kind === "catalogue") {
+1669-            if (o <= 4) return "seg";
+1670-            if (o <= 8) return "chips";
+--
+1697-        const build = /\.dev\.(\d+)\+g[0-9a-f]{7,40}$/.exec(clean);
+1698-        if (build)
+1699:            return { index: I18n.tr("UNSTABLE"), number: build[1] };
+1700-        const source = /^unstable-dev(?: 
+1701- ([0-9a-f]{7,40}))?$/.exec(branch || "");
+1702-        if (source)
+1703:            return { index: I18n.tr("UNSTABLE"), number: source[1] || "" };
+1704-        const dash = clean.indexOf("-");
+1705-        if (dash < 0)
+1706:            return { index: I18n.tr("STABLE"), number: "" };
+1707-        const prerelease = clean.slice(dash + 1).trim();
+1708-        const parts = prerelease.split(".");
+--
+1710-        const head = parts.slice(0, -1).join(" ").trim();
+1711-        if (!/^\d+$/.test(tail) || head.length === 0)
+1712:            return { index: I18n.tr("STABLE"), number: "" };
+1713-        return { index: head.toUpperCase(), number: tail };
+1714-    }
+--
+1761-singleton Ink 1.0 Ink.qml
+1762-singleton Paths 1.0 Paths.qml
+1763:singleton I18n 1.0 I18n.qml
+1764-singleton Spans 1.0 Spans.qml
+1765-singleton Silhouette 1.0 Silhouette.qml
+--
+1861-_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Ink_qmlL4unitE
+1862-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qmlL4unitE
+1863:_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qmlL4unitE
+1864-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qmlL4unitE
+1865-_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_Silhouette_qmlL4unitE
+--
+1890-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+1891-_ZZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+1892:_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+1893:_ZZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+1894-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+1895-_ZZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+--
+1964-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml17aotBuiltFunctionsE
+1965-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml7qmlDataE
+1966:_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml17aotBuiltFunctionsE
+1967:_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml7qmlDataE
+1968-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml17aotBuiltFunctionsE
+1969-_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml7qmlDataE

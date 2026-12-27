@@ -1,0 +1,29 @@
+module Ryoku.Ui.Singletons
+export 1.0
+linktarget ryoku-ui-singletons
+optional plugin ryoku-ui-singletons
+classname Ryoku_Ui_SingletonsPlugin
+typeinfo ryoku-ui-singletons.qmltypes
+prefer :/qt/qml/Ryoku/Ui/Singletons/
+singleton Tokens 1.0 Tokens.qml
+singleton Ink 1.0 Ink.qml
+singleton Paths 1.0 Paths.qml
+singleton I18n 1.0 I18n.qml
+singleton Spans 1.0 Spans.qml
+singleton Silhouette 1.0 Silhouette.qml
+singleton VizStyles 1.0 VizStyles.qml
+singleton Ryodecors 1.0 Ryodecors.qml
+singleton ProfileStore 1.0 ProfileStore.qml
+singleton Spawn 1.0 Spawn.qml
+singleton SavedShot 1.0 SavedShot.qml
+singleton Version 1.0 Version.qml
+singleton Wm 1.0 Wm.qml
+singleton TimeFormat 1.0 TimeFormat.qml
+singleton UiPreferences 1.0 UiPreferences.qml
+singleton Bus 1.0 Bus.qml
+singleton ShellSettings 1.0 ShellSettings.qml
+singleton StylePalette 1.0 StylePalette.qml
+
+libryoku-ui-singletons.so
+qmldir
+ryoku-ui-singletons.qmltypes

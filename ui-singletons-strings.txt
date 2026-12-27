@@ -1,0 +1,2092 @@
+VXZw	
+__gmon_start__
+_ITM_deregisterTMCloneTable
+_ITM_registerTMCloneTable
+__cxa_finalize
+_ZN25QQmlEngineExtensionPluginC2EP7QObject
+_Z38qml_register_types_Ryoku_Ui_Singletonsv
+_Z17qmlRegisterModulePKcii
+_ZN25QQmlEngineExtensionPluginD2Ev
+_ZdlPvm
+_ZNK11QObjectData17dynamicMetaObjectEv
+_ZdlPv
+_Z23qUnregisterResourceDataiPKhS0_S0_
+qt_resourceFeatureZstd
+_ZN10QArrayData10deallocateEPS_xx
+_ZdaPv
+_ZdaPvm
+_Z5qHash11QStringViewm
+_Znam
+__memset_chk
+_ZN9QtPrivate12equalStringsE11QStringViewS0_
+__memcpy_chk
+__stack_chk_fail
+_Z9qBadAllocv
+_Znwm
+memcpy
+_ZN9QHashSeed10globalSeedEv
+_Unwind_Resume
+_ZN11QQmlPrivate11qmlregisterENS_16RegistrationTypeEPv
+_ZNK4QUrl6schemeEv
+_ZN9QtPrivate12equalStringsE11QStringView13QLatin1String
+_ZNK4QUrl4pathE6QFlagsINS_25ComponentFormattingOptionEE
+_ZN4QDir9cleanPathERK7QString
+_ZNK7QString10startsWithE5QCharN2Qt15CaseSensitivityE
+_ZN7QString6insertEx5QChar
+__cxa_guard_acquire
+__cxa_atexit
+__cxa_guard_release
+__cxa_guard_abort
+_ZN11QQmlPrivate13qmlunregisterENS_16RegistrationTypeEy
+qt_plugin_query_metadata_v2
+qt_plugin_instance
+_ZN15QtSharedPointer20ExternalRefCountData9getAndRefEPK7QObject
+_Z21qRegisterResourceDataiPKhS0_S0_
+_ZN22QQmlModuleRegistrationC1EPKcPFvvE
+_ZN22QQmlModuleRegistrationD1Ev
+strcmp
+_ZN25QQmlEngineExtensionPlugin11qt_metacastEPKc
+_ZN25QQmlEngineExtensionPlugin11qt_metacallEN11QMetaObject4CallEiPPv
+qt_version_tag
+_ZTVN10__cxxabiv120__si_class_type_infoE
+_ZTI25QQmlEngineExtensionPlugin
+_ZN25QQmlEngineExtensionPlugin16staticMetaObjectE
+_ZN7QObject5eventEP6QEvent
+_ZN7QObject11eventFilterEPS_P6QEvent
+_ZN7QObject10timerEventEP11QTimerEvent
+_ZN7QObject10childEventEP11QChildEvent
+_ZN7QObject11customEventEP6QEvent
+_ZN7QObject13connectNotifyERK11QMetaMethod
+_ZN7QObject16disconnectNotifyERK11QMetaMethod
+_ZN25QQmlEngineExtensionPlugin16initializeEngineEP10QQmlEnginePKc
+_ZThn16_N25QQmlEngineExtensionPlugin16initializeEngineEP10QQmlEnginePKc
+__gcc_personality_v0
+__gxx_personality_v0
+libQt6Qml.so.6
+libQt6Core.so.6
+libstdc++.so.6
+libgcc_s.so.1
+libc.so.6
+GCC_3.3.1
+GCC_3.0
+Qt_6
+GLIBC_ABI_DT_RELR
+GLIBC_2.3.4
+GLIBC_2.4
+GLIBC_2.2.5
+GLIBC_2.14
+Qt_6.12
+CXXABI_1.3
+GLIBCXX_3.4
+CXXABI_1.3.9
+a_&	
+ww'.?
+Ryoku.Ui.Singletons
+qv4cdataP
+qv4cdataP
+. <!<"L
+.#<$<%
+.&<'<(
+.)<*<+
+	.,P
+.-<.</L
+.0<1<2
+.4<5<6L
+.7<8<9
+.:<;<<
+.><?<@L
+.A<B<C
+.F<G<H
+.I<J<K
+.M<N<O
+.Q<R<SL
+.T<U<V
+.W<X<Y
+.Z<[<\
+.]<^<_
+.`<a<b
+.c<d<e
+.f<g<h
+.i<j<k
+.l<m<n
+.o<p<q
+.r<s<t
+.u<v<w
+.x<y<z
+.{<|<}
+qv4cdataP
+tPA.
+. <!p
+."<#
+B)	.*
+B,	.-
+B.	./
+	.0<1
+.7<8P
+.9<:t
+.<<=P
+.><?tP
+.C<D
+qv4cdataP
+qv4cdataP
+qv4cdataP
+,l	P
+l	B,
+;l	P
+P	.7
+qv4cdataP
+. <!P
+."<#<$L
+.%<&
+..</N
+.2<3N
+.C<D<E
+.T<U
+.X<Y
+.\<]
+<^h	P@
+<_P'
+.a<bl
+<ch	P'
+	<gtP
+N	.l
+ttP	
+.o<p<q
+.r<s
+.|<}
+h	PC
+h	PX
+P./R
+h	P=
+qv4cdataP
+<#~4
+.,<-P
+.8<9P
+P*.A
+BB	.C
+qv4cdataP
+qv4cdataP
+qv4cdataP
+	.'<(N
+.)<*
+.+<,
+P).1
+.9<:
+.;<<N
+.><?
+	.@<A
+.D<E
+	.[<\
+qv4cdataP
+qv4cdataP
+@fffff&#@
+33333s
+@33333s
+@33333s&@
+@fffff&
+33333s
+?fffff&
+@33333s
+	./<0h	P%.1
+.A<B
+)BFu
+)BGu
+hvP\
+$lvQ
+chwQ
+?VMd
+&lwQ
+ hxQ
+%BNy
+)BTy
+?VMQ
+(lxQ
+3hyQ
+?4{hzPr
+?VMR
+*lyQ
+.\<]
+sVMf
+)Bcz
+.g<h
+sVM\
+,lzQ
+h{Q.
+.q<r
+l}P)
+.l{Q
+j|PE
+j|Pj
+l}P)
+0l|Q
+l~P)
+2l}Q]
+7VM8
+8VM8
+4l~Q
+IVM/
+.x<y
+qv4cdataP
+	@)\
+h)@>
+33333s
+fffff&#@q=
+.&<'
+h&P#
+h'P#
+ l'Q
+h(P%
+h(P%
+#l(Q
+h)P#
+%l)Q
+h+P;
+'l*Q
+h+P'
+)l+Q
+h-PV
++l,Qi
+h-P8
+h-P8
+-l-Q
+h.P8
+h.P8
+/l.Ql
+h/P8
+h/P8
+1l/Q
+4l0Q
+h1P=
+7l1Q
+h2P=
+h2P6
+h2P=
+qv4cdataP
+,dSGv
+N+L,
+N7L7
+qv4cdataP
+f&D7
+. <!
+.#<$
+.%<&<'h
+P1.(<)
+4	<*
+.+<,l
+.-<.
+.0<1P
+.2<3L
+.4<5
+	.6<7<8h	P
+.9<:
+.=<><?h
+PF.@<A
+.H<I<Jh
+P9.K<L
+.X<Y
+.[<\
+.]<^<_~
+.a<b
+ql	P
+.t<u
+.v<w
+L	.{
+qv4cdataP
+. <!<"
+	<&P
+.2<3
+qv4cdataP
+@33333s
+zv>@
+p=J2@
+Afffff&#@
+.><?<@
+.A<B<CL
+.D<EP
+.F<G<HP
+.I<J<KL
+.L<M<N
+.O<P<Q
+.R<S<T
+.V<W
+.d<e
+.l<m
+.n<o<p
+.q<r<s
+!d P
+qv4cdataP
+zvB`
+fffff&
+b&@b
+[@tE)!X
+@fffff&#@\
+. <!
+."<#
+.)<*
+.+<,
+.-<.
+.1<2
+.3<4
+.5<6
+.9<:<;
+.<<=<>
+.?<@<A
+.D<E<F
+.G<H<I
+.J<K<L
+.O<P<Q
+.R<S<T
+.U<V<W
+.Z<[<\
+.]<^<_
+.`<a<b
+.e<f<g
+.h<i<j
+.k<l<m
+.p<q<r
+.s<t<u
+.v<w<x
+h	PS/
+Ryoku_Ui_SingletonsPlugin
+25Ryoku_Ui_SingletonsPlugin
+fX-/
+Y";6
+DhWP;
+rrK3
+ble{
+'i'&
+2u[Q
+\X=p}l})
+,Boh
+N&$"
+!Q \
+ql|p
+*]hJ
+-UU  
+N]bk
+))Gu
+"?].
+e 6*eW
+mB)A
+sr.pP&`F
+_[ Z
+8RP 
+`Aca
+)D%"
+c0  @
+Y}#qRrHBI
+$#2B"
+`_nr
+}A}%
+|bO`
+Wz"zrA
+8#1<
++"be
+e$".
+,[qm
+hHj0
+<$"B
+dJQHPq
+hTIc
+'>a8q$}%
+wj\W
+r*B<@
+6~<X
+#x!+t
+A=_Q
+el"y
+dA]	
+O3@:
+W$2g
+ZVj'
+mk&>b
+Vx'k
++<Bdk
+Op2 
+].)P
+pA-x
+/y10z
+lS@>+
+B8&!~
+{[:6
+^S76f
+kU?f
+hqbr
+cHb|5
+o#mM
+@^1f
+g{.+
+tG,,
+P7SH
+zIL&r?w
+@5=>
+	>)P
+|0h9
+`pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+// The Profile plate's customization, kept in ~/.config/ryoku/profile.json and
+// watched, so an edit shows on the plate at once and survives a reopen. A single
+// object: preset, heroSide, per-block visibility (blocks.<id>), the hero
+// (source/framing/dither), text overrides, and the chosen vitals/specs. Absent or
+// empty fields fall back to the plate's built-in defaults, so a missing file
+// renders exactly the stock marble plate. Written immediately on every edit, a
+// preference, not a Save-gated setting, so it never joins the Hub's dirty diff.
+Singleton {
+    id: store
+    property var data: ({})
+    readonly property string profileDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku"
+    // the outcome of the write in progress, and the error of a failed write
+    // whose file has not been read back yet
+    property var outcome: null
+    property string unsaved: ""
+    // bumped when the picture beside profile.json is replaced in place: Qt keeps an image it
+    // has loaded by its URL, so figures add this to theirs to load the new picture
+    property int pictureRevision: 0
+    function pictureReplaced() {
+        store.pictureRevision++;
+    }
+    // Studio can replace the file without changing a single profile field.
+    // Watch its name only. CardMedia gets the checked pixels from the backend.
+    FileView {
+        readonly property var hero: store.get("hero", ({}))
+        path: hero.kind === "custom" && /^[a-z0-9_-]+\.[a-z0-9]+$/.test(hero.source || "")
+            ? store.profileDir + "/profile/" + hero.source : ""
+        preload: false
+        watchChanges: true
+        onFileChanged: store.pictureReplaced()
+    }
+    FileView {
+        id: file
+        path: store.profileDir + "/profile.json"
+        blockLoading: true
+        // a write finishes inside setText, so each one reports its own outcome:
+        // async writes coalesce and report a superseded write as saved
+        blockWrites: true
+        watchChanges: true
+        printErrors: false
+        atomicWrites: true
+        // reload() re-reads from disk asynchronously; _load() must run in onLoaded
+        // (when file.text() is fresh), not inline here, or it reads the stale
+        // cached text one write behind and clobbers a just-applied edit.
+        onFileChanged: reload()
+        onLoaded: {
+            store.unsaved = "";
+            store._load();
+        }
+        onLoadFailed: {
+            store.unsaved = "";
+            store.data = ({});
+        }
+        onSaved: {
+            store.unsaved = "";
+            store.outcome = { ok: true, error: "" };
+        }
+        // the edit never reached disk: report it and show what the file still holds
+        onSaveFailed: error => {
+            store.unsaved = I18n.tr("The system card could not be saved: %1").arg(FileViewError.toString(error));
+            store.outcome = { ok: false, error: store.unsaved };
+            reload();
+        }
+    }
+    Component.onCompleted: store._load()
+    function _load() {
+        var t = file.text();
+        if (!t) { store.data = ({}); return; }
+        try { store.data = JSON.parse(t) || ({}); } catch (e) { store.data = ({}); }
+    }
+    // read a dotted path (e.g. "blocks.telemetry", "hero.zoom") defensively;
+    // returns `def` when any segment is missing or the value is null / "".
+    function get(path, def) {
+        var o = store.data;
+        var parts = path.split(".");
+        for (var i = 0; i < parts.length; i++) {
+            if (o === undefined || o === null || typeof o !== "object")
+                return def;
+            o = o[parts[i]];
+        }
+        return (o === undefined || o === null || o === "") ? def : o;
+    }
+    // deep-merge a patch into the store and write through immediately. The merge
+    // is reassigned as a fresh reference (a re-parse) so `data`'s binding
+    // dependents re-evaluate at once: mutating a var in place keeps the same
+    // reference, and QML would not notify. The file write persists it, and
+    // done(ok, error), when given, reports that write exactly once.
+    function put(patch, done) {
+        store._write(store._merge(store.data || ({}), patch), done);
+    }
+    // replace the whole design in one write; {} is the stock plate
+    function replace(value, done) {
+        store._write(value && typeof value === "object" ? value : ({}), done);
+    }
+    function _write(value, done) {
+        var json = JSON.stringify(value, null, 2);
+        store.data = JSON.parse(json);
+        store.outcome = null;
+        file.setText(json);
+        // no outcome: the file view already held this text, which is on disk
+        // unless the failed write that left it there has not been read back yet
+        var result = store.outcome || { ok: store.unsaved === "", error: store.unsaved };
+        store.outcome = null;
+        if (done)
+            done(result.ok, result.error);
+    }
+    function _merge(base, patch) {
+        base = (base && typeof base === "object") ? base : ({});
+        for (var k in patch) {
+            var v = patch[k];
+            if (v && typeof v === "object" && !Array.isArray(v))
+                base[k] = store._merge(base[k], v);
+            else
+                base[k] = v;
+        }
+        return base;
+    }
+    // wipe back to the stock plate.
+    function reset(done) {
+        store.replace(({}), done);
+    }
+upragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+// Where Ryoku keeps things, resolved once for every surface that needs to know.
+// The recordings directory used to be worked out in three places that disagreed:
+// ryoku-cmd-record resolved it properly, the pill's deck hardcoded
+// $HOME/Videos/Recordings, and the Hub's Recording page said so in prose. Set a
+// custom XDG_VIDEOS_DIR and the writer and the list parted company.
+// Resolution order, matching ryoku-cmd-record's recordings_dir():
+// the RYOKU_SHELL_RECORDINGS_DIR env override, then the Hub's own setting in
+// recording.json, then ${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings.
+Singleton {
+    id: paths
+    readonly property string home: Quickshell.env("HOME") || ""
+    // The Pictures folder. A localized desktop keeps it in ~/Im
+genes, ~/Bilder
+    // and so on, and the session exports that as XDG_PICTURES_DIR at login, so
+    // anything that builds ~/Pictures by hand grows a second, empty folder.
+    readonly property string picturesDir: {
+        const xdg = String(Quickshell.env("XDG_PICTURES_DIR") || "");
+        const clean = xdg.replace(/\/+$/, "");
+        return (clean.length > 0 && clean !== paths.home) ? clean : paths.home + "/Pictures";
+    }
+    readonly property string videosDir: {
+        const xdg = Quickshell.env("XDG_VIDEOS_DIR");
+        return (xdg && xdg.length > 0) ? xdg : paths.home + "/Videos";
+    }
+    // The one directory every recording lands in and every list reads.
+    readonly property string recordingsDir: {
+        const env = Quickshell.env("RYOKU_SHELL_RECORDINGS_DIR");
+        if (env && env.length > 0)
+            return env;
+        if (paths.configuredDir.length > 0)
+            return paths.configuredDir;
+        return paths.videosDir + "/Recordings";
+    }
+    // A path as people read it, with ~ for home, so a long one fits its field.
+    function tilde(p: string): string {
+        return paths.home.length > 0 && p.indexOf(paths.home + "/") === 0 ? "~" + p.slice(paths.home.length) : p;
+    }
+    // The Screen capture page's `directory` key; empty means "wherever the default
+    // says", so a user who never touches it keeps following XDG_VIDEOS_DIR.
+    property string configuredDir: ""
+    function refresh() {
+        try {
+            const t = cfgFile.text();
+            const o = t && t.length ? JSON.parse(t) : null;
+            const d = o && typeof o.directory === "string" ? o.directory.trim() : "";
+            paths.configuredDir = d;
+        } catch (e) {
+            paths.configuredDir = "";
+        }
+    }
+    FileView {
+        id: cfgFile
+        path: (Quickshell.env("XDG_CONFIG_HOME") || (paths.home + "/.config")) + "/ryoku/recording.json"
+        blockLoading: true
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: paths.refresh()
+    }
+    Component.onCompleted: refresh()
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Ryoku.Bus
+import "buspath.js" as BusPath
+Singleton {
+    id: root
+    readonly property var data: root._data
+    readonly property bool ready: root._ready
+    // only set by the start-up read
+    readonly property bool fileMissing: root._fileMissing
+    // paths arrive here as QML sequences, test them with touches() or read lastPaths
+    signal changed(var paths)
+    readonly property var lastPaths: root._lastPaths
+    function touches(path, paths) {
+        return BusPath.touches(path, paths);
+    }
+    property var _data: ({})
+    property var _lastPaths: null
+    property bool _ready: false
+    property bool _fileMissing: false
+    property bool _started: false
+    function get(path, fallback) {
+        return BusPath.get(root._data, path, fallback);
+    }
+    function patch(path, value, cb) {
+        return BusClient.call("settings.patch", { path: BusPath.join(path), value: value }, cb);
+    }
+    function _fromFile(atStart) {
+        let next = null;
+        try {
+            const text = file.text();
+            if (text && text.length) {
+                const o = JSON.parse(text);
+                if (o && typeof o === "object" && !Array.isArray(o))
+                    next = o;
+            }
+        } catch (e) {
+            next = null;
+        }
+        if (atStart)
+            root._fileMissing = next === null && !file.loaded;
+        if (next === null)
+            return;
+        // the file has no runtime keys so keep the last frame's
+        const keep = ["caps", "deadKeys", "windowRuleActions", "appOverrideFields"];
+        for (let i = 0; i < keep.length; i++)
+            if (!(keep[i] in next) && root._data && keep[i] in root._data)
+                next[keep[i]] = root._data[keep[i]];
+        // comes back through _onFrame unless the daemon's frame is already in
+        BusClient.seed("settings", next);
+    }
+    function _onFrame(data, info) {
+        if (data === null || typeof data !== "object" || Array.isArray(data))
+            return;
+        root._data = data;
+        root._lastPaths = info ? info.paths : null;
+        root._ready = true;
+        root.changed(root._lastPaths);
+    }
+    FileView {
+        id: file
+        path: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/shell.json"
+        blockLoading: true
+        printErrors: false
+        watchChanges: root._started && !BusClient.connected
+        onFileChanged: reload()
+        onLoaded: {
+            if (root._started && !BusClient.connected)
+                root._fromFile(false);
+        }
+    }
+    Component.onCompleted: {
+        BusClient.subscribe("settings", root._onFrame);
+        root._fromFile(true);
+        root._started = true;
+    }
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Ryoku.Text
+import "buspath.js" as BusPath
+// The one translation lookup, shared by every Ryoku surface (Hub, shell, apps,
+// the wallpaper picker, the greeter). Source-string-as-key:
+// `I18n.tr("Power limit")` returns the current language's string, or the English
+// key itself when there is no translation, so the UI is never broken and
+// translating is purely additive. English is the source of truth in code; the
+// per-language files are generated (see ryoku/i18n/sync.py), so a developer only
+// ever writes English.
+// The language is a global shell setting (shell.json "language"), set from the
+// Settings' Time & language page and read off the settings frame, so changing it
+// retranslates every open surface live -- no relogin. The same catalog serves
+// the Go installers and the installer's shell (ryoku/i18n/i18n.go,
+// installation/backend/lib/i18n.sh), so there is one set of strings for the
+// whole system, at /usr/share/ryoku/i18n
+// (a dev checkout points RYOKU_I18N_DIR at ryoku/i18n/catalog). Brand kana
+// (
+, seals) are never wrapped, so they stay put.
+Singleton {
+    id: i18n
+    // the language table, langs.json, shipped next to the catalogs. It is the
+    // same file sync.py, the Hub's picker and the Go runtime read, so a new
+    // language is added in exactly one place.
+    property var langs: []
+    // shell.json stores a human-readable choice ("Polski"); this maps any of
+    // the table's spellings -- code, English name, native name -- to a file code.
+    readonly property var names: {
+        var m = { "Auto": "auto" };
+        for (var i = 0; i < i18n.langs.length; i++) {
+            var l = i18n.langs[i];
+            m[l.code] = l.code;
+            m[l.name] = l.code;
+            m[l.native] = l.code;
+        }
+        return m;
+    }
+    property string configLang: "auto"     // raw value from shell.json (name or code)
+    // A stored value may be a code, a name, or a regional spelling the catalog has no file
+    // for ("es-ES", "zh-CN"). Fold it to a shipped code: exact, then hyphen-as-underscore
+    // (zh_CN is a real catalog), then the base language (es-ES -> es).
+    function _code(v) {
+        if (!v || v === "auto")
+            return "";
+        if (i18n.names[v])
+            return i18n.names[v];
+        var under = v.replace(/-/g, "_");
+        if (i18n.names[under])
+            return i18n.names[under];
+        var base = v.split(/[-_]/)[0];
+        return i18n.names[base] || "";
+    }
+    readonly property string lang: {
+        var sel = i18n._code(i18n.configLang);
+        if (sel)
+            return sel;
+        var n = Qt.locale().name;           // es_ES, pt_BR, pt_PT, fr_FR, en_US, ...
+        if (i18n.names[n])
+            return i18n.names[n];           // an exact regional catalog (pt_BR)
+        var base = n.split("_")[0];
+        return i18n.names[base] || "en";
+    }
+    // text direction. Arabic, Hebrew and Persian read right to left, so a
+    // surface roots its layout on this and Qt mirrors anchors, rows and text
+    // alignment for everything below it.
+    readonly property bool rtl: {
+        for (var i = 0; i < i18n.langs.length; i++)
+            if (i18n.langs[i].code === i18n.lang)
+                return i18n.langs[i].dir === "rtl";
+        return false;
+    }
+    readonly property int dir: i18n.rtl ? Qt.RightToLeft : Qt.LeftToRight
+    // What a language picker shows. "Auto" first, then every shipped language
+    // under its own name, so someone who cannot read the current UI language
+    // still recognises theirs. The stored value is the code, and the shell's
+    // older human-name values ("Espa
+ol") keep resolving through `names`.
+    readonly property var pickerOptions: {
+        var out = ["auto"];
+        for (var i = 0; i < i18n.langs.length; i++)
+            out.push(i18n.langs[i].code);
+        return out;
+    }
+    readonly property var pickerLabels: {
+        var m = { "auto": "Auto (system locale)" };
+        for (var i = 0; i < i18n.langs.length; i++) {
+            var l = i18n.langs[i];
+            m[l.code] = l.native === l.name ? l.native : l.native + "  " + l.name;
+        }
+        return m;
+    }
+    // The regional-format choices, from the same table: every locale a shipped
+    // language implies, plus the two English variants people actually pick.
+    readonly property var localeOptions: {
+        var out = ["", "en_US", "en_GB"];
+        for (var i = 0; i < i18n.langs.length; i++) {
+            var code = i18n.langs[i].locale.split(".")[0];
+            if (code && out.indexOf(code) < 0)
+                out.push(code);
+        }
+        return out;
+    }
+    // Where the shipped catalog lives, most specific first: an explicit
+    // override (tests, a CI run), a dev checkout's `ryoku/i18n/install.sh`
+    // drop, then the packaged location every runtime shares. langs.json sits in
+    // the same directory, so probing for it settles the catalog too: a failed
+    // load steps to the next candidate rather than needing a stat call QML
+    // cannot make.
+    readonly property var catalogDirs: [
+        Quickshell.env("RYOKU_I18N_DIR") || "",
+        (Quickshell.env("XDG_DATA_HOME") || (Quickshell.env("HOME") + "/.local/share")) + "/ryoku/i18n",
+        "/usr/share/ryoku/i18n"
+    ].filter((d) => d !== "")
+    property int dirIndex: 0
+    readonly property string catalogDir: i18n.catalogDirs[Math.min(i18n.dirIndex, i18n.catalogDirs.length - 1)]
+    function _trPath(l) {
+        return i18n.catalogDir + "/" + l + ".json";
+    }
+    // user/AI-generated translations live in the config dir, so a language the
+    // shell did not ship (or a better LLM pass) can be dropped in and layered.
+    function _genPath(l) {
+        return (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/i18n/" + l + ".json";
+    }
+    // the global config; language lives under "language".
+    Connections {
+        target: ShellSettings
+        function onChanged(paths) {
+            if (BusPath.touches("language", paths))
+                i18n._loadCfg();
+        }
+    }
+    // the language table. Loaded before anything else needs it (blockLoading),
+    // so `lang` resolves against the real list on the first evaluation.
+    FileView {
+        id: table
+        path: i18n.catalogDir + "/langs.json"
+        blockLoading: true
+        watchChanges: true
+        printErrors: false
+        onLoaded: i18n._loadLangs()
+        onFileChanged: { reload(); i18n._loadLangs(); }
+        // not here: try the next candidate directory, and only give up (empty
+        // table, English UI) once the list is exhausted.
+        onLoadFailed: {
+            // The path rebind after stepping does not reliably re-emit
+            // loaded/loadFailed, so the next candidate has to force its own
+            // read once the binding settles. Without this the step never
+            // happens on a packaged install (no user drop), /usr/share/ryoku/
+            // i18n is never reached, and the picker lists only "Auto" (#241).
+            if (i18n.dirIndex < i18n.catalogDirs.length - 1) {
+                i18n.dirIndex = i18n.dirIndex + 1;
+                Qt.callLater(i18n._loadLangs);
+            } else
+                i18n.langs = [];
+        }
+    }
+    // the active language's string map; path rebinds when `lang` changes.
+    // en.json maps every string to itself, and parsing it cost ~20 MB in every
+    // QML process, so English skips the file and tr() hands keys back as-is.
+    TextCatalog {
+        id: shipped
+        path: i18n.lang === "en" ? "" : i18n._trPath(i18n.lang)
+    }
+    // the user/AI-generated overlay for the active language; empty when absent.
+    TextCatalog {
+        id: generated
+        path: i18n._genPath(i18n.lang)
+    }
+    Component.onCompleted: { i18n._loadLangs(); i18n._loadCfg(); }
+    function _loadLangs() {
+        try {
+            var t = table.text();
+            i18n.langs = t ? ((JSON.parse(t) || {}).languages || []) : [];
+        } catch (e) {
+            i18n.langs = [];
+        }
+    }
+    function _loadCfg() {
+        const v = ShellSettings.get("language", "auto");
+        i18n.configLang = typeof v === "string" && v ? v : "auto";
+    }
+    // the lookup. English key in, translated (or the key) out. A user/AI-generated
+    // string wins over the shipped one, which wins over the English key.
+    function tr(s) {
+        void (shipped.revision + generated.revision);
+        if (s === undefined || s === null || s === "")
+            return s;
+        var k = "" + s;
+        var v = i18n._find(k);
+        if (v !== "")
+            return v;
+        // sync.py strips its keys: look up the words and keep the padding
+        var words = k.trim();
+        v = words === k || words === "" ? "" : i18n._find(words);
+        return v === "" ? s : k.replace(words, function () { return v; });
+    }
+    function _find(k) {
+        if (generated.contains(k)) {
+            var g = generated.value(k);
+            if (g !== "")
+                return g;
+        }
+        return shipped.contains(k) ? shipped.value(k) : "";
+    }
+pragma Singleton
+import Quickshell
+// The announcement for a file a capture just wrote. The notification is the
+// only place that file can be opened from, so it carries Open, Show in folder
+// and Copy path: the same three actions a saved recording already offers
+// (ryoku-cmd-recording-saved). notify-send blocks until an action is picked, so
+// the waiter runs detached; the caller must not be the one holding the toast,
+// because the shell keeps going and the ryoshot overlay quits right after the
+// save. There is no timeout: the notification stays in history until it is
+// dismissed, and its buttons have to keep working while it is there. The labels
+// are translated, since the toast outlives the capture.
+Singleton {
+    id: savedShot
+    function notify(title, body, path) {
+        const text = String(title || "");
+        const detail = String(body || "");
+        const target = String(path || "");
+        if (target.length === 0) {
+            Spawn.run(detail.length > 0
+                ? ["notify-send", "-a", "ryoku", text, detail]
+                : ["notify-send", "-a", "ryoku", text]);
+            return;
+        }
+        Spawn.run(["sh", "-c",
+            'a=$(notify-send -a ryoku -i "$1" --action="open=$4" '
+                + '--action="folder=$5" --action="copy=$6" "$2" "$3" 2>/dev/null); '
+                + 'case $a in open) setsid xdg-open "$1" >/dev/null 2>&1 & ;; '
+                + 'folder) setsid xdg-open "$(dirname "$1")" >/dev/null 2>&1 & ;; '
+                + 'copy) printf %s "$1" | wl-copy >/dev/null 2>&1 & ;; esac',
+            "sh", target, text, detail,
+            I18n.tr("Open"), I18n.tr("Show in folder"), I18n.tr("Copy path")]);
+    }
+pragma Singleton
+import QtQuick
+import Quickshell
+import "buspath.js" as BusPath
+// Cross-surface presentation preferences from the daemon-owned shell store.
+Singleton {
+    id: root
+    property bool showJapaneseGloss: true
+    function containsJapanese(value) {
+        return /[\u3040-\u30ff\u3400-\u9fff]/.test(String(value || ""));
+    }
+    function text(value, fallback) {
+        const source = String(value || "");
+        return root.showJapaneseGloss || !root.containsJapanese(source)
+            ? source : String(fallback || "");
+    }
+    function shippedText(value, shippedValue, fallback) {
+        const source = String(value || "");
+        return !root.showJapaneseGloss && source === String(shippedValue || "")
+            ? String(fallback || "") : source;
+    }
+    function brandMark(value) {
+        const source = String(value || "") || "
+        return !root.showJapaneseGloss && source === "
+" ? "R" : source;
+    }
+    function load() {
+        root.showJapaneseGloss = ShellSettings.get("showJapaneseGloss", true) !== false;
+    }
+    Connections {
+        target: ShellSettings
+        function onChanged(paths) {
+            if (BusPath.touches("showJapaneseGloss", paths))
+                root.load();
+        }
+    }
+    Component.onCompleted: root.load()
+pragma Singleton
+import QtQuick
+import Quickshell
+import "buspath.js" as BusPath
+// One wall-clock preference for the shell, Hub and lockscreen. The daemon is
+// the sole writer; its settings topic keeps separate QML processes in sync.
+Singleton {
+    id: root
+    property bool is24h: false
+    property string formatLocale: ""
+    readonly property var locale: formatLocale
+        ? Qt.locale(formatLocale.split(".")[0].replace("-", "_")) : Qt.locale()
+    function pattern(seconds = false) {
+        return root.is24h ? (seconds ? "HH:mm:ss" : "HH:mm")
+                         : (seconds ? "h:mm:ss AP" : "h:mm AP");
+    }
+    function is24HourPattern(pattern) {
+        const unquoted = String(pattern).replace(/'(?:''|[^'])*'/g, "");
+        return !/(?:AP|ap|A|a)/.test(unquoted);
+    }
+    // Keep a custom clock's separators, seconds and quoted text; only its hour
+    // cycle belongs to the global preference.
+    function withHourCycle(pattern) {
+        var hours = false;
+        var meridiem = false;
+        var result = String(pattern).replace(/'(?:''|[^'])*'|AP|ap|A|a|H+|h+/g, function(token) {
+            if (token[0] === "'") return token;
+            if (/^[hH]+$/.test(token)) {
+                hours = true;
+                return root.is24h ? token.toUpperCase() : token.toLowerCase();
+            }
+            meridiem = true;
+            return root.is24h ? "" : token;
+        }).trim();
+        return hours && !root.is24h && !meridiem ? result + " AP" : result;
+    }
+    function format(date, seconds = false) {
+        return date.toLocaleTimeString(root.locale, root.pattern(seconds));
+    }
+    function digits(date) {
+        const hour = root.is24h ? date.getHours() : (date.getHours() % 12 || 12);
+        return String(hour).padStart(2, "0") + String(date.getMinutes()).padStart(2, "0");
+    }
+    function set24h(value) {
+        ShellSettings.patch("general.clock_format_24_h", value === true);
+    }
+    function load() {
+        root.is24h = ShellSettings.get("general.clock_format_24_h", false) === true;
+        const fl = ShellSettings.get("formatLocale", "");
+        root.formatLocale = typeof fl === "string" ? fl.trim() : "";
+    }
+    Connections {
+        target: ShellSettings
+        function onChanged(paths) {
+            if (BusPath.touches("general.clock_format_24_h", paths) || BusPath.touches("formatLocale", paths))
+                root.load();
+        }
+    }
+    Component.onCompleted: root.load()
+e*+II
+dt0X
+buxlDR
+,/ _@
+i~L=
+(L[La
+OG0i
+5'>"
+-d#&
+F+)n
+F$9%
+:=(L8i
+fsmi
+{KqT
+3L_n
+N&!Z
+F3MS
+H	U"
+CZZk
+-<YvE
+Gr^A
+]{"GrQJ
+f$MR
+*:^l!
+>KPeo
+@_(V
+l@j+
+{ONQ
+c*D80
+X+:{
+S\\_
+;B^Xv
+@a7X1M
+xrR6
+aUIWM
+Tj&*
+ubJb)
+g0#LX(p
+q`Fwi{}
+@CAVX
+9A!o
+frA&
+%k!9
+^\Ts
+A~&u
+M8`K
+_"il x
+9K#C
+YeC2	
+ ;Mr"
+{pragma Singleton
+import QtQuick
+import Quickshell
+import Ryoku.Bus
+Singleton {
+    id: root
+    readonly property bool connected: BusClient.connected
+    readonly property string sockPath: BusClient.socketPath
+    readonly property string clientName: BusClient.clientName
+    // data is shared by every subscriber in the process, never mutate it
+    function subscribe(topic, fn) { return BusClient.subscribe(topic, fn); }
+    function unsubscribe(token) { BusClient.unsubscribe(token); }
+    function call(method, args, cb) { return BusClient.call(method, args, cb); }
+    function run(line, cb, stdin) { return BusClient.run(line, cb, stdin); }
+    function ipc(target, fn, args, cb, client) { return BusClient.ipc(target, fn, args, cb, client); }
+    function ipcGet(target, prop, cb, client) { return BusClient.ipcGet(target, prop, cb, client); }
+    function cancel(id) { return BusClient.cancel(id); }
+    function serve(target, handler) { BusClient.serve(target, handler); }
+    function unserve(target, handler) { BusClient.unserve(target, handler); }
+    function _serveAs(handler, target) { BusClient.serveAs(handler, target); }
+?pragma Singleton
+import QtQuick
+import Quickshell
+// Where the shipped decor art set lives on a user box: <Pictures>/ryodecors
+// (Paths.picturesDir, so ~/Im
+genes/ryodecors on a Spanish desktop). The
+// installer seeds it and `ryoku doctor` keeps it current, so it sits beside
+// Wallpapers and livewalls where a user can see and swap it. Decor and Placard
+// resolve their baked art through `dir`; a custom pick keeps its own absolute
+// path, so it never routes through here.
+Singleton {
+    readonly property string dir: "file://" + Paths.picturesDir + "/ryodecors/"
+>	d1
+5[Kj
+-04B
+t05>
+)K	Z
+RJ[K
+"09I
+ED.q
+<KqY
+sVub
+1D1J
+1DT43
+K_O-Q
+})47(
+|jUrB
+c^u5
+TuvZ
+*`jX
+^LS	
+VT71F
+0&)Y
+&cdM
+R"qx
+ni:M
+1*Nn;
+!)4XH
+7=D>(
+E_m;+%=
+JF.4P
+<<Tl
+7>6d
+xG6gI
+HDHP2$
+l\&$
+8YTN(
+H	5A
+X)5E
+PwG4D
+voz{
+JZ@O
+V2%SR
+ g1dj
+kL:R
+PAnx
+wk{m
+{~<8<
+YpG}
+Gwj{4i
+?ijtF15
+t4~7
+%.hl
+Y2jD+
+`n{;O
+rEjDK8N
+)eQ+
+P`KG
+WtqCz
+@r6r
+2ZwTE0C!+
+3%(c
++nie
+:YBD
+p6GNCj
+dY7z
+%zBd
+@^)!
+U~E.
+3AW:
+|Au|QK
+p+@:v
+K*3;Y
+){Se{
+AdWb
+eQjUF
+g// no .pragma library so node can test it
+// a key list that crossed a QML var signal is a sequence and Array.isArray says false
+function split(path) {
+    if (path !== null && typeof path === "object" && typeof path.length === "number") {
+        var out = [];
+        for (var i = 0; i < path.length; i++)
+            out.push(String(path[i]));
+        return out;
+    }
+    var s = path === undefined || path === null ? "" : String(path);
+    return s.length ? s.split(".") : [];
+function join(path) {
+    return split(path).join(".");
+function get(root, path, fallback) {
+    var keys = split(path);
+    var cur = root;
+    for (var i = 0; i < keys.length; i++) {
+        if (cur === null || typeof cur !== "object" || !(keys[i] in cur))
+            return fallback;
+        cur = cur[keys[i]];
+    }
+    return cur === undefined ? fallback : cur;
+function touches(path, changed) {
+    if (changed === null || changed === undefined)
+        return true;
+    var keys = split(path);
+    for (var i = 0; i < changed.length; i++) {
+        var c = split(changed[i]);
+        var n = Math.min(c.length, keys.length);
+        var j = 0;
+        while (j < n && c[j] === keys[j])
+            j++;
+        if (j === n)
+            return true;
+    }
+    return false;
+if (typeof module !== "undefined" && module.exports)
+    module.exports = { split, join, get, touches };
+5+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+// What colour reads on THIS background?
+// A Material role already answers that for a panel: onSurface reads on surface.
+// It answers nothing for a surface that floats on the wallpaper -- the desktop
+// clock, the spectrum, a widget with its backing set to none. Handed onSurface
+// they paint the tone Material chose for a panel that is not there, which on a
+// light scheme is near-black.
+// Two answers, for the two kinds of background: `legible` corrects a role
+// against a colour you have (a panel, a translucent frame over a wallpaper
+// tone); `ramped` picks a tone off matugen's own tonal ramps against the
+// wallpaper luminance the daemon publishes. Both work in CIE L*, where a tone
+// distance is a contrast budget: 40 apart clears 3:1, 50 apart clears 4.5:1.
+Singleton {
+    id: ink
+    // 
+ contrast maths 
+    function relLum(c) {
+        function lin(u) { return u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4); }
+        return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+    }
+    // WCAG contrast ratio between two opaque colours (1..21).
+    function ratio(a, b) {
+        const la = ink.relLum(a), lb = ink.relLum(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+    }
+    // Composite over an opaque background, so an alpha-tinted fill resolves to
+    // the flat tone the eye actually reads.
+    function blend(over, base) {
+        const a = over.a;
+        return Qt.rgba(over.r * a + base.r * (1 - a),
+                       over.g * a + base.g * (1 - a),
+                       over.b * a + base.b * (1 - a), 1);
+    }
+    function lstar(c) { return ink.lstarFromY(ink.relLum(c)); }
+    function lstarFromY(y) {
+        return y <= 216 / 24389 ? y * 24389 / 27 : Math.cbrt(y) * 116 - 16;
+    }
+    function yFromLstar(l) {
+        return l > 8 ? Math.pow((l + 16) / 116, 3) : l * 27 / 24389;
+    }
+    // A translucent plate laid over a background known only by its tone: what a
+    // card or glass backing does to the wallpaper measured under it.
+    function overLstar(bgL, plate) {
+        return ink.lstarFromY(ink.relLum(plate) * plate.a + ink.yFromLstar(bgL) * (1 - plate.a));
+    }
+    // A hex string as a colour. QML converts one on assignment, but a caller
+    // interpolating a gradient needs the channels.
+    function hex(h) {
+        if (typeof h !== "string" || h.length < 7)
+            return Qt.rgba(0, 0, 0, 1);
+        return Qt.rgba(parseInt(h.substr(1, 2), 16) / 255,
+                       parseInt(h.substr(3, 2), 16) / 255,
+                       parseInt(h.substr(5, 2), 16) / 255, 1);
+    }
+    // Keep `role` when it already clears `minRatio` against `bg` -- the common
+    // case, so a sound palette renders exactly as before -- else walk it toward
+    // the pole `bg` needs until it does. Hue survives the first steps; only a
+    // pathological pairing reaches a near-neutral, and black or white clears
+    // 4.58:1 against anything, so the walk always lands.
+    function legible(bg, role, minRatio) {
+        const target = (minRatio === undefined) ? 4.5 : minRatio;
+        if (ink.ratio(role, bg) >= target)
+            return role;
+        const pole = ink.relLum(bg) > 0.179 ? 0 : 1;
+        let r = role.r, g = role.g, b = role.b;
+        for (let i = 0; i < 12; ++i) {
+            r += (pole - r) * 0.18;
+            g += (pole - g) * 0.18;
+            b += (pole - b) * 0.18;
+            const c = Qt.rgba(r, g, b, 1);
+            if (ink.ratio(c, bg) >= target)
+                return c;
+        }
+        return Qt.rgba(pole, pole, pole, 1);
+    }
+    // 
+ the wallpaper as a background 
+    // The daemon's luminance map: L* per cell, row-major from the top-left, plus
+    // the frame mean. Parsed from the file text; JsonAdapter does not reliably
+    // repopulate a lazily-created singleton.
+    property var wall: ({})
+    // 50 before the first write, so neither pole is assumed.
+    readonly property real wallLstar: (typeof ink.wall.lstar === "number") ? ink.wall.lstar : 50
+    // The daemon's detail map: the population stddev of L* per cell, same 8x8
+    // shape and row-major order as the grid. null until a map carrying detail is
+    // published, so detailAt falls back to 0 -- an unmeasured wallpaper reads as
+    // perfectly calm rather than blocking placement.
+    readonly property var wallDetail: (ink.wall && ink.wall.detail) ? ink.wall.detail : null
+    // Mean L* under a rect in screen-normalised coordinates. Cells average
+    // whole, so a rect spanning a bright sky and a dark tree resolves to the mid
+    // tone that has to satisfy both.
+    //
+    // ponytail: assumes the picture fills the screen, so a screen fraction is an
+    // image fraction. A wallpaper of another aspect is cropped, which at eight
+    // cells across is under one cell of error. Publish the aspect and map
+    // through the crop if that ever shows.
+    function lstarAt(nx, ny, nw, nh) {
+        const g = ink.wall.grid;
+        const cols = ink.wall.cols | 0;
+        const rows = ink.wall.rows | 0;
+        if (!g || cols <= 0 || rows <= 0 || g.length < cols * rows)
+            return ink.wallLstar;
+        const x0 = ink.cell(nx, cols), x1 = Math.max(x0, ink.cell(nx + nw, cols));
+        const y0 = ink.cell(ny, rows), y1 = Math.max(y0, ink.cell(ny + nh, rows));
+        let sum = 0, n = 0;
+        for (let y = y0; y <= y1; ++y) {
+            for (let x = x0; x <= x1; ++x) {
+                sum += g[y * cols + x];
+                ++n;
+            }
+        }
+        return n > 0 ? sum / n : ink.wallLstar;
+    }
+    // Clamped so an off-screen or mid-drag rect still samples a real cell.
+    function cell(v, n) { return Math.max(0, Math.min(n - 1, Math.floor(v * n))); }
+    // Mean detail (local contrast, in L* units) under a rect in screen-normalised
+    // coordinates. Same whole-cell clamping as lstarAt, so the two read the same
+    // cells for the same rect. 0 when no detail map is published.
+    function detailAt(nx, ny, nw, nh) {
+        const d = ink.wallDetail;
+        const cols = ink.wall.cols | 0;
+        const rows = ink.wall.rows | 0;
+        if (!d || cols <= 0 || rows <= 0 || d.length < cols * rows)
+            return 0;
+        const x0 = ink.cell(nx, cols), x1 = Math.max(x0, ink.cell(nx + nw, cols));
+        const y0 = ink.cell(ny, rows), y1 = Math.max(y0, ink.cell(ny + nh, rows));
+        let sum = 0, n = 0;
+        for (let y = y0; y <= y1; ++y) {
+            for (let x = x0; x <= x1; ++x) {
+                sum += d[y * cols + x];
+                ++n;
+            }
+        }
+        return n > 0 ? sum / n : 0;
+    }
+    // The screen-normalised TOP-LEFT where a box of normalised size nw x nh sits
+    // most comfortably, staying marginN off every edge. Scans candidate top-lefts
+    // on the cell lattice and minimises
+    //     detailAt(...) + 0.35 * |lstarAt(...) - wallLstar|.
+    //
+    // The two terms answer one question. A widget floating on the wallpaper inks
+    // itself from a SINGLE measured tone (lstarAt over its own rect), so it wants
+    // a patch that is both quiet -- low detail, nothing busy for its edge to fight
+    // -- and close to the frame mean, so the one tone it picked reads evenly
+    // across the whole box. The 0.35 keeps detail the lead term (a few L* of tonal
+    // drift is worth about one L* of contrast noise) while still nudging off a
+    // quiet-but-off-tone patch.
+    //
+    // Deterministic and allocation-free in the loop (it re-resolves under a
+    // binding on every wallpaper change): no candidate array, no per-candidate
+    // closure. Ties break toward the box nearest the screen centre, so the result
+    // is stable and never hugs a corner. Falls back to the centred position with
+    // no map published, or when the box is bigger than the margined area.
+    function calmSpot(nw, nh, marginN) {
+        const fx = (1 - nw) / 2, fy = (1 - nh) / 2; // centred fallback
+        const g = ink.wall.grid;
+        const cols = ink.wall.cols | 0, rows = ink.wall.rows | 0;
+        if (!g || cols <= 0 || rows <= 0 || g.length < cols * rows)
+            return ({ x: fx, y: fy });
+        const hiX = 1 - marginN - nw, hiY = 1 - marginN - nh;
+        if (hiX < marginN || hiY < marginN) // box bigger than the margined area
+            return ({ x: fx, y: fy });
+        // Per axis: the map is square today, but a non-square one must not walk
+        // the y lattice in x steps.
+        const stepX = 1 / cols, stepY = 1 / rows;
+        let bestX = fx, bestY = fy, bestCost = Infinity, bestPull = Infinity;
+        for (let iy = 0; iy < rows; ++iy) {
+            const y = iy * stepY;
+            if (y < marginN || y > hiY + 1e-9)
+                continue;
+            for (let ix = 0; ix < cols; ++ix) {
+                const x = ix * stepX;
+                if (x < marginN || x > hiX + 1e-9)
+                    continue;
+                const cost = ink.detailAt(x, y, nw, nh)
+                    + 0.35 * Math.abs(ink.lstarAt(x, y, nw, nh) - ink.wallLstar);
+                // Squared distance of the box centre from the screen centre.
+                const dx = x + nw / 2 - 0.5, dy = y + nh / 2 - 0.5;
+                const pull = dx * dx + dy * dy;
+                if (cost < bestCost - 1e-9 || (cost < bestCost + 1e-9 && pull < bestPull)) {
+                    bestCost = cost;
+                    bestPull = pull;
+                    bestX = x;
+                    bestY = y;
+                }
+            }
+        }
+        return ({ x: bestX, y: bestY });
+    }
+    // 
+ matugen's tonal ramps 
+    // ramp -> tone -> hex. Empty under a fixed named theme (a catalog theme has
+    // no ramps) and before the first write.
+    property var tones: ({})
+    // Which way to move off a background: darker on a light one, lighter on a
+    // dark one. Fix it once per field. Deciding it per element makes neighbours
+    // over a mid-tone picture flip between near-white and near-black, since a
+    // background either side of 50 is a coin toss.
+    function side(bgL) { return bgL >= 50 ? -1 : 1; }
+    function toneOf(bgL, delta, dir, lo, hi) {
+        return Math.max(lo, Math.min(hi, bgL + dir * delta));
+    }
+    // Nearest published tone, or "" with no ramps. matugen emits a fixed set of
+    // stops, so the snap moves a couple of L* and never crosses the background.
+    function tone(ramp, t) {
+        const r = ink.tones[ramp];
+        if (!r)
+            return "";
+        let best = "", bestD = Infinity;
+        for (const k in r) {
+            const d = Math.abs(Number(k) - t);
+            if (d < bestD) {
+                bestD = d;
+                best = r[k];
+            }
+        }
+        return best;
+    }
+    // Ink for a run of text over `bgL`: the full tone range, since near-black
+    // and near-white are exactly what text wants.
+    function inkOver(ramp, seed, bgL, delta) {
+        return ink.at(ramp, seed, ink.toneOf(bgL, delta, ink.side(bgL), 0, 100));
+    }
+    // An accent over `bgL`, moving in `dir`. Held to where the ramps still carry
+    // chroma: below 30 and above 88 every hue reads as black or white, so a
+    // mid-tone wallpaper would otherwise turn a spectrum into bars of soot.
+    function accentOver(ramp, seed, bgL, delta, dir) {
+        return ink.at(ramp, seed, ink.toneOf(bgL, delta, dir, 30, 88));
+    }
+    // `ramp` at `t`, or `seed` (the caller's own role, so the theme's hue
+    // survives) re-lit to the same tone when no ramps are published. HSL
+    // lightness is not L*, but it lands on the right side of the background.
+    function at(ramp, seed, t) {
+        const h = ink.tone(ramp, t);
+        return h.length > 0 ? ink.hex(h) : Qt.hsla(seed.hslHue, seed.hslSaturation, t / 100, 1);
+    }
+    // 
+ sources 
+    function refreshWall() {
+        try {
+            const t = wallFile.text();
+            ink.wall = t && t.length ? (JSON.parse(t) || {}) : {};
+        } catch (e) {
+            ink.wall = {};
+        }
+    }
+    function refreshTones() {
+        try {
+            const t = tonesFile.text();
+            ink.tones = t && t.length ? (JSON.parse(t) || {}) : {};
+        } catch (e) {
+            ink.tones = {};
+        }
+    }
+    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME")
+        || (Quickshell.env("HOME") + "/.cache")) + "/ryoku/"
+    FileView {
+        id: wallFile
+        path: ink.cacheDir + "wallpaper-tone.json"
+        blockLoading: true
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: ink.refreshWall()
+    }
+    FileView {
+        id: tonesFile
+        path: ink.cacheDir + "tones.json"
+        blockLoading: true
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: ink.refreshTones()
+    }
+    Component.onCompleted: {
+        refreshWall();
+        refreshTones();
+    }
+"lw{i
+.R_h
+=kBOx
+5Gc+b\4
+*YCe
+|wQN
+n1*%F
+	Xc>iU
+w}9VO
+cP|a
+Wl~Z
+#V,&R
+H*Ne
+y$MG
+B_J/
+UB9$J
+`ffv$
+rVq&
+1$2""I
+H(	i
+L2G%
+Q/WA
+am9c
+pDY!
+NO>F
+<|qt
+Xh	D
+M{ST
+W&)g
+-XhZ~
+C|a-
+a)}a
+d1=B
+3m B<.
+GSd(
+w+8=%
+wlsd
+	'IQMgY yi Y^
+5K=n4
+uhkd
+pragma Singleton
+import Quickshell
+// Detached children must not inherit Quickshell's crash-recovery handles.
+Singleton {
+    id: spawn
+    // A null value unsets the variable for the child rather than setting it
+    // empty. Process.environment takes the same map.
+    readonly property var env: ({
+            "__QUICKSHELL_CRASH_INFO_FD": null,
+            "__QUICKSHELL_CRASH_DUMP_PID": null,
+            "__QUICKSHELL_CRASH_DUMP_FD": null,
+            "__QUICKSHELL_CRASH_LOG_FD": null,
+            "__QUICKSHELL_CRASH_SIGNAL": null
+        })
+    // run(argv) launches and forgets, like Quickshell.execDetached. The optional
+    // working directory is a desktop entry's Path=; empty keeps our own.
+    function run(command, workingDirectory) {
+        if (!command || command.length === 0)
+            return;
+        const ctx = {
+            "command": command,
+            "environment": spawn.env
+        };
+        if (workingDirectory)
+            ctx.workingDirectory = String(workingDirectory);
+        Quickshell.execDetached(ctx);
+    }
+    function runApp(argv, opts) {
+        if (!argv || argv.length === 0)
+            return;
+        const options = opts || {};
+        const command = ["ryoku-host", "app"];
+        if (options.cwd)
+            command.push("--cwd", String(options.cwd));
+        if (options.label)
+            command.push("--label", String(options.label));
+        command.push("--");
+        for (let i = 0; i < argv.length; i++)
+            command.push(String(argv[i]));
+        spawn.run(command);
+    }
+ypragma Singleton
+import QtQuick
+import Quickshell
+// A cell's width and height come from what its control needs, never from a
+// layout decision made by hand. This is the whole reason the design survives
+// 27 pages: adding a setting is a data change, not a placement problem.
+// The bands come from counting the real Hub: 14 controls have 2 options, 21
+// have 3, 9 have 4-6, one has 7, the font catalogue has 25, and islandModules
+// is a true set. Five or more options is never a segmented; nine or more is
+// never inline.
+Singleton {
+    readonly property int cols: 12
+    // options: how many choices the control offers (0 for sw/step/slid)
+    function of(ctl, options) {
+        var o = options || 0;
+        switch (ctl) {
+        case "sw":      return 4;
+        case "step":    return 4;
+        case "slid":    return 6;
+        case "seg":     return o <= 2 ? 4 : (o === 3 ? 8 : 8);
+        case "chips":   return 10;
+        case "pick":    return 5;
+        case "multi":   return 12;
+        case "gallery": return 12;
+        }
+        return 4;
+    }
+    function rows(ctl) {
+        switch (ctl) {
+        case "gallery": return 3;
+        case "chips":   return 2;
+        case "multi":   return 2;
+        }
+        return 1;
+    }
+    // Bento packing: greedy-fill rows of `cols` columns, then stretch each row
+    // to the full width, so a sheet never ends in a ragged right edge. Input is
+    // the declared spans in order; output is the adjusted spans, same order.
+    // `minSpan` lifts a span that would render below a usable width.
+    function pack(declared, minSpan) {
+        var out = [], row = [], used = 0;
+        function close() {
+            if (row.length === 0) return;
+            var spare = cols - used, i;
+            var each = Math.floor(spare / row.length);
+            for (i = 0; i < row.length; i++) row[i].s += each;
+            row[row.length - 1].s += spare - each * row.length;
+            for (i = 0; i < row.length; i++) out.push(row[i].s);
+            row = []; used = 0;
+        }
+        for (var i = 0; i < declared.length; i++) {
+            var s = Math.min(cols, Math.max(declared[i], minSpan || 1));
+            if (used + s > cols) close();
+            row.push({ s: s });
+            used += s;
+        }
+        close();
+        return out;
+    }
+    // does the control get its own band under the text, or sit beside it?
+    function isBlock(ctl) {
+        return rows(ctl) > 1;
+    }
+    // width to reserve for an inline control so the text column stops short of
+    // it. Overlap is prevented by reservation, not by tuning margins.
+    function inlineWidth(ctl, options, cellWidth) {
+        switch (ctl) {
+        case "sw":   return 54;
+        case "step": return 58;
+        case "slid": return Math.round(cellWidth * 0.42);
+        case "seg":  return Math.max(52, 52 * (options || 2));
+        case "pick": return 0;    // pick owns the cell foot, not a side slot
+        case "text": return 0;    // free entry owns the cell foot, like pick
+        }
+        return 0;
+    }
+    // the control taxonomy, chosen from the option set rather than by taste.
+    // kind: bool | int | ratio | enum | set | catalogue | visual
+    function controlFor(kind, options) {
+        var o = options || 0;
+        if (kind === "bool") return "sw";
+        if (kind === "int") return "step";
+        if (kind === "ratio") return "slid";
+        if (kind === "set") return "multi";
+        if (kind === "visual") return "gallery";
+        if (kind === "enum" || kind === "catalogue") {
+            if (o <= 4) return "seg";
+            if (o <= 8) return "chips";
+            return "pick";
+        }
+        return "sw";
+    }
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Ryoku.Ui.Singletons
+// Packaged testing builds carry their number in the tag. A checkout has
+// only the release version, so its branch and commit identify the build.
+Singleton {
+    id: root
+    property string rawVersion: ""
+    property string _branch: ""
+    readonly property var _edition: root.parseVersion(root.rawVersion, root._branch)
+    readonly property string editionIndex: root._edition.index
+    readonly property string editionNumber: root._edition.number
+    readonly property string editionSummary: {
+        return root.editionNumber.length > 0
+            ? root.editionIndex + " 
+ " + root.editionNumber
+            : root.editionIndex;
+    }
+    function parseVersion(text, branch) {
+        const clean = (text || "").trim();
+        const build = /\.dev\.(\d+)\+g[0-9a-f]{7,40}$/.exec(clean);
+        if (build)
+            return { index: I18n.tr("UNSTABLE"), number: build[1] };
+        const source = /^unstable-dev(?: 
+ ([0-9a-f]{7,40}))?$/.exec(branch || "");
+        if (source)
+            return { index: I18n.tr("UNSTABLE"), number: source[1] || "" };
+        const dash = clean.indexOf("-");
+        if (dash < 0)
+            return { index: I18n.tr("STABLE"), number: "" };
+        const prerelease = clean.slice(dash + 1).trim();
+        const parts = prerelease.split(".");
+        const tail = parts.length > 0 ? parts[parts.length - 1] : "";
+        const head = parts.slice(0, -1).join(" ").trim();
+        if (!/^\d+$/.test(tail) || head.length === 0)
+            return { index: I18n.tr("STABLE"), number: "" };
+        return { index: head.toUpperCase(), number: tail };
+    }
+    property bool _readAgain: false
+    function refresh() {
+        // a read already running may be hung: end it and start again once it has exited
+        if (versionProc.running) {
+            root._readAgain = true;
+            versionProc.running = false;
+            return;
+        }
+        versionProc.running = true;
+        versionLimit.restart();
+    }
+    Process {
+        id: versionProc
+        command: ["sh", "-c", "ryoku version 2>/dev/null && exec ryoku version --branch 2>/dev/null"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const lines = this.text.trim().split("\n");
+                if (lines[0]) {
+                    root._branch = lines[1] || "";
+                    root.rawVersion = lines[0];
+                }
+            }
+        }
+        onExited: {
+            versionLimit.stop();
+            if (root._readAgain) {
+                root._readAgain = false;
+                root.refresh();
+            }
+        }
+    }
+    // the CLI answers in milliseconds; a read that hangs is ended so a later refresh can run
+    Timer {
+        id: versionLimit
+        interval: 10000
+        onTriggered: versionProc.running = false
+    }
+    Component.onCompleted: refresh()
+Smodule Ryoku.Ui.Singletons
+export 1.0
+linktarget ryoku-ui-singletons
+optional plugin ryoku-ui-singletons
+classname Ryoku_Ui_SingletonsPlugin
+typeinfo ryoku-ui-singletons.qmltypes
+prefer :/qt/qml/Ryoku/Ui/Singletons/
+singleton Tokens 1.0 Tokens.qml
+singleton Ink 1.0 Ink.qml
+singleton Paths 1.0 Paths.qml
+singleton I18n 1.0 I18n.qml
+singleton Spans 1.0 Spans.qml
+singleton Silhouette 1.0 Silhouette.qml
+singleton VizStyles 1.0 VizStyles.qml
+singleton Ryodecors 1.0 Ryodecors.qml
+singleton ProfileStore 1.0 ProfileStore.qml
+singleton Spawn 1.0 Spawn.qml
+singleton SavedShot 1.0 SavedShot.qml
+singleton Version 1.0 Version.qml
+singleton Wm 1.0 Wm.qml
+singleton TimeFormat 1.0 TimeFormat.qml
+singleton UiPreferences 1.0 UiPreferences.qml
+singleton Bus 1.0 Bus.qml
+singleton ShellSettings 1.0 ShellSettings.qml
+singleton StylePalette 1.0 StylePalette.qml
+Ryoku_Ui_SingletonsPlugin
+9*3$"
+zPLR
+zPLR
+Qtqt-project!
+x.org.qt-project.Qt.QQmlEngineExtensionInterface
+Ryoku_Ui_SingletonsPlugincuri
+sRyoku.Ui.Singletons
+{"type":"rpm","name":"ryoku-desktop","version":"2.1.0-1.fc45","architecture":"x86_64","osCpe":"cpe:/o:fedoraproject:fedora:45"}
+AVAUATSL
+\$ H
+I9\$ tjL
+tWE1
+A\A]A^]
+[A\A]A^]
+u+UH
+AWAVAUATSH
+T$ H
+tNM9
+[A\A]A^A_]
+AWAVAUATSH
+x[A\A]A^A_]
+0tkD
+tSM9
+L9h u
+tZL9
+H9X u
+[A\A]A^A_]
+L$ H!
+D$ H
+tWL9
+I9\$ u
+tGUH
+[A\]
+[A\]
+GCC: (GNU) 16.2.1 20261029 (Red Hat 16.2.1-3)
+AV:4g1328
+RV:running gcc 16.2.1 20261029
+BV:annobin gcc 16.2.1 20261029
+GW:0x6950762 lto
+SP:3
+SC:1
+CF:8 lto
+FL:-2 lto
+GA:1
+PI:2
+SE:0
+iS:0
+_ZZN9QtPrivate16QMetaTypeForTypeI25Ryoku_Ui_SingletonsPluginE7getDtorEvENUlPKNS_18QMetaTypeInterfaceEPvE_4_FUNES5_S6_
+_ZN25Ryoku_Ui_SingletonsPlugin18qt_static_metacallEP7QObjectN11QMetaObject4CallEiPPv
+_ZN9QtPrivate17MetaObjectForTypeI25Ryoku_Ui_SingletonsPluginvE18metaObjectFunctionEPKNS_18QMetaTypeInterfaceE
+_ZN25Ryoku_Ui_SingletonsPlugin16staticMetaObjectE
+_ZZN9QtPrivate16QMetaTypeForTypeI25Ryoku_Ui_SingletonsPluginE13getDefaultCtrEvENUlPKNS_18QMetaTypeInterfaceEPvE_4_FUNES5_S6_
+_ZTV25Ryoku_Ui_SingletonsPlugin
+_ZN25Ryoku_Ui_SingletonsPluginD2Ev
+_ZN25Ryoku_Ui_SingletonsPluginD1Ev
+_ZThn16_N25Ryoku_Ui_SingletonsPluginD1Ev
+_ZN25Ryoku_Ui_SingletonsPluginD0Ev
+_ZThn16_N25Ryoku_Ui_SingletonsPluginD0Ev
+_ZNK25Ryoku_Ui_SingletonsPlugin10metaObjectEv
+_ZN8QPointerI7QObjectED2Ev
+_ZN8QPointerI7QObjectED1Ev
+_ZN12_GLOBAL__N_111initializerD2Ev.lto_priv.0
+_ZL16qt_resource_data.lto_priv.0
+_ZL16qt_resource_name.lto_priv.0
+_ZL18qt_resource_struct.lto_priv.0
+_ZN12_GLOBAL__N_111initializerD1Ev.lto_priv.0
+_ZN12_GLOBAL__N_111initializerD2Ev.lto_priv.1
+_ZL16qt_resource_data.lto_priv.1
+_ZL16qt_resource_name.lto_priv.1
+_ZL18qt_resource_struct.lto_priv.1
+_ZN12_GLOBAL__N_111initializerD1Ev.lto_priv.1
+_ZN17QArrayDataPointerIDsED2Ev
+_ZN17QArrayDataPointerIDsED1Ev
+_ZN5QHashI7QStringPKN11QQmlPrivate13CachedQmlUnitEED2Ev
+_ZN5QHashI7QStringPKN11QQmlPrivate13CachedQmlUnitEED1Ev
+_ZN5QHashI7QStringPKN11QQmlPrivate13CachedQmlUnitEE14emplace_helperIJS4_EEENS5_8iteratorEOS0_DpOT_.constprop.0
+_ZZN13QGlobalStaticIN14QtGlobalStatic6HolderIN12_GLOBAL__N_112_GLOBAL__N_118Q_QGS_unitRegistryEEEE8instanceEvE6holder
+_ZN5QHashI7QStringPKN11QQmlPrivate13CachedQmlUnitEE14emplace_helperIJS4_EEENS5_8iteratorEOS0_DpOT_.constprop.0.cold
+_ZN5QHashI7QStringPKN11QQmlPrivate13CachedQmlUnitEE7emplaceIJS4_EEENS5_8iteratorEOS0_DpOT_.constprop.0
+_ZN5QHashI7QStringPKN11QQmlPrivate13CachedQmlUnitEE7emplaceIJS4_EEENS5_8iteratorEOS0_DpOT_.constprop.0.cold
+_ZN12_GLOBAL__N_18RegistryC2Ev.constprop.0
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_Tokens_qmlL4unitE
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Ink_qmlL4unitE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qmlL4unitE
+_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qmlL4unitE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qmlL4unitE
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_Silhouette_qmlL4unitE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_VizStyles_qmlL4unitE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_Ryodecors_qmlL4unitE
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_ProfileStore_qmlL4unitE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spawn_qmlL4unitE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_SavedShot_qmlL4unitE
+_ZN21QmlCacheGeneratedCode39_qt_qml_Ryoku_Ui_Singletons_Version_qmlL4unitE
+_ZN21QmlCacheGeneratedCode34_qt_qml_Ryoku_Ui_Singletons_Wm_qmlL4unitE
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_TimeFormat_qmlL4unitE
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_UiPreferences_qmlL4unitE
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Bus_qmlL4unitE
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_ShellSettings_qmlL4unitE
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_StylePalette_qmlL4unitE
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_buspath_jsL4unitE
+_ZN12_GLOBAL__N_18Registry16lookupCachedUnitERK4QUrl
+_ZN12_GLOBAL__N_18RegistryC2Ev.constprop.0.cold
+_ZN14QtGlobalStatic6HolderIN12_GLOBAL__N_112_GLOBAL__N_118Q_QGS_unitRegistryEE5guardE
+_ZGVZN13QGlobalStaticIN14QtGlobalStatic6HolderIN12_GLOBAL__N_112_GLOBAL__N_118Q_QGS_unitRegistryEEEE8instanceEvE6holder
+_ZN14QtGlobalStatic6HolderIN12_GLOBAL__N_112_GLOBAL__N_118Q_QGS_unitRegistryEED1Ev
+_ZN12_GLOBAL__N_18Registry16lookupCachedUnitERK4QUrl.cold
+_ZN14QtGlobalStatic6HolderIN12_GLOBAL__N_112_GLOBAL__N_118Q_QGS_unitRegistryEED2Ev
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_Tokens_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_Tokens_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Ink_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Ink_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_Silhouette_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_Silhouette_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_VizStyles_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_VizStyles_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_Ryodecors_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_Ryodecors_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_ProfileStore_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_ProfileStore_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spawn_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spawn_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_SavedShot_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_SavedShot_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode39_qt_qml_Ryoku_Ui_Singletons_Version_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode39_qt_qml_Ryoku_Ui_Singletons_Version_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode34_qt_qml_Ryoku_Ui_Singletons_Wm_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode34_qt_qml_Ryoku_Ui_Singletons_Wm_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_TimeFormat_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_TimeFormat_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_UiPreferences_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_UiPreferences_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Bus_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Bus_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_ShellSettings_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_ShellSettings_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_StylePalette_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_StylePalette_qml24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_buspath_js24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitE
+_ZZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_buspath_js24validateLookupSignaturesEP10QQmlEnginePN3QV412CompiledData15CompilationUnitEE5state
+_ZZ27qt_plugin_query_metadata_v2E2md
+_ZGVZ18qt_plugin_instanceE9_instance
+_ZZ18qt_plugin_instanceE9_instance
+qt_plugin_instance.cold
+_sub_I_65535_0.0
+_ZN12_GLOBAL__N_1L5dummyE.lto_priv.1
+_ZN12_GLOBAL__N_1L5dummyE.lto_priv.0
+_ZL29ryokuUiSingletonsRegistration
+_sub_I_65535_0.0.cold
+_ZN25Ryoku_Ui_SingletonsPlugin11qt_metacastEPKc
+_ZN25Ryoku_Ui_SingletonsPlugin32qt_staticMetaObjectStaticContentIN12_GLOBAL__N_144qt_meta_tag_ZN25Ryoku_Ui_SingletonsPluginE_tEEE
+_ZN25Ryoku_Ui_SingletonsPlugin11qt_metacallEN11QMetaObject4CallEiPPv
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_buspath_js17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_buspath_js7qmlDataE
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_StylePalette_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_StylePalette_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_ShellSettings_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_ShellSettings_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Bus_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Bus_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_UiPreferences_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode45_qt_qml_Ryoku_Ui_Singletons_UiPreferences_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_TimeFormat_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_TimeFormat_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode34_qt_qml_Ryoku_Ui_Singletons_Wm_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode34_qt_qml_Ryoku_Ui_Singletons_Wm_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode39_qt_qml_Ryoku_Ui_Singletons_Version_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode39_qt_qml_Ryoku_Ui_Singletons_Version_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_SavedShot_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_SavedShot_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spawn_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spawn_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_ProfileStore_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode44_qt_qml_Ryoku_Ui_Singletons_ProfileStore_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_Ryodecors_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_Ryodecors_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_VizStyles_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode41_qt_qml_Ryoku_Ui_Singletons_VizStyles_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_Silhouette_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode42_qt_qml_Ryoku_Ui_Singletons_Silhouette_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Spans_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode36_qt_qml_Ryoku_Ui_Singletons_I18n_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode37_qt_qml_Ryoku_Ui_Singletons_Paths_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Ink_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode35_qt_qml_Ryoku_Ui_Singletons_Ink_qml7qmlDataE
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_Tokens_qml17aotBuiltFunctionsE
+_ZN21QmlCacheGeneratedCode38_qt_qml_Ryoku_Ui_Singletons_Tokens_qml7qmlDataE
+_ZN9QtPrivate16QMetaTypeForTypeI25Ryoku_Ui_SingletonsPluginE4nameE
+_ZN9QtPrivate25QMetaTypeInterfaceWrapperI25Ryoku_Ui_SingletonsPluginE8metaTypeE
+_ZN25Ryoku_Ui_SingletonsPlugin36qt_staticMetaObjectRelocatingContentIN12_GLOBAL__N_144qt_meta_tag_ZN25Ryoku_Ui_SingletonsPluginE_tEEE
+_ZTS25Ryoku_Ui_SingletonsPlugin
+_ZTI25Ryoku_Ui_SingletonsPlugin
+__FRAME_END__
+deregister_tm_clones
+__do_global_dtors_aux
+completed.0
+__do_global_dtors_aux_fini_array_entry
+frame_dummy
+__frame_dummy_init_array_entry
+qt_version_tag_use
+__TMC_END__
+_fini
+_GLOBAL_OFFSET_TABLE_
+_DYNAMIC
+DW.ref.__gcc_personality_v0
+_init
+__GNU_EH_FRAME_HDR
+__dso_handle
+DW.ref.__gxx_personality_v0
+_ZdaPvm@CXXABI_1.3.9
+_ZN9QtPrivate12equalStringsE11QStringView13QLatin1String@Qt_6
+memcpy@GLIBC_2.14
+_ZN25QQmlEngineExtensionPlugin16initializeEngineEP10QQmlEnginePKc@Qt_6
+_ZdlPvm@CXXABI_1.3.9
+_ITM_deregisterTMCloneTable
+_Znwm@GLIBCXX_3.4
+__cxa_finalize@GLIBC_2.2.5
+_ZN7QObject10timerEventEP11QTimerEvent@Qt_6
+_ZN15QtSharedPointer20ExternalRefCountData9getAndRefEPK7QObject@Qt_6
+__stack_chk_fail@GLIBC_2.4
+_Z23qUnregisterResourceDataiPKhS0_S0_@Qt_6
+_ZNK4QUrl6schemeEv@Qt_6
+__cxa_guard_acquire@CXXABI_1.3
+_ZdaPv@GLIBCXX_3.4
+__gmon_start__
+__cxa_guard_abort@CXXABI_1.3
+_Znam@GLIBCXX_3.4
+__memcpy_chk@GLIBC_2.3.4
+_ZdlPv@GLIBCXX_3.4
+_ZN9QtPrivate12equalStringsE11QStringViewS0_@Qt_6
+__cxa_guard_release@CXXABI_1.3
+__gxx_personality_v0@CXXABI_1.3
+_Z5qHash11QStringViewm@Qt_6
+_ZN7QObject5eventEP6QEvent@Qt_6
+_Unwind_Resume@GCC_3.0
+_ZN9QHashSeed10globalSeedEv@Qt_6
+_ZN25QQmlEngineExtensionPluginC2EP7QObject@Qt_6
+qt_plugin_instance
+_Z21qRegisterResourceDataiPKhS0_S0_@Qt_6
+_ZN11QQmlPrivate13qmlunregisterENS_16RegistrationTypeEy@Qt_6
+_ZN7QObject16disconnectNotifyERK11QMetaMethod@Qt_6
+_ZN7QObject11eventFilterEPS_P6QEvent@Qt_6
+qt_plugin_query_metadata_v2
+_ZNK4QUrl4pathE6QFlagsINS_25ComponentFormattingOptionEE@Qt_6
+_ZNK7QString10startsWithE5QCharN2Qt15CaseSensitivityE@Qt_6
+_ZN4QDir9cleanPathERK7QString@Qt_6
+_ZThn16_N25QQmlEngineExtensionPlugin16initializeEngineEP10QQmlEnginePKc@Qt_6
+strcmp@GLIBC_2.2.5
+_ZTVN10__cxxabiv120__si_class_type_infoE@CXXABI_1.3
+qt_version_tag@Qt_6.12
+_ZN22QQmlModuleRegistrationD1Ev@Qt_6
+_ZN22QQmlModuleRegistrationC1EPKcPFvvE@Qt_6
+_ZN25QQmlEngineExtensionPlugin11qt_metacastEPKc@Qt_6
+__cxa_atexit@GLIBC_2.2.5
+_ZN25QQmlEngineExtensionPlugin16staticMetaObjectE@Qt_6
+_ZN10QArrayData10deallocateEPS_xx@Qt_6
+_ZN7QString6insertEx5QChar@Qt_6
+_ZN7QObject13connectNotifyERK11QMetaMethod@Qt_6
+_Z9qBadAllocv@Qt_6
+_ZN25QQmlEngineExtensionPlugin11qt_metacallEN11QMetaObject4CallEiPPv@Qt_6
+qt_resourceFeatureZstd@Qt_6
+_ZTI25QQmlEngineExtensionPlugin@Qt_6
+_ZN25QQmlEngineExtensionPluginD2Ev@Qt_6
+_ITM_registerTMCloneTable
+__memset_chk@GLIBC_2.3.4
+_ZN7QObject10childEventEP11QChildEvent@Qt_6
+_ZN11QQmlPrivate11qmlregisterENS_16RegistrationTypeEPv@Qt_6
+_Z17qmlRegisterModulePKcii@Qt_6
+__gcc_personality_v0@GCC_3.3.1
+_ZN7QObject11customEventEP6QEvent@Qt_6
+_Z38qml_register_types_Ryoku_Ui_Singletonsv
+_ZNK11QObjectData17dynamicMetaObjectEv@Qt_6
+.symtab
+.strtab
+.shstrtab
+.note.gnu.build-id
+.gnu.hash
+.dynsym
+.dynstr
+.gnu.version
+.gnu.version_r
+.rela.dyn
+.rela.plt
+.relr.dyn
+.rodata
+.eh_frame_hdr
+.eh_frame
+.gcc_except_table
+.note.gnu.property
+.note.qt.metadata
+.note.package
+.init
+.plt.sec
+.text
+.fini
+.init_array
+.fini_array
+.data.rel.ro
+.dynamic
+.got
+.data
+.qtversion
+.bss
+.comment
+.annobin.notes
+.gnu.build.attributes
