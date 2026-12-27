@@ -1,0 +1,2 @@
+/home/liveuser/Pictures/Wallpapers/faradayos-setup-2026-12-27-12-53-00.webp
+{"*":{"mute":true,"path":"~/Pictures/Wallpapers/faradayos-setup-2026-12-27-12-53-00.webp","type":"static","volume":100}}
