@@ -27,6 +27,7 @@ MARK_PNG = BRAND + "/mark.png"
 MARK_SVG = BRAND + "/mark.svg"
 WORDMARK = BRAND + "/wordmark.png"
 WALL = BRAND + "/wall.webp"
+TOUR_FIGURE = BRAND + "/tour-figure.webp"
 
 SHARE = "/usr/share/ryoku"
 QML_ROOTS = [SHARE + "/config", SHARE + "/lockscreen", SHARE + "/reload-cover",
@@ -374,6 +375,42 @@ def logos():
                        stderr=subprocess.DEVNULL, check=False)
 
 
+# 4c. First-run tour: Ryoku's own artwork. Each page stands a photographed figure (the Hannya demon mask, statues)
+#     next to a faint kanji (力 is Ryoku's name). The figures become the FaradayOS logo (same file names, so the
+#     tour's code is untouched), their photo credits go, and the kanji are not drawn. Seed and each account's
+#     copy are patched the same, so `ryoku doctor` sees no drift.
+TOUR_FIGURES = ["hannya.webp", "zeus.webp", "hercules.webp", "rikishi.webp", "general.webp"]
+TOUR_EDITS = {
+    # file: (Ryoku's text, FaradayOS text)
+    "parts/Hero.qml": ("readonly property bool _credited: root.creditShown && root.art !== null\n",
+                       "readonly property bool _credited: root.creditShown && root.art !== null && root.art.credit !== \"\"\n"),
+    "parts/Tategaki.qml": ("readonly property var glyphs: Array.from(root.text)\n",
+                           "readonly property var glyphs: []  // FaradayOS: no Ryoku kanji\n"),
+}
+TOUR_CREDIT = re.compile(r'(\n\s*credit: )"[^"\n]*"')
+
+
+def tour_dirs():
+    return [d for d in [SHARE + "/config/quickshell/welcome"] + glob.glob("/home/*/.config/quickshell/welcome")
+            if os.path.isdir(d)]
+
+
+def tour_art():
+    for d in tour_dirs():
+        for fn in TOUR_FIGURES:
+            if os.path.exists(os.path.join(d, "art", fn)):
+                put(TOUR_FIGURE, os.path.join(d, "art", fn))
+        for rel, (old_t, new_t) in TOUR_EDITS.items():
+            path = os.path.join(d, rel)
+            old = read(path)
+            if old and old_t in old:
+                write_if_changed(path, old.replace(old_t, new_t), old)
+        path = os.path.join(d, "parts/art.js")
+        old = read(path)
+        if old:
+            write_if_changed(path, TOUR_CREDIT.sub(r'\1""', old), old)
+
+
 # 5. Looks ("rices"): FaradayOS wallpaper on the default look, FaradayOS name and
 #    mark in every look's brand layer, fastfetch text and logo.
 def rices():
@@ -578,6 +615,17 @@ def check():
     for path in cover_files():
         if path.startswith(SHARE) and COVER_EDITS[os.path.basename(path)][1] not in (read(path) or ""):
             left.append("%s: loading screen is not just the logo" % path)
+    for d in [x for x in tour_dirs() if x.startswith(SHARE)]:
+        for fn in TOUR_FIGURES:
+            f = os.path.join(d, "art", fn)
+            if os.path.exists(f) and os.path.exists(TOUR_FIGURE) and not same(TOUR_FIGURE, f):
+                left.append("%s: Ryoku artwork in the first-run tour" % f)
+        for rel, (old_t, _) in TOUR_EDITS.items():
+            if old_t in (read(os.path.join(d, rel)) or ""):
+                left.append("%s: Ryoku %s in the first-run tour" % (os.path.join(d, rel),
+                                                                    "kanji" if "Tategaki" in rel else "photo credit"))
+        if TOUR_CREDIT.search(re.sub(r'credit: ""', "", read(os.path.join(d, "parts/art.js")) or "")):
+            left.append("%s: Ryoku photo credits in the first-run tour" % os.path.join(d, "parts/art.js"))
     sd = read(STORE_DESKTOP)
     if sd and not re.search(r"^Icon=%s$" % STORE_ICON, sd, flags=re.M):
         left.append("%s: Ryoku store icon" % STORE_DESKTOP)
@@ -636,7 +684,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, en_overlay, qml, scripts, desktop_files, store, marks, loading_cover, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, en_overlay, qml, scripts, desktop_files, store, marks, loading_cover, logos, tour_art, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
