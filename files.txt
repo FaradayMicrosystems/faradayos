@@ -1,0 +1,13 @@
+./etc/dnf/libdnf5-plugins/actions.d/ryoku-snapper.actions
+./ryoku-2.1.0-1.fc45.x86_64.rpm
+./usr/bin/ryoku
+./usr/bin/ryoku-host
+./usr/lib/systemd/system/ryoku-boot-guard.service
+./usr/lib/systemd/system/ryoku-boot-seal-shutdown.service
+./usr/lib/systemd/system/ryoku-boot-seal.path
+./usr/lib/systemd/system/ryoku-boot-seal.service
+./usr/lib/tmpfiles.d/ryoku.conf
+./usr/libexec/ryoku/ryoku-dnf-snapshot
+./usr/share/libalpm/hooks/05-ryoku-eac.hook
+./usr/share/libalpm/hooks/99-ryoku-eac.hook
+./usr/share/ryoku/packages/fedora.tsv
