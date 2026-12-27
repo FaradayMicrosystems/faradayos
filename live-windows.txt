@@ -1,0 +1,11 @@
+Window ID 4: (focused)
+  Title: "Anaconda Web UI"
+  App ID: "slitherer"
+  Is floating: no
+  PID: 7367
+  Workspace ID: 1
+  Layout:
+    Tile size: 942 x 966
+    Scrolling position: column 1, tile 1
+    Window size: 938 x 962
+    Window offset in tile: 2 x 2

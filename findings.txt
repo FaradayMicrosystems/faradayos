@@ -1,0 +1,18 @@
+every Hardened setting is on ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+$ Profile: hardened
+  on   Settings files
+  on   Kernel settings in use
+  on   Kernel start options in use
+  OFF  Firewall closed by default
+  on   Remote sign-in off
+  on   Automatic security updates
+  on   Sign-in lock
+  on   SELinux enforcing
+rc=1
+login screen runs inactive○ sddm.service - Simple Desktop Display Manager
+     Loaded: loaded (/usr/lib/systemd/system/sddm.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: inactive (dead)
+       Docs: man:sddm(1)
+             man:sddm.conf(5)
