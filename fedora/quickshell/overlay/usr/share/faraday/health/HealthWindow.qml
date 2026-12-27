@@ -20,13 +20,13 @@ Rectangle {
     readonly property color bad: "#e5534b"
     readonly property color amber: "#d9a33b"
 
-    property var data: null
+    property var info: null
     property bool busy: true
     property string message: ""
     // checks | report (FARADAY_HEALTH_PAGE=report opens the report preview first)
     property string page: Quickshell.env("FARADAY_HEALTH_PAGE") === "report" ? "report" : "checks"
     property string reportText: ""
-    readonly property var results: root.data ? root.data.results : []
+    readonly property var results: root.info ? root.info.results : []
     readonly property var open: root.results.filter(r => r.status === "fail" && !r.ignored)
     property real arrival: 0
 
@@ -72,7 +72,7 @@ Rectangle {
             id: checkOut
             onStreamFinished: {
                 try {
-                    root.data = JSON.parse(checkOut.text);
+                    root.info = JSON.parse(checkOut.text);
                 } catch (e) {
                     root.message = "The health check could not run. In a terminal: faraday-health --check";
                 }
@@ -166,7 +166,7 @@ Rectangle {
             anchors.right: parent.right
             anchors.rightMargin: Tokens.s6
             anchors.verticalCenter: parent.verticalCenter
-            text: root.data ? root.data.version + (root.data.live ? "  LIVE USB" : "") : ""
+            text: root.info ? root.info.version + (root.info.live ? "  LIVE USB" : "") : ""
             color: Tokens.inkFaint
             font.family: Tokens.mono
             font.pixelSize: Tokens.fTiny
@@ -202,10 +202,10 @@ Rectangle {
                 height: 44
                 radius: 22
                 anchors.verticalCenter: parent.verticalCenter
-                color: root.busy && !root.data ? Tokens.line : root.open.length ? root.bad : root.good
+                color: root.busy && !root.info ? Tokens.line : root.open.length ? root.bad : root.good
                 Text {
                     anchors.centerIn: parent
-                    text: root.busy && !root.data ? "…" : root.open.length ? "!" : "✓"
+                    text: root.busy && !root.info ? "…" : root.open.length ? "!" : "✓"
                     color: "white"
                     font.family: Tokens.ui
                     font.pixelSize: 24
@@ -216,7 +216,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 2
                 Text {
-                    text: !root.data ? "Checking this PC..."
+                    text: !root.info ? "Checking this PC..."
                         : root.open.length === 0 ? "Everything looks good"
                         : root.open.length === 1 ? "1 thing needs fixing" : root.open.length + " things need fixing"
                     color: Tokens.ink
@@ -225,7 +225,7 @@ Rectangle {
                     font.weight: Font.DemiBold
                 }
                 Text {
-                    text: !root.data ? "Keyring, 3D graphics, desktop shell files, services and Ryoku Doctor."
+                    text: !root.info ? "Keyring, 3D graphics, desktop shell files, services and Ryoku Doctor."
                         : root.open.length ? "Press a fix button. Each one says what it changes." : "Nothing to do. You can close this window."
                     color: Tokens.inkDim
                     font.family: Tokens.ui

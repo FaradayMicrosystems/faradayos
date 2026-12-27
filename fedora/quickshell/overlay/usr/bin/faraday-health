@@ -149,6 +149,58 @@ def gpu_names():
     return names
 
 
+def gl_renderer():
+    """OpenGL renderer of the default GPU, through EGL without a window (Mesa and NVIDIA both support this).
+    Returns the renderer string, or "" when OpenGL cannot start."""
+    import ctypes
+    try:
+        egl = ctypes.CDLL("libEGL.so.1")
+        gl = ctypes.CDLL("libGL.so.1")
+    except OSError:
+        return ""
+    vp = ctypes.c_void_p
+    egl.eglGetDisplay.restype = vp
+    egl.eglGetDisplay.argtypes = [vp]
+    egl.eglInitialize.argtypes = [vp, vp, vp]
+    egl.eglBindAPI.argtypes = [ctypes.c_uint]
+    egl.eglChooseConfig.argtypes = [vp, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(vp), ctypes.c_int,
+                                    ctypes.POINTER(ctypes.c_int)]
+    egl.eglCreateContext.restype = vp
+    egl.eglCreateContext.argtypes = [vp, vp, vp, vp]
+    egl.eglMakeCurrent.argtypes = [vp, vp, vp, vp]
+    egl.eglDestroyContext.argtypes = [vp, vp]
+    egl.eglTerminate.argtypes = [vp]
+    gl.glGetString.restype = ctypes.c_char_p
+    gl.glGetString.argtypes = [ctypes.c_uint]
+    dpy = egl.eglGetDisplay(None)
+    if not dpy or not egl.eglInitialize(dpy, None, None):
+        return ""
+    try:
+        egl.eglBindAPI(0x30A2)  # EGL_OPENGL_API
+        attrs = (ctypes.c_int * 5)(0x3040, 0x0008, 0x3033, 0x0004, 0x3038)  # RENDERABLE=GL, SURFACE=PBUFFER
+        cfg, n = vp(), ctypes.c_int(0)
+        if not egl.eglChooseConfig(dpy, attrs, ctypes.byref(cfg), 1, ctypes.byref(n)) or n.value < 1:
+            cfg = vp(None)  # EGL_KHR_no_config_context
+        ctx = egl.eglCreateContext(dpy, cfg, None, None)
+        if not ctx or not egl.eglMakeCurrent(dpy, None, None, ctx):
+            return ""
+        name = gl.glGetString(0x1F01) or b""  # GL_RENDERER
+        egl.eglMakeCurrent(dpy, None, None, None)
+        egl.eglDestroyContext(dpy, ctx)
+        return name.decode(errors="replace")
+    finally:
+        egl.eglTerminate(dpy)
+
+
+def gl_renderer_safe():
+    # In a child process, so a crashing driver cannot take the check down with it
+    rc, out, _ = run([sys.executable, "-I", __file__, "--gl-renderer"], 20)
+    return out.strip() if rc == 0 else ""
+
+
+SOFTWARE_GL = re.compile(r"llvmpipe|softpipe|swrast|software", re.I)
+
+
 def check_graphics():
     title = "3D graphics"
     gpus = pci_gpus()
@@ -156,10 +208,13 @@ def check_graphics():
     render = sorted(glob.glob("/dev/dri/renderD*"))
     rc, out, err = run(["vulkaninfo", "--summary"], 20)
     devices = re.findall(r"deviceType\s*=\s*(\S+).*?deviceName\s*=\s*([^\n]+)", out, re.S)
-    hw = [n.strip() for t, n in devices if "CPU" not in t]
-    raw = "GPUs: %s\nDrivers: %s\nRender nodes: %s\nVulkan: %s" % (
+    vk_hw = [n.strip() for t, n in devices if "CPU" not in t]
+    gl = gl_renderer_safe()
+    gl_hw = [gl] if gl and not SOFTWARE_GL.search(gl) else []
+    hw = gl_hw + [n for n in vk_hw if n not in gl_hw]
+    raw = "GPUs: %s\nDrivers: %s\nRender nodes: %s\nOpenGL: %s\nVulkan: %s" % (
         "; ".join(names) or "none found", ", ".join("%s=%s" % (g["vendor"], g["driver"] or "none") for g in gpus),
-        " ".join(render) or "none", "; ".join("%s (%s)" % (n.strip(), t) for t, n in devices) or (err.strip()[:200] or "no output"))
+        " ".join(render) or "none", gl or "could not start", "; ".join("%s (%s)" % (n.strip(), t) for t, n in devices) or (err.strip()[:200] or "no output"))
     nv = [g for g in gpus if g["vendor"] == "NVIDIA"]
     if nv and not any(g["driver"] == "nvidia" for g in nv):
         building = run(["pgrep", "-f", "akmods"], 3)[0] == 0
@@ -167,12 +222,13 @@ def check_graphics():
                       ("It is still being built for this kernel. Wait about 5 minutes, then restart the PC."
                        if building else "Restart the PC once. If this stays red, send a report.")
                       + (" Other graphics still work." if hw else ""), raw=raw)
-    if not render or not hw:
+    if not render or not gl_hw:
         return result("graphics", title, "fail", "No 3D acceleration.",
                       "The graphics driver is not working, so the FaradayOS desktop and games will be slow or show "
                       "a black screen. In a virtual machine, turn on 3D acceleration. KDE Plasma (on TTY4) still works.",
                       raw=raw)
-    return result("graphics", title, "ok", "Working: " + ", ".join(dict.fromkeys(hw)) + ".", raw=raw)
+    note = "" if vk_hw else " (OpenGL only, no Vulkan: some games will not run)"
+    return result("graphics", title, "ok" if vk_hw else "warn", "Working: " + ", ".join(dict.fromkeys(hw)) + "." + note, raw=raw)
 
 
 # ---------------------------------------------------------------- Ryoku shell files
@@ -404,8 +460,12 @@ def do_fix(fid):
     if kind == "keyring-live" and LIVE:
         return live_keyring()
     if kind == "restart-user" and arg in failed_units(True):
+        run(["systemctl", "--user", "reset-failed", arg], 10)
         rc, out, err = run(["systemctl", "--user", "restart", arg], 60)
-        return rc, ("Restarted " + arg + ".") if rc == 0 else ("Could not restart %s: %s" % (arg, (err or out).strip()))
+        time.sleep(3)
+        if rc == 0 and arg not in failed_units(True):
+            return 0, "Restarted " + arg + "."
+        return 1, "%s failed again. Send a report so it can be looked at." % arg
     if kind == "doctor" and re.fullmatch(r"[a-z0-9-]+", arg):
         # Doctor asks sudo for the password itself; run it in a terminal so the prompt is visible
         term = shutil.which("kitty") or shutil.which("konsole")
@@ -427,7 +487,7 @@ def personal_words():
     words = set()
     for line in read("/etc/passwd").splitlines():
         f = line.split(":")
-        if len(f) > 5 and f[2].isdigit() and 1000 <= int(f[2]) < 60000:
+        if len(f) > 5 and f[2].isdigit() and 1000 <= int(f[2]) < 60000 and f[0] != "liveuser":
             words.add(f[0])
             words.update(w for w in re.split(r"[,\s]+", f[4]) if len(w) > 2)
     words.add(USER)
@@ -540,6 +600,9 @@ def main(argv):
     if not argv:
         return show_window()
     a = argv[0]
+    if a == "--gl-renderer":
+        print(gl_renderer())
+        return 0
     if a == "--check":
         data = check_all()
         if "--json" in argv:

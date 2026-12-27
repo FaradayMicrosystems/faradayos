@@ -19,7 +19,9 @@ case ${1:-} in
     echo "The keyring now opens when you sign in. Sign out and back in." ;;
   restart)
     failed "${2:-}" || { echo "${2:-} is not a failed service."; exit 1; }
-    systemctl reset-failed "$2"; systemctl restart "$2" && echo "Restarted $2." || { echo "$2 failed again: $(journalctl -u "$2" -b -n 1 -o cat --no-pager)"; exit 1; } ;;
+    systemctl reset-failed "$2"; systemctl restart "$2"; sleep 3
+    if failed "$2"; then echo "$2 failed again. Send a report so it can be looked at."; exit 1; fi
+    echo "Restarted $2." ;;
   disable-modemmanager)
     failed "${2:-}" || { echo "${2:-} is not a failed service."; exit 1; }
     systemctl disable --now ModemManager.service; systemctl reset-failed ModemManager.service
