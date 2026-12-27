@@ -175,6 +175,8 @@ case ${1:-} in
       tour=${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/welcome-seen
       for _ in $(seq 1 180); do [[ -e $tour ]] && break; sleep 10; done
       sleep 3
+      # FaradayOS Health checks the PC at sign-in and may show its window first: wait until it is done
+      for _ in $(seq 1 120); do [[ -e ${XDG_RUNTIME_DIR:-/tmp}/faraday-health.open ]] || break; sleep 5; done
       touch "$STATE/quickstart-offered"
       welcome
     fi

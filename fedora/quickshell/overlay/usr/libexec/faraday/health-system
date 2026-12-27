@@ -1,0 +1,30 @@
+#!/bin/bash
+# FaradayOS Health: the fixes that need root. Started by `faraday-health --fix` through pkexec; takes only the
+# actions below, and a unit name only when that unit is failed right now.
+#   keyring-pam                 make the sign-in screens open the keyring (gnome-keyring-pam + PAM lines)
+#   restart UNIT                restart a failed system service
+#   disable-modemmanager UNIT   switch ModemManager off (PCs without a mobile-data modem)
+set -uo pipefail
+[ "$(id -u)" -eq 0 ] || { echo "must run as root (through pkexec)"; exit 1; }
+failed(){ [[ $1 =~ ^[A-Za-z0-9@._-]+\.service$ ]] && systemctl list-units --failed --plain --no-legend --full | awk '{print $1}' | grep -qxF "$1"; }
+case ${1:-} in
+  keyring-pam)
+    rpm -q gnome-keyring-pam >/dev/null 2>&1 || dnf -y -q install gnome-keyring-pam || { echo "Could not install gnome-keyring-pam."; exit 1; }
+    for P in /etc/pam.d/sddm /etc/pam.d/login; do
+      [ -f "$P" ] || continue
+      grep -q pam_gnome_keyring "$P" && continue
+      sed -i -e '0,/^auth[[:space:]].*include.*postlogin/s//-auth      optional     pam_gnome_keyring.so\n&/' \
+             -e '0,/^session[[:space:]].*include.*postlogin/s//-session   optional     pam_gnome_keyring.so auto_start\n&/' "$P"
+    done
+    echo "The keyring now opens when you sign in. Sign out and back in." ;;
+  restart)
+    failed "${2:-}" || { echo "${2:-} is not a failed service."; exit 1; }
+    systemctl reset-failed "$2"; systemctl restart "$2"; sleep 3
+    if failed "$2"; then echo "$2 failed again. Send a report so it can be looked at."; exit 1; fi
+    echo "Restarted $2." ;;
+  disable-modemmanager)
+    failed "${2:-}" || { echo "${2:-} is not a failed service."; exit 1; }
+    systemctl disable --now ModemManager.service; systemctl reset-failed ModemManager.service
+    echo "ModemManager is off. Turn it on again with: sudo systemctl enable --now ModemManager" ;;
+  *) echo "unknown action"; exit 2 ;;
+esac

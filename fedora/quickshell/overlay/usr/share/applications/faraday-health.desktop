@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=FaradayOS Health
+GenericName=System check
+Comment=Check that this PC is set up right, fix what is not, and report a problem
+Exec=/usr/bin/faraday-health
+Icon=faradayos
+Categories=System;Settings;
+Keywords=health;doctor;check;repair;report;problem;keyring;graphics;
