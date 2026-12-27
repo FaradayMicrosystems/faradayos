@@ -238,7 +238,8 @@ Installed on demand by `faraday-install-vr` (command-line repair tool since v0.9
 
 ## 13. Installer and first boot
 
-- Installer: Anaconda Web UI, started from **Install to Hard Drive**.
+- Installer: Anaconda Web UI. On the live USB it opens by itself (v1.14a): `etc/xdg/autostart/faraday-install-live.desktop` runs `faraday-install`, whose first page (`usr/share/faraday/installer-welcome`) asks **Standard or Hardened**, then starts `liveinst`. "Install FaradayOS" in the app launcher opens the same page. The first-run tour stays closed on the live USB.
+- Hardened (v1.14a): the page saves the choice in `/run/faraday/install-profile`; `post-scripts/92-faraday-hardened.ks` runs `faraday-harden on --install` in the new system (log: `/var/log/faraday-harden.log`; `faraday-harden-pending.service` retries at first start if a step failed). Settings files are in `usr/share/faraday/hardened/etc`. `faraday-harden status | on | off | trust | untrust`. After-install scripts are appended to `/usr/share/anaconda/interactive-defaults.ks` at build time, because Fedora 45's installer no longer runs the `post-scripts` folder. Left alone on purpose: user namespaces (Flatpak, Steam and browsers need them) and kernel lockdown mode (it blocks FaradayOS's NVIDIA driver). VM test: `scenario_hardened.py`.
 - Installer keyboard: a gschema override sets `[('xkb','us')]`; without it the installer re-set the keyboard forever and froze the session (fixed v0.73).
 - All image files must be owned by root. v0.72 had files owned by uid 1001 (from `cp -a`), which broke the installer; `verify-iso.sh` now fails on any file with uid above 999.
 - After install the PC starts at the login screen; the live user and autologin are removed.

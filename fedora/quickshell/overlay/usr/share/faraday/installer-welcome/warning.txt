@@ -1,0 +1,9 @@
+Just so you know: if you don't know what you're doing, any of these could break.
+
+- Phone link, file sync, network printers and VR streaming, until you trust the network
+- Some games and anti-cheat, and very old programs
+- Debugging tools and crash reports
+- Signing in: repeated wrong passwords lock you out for 10 minutes
+
+Your disk is not encrypted unless you also pick encryption later in the installer.
+You can go back at any time: sudo faraday-harden off

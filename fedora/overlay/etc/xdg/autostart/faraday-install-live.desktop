@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Install FaradayOS (live USB)
+Comment=Opens the installer by itself on the live USB; does nothing on an installed system
+Exec=/usr/bin/faraday-install --live
+NoDisplay=true

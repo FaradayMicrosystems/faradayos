@@ -111,12 +111,16 @@ papirus-icon-theme
 kdialog
 # rebrand-ryoku.py (FaradayOS branding over Ryoku, also run after every update)
 python3
+# Config Backup's "Copy file" button
+wl-clipboard
 
 # Package repos stay enabled on the installed system
 rpmfusion-free-release
 rpmfusion-nonfree-release
 fedora-workstation-repositories
 libdnf5-plugin-actions
+# FaradayOS Hardened (faraday-harden): security updates by themselves. Installed, but off in Standard.
+dnf5-plugin-automatic
 
 # Graphics: AMD and Intel use Mesa; NVIDIA uses RPM Fusion's driver
 mesa-dri-drivers
@@ -184,7 +188,7 @@ cp -L /etc/resolv.conf "$R"
 bash /src/fedora/apply-branding.sh "${ANA_INSTALL_PATH:-/mnt/sysimage}" /src
 # Quickshell edition files: Ryoku/Hyprland repos for updates, TTY2/TTY4 desktops, live session
 cp -a --no-preserve=ownership /src/fedora/quickshell/overlay/. "${ANA_INSTALL_PATH:-/mnt/sysimage}/"
-chmod 755 "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/livesys/sessions.d/livesys-ryoku" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/rebrand-ryoku.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/tty-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/desktop-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/niri-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryogami-quiet" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/loading-cover" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/no-ghost-popups.py"
+chmod 755 "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/livesys/sessions.d/livesys-ryoku" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/rebrand-ryoku.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/tty-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/desktop-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/niri-session" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryogami-quiet" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/loading-cover" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/share/faraday/no-ghost-popups.py" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/bin/faraday-config" "${ANA_INSTALL_PATH:-/mnt/sysimage}/usr/libexec/faraday/ryoku-sync"
 %end
 
 %post --erroronfail
@@ -290,6 +294,10 @@ systemctl --global disable ryoku-bootstrap.service 2>/dev/null || true
 # Ryoku v2 starts its shell (bar, dock) and wallpaper from ryoku-session.target; switch them on for every account
 # (on an updated v1 install the desktop came up with no shell until they were enabled, Dec 2026)
 systemctl --global enable ryoku-shell.service ryogami.service || exit 1
+# After any Ryoku update (Discover, dnf), refresh the desktop files in every home folder (usr/libexec/faraday/ryoku-sync)
+systemctl enable faraday-ryoku-sync.service faraday-ryoku-sync.path || exit 1
+# A new install already matches: only later updates need it
+mkdir -p /var/lib/faraday; rpm -q --qf '%{VERSION}-%{RELEASE}\n' ryoku-desktop > /var/lib/faraday/ryoku-synced || exit 1
 mkdir -p /usr/share/icons/default
 [ -e /usr/share/icons/default/index.theme ] || printf '[Icon Theme]\nName=Default\nInherits=Bibata-Modern-Ice\n' > /usr/share/icons/default/index.theme
 # Graphical login screen: Ryoku's SDDM greeter (weston kiosk + its "orbital" skin, laid by ryoku-desktop),
@@ -331,6 +339,12 @@ fc-cache -f /usr/share/fonts
 FARADAY_NO_MKCONFIG=1 /usr/share/faraday/rebrand-ryoku.py
 /usr/share/faraday/rebrand-ryoku.py --check || exit 1
 
+# After-install scripts (live user removal, NVIDIA boot setup, Hardened). Fedora 45's installer still reads the drop-in
+# folder but never runs what is in it (its scripts moved to a separate service that only sees the kickstart file), so
+# they silently stopped. Scripts in the installer's own defaults file do run. They are safe to run twice.
+cat /usr/share/anaconda/post-scripts/9?-faraday-*.ks >> /usr/share/anaconda/interactive-defaults.ks
+ksn=$(grep -c '^%post' /usr/share/anaconda/interactive-defaults.ks); [ "$ksn" -ge 4 ] || exit 1
+
 # Installer starting keyboard layout (see /usr/share/glib-2.0/schemas/90_faradayos-keyboard.gschema.override)
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
@@ -338,6 +352,8 @@ glib-compile-schemas /usr/share/glib-2.0/schemas
 systemctl enable faraday-rebrand.service
 # Installed systems start at the login screen: the installer and first boot remove the live user and its autologin
 systemctl enable faraday-remove-liveuser.service
+# Hardened installs: finishes the lockdown at first start if the installer could not (does nothing otherwise)
+systemctl enable faraday-harden-pending.service
 plymouth-set-default-theme faraday
 # Boot and shutdown animation plays to the end; the desktop loads into memory behind it (no automatic sign-in)
 systemctl enable faraday-splash-boot.service faraday-splash-shutdown.service faraday-desktop-preload.service

@@ -26,7 +26,7 @@ On `main` since v0.89e (developed on the former branch `experimental/quickshell`
   `overlay/etc/fish/conf.d/faraday-tty-session.fish`). The live USB turns the login screen off for itself and
   signs liveuser in on TTY2 (`overlay/usr/libexec/livesys/sessions.d/livesys-ryoku`). The VM test starts the
   login screen and checks its greeter runs (`--login-screen`). (2026-11-10 to v0.90e: no login screen, TTY only.)
-- **Installer on the live USB:** open the app launcher and pick **Install FaradayOS**. Fedora's
+- **Installer on the live USB:** opens by itself (`faraday-install`, Standard or Hardened first), or open the app launcher and pick **Install FaradayOS**. Fedora's
   `liveinst.desktop` is marked `NoDisplay=true` and Ryoku's launcher hides such entries, so
   `livesys-ryoku` puts a visible copy in liveuser's `~/.local/share/applications` (live USB only).
   The VM test checks it (`--launcher-entry` in `fedora/test/desktop-args`).

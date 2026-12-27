@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<zone target="DROP">
+  <short>FaradayOS Hardened</short>
+  <description>Nothing on the network can reach this computer. Connections it starts itself work.</description>
+  <service name="dhcpv6-client"/>
+</zone>

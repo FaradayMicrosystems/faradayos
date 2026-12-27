@@ -13,6 +13,7 @@ if [ -f /usr/share/applications/liveinst.desktop ]; then
   sed -e '/^NoDisplay=/d' -e 's/^Name=.*/Name=Install FaradayOS/' \
       -e 's|^Icon=.*|Icon=/usr/share/faraday/brand/mark.png|' \
       -e '/^\[Desktop Entry\]/a NoDisplay=false' \
+      -e 's|^Exec=.*|Exec=/usr/bin/faraday-install|' \
       /usr/share/applications/liveinst.desktop > $A/liveinst.desktop
   # Typing "install" in the launcher listed Ryoku's "Install app" (a package-file picker) above the installer,
   # and Enter opened that picker. Hide it on the live USB so "Install FaradayOS" is the first match.
@@ -20,10 +21,15 @@ if [ -f /usr/share/applications/liveinst.desktop ]; then
     sed -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true' \
         /usr/share/applications/install-app.desktop > $A/install-app.desktop
   fi
-  cp /usr/share/applications/liveinst.desktop ~liveuser/Desktop/
+  cp $A/liveinst.desktop ~liveuser/Desktop/
   chmod +x ~liveuser/Desktop/liveinst.desktop
   chown -R liveuser:liveuser ~liveuser/.local ~liveuser/Desktop
 fi
+# The installer opens by itself (etc/xdg/autostart/faraday-install-live.desktop -> faraday-install). It keeps the
+# Standard/Hardened choice here. The first-run tour would open on top of it: leave the tour for the installed system.
+install -d -o liveuser -g liveuser -m 755 /run/faraday
+I=/usr/bin/ryoku-session-intro
+if [ -f $I ]; then sed -i 's/^welcome_due() {$/&\n\treturn 1  # FaradayOS live USB: the installer opens instead/' $I; fi
 # Password storage on the live USB: liveuser has no password, so the keyring cannot be opened at sign-in and
 # the first app that saves a login (Claude Desktop, browsers, mail) stopped behind a "New keyring password"
 # prompt. Give liveuser an open, passwordless default keyring (gnome-keyring keeps it as a plain file). Live
