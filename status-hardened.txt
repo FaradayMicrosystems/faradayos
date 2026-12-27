@@ -1,0 +1,11 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+$ Profile: hardened
+  on   Settings files
+  on   Kernel settings in use
+  on   Kernel start options in use
+  on   Firewall closed by default
+  on   Remote sign-in off
+  on   Automatic security updates
+  on   Sign-in lock
+  on   SELinux enforcing
+rc=0

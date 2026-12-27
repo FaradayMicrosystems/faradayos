@@ -1,0 +1,10 @@
+Turning on FaradayOS Hardened
+  OK      Kernel, network and crash-dump settings
+  OK      Firewall: nothing on the network can reach this computer
+  OK      Kernel start options
+  OK      Network discovery and remote sign-in off
+  OK      Security updates install by themselves
+  OK      Sign-in locks for 10 minutes after repeated wrong passwords
+Done. FaradayOS Hardened is on.
+Dec 27 14:13:53 faradayos systemd[1]: faraday-harden-pending.service - Finish FaradayOS Hardened (the installer could not) skipped, unmet condition check ConditionPathExists=/etc/faraday/harden-pending
+profile
