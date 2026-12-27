@@ -16,7 +16,7 @@ jobs:
       - name: Extract Ryoku welcome tour + I18n
         run: |
           set +e
-          dnf -y -q install cpio rsync git findutils grep
+          dnf -y -q install cpio rsync git findutils grep binutils file
           printf '[ryoku]\nname=ryoku\nbaseurl=https://repo.ryoku.dev/stable/fedora/45/x86_64\ngpgcheck=0\n' > /etc/yum.repos.d/ryoku.repo
           mkdir -p /tmp/r $GITHUB_WORKSPACE/out && cd /tmp/r
           dnf -q repoquery --repo ryoku --qf '%{name} %{size}\n' > $GITHUB_WORKSPACE/out/pkgs.txt
@@ -33,8 +33,15 @@ jobs:
           grep -o '"Welcome to Ryoku"[^,]*' usr/share/ryoku/i18n/*.json > $O/catalog-welcome.txt
           grep -c . usr/share/ryoku/i18n/en.json >> $O/catalog-welcome.txt
           grep -rnI "RYOKU\|Ryoku\|Hannya\|First run" usr/share/ryoku/config/quickshell/welcome | head -200 > $O/welcome-ryoku.txt
+          strings -n 4 usr/lib64/qt6/qml/Ryoku/Ui/Singletons/libryoku-ui-singletons.so > $O/ui-singletons-strings.txt
+          grep -n -i -B2 -A2 'i18n\|locale\|LANG\|catalog\|\.json' $O/ui-singletons-strings.txt | head -400 > $O/i18n-strings.txt
+          file usr/bin/ryoku-i18n > $O/ryoku-i18n.txt; head -c 20000 usr/bin/ryoku-i18n | grep -a . | head -200 >> $O/ryoku-i18n.txt
+          cat usr/lib64/qt6/qml/Ryoku/Ui/Singletons/qmldir > $O/singletons-qmldir.txt
+          ls usr/lib64/qt6/qml/Ryoku/Ui/Singletons/ >> $O/singletons-qmldir.txt
+          find usr/lib64/qt6/qml/Ryoku/Ui -name '*.qml' | xargs grep -ln 'I18n' | head > $O/ui-qml-i18n.txt
           true
       - name: Push
         if: always()
         run: git config --global --add safe.directory '*' && bash fedora/test/vm/push-results.sh welcome
 # run 2
+# run 3
