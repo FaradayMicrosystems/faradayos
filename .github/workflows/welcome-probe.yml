@@ -1,0 +1,37 @@
+name: Welcome tour probe (temporary)
+on:
+  push:
+    branches: ['claude/project-thread-trkmgb']
+    paths: ['.github/workflows/welcome-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    container: fedora:45
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Ryoku welcome tour + I18n
+        run: |
+          set +e
+          dnf -y -q install cpio rsync git findutils grep
+          printf '[ryoku]\nname=ryoku\nbaseurl=https://repo.ryoku.dev/stable/fedora/45/x86_64\ngpgcheck=0\n' > /etc/yum.repos.d/ryoku.repo
+          mkdir -p /tmp/r $GITHUB_WORKSPACE/out && cd /tmp/r
+          dnf -y -q download ryoku
+          ls -la *.rpm > $GITHUB_WORKSPACE/out/rpm.txt
+          rpm2cpio ryoku-*.rpm | cpio -idm --quiet
+          O=$GITHUB_WORKSPACE/out
+          find . -type f | sort > $O/files.txt
+          grep -rlI "Welcome to Ryoku\|First run" . > $O/welcome-hits.txt
+          grep -rlI "I18n" --include=*.qml --include=*.js . | head -50 > $O/i18n-users.txt
+          find . -iname "*i18n*" -o -iname "*translat*" > $O/i18n-files.txt
+          tar czf $O/welcome.tgz $(find . -path "*quickshell/welcome*" -o -iname "I18n*.qml" -o -iname "I18n*.js" -o -iname "Translation*.qml" | grep -v /i18n/) 2>/dev/null
+          grep -o '"Welcome to Ryoku"[^,]*' usr/share/ryoku/i18n/*.json > $O/catalog-welcome.txt
+          grep -c . usr/share/ryoku/i18n/en.json >> $O/catalog-welcome.txt
+          grep -rnI "RYOKU\|Ryoku\|Hannya\|First run" usr/share/ryoku/config/quickshell/welcome | head -200 > $O/welcome-ryoku.txt
+          true
+      - name: Push
+        if: always()
+        run: git config --global --add safe.directory '*' && bash fedora/test/vm/push-results.sh welcome
