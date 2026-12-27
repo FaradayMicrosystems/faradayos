@@ -1,0 +1,16 @@
+("# Keyboard layouts
+keyboard --xlayouts='us'
+# System language
+lang en_US.UTF-8
+
+# Run the Setup Agent on first boot
+firstboot --enable
+
+# Generated using Blivet version 3.14.2
+ignoredisk --only-use=vda
+
+# System timezone
+timezone America/Chicago --utc
+
+#Root password
+rootpw --lock",)
