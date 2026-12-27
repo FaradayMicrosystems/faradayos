@@ -1,0 +1,5 @@
+AddonBundleCard.qml
+AddonBundleSheet.qml
+AddonGrid.qml
+AddonOmarchyCard.qml
+AddonPluginCard.qml
