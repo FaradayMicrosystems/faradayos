@@ -108,6 +108,8 @@ def check_keyring():
                       "The live USB should have an open keyring with no password.",
                       [fix("keyring-pam", "Repair keyring sign-in", root=True, note="Then sign out and back in.")]
                       if not LIVE else [fix("keyring-live", "Open a keyring with no password")])
+    if locked.endswith("true") and silent_unlock():
+        locked = "b false"
     if locked.endswith("true"):
         pam_ok = pam_has_keyring()
         detail = ("Your keyring did not open when you signed in, so apps will keep asking for its password. "
@@ -117,6 +119,22 @@ def check_keyring():
                                        note="Then sign out and back in.")]
         return result("keyring", title, "fail", "The keyring is locked.", detail, fixes)
     return result("keyring", title, "ok", "Open, apps can save passwords.")
+
+
+def silent_unlock():
+    """Asks the keyring to open without showing anything. A keyring with no password (the live USB) opens this
+    way, like it does for any app; one that needs a password returns a prompt, which is dismissed unshown."""
+    rc, out, _ = run(["busctl", "--user", "call", "org.freedesktop.secrets", "/org/freedesktop/secrets",
+                      "org.freedesktop.Secret.Service", "Unlock", "ao", "1",
+                      "/org/freedesktop/secrets/aliases/default"], 8)
+    m = re.search(r'o "([^"]+)"\s*$', out.strip())
+    prompt = m.group(1) if m else "/"
+    if prompt != "/":
+        run(["busctl", "--user", "call", "org.freedesktop.secrets", prompt, "org.freedesktop.Secret.Prompt",
+             "Dismiss"], 5)
+        return False
+    locked = bus_prop("/org/freedesktop/secrets/aliases/default", "org.freedesktop.Secret.Collection", "Locked")
+    return rc == 0 and locked is not None and locked.endswith("false")
 
 
 def pam_has_keyring():
@@ -150,15 +168,28 @@ def gpu_names():
 
 
 def gl_renderer():
-    """OpenGL renderer of the default GPU, through EGL without a window (Mesa and NVIDIA both support this).
-    Returns the renderer string, or "" when OpenGL cannot start."""
+    """OpenGL renderer of the default GPU, through EGL without a window. Returns the renderer string, or ""
+    when OpenGL cannot start (the reason goes to stderr)."""
     import ctypes
+    vp = ctypes.c_void_p
     try:
         egl = ctypes.CDLL("libEGL.so.1")
-        gl = ctypes.CDLL("libGL.so.1")
-    except OSError:
+    except OSError as e:
+        print("no libEGL: %s" % e, file=sys.stderr)
         return ""
-    vp = ctypes.c_void_p
+    gl = None
+    for lib in ("libOpenGL.so.0", "libGL.so.1"):
+        try:
+            gl = ctypes.CDLL(lib)
+            break
+        except OSError:
+            pass
+    if gl is None:
+        print("no libOpenGL/libGL", file=sys.stderr)
+        return ""
+    egl.eglGetError.restype = ctypes.c_int
+    egl.eglGetPlatformDisplay.restype = vp
+    egl.eglGetPlatformDisplay.argtypes = [ctypes.c_uint, vp, vp]
     egl.eglGetDisplay.restype = vp
     egl.eglGetDisplay.argtypes = [vp]
     egl.eglInitialize.argtypes = [vp, vp, vp]
@@ -172,30 +203,46 @@ def gl_renderer():
     egl.eglTerminate.argtypes = [vp]
     gl.glGetString.restype = ctypes.c_char_p
     gl.glGetString.argtypes = [ctypes.c_uint]
-    dpy = egl.eglGetDisplay(None)
-    if not dpy or not egl.eglInitialize(dpy, None, None):
-        return ""
+    # Surfaceless (Mesa), then GBM-free device default: whichever this driver offers
+    displays = []
     try:
-        egl.eglBindAPI(0x30A2)  # EGL_OPENGL_API
-        attrs = (ctypes.c_int * 5)(0x3040, 0x0008, 0x3033, 0x0004, 0x3038)  # RENDERABLE=GL, SURFACE=PBUFFER
-        cfg, n = vp(), ctypes.c_int(0)
-        if not egl.eglChooseConfig(dpy, attrs, ctypes.byref(cfg), 1, ctypes.byref(n)) or n.value < 1:
-            cfg = vp(None)  # EGL_KHR_no_config_context
-        ctx = egl.eglCreateContext(dpy, cfg, None, None)
-        if not ctx or not egl.eglMakeCurrent(dpy, None, None, ctx):
-            return ""
-        name = gl.glGetString(0x1F01) or b""  # GL_RENDERER
-        egl.eglMakeCurrent(dpy, None, None, None)
-        egl.eglDestroyContext(dpy, ctx)
-        return name.decode(errors="replace")
-    finally:
-        egl.eglTerminate(dpy)
+        displays.append(("surfaceless", egl.eglGetPlatformDisplay(0x31DD, None, None)))
+    except AttributeError:
+        pass
+    displays.append(("default", egl.eglGetDisplay(None)))
+    for kind, dpy in displays:
+        if not dpy or not egl.eglInitialize(dpy, None, None):
+            print("%s display: no (0x%x)" % (kind, egl.eglGetError()), file=sys.stderr)
+            continue
+        try:
+            if not egl.eglBindAPI(0x30A2):  # EGL_OPENGL_API
+                print("%s: no OpenGL API (0x%x)" % (kind, egl.eglGetError()), file=sys.stderr)
+                continue
+            cfg, n = vp(None), ctypes.c_int(0)
+            for attrs in ((0x3040, 0x0008, 0x3033, 0x0004, 0x3038), (0x3040, 0x0008, 0x3038)):
+                arr = (ctypes.c_int * len(attrs))(*attrs)
+                c = vp()
+                if egl.eglChooseConfig(dpy, arr, ctypes.byref(c), 1, ctypes.byref(n)) and n.value > 0:
+                    cfg = c
+                    break
+            ctx = egl.eglCreateContext(dpy, cfg, None, None)
+            if not ctx or not egl.eglMakeCurrent(dpy, None, None, ctx):
+                print("%s: no context (0x%x)" % (kind, egl.eglGetError()), file=sys.stderr)
+                continue
+            name = gl.glGetString(0x1F01) or b""  # GL_RENDERER
+            egl.eglMakeCurrent(dpy, None, None, None)
+            egl.eglDestroyContext(dpy, ctx)
+            if name:
+                return name.decode(errors="replace")
+        finally:
+            egl.eglTerminate(dpy)
+    return ""
 
 
 def gl_renderer_safe():
     # In a child process, so a crashing driver cannot take the check down with it
-    rc, out, _ = run([sys.executable, "-I", __file__, "--gl-renderer"], 20)
-    return out.strip() if rc == 0 else ""
+    rc, out, err = run([sys.executable, "-I", __file__, "--gl-renderer"], 20)
+    return (out.strip() if rc == 0 else ""), err.strip()
 
 
 SOFTWARE_GL = re.compile(r"llvmpipe|softpipe|swrast|software", re.I)
@@ -209,12 +256,12 @@ def check_graphics():
     rc, out, err = run(["vulkaninfo", "--summary"], 20)
     devices = re.findall(r"deviceType\s*=\s*(\S+).*?deviceName\s*=\s*([^\n]+)", out, re.S)
     vk_hw = [n.strip() for t, n in devices if "CPU" not in t]
-    gl = gl_renderer_safe()
+    gl, gl_err = gl_renderer_safe()
     gl_hw = [gl] if gl and not SOFTWARE_GL.search(gl) else []
     hw = gl_hw + [n for n in vk_hw if n not in gl_hw]
     raw = "GPUs: %s\nDrivers: %s\nRender nodes: %s\nOpenGL: %s\nVulkan: %s" % (
         "; ".join(names) or "none found", ", ".join("%s=%s" % (g["vendor"], g["driver"] or "none") for g in gpus),
-        " ".join(render) or "none", gl or "could not start", "; ".join("%s (%s)" % (n.strip(), t) for t, n in devices) or (err.strip()[:200] or "no output"))
+        " ".join(render) or "none", gl or ("could not start: " + gl_err[-300:]), "; ".join("%s (%s)" % (n.strip(), t) for t, n in devices) or (err.strip()[:200] or "no output"))
     nv = [g for g in gpus if g["vendor"] == "NVIDIA"]
     if nv and not any(g["driver"] == "nvidia" for g in nv):
         building = run(["pgrep", "-f", "akmods"], 3)[0] == 0
@@ -551,8 +598,10 @@ def show_window():
         lock = os.path.join(RUNTIME, "faraday-health.open")
         open(lock, "w").close()
         try:
-            if subprocess.call(["qs", "-p", UI_DIR], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0:
-                return 0
+            started = time.time()
+            rc = subprocess.call(["qs", "-p", UI_DIR], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if rc == 0 or time.time() - started > 5:
+                return 0  # shown (closed by the user, or ended from outside): no second, plain window
         finally:
             os.path.exists(lock) and os.remove(lock)
     data = check_all()
