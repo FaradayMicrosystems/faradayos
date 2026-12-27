@@ -75,10 +75,10 @@ try:
     check("choice is saved", c.strip() == "hardened", c)
     check("the installer itself opens", ok, "" if ok else vm.run("cat /run/user/1000/faraday-install.log; pgrep -af liveinst; journalctl -b --no-pager | grep -iE 'pkexec|polkit|liveinst' | tail -8"))
     time.sleep(25); vm.shot("installer-open")
-    # Ask the open installer itself what it will run after the install (Fedora 45 silently dropped the drop-in folder)
-    k = vm.run("DBUS_SESSION_BUS_ADDRESS=$(cat /run/anaconda/bus.address) gdbus call --session --dest org.fedoraproject.Anaconda.Boss "
-               "--object-path /org/fedoraproject/Anaconda/Boss --method org.fedoraproject.Anaconda.Boss.GenerateKickstart")
-    vm.report("what the installer will run", k.replace("\\n", "\n"))
+    # What the open installer has loaded to run after the install, from its script service's own log (it leaves scripts out
+    # of GenerateKickstart). Fedora 45 silently dropped the drop-in folder, so check the real thing.
+    k = vm.run("cat /tmp/*.log /tmp/anaconda*/*.log 2>/dev/null | grep -a Process_kickstart | cut -c1-6000; journalctl -b --no-pager -o cat | grep -a Process_kickstart | cut -c1-6000")
+    vm.report("what the installer will run", k)
     for x in ("faraday-harden on --install", "nvidia-boot-setup.sh", "remove-liveuser.sh"):
         check("installer will run " + x, x in k, k)
     vm.report("live windows", windows())
