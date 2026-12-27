@@ -1,0 +1,41 @@
+Window ID 3:
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Is floating: yes
+  PID: 7354
+  Workspace ID: 1
+  Layout:
+    Tile size: 1184 x 764
+    Workspace-view position: 368, 169
+    Window size: 1180 x 760
+    Window offset in tile: 2 x 2
+
+Window ID 6:
+  Title: "FaradayOS Health"
+  App ID: "org.kde.kdialog"
+  Is floating: yes
+  PID: 10225
+  Workspace ID: 1
+  Layout:
+    Tile size: 669 x 176
+    Workspace-view position: 626, 443
+    Window size: 665 x 172
+    Window offset in tile: 2 x 2
+
+Window ID 9: (focused)
+  Title: "FaradayOS Health"
+  App ID: "org.quickshell"
+  Is floating: yes
+  PID: 13013
+  Workspace ID: 1
+  Layout:
+    Tile size: 904 x 684
+    Workspace-view position: 508, 189
+    Window size: 900 x 680
+    Window offset in tile: 2 x 2
+
+2026-12-27 11:05:39 login check: graphics
+2026-12-27 11:09:05 shell-restore: 1 restored, 1 removed, backup /home/liveuser/.config/quickshell.backup-20261227-110904
+2026-12-27 11:09:06 fix shell-restore: rc=0 Restored 1 file and removed 1 old one. Your copies are in ~/.config/quickshell.backup-20261227-110904. The bar and dock restart now.
+2026-12-27 11:09:09 fix restart-user:faraday-test-userfail.service: rc=1 faraday-test-userfail.service failed again. Send a report so it can be looked at.
+2026-12-27 11:09:59 login check: graphics, services

@@ -1,0 +1,35 @@
+Window ID 3:
+  Title: "Welcome to Ryoku"
+  App ID: "ryoku-welcome"
+  Is floating: yes
+  PID: 7354
+  Workspace ID: 1
+  Layout:
+    Tile size: 1184 x 764
+    Workspace-view position: 368, 169
+    Window size: 1180 x 760
+    Window offset in tile: 2 x 2
+
+Window ID 4:
+  Title: "FaradayOS Health"
+  App ID: "org.quickshell"
+  Is floating: yes
+  PID: 8439
+  Workspace ID: 1
+  Layout:
+    Tile size: 904 x 684
+    Workspace-view position: 508, 189
+    Window size: 900 x 680
+    Window offset in tile: 2 x 2
+
+Window ID 5: (focused)
+  Title: "FaradayOS Health"
+  App ID: "org.quickshell"
+  Is floating: yes
+  PID: 8810
+  Workspace ID: 1
+  Layout:
+    Tile size: 904 x 684
+    Workspace-view position: 508, 189
+    Window size: 900 x 680
+    Window offset in tile: 2 x 2

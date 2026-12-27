@@ -1,0 +1,12 @@
+OK    Keyring              Open, apps can save passwords.
+FAIL  3D graphics          No 3D acceleration.
+      The graphics driver is not working, so the FaradayOS desktop and games will be slow or show a black screen. In a virtual machine, turn on 3D acceleration. KDE Plasma (on TTY4) still works.
+FAIL  Desktop shell files  2 files in your home folder differ from the shipped version.
+      They are probably left over from another Ryoku version, and can make the bar, dock or settings misbehave. Some of them use settings this version does not have (such as "motion enabled"). The fix keeps a backup of your copies.
+      fix: faraday-health --fix 'shell-restore'   (Back up mine and restore the shipped files)
+FAIL  Services             2 services failed: faraday-test-broken.service, faraday-test-userfail.service (your account).
+      faraday-test-broken.service
+      faraday-test-userfail.service (your account)
+      fix: faraday-health --fix 'restart:faraday-test-broken.service'   (Restart faraday-test-broken.service)
+      fix: faraday-health --fix 'restart-user:faraday-test-userfail.service'   (Restart faraday-test-userfail.service)
+OK    Ryoku Doctor         No problems. (13 other Doctor notes do not apply to FaradayOS and are hidden.)
