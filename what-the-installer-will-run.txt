@@ -1,0 +1,1 @@
+DEBUG:anaconda.modules.runtime.scripts.scripts:Process_kickstart [<pyanaconda.kickstart.AnacondaKSScript object at 0x7f2b1cfaf230>, <pyanaconda.kickstart.AnacondaKSScript object at 0x7f2b1cdd9d10>, <pyanaconda.kickstart.AnacondaKSScript object at 0x7f2b1cdda0d0>, <pyanaconda.kickstart.AnacondaKSScript object at 0x7f2b1cdd0d60>]
