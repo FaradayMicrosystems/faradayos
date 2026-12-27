@@ -49,6 +49,7 @@ try:
         vm.write_file("/root/overlay.tgz", overlay())
         vm.run("setenforce 0; tar -xzf /root/overlay.tgz -C / --no-same-owner; restorecon -RF /usr/bin/faraday-* /usr/share/faraday /etc/xdg/autostart; "
                "install -d -o liveuser -g liveuser /run/faraday; pkill -f 'qs -c welcome'")
+        vm.run("grep -q faraday-harden /usr/share/anaconda/interactive-defaults.ks || cat /usr/share/anaconda/post-scripts/9?-faraday-*.ks >> /usr/share/anaconda/interactive-defaults.ks")
         time.sleep(3)
         # inside the signed-in session, like the autostart entry (elsewhere it gets no admin rights)
         vm.run("systemd-run --user -M liveuser@.host --collect -p ExitType=cgroup --unit=app-faraday-install faraday-install --live")
@@ -74,8 +75,17 @@ try:
     check("choice is saved", c.strip() == "hardened", c)
     check("the installer itself opens", ok, "" if ok else vm.run("cat /run/user/1000/faraday-install.log; pgrep -af liveinst; journalctl -b --no-pager | grep -iE 'pkexec|polkit|liveinst' | tail -8"))
     time.sleep(25); vm.shot("installer-open")
+    # Ask the open installer itself what it will run after the install (Fedora 45 silently dropped the drop-in folder)
+    k = vm.run("DBUS_SESSION_BUS_ADDRESS=$(cat /run/anaconda/bus.address) gdbus call --session --dest org.fedoraproject.Anaconda.Boss "
+               "--object-path /org/fedoraproject/Anaconda/Boss --method org.fedoraproject.Anaconda.Boss.GenerateKickstart")
+    vm.report("what the installer will run", k.replace("\\n", "\n"))
+    for x in ("faraday-harden on --install", "nvidia-boot-setup.sh", "remove-liveuser.sh"):
+        check("installer will run " + x, x in k, k)
     vm.report("live windows", windows())
     vm.run("pkill -f webui-desktop; pkill -f bin/anaconda; pkill -f liveinst; sleep 5; pkill -9 -f bin/anaconda; rm -rf /run/anaconda /tmp/anaconda*; anaconda-cleanup >/dev/null 2>&1", 180)
+    # An unattended install does not read the installer's defaults file: give it the same scripts
+    import glob
+    vmlib.KS_INSTALL += "".join(open(f).read() for f in sorted(glob.glob(f"{REPO}/fedora/overlay/usr/share/anaconda/post-scripts/9?-faraday-*.ks")))
     check("install finishes", install_unattended(vm))
 
     vm.start(live=False)
@@ -83,6 +93,7 @@ try:
     for _ in range(40):          # first start: finishes the lockdown if the installer could not
         if "WAIT" not in vm.run("systemctl is-active faraday-harden-pending.service | grep -q activating && echo WAIT; systemctl is-system-running | grep -qE 'starting|initializing' && echo WAIT"): break
         time.sleep(15)
+    check("NVIDIA boot options are set", "modprobe.blacklist=nouveau" in vm.run("cat /proc/cmdline"))
     vm.report("harden log", vm.run("cat /var/log/faraday-harden.log; journalctl -b -u faraday-harden-pending --no-pager | tail -30; ls /etc/faraday"))
     if "LEFT" in vm.run("test -e /etc/faraday/harden-pending && echo LEFT"): check("lockdown finished", False)
     vm.run("systemctl reboot"); time.sleep(20); vm.buf = b""

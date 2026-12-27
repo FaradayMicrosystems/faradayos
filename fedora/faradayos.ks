@@ -337,6 +337,12 @@ fc-cache -f /usr/share/fonts
 FARADAY_NO_MKCONFIG=1 /usr/share/faraday/rebrand-ryoku.py
 /usr/share/faraday/rebrand-ryoku.py --check || exit 1
 
+# After-install scripts (live user removal, NVIDIA boot setup, Hardened). Fedora 45's installer still reads the drop-in
+# folder but never runs what is in it (its scripts moved to a separate service that only sees the kickstart file), so
+# they silently stopped. Scripts in the installer's own defaults file do run. They are safe to run twice.
+cat /usr/share/anaconda/post-scripts/9?-faraday-*.ks >> /usr/share/anaconda/interactive-defaults.ks
+ksn=$(grep -c '^%post' /usr/share/anaconda/interactive-defaults.ks); [ "$ksn" -ge 4 ] || exit 1
+
 # Installer starting keyboard layout (see /usr/share/glib-2.0/schemas/90_faradayos-keyboard.gschema.override)
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
