@@ -257,7 +257,8 @@ def check_graphics():
     devices = re.findall(r"deviceType\s*=\s*(\S+).*?deviceName\s*=\s*([^\n]+)", out, re.S)
     vk_hw = [n.strip() for t, n in devices if "CPU" not in t]
     gl, gl_err = gl_renderer_safe()
-    gl_hw = [gl] if gl and not SOFTWARE_GL.search(gl) else []
+    # virgl = a virtual machine's GPU passed through from the host (its name includes the host's renderer)
+    gl_hw = [gl] if gl and (gl.startswith("virgl") or not SOFTWARE_GL.search(gl)) else []
     hw = gl_hw + [n for n in vk_hw if n not in gl_hw]
     raw = "GPUs: %s\nDrivers: %s\nRender nodes: %s\nOpenGL: %s\nVulkan: %s" % (
         "; ".join(names) or "none found", ", ".join("%s=%s" % (g["vendor"], g["driver"] or "none") for g in gpus),
