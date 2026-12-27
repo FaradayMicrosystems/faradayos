@@ -132,6 +132,58 @@ def catalogs():
                 write_if_changed(path, json.dumps(new, ensure_ascii=False, indent=2) + "\n", old)
 
 
+# 1b. English. Ryoku 2's I18n never opens en.json (it maps every string to itself): in English tr() shows the
+#     key as written, so "Welcome to Ryoku" stayed on the first-run tour although step 1 had changed en.json.
+#     I18n does lay ~/.config/ryoku/i18n/<language>.json over every language, English too, so the branded
+#     English strings go there: in the seed Ryoku copies into each new account (SHARE/config mirrors ~/.config),
+#     and in each account that already exists. Strings a person put in that file themselves stay.
+EN_OVERLAY = "ryoku/i18n/en.json"
+
+
+def en_overlay_files():
+    return [SHARE + "/config/" + EN_OVERLAY] + [d + "/" + EN_OVERLAY[len("ryoku/"):]
+                                                for d in glob.glob("/home/*/.config/ryoku")]
+
+
+def en_overlay_strings():
+    try:
+        data = json.loads(read(SHARE + "/i18n/en.json") or "{}")
+    except ValueError:
+        return {}
+    keys = data.keys() if isinstance(data, dict) else []
+    return {k: brand_label(k) for k in keys if brand_label(k) != k}
+
+
+def en_overlay():
+    ours = en_overlay_strings()
+    if not ours:
+        return
+    for path in en_overlay_files():
+        old = read(path)
+        try:
+            data = json.loads(old) if old else {}
+        except ValueError:
+            continue                # not ours to repair
+        if not isinstance(data, dict):
+            continue
+        new = dict(data)
+        for k, v in ours.items():
+            if new.get(k, k) == k:  # missing, or still the Ryoku text
+                new[k] = v
+        if new == data:
+            continue
+        top = os.path.dirname(os.path.dirname(path))     # .../ryoku
+        if not os.path.isdir(os.path.dirname(path)):
+            os.makedirs(os.path.dirname(path))
+            if path.startswith("/home/"):
+                st = os.stat(top)
+                os.chown(os.path.dirname(path), st.st_uid, st.st_gid)
+        write_if_changed(path, json.dumps(new, ensure_ascii=False, indent=2, sort_keys=True) + "\n", old or "")
+        if path.startswith("/home/"):
+            st = os.stat(top)
+            os.chown(path, st.st_uid, st.st_gid)
+
+
 # 2. QML/JS: user-visible string literals that are not looked up in a catalog,
 #    and the brand defaults (name and bar mark).
 LITERAL = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
@@ -506,6 +558,15 @@ def check():
                     (WORD.search(v) or WORD_UP.search(v) or STORE.search(v)))
             if n:
                 left.append("%s: %d translated strings" % (path, n))
+    seed_en = SHARE + "/config/" + EN_OVERLAY
+    if os.path.isfile(SHARE + "/i18n/en.json") and en_overlay_strings():
+        try:
+            got = json.loads(read(seed_en) or "{}")
+        except ValueError:
+            got = {}
+        n = sum(1 for k, v in en_overlay_strings().items() if got.get(k) != v)
+        if n:
+            left.append("%s: %d English strings still say Ryoku (first-run tour, settings)" % (seed_en, n))
     for path in glob.glob("/usr/share/applications/*.desktop"):
         for line in (read(path) or "").splitlines():
             if re.match(r"(Name|GenericName|Comment)(\[[^]]*\])?=", line) and \
@@ -575,7 +636,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, qml, scripts, desktop_files, store, marks, loading_cover, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, en_overlay, qml, scripts, desktop_files, store, marks, loading_cover, logos, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
