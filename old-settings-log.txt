@@ -1,0 +1,20 @@
+  INFO: Launching config: "/home/liveuser/.config/quickshell/hub/shell.qml"
+  INFO: Shell ID: "63097d48c5b007316743b9676fe0cfda" Path ID "63097d48c5b007316743b9676fe0cfda"
+  INFO: Saving logs to "/run/user/1000/quickshell/by-id/6g976koqt/log.qslog"
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN: XMLHttpRequest: Using GET on a local file is disabled by default.
+Set QML_XHR_ALLOW_FILE_READ to 1 to enable this feature.
+  WARN scene: @Hub.qml[588:-1]: ReferenceError: NacreConfig is not defined
+  INFO: Configuration Loaded
+  WARN quickshell.io.fileview: got operation finished from dropped operation qs::io::FileViewOperation(0x7fa666d92140)
+  WARN scene: @Hub.qml[728:-1]: TypeError: Cannot read property 'frameBars' of undefined
+  WARN scene: QML FileView at @pages/UpdatesPage.qml[385:5]: Read of /run/user/1000/ryoku-update.json failed: File does not exist.

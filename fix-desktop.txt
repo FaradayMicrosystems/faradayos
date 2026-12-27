@@ -1,0 +1,15 @@
+Computer: localhost-live
+Ryoku: 2.1.0-1.fc45
+Files in your home folder that do not match it: 256
+1. Backing up
+2. Putting FaradayOS names and logos back on the system's copy
+rebrand-ryoku: 1 files updated
+3. Refreshing your copy (the desktop goes away for a moment)
+materialized 3593 files -> /home/liveuser/.config
+kept your edits to 1 shipped file(s) as forks under /home/liveuser/.config/ryoku/user_edits (a fork wins over updates; delete it to take Ryoku's version again):
+  qt6ct/qt6ct.conf
+4. Checking
+   OK    all desktop files match
+   OK    the desktop is running
+   OK    the desktop loaded without errors
+Ready. Open Settings to check it.
