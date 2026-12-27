@@ -296,6 +296,8 @@ systemctl --global disable ryoku-bootstrap.service 2>/dev/null || true
 systemctl --global enable ryoku-shell.service ryogami.service || exit 1
 # After any Ryoku update (Discover, dnf), refresh the desktop files in every home folder (usr/libexec/faraday/ryoku-sync)
 systemctl enable faraday-ryoku-sync.service faraday-ryoku-sync.path || exit 1
+# A new install already matches: only later updates need it
+mkdir -p /var/lib/faraday; rpm -q --qf '%{VERSION}-%{RELEASE}\n' ryoku-desktop > /var/lib/faraday/ryoku-synced || exit 1
 mkdir -p /usr/share/icons/default
 [ -e /usr/share/icons/default/index.theme ] || printf '[Icon Theme]\nName=Default\nInherits=Bibata-Modern-Ice\n' > /usr/share/icons/default/index.theme
 # Graphical login screen: Ryoku's SDDM greeter (weston kiosk + its "orbital" skin, laid by ryoku-desktop),

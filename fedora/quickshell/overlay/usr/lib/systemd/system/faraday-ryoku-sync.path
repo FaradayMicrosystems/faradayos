@@ -1,5 +1,6 @@
 [Unit]
 Description=Watch for package updates (Discover, dnf or Ryoku)
+ConditionKernelCommandLine=!rd.live.image
 [Path]
 PathChanged=/usr/lib/sysimage/rpm/rpmdb.sqlite
 Unit=faraday-ryoku-sync-update.service

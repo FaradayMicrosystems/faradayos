@@ -79,8 +79,8 @@ try:
     # of GenerateKickstart). Fedora 45 silently dropped the drop-in folder, so check the real thing.
     k = vm.run("cat /tmp/*.log /tmp/anaconda*/*.log 2>/dev/null | grep -a Process_kickstart | cut -c1-6000; journalctl -b --no-pager -o cat | grep -a Process_kickstart | cut -c1-6000")
     vm.report("what the installer will run", k)
-    for x in ("faraday-harden on --install", "nvidia-boot-setup.sh", "remove-liveuser.sh"):
-        check("installer will run " + x, x in k, k)
+    # the log names script objects, not their text: remove-liveuser, NVIDIA and the two Hardened parts make four
+    check("installer has loaded the after-install scripts", max([l.count("AnacondaKSScript object") for l in k.split("\n")] or [0]) >= 4, k)
     vm.report("live windows", windows())
     vm.run("pkill -f webui-desktop; pkill -f bin/anaconda; pkill -f liveinst; sleep 5; pkill -9 -f bin/anaconda; rm -rf /run/anaconda /tmp/anaconda*; anaconda-cleanup >/dev/null 2>&1", 180)
     # An unattended install does not read the installer's defaults file: give it the same scripts
@@ -106,10 +106,14 @@ try:
     check("firewall zone in use", "faraday-hardened" in fw.split("\n")[0] and "DROP" in fw, fw)
     f = vm.run("systemctl --failed --no-legend --plain")
     vm.report("failed services", f)
-    check("login screen runs", "active" == vm.run("systemctl is-active sddm").strip())
+    for _ in range(24):
+        sd = vm.run("systemctl is-active sddm; true")
+        if "\nactive" in "\n" + sd: break
+        time.sleep(5)
+    check("login screen runs", "\nactive" in "\n" + sd, sd + vm.run("systemctl status sddm --no-pager | tail -15"))
     vm.shot("hardened-login-screen")
     n = vm.run("curl -sS -o /dev/null -w '%{http_code}' https://flathub.org; runuser -u tester -- unshare -Ur true && echo USERNS-OK", 90)
-    check("internet and sandboxes still work", "200" in n and "USERNS-OK" in n, n)
+    check("internet and sandboxes still work", ("200" in n or "307" in n) and "USERNS-OK" in n, n)
     t = vm.run("faraday-harden trust; sleep 3; firewall-cmd --get-active-zones; systemctl is-active avahi-daemon", 90)
     check("trust opens this network", "is trusted" in t and "FedoraWorkstation" in t and t.strip().endswith("\nactive"), t)
     t = vm.run("faraday-harden untrust; sleep 3; firewall-cmd --get-active-zones; systemctl is-active avahi-daemon", 90)

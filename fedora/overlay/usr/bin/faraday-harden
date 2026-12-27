@@ -150,10 +150,11 @@ case ${1:-status} in
     [ -e $PENDING ] && echo "Hardening did not finish. Run: sudo faraday-harden on"
     [ "$(profile)" = hardened ] || exit 0
     bad=0; t(){ if eval "$2" >/dev/null 2>&1; then echo "  on   $1"; else echo "  OFF  $1"; bad=1; fi; }
-    t "Settings files"               '! { for f in $(files); do cmp -s "$f" "$SRC${f#/etc}" || echo "$f"; done; } | grep .'
+    changed=$(for f in $(files); do [[ $f == */firewalld/* ]] || cmp -s "$f" "$SRC${f#/etc}" || echo "$f"; done)
+    t "Settings files${changed:+ (changed: ${changed//$'\n'/ })}" '[ -z "$changed" ]'
     t "Kernel settings in use"       '[ "$(sysctl -n kernel.kexec_load_disabled)" = 1 ] && [ "$(sysctl -n kernel.yama.ptrace_scope)" -ge 1 ]'
     t "Kernel start options in use"  'grep -qw slab_nomerge /proc/cmdline && grep -qw vsyscall=none /proc/cmdline'
-    t "Firewall closed by default"   'grep -qx DefaultZone=faraday-hardened /etc/firewalld/firewalld.conf && systemctl is-active -q firewalld'
+    t "Firewall closed by default"   'grep -q "target=\"DROP\"" /etc/firewalld/zones/faraday-hardened.xml && ! grep -qE "<(port|service name=\"[^d])" /etc/firewalld/zones/faraday-hardened.xml && grep -qx DefaultZone=faraday-hardened /etc/firewalld/firewalld.conf && systemctl is-active -q firewalld'
     t "Remote sign-in off"           '! systemctl is-active -q sshd'
     t "Automatic security updates"   'systemctl is-enabled -q $(updates_timer)'
     t "Sign-in lock"                 'grep -q pam_faillock /etc/pam.d/system-auth'

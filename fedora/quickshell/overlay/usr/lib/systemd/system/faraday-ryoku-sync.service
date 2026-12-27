@@ -1,7 +1,9 @@
 [Unit]
 Description=Match every home folder's desktop files to the installed Ryoku
 After=local-fs.target
-Before=display-manager.service
+Before=display-manager.service getty@tty2.service getty@tty4.service
+# Never on the live USB: there it met liveuser's very first setup and both failed
+ConditionKernelCommandLine=!rd.live.image
 [Service]
 Type=oneshot
 ExecStart=/usr/libexec/faraday/ryoku-sync
