@@ -47,7 +47,6 @@ tick = 0;
 playing = 0;                         # 1 = playing by counting redraws, 2 = following splash-wait's clock
 clock = 0; since = 0;                # last clock time from splash-wait (hundredths), redraws since it came
 WAIT_TICKS = 2 * 50; if (boot) WAIT_TICKS = 12 * 50;
-dark = 0;
 fun show_time(t) {
   # t = hundredths of a second since the animation started
   f = Math.Int(t * 30 / 100); if (f > global.LAST) f = global.LAST;
@@ -58,8 +57,6 @@ fun show_time(t) {
   if (!global.boot && t > global.END_T + global.HOLD) {
     o = 1 - (t - global.END_T - global.HOLD) / global.FADE; if (o < 0) o = 0;
     global.logo.sprite.SetOpacity(o);
-    if (global.fs) global.fs.SetOpacity(o);
-    if (o == 0) global.dark = 1;
   }
 }
 fun refresh_cb() {
@@ -95,25 +92,12 @@ fun status_cb(status) {
   } else if (status == "faraday-play" && !global.playing) { global.playing = 1; global.tick = 0; }
 }
 Plymouth.SetUpdateStatusFunction(status_cb);
-# orange progress bar (bar.png is loaded once; each update only rescales it)
-bar.img = Image("bar.png");
-# progress bar sits just under the tagline
-bar.w = sw * 0.3; bar.x = (sw - bar.w) / 2; bar.y = logo_y + fh + 24;
-bar_shown = 0;
-fun progress_cb(duration, progress) {
-  w = Math.Int(bar.w * progress); if (w < 1) w = 1;
-  if (w != global.bar_shown && !global.dark) {
-    global.bar_shown = w;
-    if (!global.fs) global.fs = Sprite();
-    global.fs.SetImage(global.bar.img.Scale(w, 4));
-    global.fs.SetPosition(global.bar.x, global.bar.y, 2);
-  }
-}
-Plymouth.SetBootProgressFunction(progress_cb);
+# No progress bar: startup and shutdown show the logo and nothing else.
+prompt_y = logo_y + fh + 54;       # password prompt: just under the tagline
 # password prompt (LUKS)
 fun display_password_cb(prompt, bullets) {
   global.pt = Sprite(Image.Text(prompt + "  " + bullets, 1, 0.478, 0.102));
-  global.pt.SetPosition((sw - global.pt.GetImage().GetWidth()) / 2, bar.y + 30, 3);
+  global.pt.SetPosition((sw - global.pt.GetImage().GetWidth()) / 2, prompt_y, 3);
 }
 Plymouth.SetDisplayPasswordFunction(display_password_cb);
 fun display_normal_cb() { if (global.pt) global.pt.SetOpacity(0); }
