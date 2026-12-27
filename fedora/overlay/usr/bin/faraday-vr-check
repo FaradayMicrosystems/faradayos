@@ -27,11 +27,14 @@ fix_system(){
   if have firewall-cmd && systemctl is-active --quiet firewalld; then
     local z
     for z in $(firewall-cmd --get-default-zone) $(firewall-cmd --get-active-zones 2>/dev/null | awk '/^[^[:space:]]/{print $1}'); do
+      # FaradayOS Hardened keeps its zone shut: VR streaming works on networks opened with "faraday-harden trust"
+      [ "$z" = faraday-hardened ] && continue
       firewall-cmd -q --permanent --zone="$z" --query-service=faradayos-vr || firewall-cmd -q --permanent --zone="$z" --add-service=faradayos-vr
     done
     firewall-cmd -q --reload
   fi
-  systemctl enable --now avahi-daemon.service >/dev/null 2>&1 || true
+  # Hardened runs network discovery only while on a trusted network (its NetworkManager script starts and stops it)
+  [[ $(cat /etc/faraday/profile 2>/dev/null) == hardened ]] || systemctl enable --now avahi-daemon.service >/dev/null 2>&1 || true
   # SteamVR needs CAP_SYS_NICE on its compositor launcher to get realtime GPU priority.
   # Steam installs SteamVR per user and updates drop the capability, so re-apply on every boot.
   local d l
@@ -108,7 +111,8 @@ else warn "No xrizer/OpenComposite: SteamVR-only games won't run on WiVRn"; fi
 # --- Firewall --------------------------------------------------------------
 if have firewall-cmd && systemctl is-active --quiet firewalld; then
   z=$(firewall-cmd --get-default-zone 2>/dev/null)
-  if firewall-cmd --zone="$z" --query-service=faradayos-vr >/dev/null 2>&1; then pass "Firewall open for WiVRn (9757) and ALVR (9943-9944)"
+  if [ "$z" = faraday-hardened ]; then warn "FaradayOS Hardened: VR streaming only works on networks you trust (sudo faraday-harden trust)"
+  elif firewall-cmd --zone="$z" --query-service=faradayos-vr >/dev/null 2>&1; then pass "Firewall open for WiVRn (9757) and ALVR (9943-9944)"
   elif [[ -z $z ]]; then warn "Firewall rules not readable without root (applied automatically at boot)"
   else fail "Firewall blocks VR ports (sudo firewall-cmd --permanent --add-service=faradayos-vr && sudo firewall-cmd --reload)"; fi
 else pass "No active firewall blocking VR ports"; fi

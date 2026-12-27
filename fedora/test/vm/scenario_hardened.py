@@ -26,7 +26,7 @@ def overlay():
         t.mode = 0o755 if t.isdir() or any(x in t.name for x in exe) else 0o644
         return t
     with tarfile.open(fileobj=b, mode="w:gz") as t:
-        for root, paths in (("fedora/overlay", ["usr/bin/faraday-harden", "usr/bin/faraday-install", "usr/share/faraday/hardened",
+        for root, paths in (("fedora/overlay", ["usr/bin/faraday-harden", "usr/bin/faraday-install", "usr/bin/faraday-vr-check", "usr/share/faraday/hardened",
                              "usr/lib/systemd/system/faraday-harden-pending.service", "etc/xdg/autostart/faraday-install-live.desktop",
                              "usr/share/anaconda/post-scripts/92-faraday-hardened.ks"]),
                             ("fedora/quickshell/overlay", ["usr/share/faraday/installer-welcome", "usr/libexec/livesys/sessions.d/livesys-ryoku"])):
@@ -103,7 +103,7 @@ try:
     vm.report("status hardened", st)
     check("every Hardened setting is on", "rc=0" in st and "Profile: hardened" in st, st)
     fw = vm.run("firewall-cmd --get-default-zone; firewall-cmd --get-active-zones; firewall-cmd --info-zone=faraday-hardened")
-    check("firewall zone in use", "faraday-hardened" in fw.split("\n")[0] and "DROP" in fw, fw)
+    check("firewall zone in use, no ports open", "faraday-hardened" in fw.split("\n")[0] and "DROP" in fw and "faradayos-vr" not in fw, fw)
     f = vm.run("systemctl --failed --no-legend --plain")
     vm.report("failed services", f)
     for _ in range(24):
@@ -116,6 +116,8 @@ try:
     check("internet and sandboxes still work", ("200" in n or "307" in n) and "USERNS-OK" in n, n)
     t = vm.run("faraday-harden trust; sleep 3; firewall-cmd --get-active-zones; systemctl is-active avahi-daemon", 90)
     check("trust opens this network", "is trusted" in t and "FedoraWorkstation" in t and t.strip().endswith("\nactive"), t)
+    e = vm.run("faraday-vr-check --fix-system; systemctl is-enabled avahi-daemon; firewall-cmd --permanent --zone=faraday-hardened --list-services", 60)
+    check("the VR helper leaves Hardened alone", "faradayos-vr" not in e and "enabled" not in e.replace("disabled", ""), e)
     t = vm.run("faraday-harden untrust; sleep 3; firewall-cmd --get-active-zones; systemctl is-active avahi-daemon", 90)
     check("untrust closes it", "no longer" in t and "FedoraWorkstation" not in t and "inactive" in t, t)
     o = vm.run("faraday-harden off; echo rc=$?; cat /etc/faraday/profile; firewall-cmd --get-default-zone; ls /etc/sysctl.d | grep hardened; "
