@@ -1,0 +1,14 @@
+Going back to FaradayOS Standard
+  OK      Firewall
+  OK      Settings files
+  OK      Kernel start options
+  OK      Services
+  OK      Automatic updates
+  OK      Sign-in lock
+Done. Restart to finish.
+rc=0
+standard
+FedoraWorkstation
+disabled
+alias
+active
