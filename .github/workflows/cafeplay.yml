@@ -1,9 +1,10 @@
 name: Build CafePlay
 
 # CafePlay = FaradayOS's music app, a renamed Ryotunes 2 (fedora/cafeplay). This builds it on
-# Fedora 44 and uploads the tarball, its exact source and install-user.sh as an artifact.
-# To ship a build: make a release named cafeplay-<version>-<n> from that artifact, then pin it in
-# fedora/cafeplay/RELEASE (tag + sha256), which faradayos.ks downloads and checks.
+# Fedora 44, uploads the tarball, its exact source and install-user.sh as an artifact, and publishes
+# them as release cafeplay-<version>-<build> (fedora/cafeplay/UPSTREAM) if that release does not exist
+# yet. A published release is never replaced: raise build= to ship a new one. faradayos.ks installs
+# the release it names, checked against the sha256 written there.
 on:
   workflow_dispatch:
   push:
@@ -13,11 +14,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     container: fedora:44
     timeout-minutes: 45
     steps:
       - name: Tools for checkout
-        run: dnf -y -q install git tar gzip
+        run: dnf -y -q install git tar gzip gh
       - uses: actions/checkout@v4
       - name: Build
         run: fedora/cafeplay/build.sh "$PWD/cafeplay-out"
@@ -31,3 +34,18 @@ jobs:
         with:
           name: cafeplay
           path: cafeplay-out/
+      - name: Publish release (only if new)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$PWD"
+          . fedora/cafeplay/UPSTREAM
+          rel="cafeplay-${tag#v}-$build"
+          if gh release view "$rel" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $rel already exists; not replaced."
+            exit 0
+          fi
+          gh release create "$rel" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "CafePlay ${tag#v} (build $build)" \
+            --notes "CafePlay, FaradayOS's music app: Ryotunes ${tag} by Ryoku-dev (GPL-3.0), renamed and recoloured by fedora/cafeplay/rebrand.py. Source of these binaries: cafeplay-${tag#v}-source.tar.gz. Install for one account without a password: run install-user.sh next to the tarball." \
+            cafeplay-out/*

@@ -1,4 +1,5 @@
 # CafePlay is built from this Ryotunes 2 release (GPL-3.0, https://github.com/Ryoku-dev/ryotunes).
-# To move to a newer release: change both lines, run ./build.sh, check the app, and bump CAFEPLAY_RELEASE.
+# New Ryotunes release or new CafePlay change to ship: change tag/commit or raise build; CI publishes release cafeplay-<version>-<build>.
 tag=v2.13.71
 commit=114e6a0eafb0177e765b52d04de4a14188a8fc96
+build=1
