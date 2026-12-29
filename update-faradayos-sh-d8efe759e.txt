@@ -1,0 +1,41 @@
+rc=0
+== 2/7 System and Ryoku updates (takes a while)
+Updating and loading repositories:
+ Fedora 45 - x86_64 - Updates           100% |   3.5 KiB/s |   5.4 KiB |  00m02s
+ FaradayOS desktop dependency: sdegler/ 100% |   2.1 KiB/s |   1.5 KiB |  00m01s
+ FaradayOS desktop (Ryoku packages)     100% |   2.4 KiB/s |   1.7 KiB |  00m01s
+ RPM Fusion for Fedora 45 - Nonfree - U 100% |   4.0 KiB/s |   5.2 KiB |  00m01s
+ RPM Fusion for Fedora 45 - Nonfree - S 100% |   3.9 KiB/s |   5.1 KiB |  00m01s
+ RPM Fusion for Fedora 45 - Nonfree     100% |   4.9 KiB/s |   5.6 KiB |  00m01s
+ RPM Fusion for Fedora 45 - Free - Upda 100% |   2.8 KiB/s |   3.2 KiB |  00m01s
+ RPM Fusion for Fedora 45 - Free        100% |   3.0 KiB/s |   3.4 KiB |  00m01s
+ Fedora 45 openh264 (From Cisco) - x86_ 100% | 991.0   B/s | 986.0   B |  00m01s
+ Fedora 45 - x86_64                     100% |  21.7 KiB/s |  21.5 KiB |  00m01s
+ Copr repo for xrizer owned by @xr-sig  100% |   2.1 KiB/s |   1.5 KiB |  00m01s
+Repositories loaded.
+Nothing to do.
+Updating and loading repositories:
+Last metadata expiration check: 0:00:02 ago on 2026-12-29 12:02:57.
+Repositories loaded.
+Package "gnome-keyring-pam-51.1-1.fc45.x86_64" is already installed.
+Package "libavcodec-freeworld-9.0.3-1.fc45.x86_64" is already installed.
+
+Nothing to do.
+
+== 3/7 FaradayOS files (the same as a fresh install of v1.18a)
+Setting SELinux labels (a few minutes)
+MaterialSymbolsSharp.ttf: OK
+MaterialSymbolsOutlined.ttf: OK
+
+== 4/7 Services
+
+== 5/7 Your Ryoku config (Settings, bar, shell)
+materialized 3618 files -> /home/tester/.config
+Old config kept in /home/tester/.local/state/faraday-update-backup-20261229-220335
+
+== 6/7 FaradayOS branding and version
+rebrand-ryoku: 0 files updated
+
+== 7/7 Boot animation (boot images for every installed kernel)
+
+Done: FaradayOS v1.16a -> v1.18a. Restart the computer to finish.

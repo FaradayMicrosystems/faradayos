@@ -1,0 +1,9 @@
+rc=0
+== 1/3 Files with a temporary-file label: 624
+== 2/3 Putting the labels back (/, /etc, /usr; a few minutes)
+Left with a temporary-file label: 0
+== 3/3 Rebuilding the boot images (every installed kernel; do not switch off)
+
+Boot theme: faraday. Pictures in the boot image for 7.3.11-300.fc45.x86_64: 324 (should be 324).
+SELinux label of the theme: system_u:object_r:usr_t:s0
+Done. Restart the computer: the animation plays at startup and shutdown again.

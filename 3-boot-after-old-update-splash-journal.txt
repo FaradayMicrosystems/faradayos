@@ -1,0 +1,45 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+$ [    2.292237] faradayos kernel: Command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=1c634c88-844a-46fc-9aa2-682490676cca ro rootflags=subvol=root rhgb quiet plymouth.ignore-s
+[    2.293639] faradayos kernel: Kernel command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=1c634c88-844a-46fc-9aa2-682490676cca ro rootflags=subvol=root rhgb quiet plymouth.i
+[    2.360707] faradayos dracut-cmdline[243]: Using kernel command line parameters:    BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=1c634c88-844a-46fc-9aa2-682490676cca ro rootflags=
+[    2.708185] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    2.728555] faradayos systemd[1]: Received SIGRTMIN+20 from PID 348 (plymouthd).
+[    2.765623] faradayos systemd[1]: Received SIGRTMIN+20 from PID 348 (plymouthd).
+[    2.854072] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    2.856710] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    2.858655] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    3.408809] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[    3.459808] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[    5.410683] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    5.411824] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[    5.411838] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[    7.242635] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    7.320502] faradayos systemd[1]: Starting faraday-splash-boot.service - Let the FaradayOS boot animation play to the end...
+[    7.321796] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[    7.334260] faradayos (splash-wait)[684]: faraday-splash-boot.service: Unable to locate executable '/usr/libexec/faraday/splash-wait': Permission denied
+[    7.333601] faradayos audit[684]: AVC avc:  denied  { execute } for  pid=684 comm="(splash-wait)" name="splash-wait" dev="vda3" ino=74241 scontext=system_u:system_r:init_t:s0 tcontext=unconfined_u:
+[    7.333600] faradayos audit[684]: SYSCALL arch=c000003e syscall=439 success=no exit=-13 a0=3 a1=56041de3a14d a2=1 a3=1000 items=0 ppid=1 pid=684 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 eg
+[    7.333600] faradayos audit: PROCTITLE proctitle="(splash-wait)"
+[    7.334795] faradayos (splash-wait)[684]: faraday-splash-boot.service: Failed at step EXEC spawning /usr/libexec/faraday/splash-wait: Permission denied
+[    7.338229] faradayos systemd[1]: faraday-splash-boot.service: Main process exited, code=exited, status=203/EXEC
+[    7.338681] faradayos systemd[1]: faraday-splash-boot.service: Failed with result 'exit-code'.
+[    7.339295] faradayos systemd[1]: Failed to start faraday-splash-boot.service - Let the FaradayOS boot animation play to the end.
+[    7.338601] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/systemd"
+[    7.351645] faradayos systemd[1]: Received SIGRTMIN+20 from PID 348 (plymouthd).
+[    7.354221] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[    7.353601] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd"
+[    8.697380] faradayos systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+1526
+NO-DNS
+   1492 tcontext=system_u:object_r:user_tmp_t:s0
+    280 comm="15"
+     64 comm="(agetty)"
+     60 comm="(nm-dispatcher)"
+     53 comm="firewalld"
+     45 comm="(abrt-dump-jou)"
+     34 tcontext=unconfined_u:object_r:user_tmp_t:s0
+     30 comm="(systemd-user-)"
+     30 comm="(systemd)"
+     30 comm="(plymouth)"
+     29 comm="login"
+     25 comm="gssproxy"

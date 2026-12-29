@@ -1,0 +1,10 @@
+1 boot, fresh install: True
+old update script ran: True
+2 shutdown, after old update: False
+3 boot, after old update: False
+fix-labels ran: True
+4 shutdown, after fix-labels: True
+5 boot, after fix-labels: True
+new update script ran: True
+6 shutdown, after new update: True
+7 boot, after new update: True
