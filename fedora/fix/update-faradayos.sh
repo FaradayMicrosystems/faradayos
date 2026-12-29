@@ -5,8 +5,9 @@
 # Run as your normal user, not with sudo (it asks for your password once):
 #   curl -fsSL https://raw.githubusercontent.com/FaradayMicrosystems/faradayos/main/fedora/fix/update-faradayos.sh | bash
 # Your files and settings stay. Your old Ryoku config is kept in ~/.local/state/faraday-update-backup-<date>.
-# The boot image is rebuilt for the running kernel only; the older kernel in the boot menu stays as a fallback.
 set -euo pipefail
+# All of it is read before anything runs, so a command that reads input cannot eat the rest when piped from curl
+main() {
 REF=${FARADAY_REF:-main}
 REPO=FaradayMicrosystems/faradayos
 stop() { echo "STOPPED: $1"; exit 1; }
@@ -43,8 +44,15 @@ done
 sudo dnf -y install gnome-keyring-pam libavcodec-freeworld || true
 
 step "3/7 FaradayOS files (the same as a fresh install of v$NEW)"
+# The boot theme has 324 frames now; frames left from older releases only make the boot image big
+sudo find /usr/share/plymouth/themes/faraday -maxdepth 1 -name 'frame-*.png' -delete 2>/dev/null || true
 sudo bash "$S/fedora/apply-branding.sh" / "$S" >/dev/null
-sudo cp -a --no-preserve=ownership "$S/fedora/quickshell/overlay/." /
+sudo cp -a --no-preserve=ownership,context "$S/fedora/quickshell/overlay/." /
+# Files copied from the download folder must get the SELinux labels of where they now are. v1.16a-v1.17a missed this:
+# everything kept the temporary folder's label, and SELinux then blocked the boot animation and other services.
+echo "Setting SELinux labels (a few minutes)"
+sudo restorecon -F /
+sudo restorecon -RF /etc /usr
 sudo chmod 755 /usr/libexec/livesys/sessions.d/livesys-ryoku /usr/share/faraday/rebrand-ryoku.py \
   /usr/libexec/faraday/tty-session /usr/libexec/faraday/desktop-session /usr/libexec/faraday/niri-session \
   /usr/libexec/faraday/ryogami-quiet /usr/libexec/faraday/loading-cover /usr/share/faraday/no-ghost-popups.py
@@ -93,10 +101,12 @@ sudo FARADAY_NO_MKCONFIG=1 /usr/share/faraday/rebrand-ryoku.py
 sudo /usr/share/faraday/rebrand-fedora.sh >/dev/null
 /usr/share/faraday/rebrand-ryoku.py --check || echo "(the lines above are cosmetic leftovers, not errors)"
 
-step "7/7 Boot animation (boot image for the running kernel)"
-sudo dracut -f >/dev/null 2>&1 || echo "Boot image rebuild failed; the boot animation stays as it was. Everything else is done."
+step "7/7 Boot animation (boot images for every installed kernel)"
+sudo dracut -f --regenerate-all >/dev/null 2>&1 || echo "Boot image rebuild failed; the boot animation stays as it was. Everything else is done."
 
 # Settings opens fresh with the new files next time
 pkill -u "$USER" -f 'qs -c hub' 2>/dev/null || true
 echo
 echo "Done: FaradayOS v$OLD -> v$(cat /usr/share/faraday/version). Restart the computer to finish."
+}
+main "$@"
