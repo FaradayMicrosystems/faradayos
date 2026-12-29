@@ -18,9 +18,10 @@ OLD = os.environ.get("UPDATE_OLD_REF", "f266f58d72fead6408cc8b9e4bef74f482fe9c10
 NEW = os.environ.get("GITHUB_SHA") or os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
 RAW = "https://raw.githubusercontent.com/FaradayMicrosystems/faradayos"
 PW = "faraday"
-# A serial console makes Plymouth show text instead of the animation, so the installed system ignores it
+# The installed system boots like a real one (rhgb quiet: the animation, not boot text); a serial console would
+# make Plymouth show text instead, so it ignores that
 vmlib.KS_INSTALL = vmlib.KS_INSTALL.replace('--append="console=tty0 console=ttyS0,115200"',
-                                            '--append="console=tty0 console=ttyS0,115200 plymouth.ignore-serial-consoles"')
+                                            '--append="console=tty0 console=ttyS0,115200 rhgb quiet plymouth.ignore-serial-consoles"')
 vm = VM(out, iso=iso, gpu="std")
 
 
@@ -92,7 +93,7 @@ def labels(tag):
 
 
 def as_tester(script, ref, log, timeout=5400):
-    cmd = (f"curl -fsSL -o /home/tester/{script} {RAW}/{ref}/fedora/fix/{script} && chown tester: /home/tester/{script} && "
+    cmd = (f"nm-online -q -t 90; curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /home/tester/{script} {RAW}/{ref}/fedora/fix/{script} && chown tester: /home/tester/{script} && "
            f"runuser -u tester -- env HOME=/home/tester USER=tester LOGNAME=tester FARADAY_REF={ref} "
            f"bash /home/tester/{script} < /dev/null > /root/{log} 2>&1; echo rc=$?")
     r = vm.run(cmd, timeout)
