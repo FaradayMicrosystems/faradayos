@@ -192,6 +192,7 @@ check "Installer window: session env has no shell-quoted values" "grep -qx QT_QP
 check "Store: Flathub remote set up"          "grep -q remote..flathub $R/var/lib/flatpak/repo/config"
 check "Keyring opens with the sign-in password (login screen + text sign-in)" "chroot $R rpm -q gnome-keyring gnome-keyring-pam && test -f $R/usr/lib64/security/pam_gnome_keyring.so && test \$(grep -c pam_gnome_keyring $R/etc/pam.d/sddm) -ge 2 && test \$(grep -c pam_gnome_keyring $R/etc/pam.d/login) -ge 2"
 check "Electron apps and AppImages find the keyring" "grep -q GNOME_DESKTOP_SESSION_ID $R/usr/libexec/faraday/desktop-session"
+check "CafePlay music app preinstalled (FaradayOS colours, no Ryotunes name)" "test -x $R/usr/bin/cafeplay && test -x $R/usr/bin/cafeplayd && grep -qx Name=CafePlay $R/usr/share/applications/cafeplay.desktop && test -f $R/usr/share/icons/hicolor/scalable/apps/cafeplay.svg && test -f $R/usr/share/licenses/cafeplay/NOTICE && test -L $R/etc/systemd/user/sockets.target.wants/cafeplayd.socket && chroot $R rpm -q mpv-libs yt-dlp"
 check "PDF and image viewers are the defaults" "chroot $R rpm -q evince loupe gnome-calculator && grep -q application/pdf=org.gnome.Evince.desktop $R/etc/xdg/mimeapps.list"
 check "mcelog only on Intel CPUs"              "grep -q GenuineIntel $R/etc/systemd/system/mcelog.service.d/10-faradayos-intel-only.conf"
 check "NVIDIA settings autostart only with the NVIDIA driver" "! grep -qx Exec=nvidia-settings\\ -l $R/etc/xdg/autostart/*.desktop && test -x $R/usr/libexec/faraday/nvidia-settings-load"

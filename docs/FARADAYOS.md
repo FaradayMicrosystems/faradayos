@@ -300,7 +300,8 @@ Experimental fixes since branching: v0.81 version-bump CI check; v0.82 unattende
 | v0.81-v0.87 | #20-#29 | Experimental Quickshell edition (see section 14) |
 | v0.88 | #30 | Project documentation and handover file |
 | v0.89e | #31 | Experimental Quickshell edition merged into `main`; one build command; `e` suffix for experimental versions |
-| v0.90e | this PR | Workplace edition next to Performance; software catalog by category; FaradayOS Builder AppImage in every release |
+| v0.90e | #32 | Workplace edition next to Performance; software catalog by category; FaradayOS Builder AppImage in every release |
+| v1.17a | #59 | CafePlay preinstalled: FaradayOS's music app, a renamed Ryotunes 2 in FaradayOS colours (`fedora/cafeplay`, release `cafeplay-2.13.71-1`, workflow `cafeplay.yml`) |
 
 ## 18. Legacy CachyOS build (deprecated)
 
