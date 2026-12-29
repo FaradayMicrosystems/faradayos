@@ -1,0 +1,7 @@
+Enforcing
+        system_u:object_r:root_t:s0 /     unconfined_u:object_r:user_tmp_t:s0 /usr                              unconfined_u:object_r:user_tmp_t:s0 /usr/share/plymouth/themes/faraday/faraday.script
+unconfined_u:object_r:user_tmp_t:s0 /etc  unconfined_u:object_r:user_tmp_t:s0 /usr/libexec/faraday/splash-wait
+user_tmp_t files: 1248
+1.16a
+-rw-------. 1 root root 195827918 Dec 29 21:04 /boot/initramfs-0-rescue-80fed86516df4cec91a9e3af8b3518a1.img
+-rw-------. 1 root root  80582743 Dec 29 21:07 /boot/initramfs-7.3.11-300.fc45.x86_64.img
