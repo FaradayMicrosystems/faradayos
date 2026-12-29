@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>CafePlay (FaradayOS)</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#122D46"/>
+      <stop offset="1" stop-color="#0B0B0B"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC53D"/>
+      <stop offset="1" stop-color="#FF7A1A"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="107.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.10"/>
+  <g transform="translate(70 98) scale(0.66)">
+    <path fill="#EDEDED" d="M40 150H420V330C420 412 356 472 274 472H186C104 472 40 412 40 330Z"/>
+    <path fill="#EDEDED" d="M420 190H462C516 190 546 230 546 282C546 334 516 374 462 374H412L420 334H460C490 334 504 310 504 282C504 254 490 230 460 230H420Z"/>
+    <path fill="#88CBD0" d="M130 20H166L150 120H114Z M214 8H250L234 120H198Z M298 20H334L318 120H282Z"/>
+    <path fill="url(#play)" d="M178 222L318 311L178 400Z"/>
+  </g>
+</svg>

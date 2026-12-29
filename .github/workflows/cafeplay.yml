@@ -1,0 +1,33 @@
+name: Build CafePlay
+
+# CafePlay = FaradayOS's music app, a renamed Ryotunes 2 (fedora/cafeplay). This builds it on
+# Fedora 44 and uploads the tarball, its exact source and install-user.sh as an artifact.
+# To ship a build: make a release named cafeplay-<version>-<n> from that artifact, then pin it in
+# fedora/cafeplay/RELEASE (tag + sha256), which faradayos.ks downloads and checks.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['fedora/cafeplay/**', '.github/workflows/cafeplay.yml']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: fedora:44
+    timeout-minutes: 45
+    steps:
+      - name: Tools for checkout
+        run: dnf -y -q install git tar gzip
+      - uses: actions/checkout@v4
+      - name: Build
+        run: fedora/cafeplay/build.sh "$PWD/cafeplay-out"
+      - name: Smoke test (headless render of the home page)
+        run: |
+          dnf -y -q install mesa-dri-drivers mesa-libEGL >/dev/null
+          mkdir -p /tmp/run && tar -C /tmp/run -xzf cafeplay-out/cafeplay-*-x86_64.tar.gz
+          HOME=/tmp/home EGL_PLATFORM=surfaceless timeout 120 /tmp/run/usr/bin/cafeplay -demo -demo-playing -png cafeplay-out/screenshot-home.png
+          test -s cafeplay-out/screenshot-home.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cafeplay
+          path: cafeplay-out/
