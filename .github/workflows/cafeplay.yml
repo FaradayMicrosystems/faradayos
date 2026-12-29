@@ -1,0 +1,51 @@
+name: Build CafePlay
+
+# CafePlay = FaradayOS's music app, a renamed Ryotunes 2 (fedora/cafeplay). This builds it on
+# Fedora 44, uploads the tarball, its exact source and install-user.sh as an artifact, and publishes
+# them as release cafeplay-<version>-<build> (fedora/cafeplay/UPSTREAM) if that release does not exist
+# yet. A published release is never replaced: raise build= to ship a new one. faradayos.ks installs
+# the release it names, checked against the sha256 written there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['fedora/cafeplay/**', '.github/workflows/cafeplay.yml']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    container: fedora:44
+    timeout-minutes: 45
+    steps:
+      - name: Tools for checkout
+        run: dnf -y -q install git tar gzip gh
+      - uses: actions/checkout@v4
+      - name: Build
+        run: fedora/cafeplay/build.sh "$PWD/cafeplay-out"
+      - name: Smoke test (headless render of the home page)
+        run: |
+          dnf -y -q install mesa-dri-drivers mesa-libEGL >/dev/null
+          mkdir -p /tmp/run && tar -C /tmp/run -xzf cafeplay-out/cafeplay-*-x86_64.tar.gz
+          HOME=/tmp/home EGL_PLATFORM=surfaceless timeout 120 /tmp/run/usr/bin/cafeplay -demo -demo-playing -png cafeplay-out/screenshot-home.png
+          test -s cafeplay-out/screenshot-home.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cafeplay
+          path: cafeplay-out/
+      - name: Publish release (only if new)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$PWD"
+          . fedora/cafeplay/UPSTREAM
+          rel="cafeplay-${tag#v}-$build"
+          if gh release view "$rel" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $rel already exists; not replaced."
+            exit 0
+          fi
+          gh release create "$rel" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "CafePlay ${tag#v} (build $build)" \
+            --notes "CafePlay, FaradayOS's music app: Ryotunes ${tag} by Ryoku-dev (GPL-3.0), renamed and recoloured by fedora/cafeplay/rebrand.py. Source of these binaries: cafeplay-${tag#v}-source.tar.gz. Install for one account without a password: run install-user.sh next to the tarball." \
+            cafeplay-out/*

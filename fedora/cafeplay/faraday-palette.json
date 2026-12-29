@@ -1,0 +1,10 @@
+{
+  "primary": "#FF7A1A",
+  "secondary": "#FFC53D",
+  "tertiary": "#88CBD0",
+  "error": "#DF5E4D",
+  "surface": "#0F2031",
+  "surfaceVariant": "#122D46",
+  "onSurface": "#EDEDED",
+  "scrim": "#0B0B0B"
+}

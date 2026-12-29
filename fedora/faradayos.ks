@@ -166,6 +166,10 @@ libavcodec-freeworld
 mesa-va-drivers-freeworld
 -mesa-va-drivers
 
+# CafePlay (music app, installed in %post): audio engine and YouTube streams
+mpv-libs
+yt-dlp
+
 # Boot splash
 plymouth
 plymouth-plugin-script
@@ -324,6 +328,17 @@ bba8366123ef0fba2b05b57acc33f9395215ddc67dd30f4421ab106cb91232f6  /usr/share/fon
 3e0cb55ec6ac697b2f47609f4efdf9a016e7672b719061bc6ab57bbce6e3eea3  /usr/share/fonts/MaterialSymbolsOutlined.ttf
 SUMS
 fc-cache -f /usr/share/fonts
+# CafePlay: FaradayOS's music app (fedora/cafeplay), a renamed, recoloured Ryotunes 2 (GPL-3.0). Built by the
+# "Build CafePlay" workflow; this pinned release is checked by sha256. Super+J (Ryoku's music key runs "ryotunes")
+# opens CafePlay. Its playback daemon starts on demand for every account (cafeplayd.socket).
+CP=https://github.com/FaradayMicrosystems/faradayos/releases/download/cafeplay-2.13.71-1
+curl -fsSL --retry 5 -o /tmp/cafeplay.tar.gz "$CP/cafeplay-2.13.71-x86_64.tar.gz"
+echo "fc89b7f79fae68831dc9f760fdb7d71aaeb8aa76e606028c67f2652315de03d2  /tmp/cafeplay.tar.gz" | sha256sum -c - || exit 1
+tar -C / --no-same-owner -xzf /tmp/cafeplay.tar.gz || exit 1
+rm -f /tmp/cafeplay.tar.gz
+test -e /usr/bin/ryotunes || ln -s cafeplay /usr/bin/ryotunes
+systemctl --global enable cafeplayd.socket || exit 1
+gtk-update-icon-cache -q -f /usr/share/icons/hicolor || true
 # Keep the FaradayOS boot menu and boot splash (Ryoku's package themes GRUB and Plymouth as its own)
 /usr/bin/ryoku-grub-menu purge || true
 # FaradayOS branding over the Ryoku desktop: names, logos, wallpaper, bar mark, fastfetch.
