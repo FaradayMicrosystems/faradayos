@@ -94,7 +94,7 @@ def labels(tag):
 def as_tester(script, ref, log, timeout=5400):
     cmd = (f"curl -fsSL -o /home/tester/{script} {RAW}/{ref}/fedora/fix/{script} && chown tester: /home/tester/{script} && "
            f"runuser -u tester -- env HOME=/home/tester USER=tester LOGNAME=tester FARADAY_REF={ref} "
-           f"bash /home/tester/{script} > /root/{log} 2>&1; echo rc=$?")
+           f"bash /home/tester/{script} < /dev/null > /root/{log} 2>&1; echo rc=$?")
     r = vm.run(cmd, timeout)
     vm.report(f"{script} @ {ref[:9]}", r + "\n" + vm.run(f"tail -n 40 /root/{log}"))
     return "rc=0" in r
