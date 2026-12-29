@@ -1,0 +1,811 @@
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=16451c8a18264b2d8abbdcb11e3e8ea1;user=root;hostname=faradayos;machineid=2c4e38c349044c43aadc689c09237db8;bootid=c8ce55c1fc1244419e0cb9a8cc5beee1;pid=1;pidfdid=1;comm=systemd;type=boot\         Starting [0;1;39mchronyd.service[0m - NTP client/server...
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit-wait.servic…[0mold until boot process finishes up.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=6d82fe824eeb4149972d48fd605b474e;user=root;hostname=localhost-live;machineid=109218ea13a54b9eafdceafffd74a6f5;bootid=c8ce55c1fc1244419e0cb9a8cc5beee1;pid=2366;pidfdid=12884;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=d68b0c26cd4841a7b24cbec34f169f33;type=service\P+q6E616D65\
+FaradayOS v1.15a
+Kernel 7.3.11-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+localhost-live login: root
+]3008;start=853c3ec2631b43159017f42f1b16c1b1;user=root;hostname=localhost-live;machineid=109218ea13a54b9eafdceafffd74a6f5;bootid=c8ce55c1fc1244419e0cb9a8cc5beee1;pid=2366;pidfdid=12884;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\[?2004h[0m[35mroot@localhost-live[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo col s 250; dmesg -n 1
+[?2004l]3008;start=9d128c0f-03b7-4a06-9f90-037c88f9d126;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\curl -sf http://10.0.2.2:37739/xfer--root-vmtest-ks -o /root/vmtest.ks && echo WROTE || echo WRITE-FAILED
+echo __END''1__
+]3008;end=9d128c0f-03b7-4a06-9f90-037c88f9d126;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=c8c52cae-0ce6-49e4-9026-bd449c2cbdd0;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\WROTE
+]3008;end=c8c52cae-0ce6-49e4-9026-bd449c2cbdd0;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=3ded70a1-bb6a-43b0-8137-455495581c45;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END1__
+]3008;end=3ded70a1-bb6a-43b0-8137-455495581c45;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=17e7402e-b23b-4f32-8600-f36251ea14cb;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\-rw-r--r--. 1 root root 4995751936 Dec 27 22:02 /run/initramfs/live/LiveOS/squashfs.img
+]3008;end=17e7402e-b23b-4f32-8600-f36251ea14cb;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=2776e8e9-31e5-4e9e-9cbf-d267add92d43;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END2__
+]3008;end=2776e8e9-31e5-4e9e-9cbf-d267add92d43;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=10d294bb-74ca-4ef1-b592-5b3c554c2173;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\[1] 3293
+]3008;end=10d294bb-74ca-4ef1-b592-5b3c554c2173;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=ed3ac01f-0c0b-47b3-9ccd-d2baa802d51f;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END3__
+]3008;end=ed3ac01f-0c0b-47b3-9ccd-d2baa802d51f;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=aa6508a5-ef07-4765-b219-9867552144ff;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Creating btrfs on /dev/vda3
+Creating btrfs on /dev/vda3
+Creating efi on /dev/vda1
+]3008;end=aa6508a5-ef07-4765-b219-9867552144ff;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=f81a71a0-1be8-4344-8d01-5a2b106c4bfa;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END4__
+]3008;end=f81a71a0-1be8-4344-8d01-5a2b106c4bfa;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=960d5c1a-4b6b-427c-b185-10117afd105f;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing the software
+Synchronizing writes to disk
+Installing software...
+]3008;end=960d5c1a-4b6b-427c-b185-10117afd105f;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=7ed1dcf3-58fd-4ab1-8d09-337a21a4e002;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END5__
+]3008;end=7ed1dcf3-58fd-4ab1-8d09-337a21a4e002;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=225134ec-42b4-4fe9-ace1-b28c2f98e680;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 1%
+Installing software 2%
+Installing software 3%
+]3008;end=225134ec-42b4-4fe9-ace1-b28c2f98e680;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=931bbe5e-dff7-4237-81c1-da11a35ba24a;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END6__
+]3008;end=931bbe5e-dff7-4237-81c1-da11a35ba24a;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=949f2976-1e81-462b-a094-a5b2ea1c5f90;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 8%
+Installing software 9%
+Installing software 11%
+]3008;end=949f2976-1e81-462b-a094-a5b2ea1c5f90;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=393e24a2-eb4f-4094-8a40-cf3615af489e;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END7__
+]3008;end=393e24a2-eb4f-4094-8a40-cf3615af489e;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=be861e20-d911-49a4-8ce6-4cb2f69bce39;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 18%
+Installing software 19%
+Installing software 20%
+]3008;end=be861e20-d911-49a4-8ce6-4cb2f69bce39;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=af42c1ba-f117-4a95-ab30-3a81ec97a06e;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END8__
+]3008;end=af42c1ba-f117-4a95-ab30-3a81ec97a06e;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=3efcfb41-f52c-40d8-8a35-db6afbd0e9cd;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 25%
+Installing software 26%
+Installing software 27%
+]3008;end=3efcfb41-f52c-40d8-8a35-db6afbd0e9cd;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=5733d673-5c03-48f1-bc0a-1e2a79e4f130;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END9__
+]3008;end=5733d673-5c03-48f1-bc0a-1e2a79e4f130;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=407d741c-2797-449d-aa26-0501845b6b61;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 29%
+Installing software 30%
+Installing software 32%
+]3008;end=407d741c-2797-449d-aa26-0501845b6b61;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=77e378aa-dee6-40db-ab96-4ab7d5819677;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END10__
+]3008;end=77e378aa-dee6-40db-ab96-4ab7d5819677;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=070f2397-f7af-416c-b7f3-9c5692f687f3;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 37%
+Installing software 38%
+Installing software 39%
+]3008;end=070f2397-f7af-416c-b7f3-9c5692f687f3;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=78ee3c81-4ff3-4d40-bd4f-35eab05039bc;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END11__
+]3008;end=78ee3c81-4ff3-4d40-bd4f-35eab05039bc;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=0aa57647-5ada-455f-9f59-8baf4b1b8968;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 44%
+Installing software 45%
+Installing software 46%
+]3008;end=0aa57647-5ada-455f-9f59-8baf4b1b8968;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=4cf851c5-7cc4-4e86-bb0a-7ab2c47fe073;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END12__
+]3008;end=4cf851c5-7cc4-4e86-bb0a-7ab2c47fe073;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=2c860a9c-993f-4e5e-9b4f-2bd6aa521cd2;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 51%
+Installing software 53%
+Installing software 54%
+]3008;end=2c860a9c-993f-4e5e-9b4f-2bd6aa521cd2;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=ca83361c-cf0e-4488-be0c-95f95876ca23;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END13__
+]3008;end=ca83361c-cf0e-4488-be0c-95f95876ca23;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=cc671c11-1a21-4885-8ea1-77f31444e1c9;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 57%
+Installing software 58%
+Installing software 59%
+]3008;end=cc671c11-1a21-4885-8ea1-77f31444e1c9;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=53dd866b-91e8-49a8-9976-3a11bd8dae5a;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END14__
+]3008;end=53dd866b-91e8-49a8-9976-3a11bd8dae5a;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=d6222136-62a9-43ed-b492-085ba85c2e2b;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 61%
+Installing software 62%
+Installing software 63%
+]3008;end=d6222136-62a9-43ed-b492-085ba85c2e2b;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=8fe3c158-1270-4766-bf8b-e3b55aa467b4;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END15__
+]3008;end=8fe3c158-1270-4766-bf8b-e3b55aa467b4;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=5e1061c7-dfd3-439d-a7cc-7347ec09aab4;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 66%
+Installing software 67%
+Installing software 68%
+]3008;end=5e1061c7-dfd3-439d-a7cc-7347ec09aab4;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=e1ee9b22-de56-4e7c-bf3a-0637ef4a8d78;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END16__
+]3008;end=e1ee9b22-de56-4e7c-bf3a-0637ef4a8d78;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=06218fdf-7a0f-4870-9e04-3952250f298e;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 73%
+Installing software 74%
+Installing software 75%
+]3008;end=06218fdf-7a0f-4870-9e04-3952250f298e;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=2dc81976-dd13-4414-a65c-ce4c2dea3559;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END17__
+]3008;end=2dc81976-dd13-4414-a65c-ce4c2dea3559;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=3abd6287-10e2-40c3-8f9a-00919595c7c3;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 74%
+Installing software 75%
+Installing software 76%
+]3008;end=3abd6287-10e2-40c3-8f9a-00919595c7c3;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=0fcd5075-c1ff-4e51-8b76-4c6b81ec5bd5;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END18__
+]3008;end=0fcd5075-c1ff-4e51-8b76-4c6b81ec5bd5;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=29288cf5-79a6-41b2-b7d6-538ba2893e26;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 75%
+Installing software 76%
+Installing software 77%
+]3008;end=29288cf5-79a6-41b2-b7d6-538ba2893e26;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=83b41ec3-659e-4180-af8c-e68b6823af28;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END19__
+]3008;end=83b41ec3-659e-4180-af8c-e68b6823af28;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=a5f93464-a3cd-4008-abb2-d10e32daeb09;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 78%
+Installing software 79%
+Installing software 80%
+]3008;end=a5f93464-a3cd-4008-abb2-d10e32daeb09;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=ad57a1b5-7653-4634-a375-675ccafbdfb8;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END20__
+]3008;end=ad57a1b5-7653-4634-a375-675ccafbdfb8;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=601e858b-7814-455b-a023-368a9f4e67f0;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 81%
+Installing software 82%
+Installing software 83%
+]3008;end=601e858b-7814-455b-a023-368a9f4e67f0;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=c6779d4e-193b-4f11-b3ed-1fb38a5a8bcb;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END21__
+]3008;end=c6779d4e-193b-4f11-b3ed-1fb38a5a8bcb;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=58c026ac-14eb-442c-a427-f5a0399e90e6;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 87%
+Installing software 88%
+Installing software 89%
+]3008;end=58c026ac-14eb-442c-a427-f5a0399e90e6;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=65d10948-0125-47d0-a34e-cf3a10075999;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END22__
+]3008;end=65d10948-0125-47d0-a34e-cf3a10075999;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=1adecbfa-89d8-42b8-b7dc-0a69b32455e9;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Installing software 93%
+Installing software 94%
+Installing software 95%
+]3008;end=1adecbfa-89d8-42b8-b7dc-0a69b32455e9;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=597d27e9-5679-467f-b55f-ad10deb464fd;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END23__
+]3008;end=597d27e9-5679-467f-b55f-ad10deb464fd;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=d453b03f-2adf-409e-a279-d1c8519d61c7;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Configuring storage
+.
+Installing boot loader
+]3008;end=d453b03f-2adf-409e-a279-d1c8519d61c7;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=e5501346-1f10-48c9-96bc-fced356fb57d;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END24__
+]3008;end=e5501346-1f10-48c9-96bc-fced356fb57d;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=b593cd6b-052d-4d48-ae35-02c282522d39;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Configuring storage
+.
+Installing boot loader
+]3008;end=b593cd6b-052d-4d48-ae35-02c282522d39;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=b6166d28-1ace-4801-823e-dc1a5d1b5c40;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END25__
+]3008;end=b6166d28-1ace-4801-823e-dc1a5d1b5c40;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=93405739-7073-4f52-bae0-2bab7f5aace6;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Configuring storage
+.
+Installing boot loader
+]3008;end=93405739-7073-4f52-bae0-2bab7f5aace6;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=9022cdf8-8d4b-4257-9112-c5457312a51d;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END26__
+]3008;end=9022cdf8-8d4b-4257-9112-c5457312a51d;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=0155696e-b14a-45e6-9dd0-d195662516ad;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Configuring storage
+.
+Installing boot loader
+]3008;end=0155696e-b14a-45e6-9dd0-d195662516ad;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=e3f9f276-fe30-41dc-8f35-b7670ae5b331;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END27__
+]3008;end=e3f9f276-fe30-41dc-8f35-b7670ae5b331;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=0331ff18-52ad-4ef0-89b6-eb269ba82487;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Configuring addons
+.
+Generating initramfs
+]3008;end=0331ff18-52ad-4ef0-89b6-eb269ba82487;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=57488341-7028-4027-abf6-b7c6babc592b;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END28__
+]3008;end=57488341-7028-4027-abf6-b7c6babc592b;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=d2913847-a043-43df-ab70-cac5cf468581;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\Running post-installation scripts
+.
+Finalizing installation
+]3008;end=d2913847-a043-43df-ab70-cac5cf468581;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;start=9c4f6502-d8a3-4e97-98e1-d7531917808b;type=command;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\__END29__
+]3008;end=9c4f6502-d8a3-4e97-98e1-d7531917808b;exit=success\]3008;start=e0ebe7c9-09cc-43d0-b6f0-e94baf1c7c59;type=shell;machineid=109218ea13a54b9eafdceafffd74a6f5;user=root;hostname=localhost-live;bootid=c8ce55c1-fc12-4441-9e0c-b9a8cc5beee1;pid=3236;cwd=/root\$ ]3008;end=853c3ec2631b43159017f42f1b16c1b1\[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=6d82fe824eeb4149972d4[  899.884574] kauditd_printk_skb: 22 callbacks suppressed
+[  902.622131] reboot: Power down
+----------------+[m[17;2H[18;2H[m     Use the ^ and v keys to select which entry is highlighted.          
+      Press enter to boot the selected OS, `e' to edit the commands       
+      before booting or `c' for a command-line. ESC to return             
+      previous menu.                                                      [5;80H [7m[5;3H*FaradayOS (kernel 7.3.11-300)                                              [m[5;78H[m[m[6;3H FaradayOS (rescue mode)                                                    [m[6;78H[m[m[7;3H UEFI Firmware Settings                                                     [m[7;78H[m[m[8;3H                                                                            [m[8;78H[m[m[9;3H                                                                            [m[9;78H[m[m[10;3H                                                                            [m[10;78H[m[m[11;3H                                                                            [m[11;78H[m[m[12;3H                                                                            [m[12;78H[m[m[13;3H                                                                            [m[13;78H[m[m[14;3H                                                                            [m[14;78H[m[m[15;3H                                                                            [m[15;78H[m[15;80H [5;78H[0m[30m[40m[2J[001;001H[0m[37m[40m[002;112HGRUB version 2.12
+
+[004;002H┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐[005;002H│[005;239H│[006;002H│[006;239H│[007;002H│[007;239H│[008;002H│[008;239H│[009;002H│[009;239H│[010;002H│[010;239H│[011;002H│[011;239H│[012;002H│[012;239H│[013;002H│[013;239H│[014;002H│[014;239H│[015;002H│[015;239H│[016;002H│[016;239H│[017;002H│[017;239H│[018;002H│[018;239H│[019;002H│[019;239H│[020;002H│[020;239H│[021;002H│[021;239H│[022;002H│[022;239H│[023;002H│[023;239H│[024;002H│[024;239H│[025;002H│[025;239H│[026;002H│[026;239H│[027;002H│[027;239H│[028;002H│[028;239H│[029;002H│[029;239H│[030;002H│[030;239H│[031;002H│[031;239H│[032;002H│[032;239H│[033;002H│[033;239H│[034;002H│[034;239H│[035;002H│[035;239H│[036;002H│[036;239H│[037;002H│[037;239H│[038;002H│[038;239H│[039;002H│[039;239H│[040;002H│[040;239H│[041;002H│[041;239H│[042;002H│[042;239H│[043;002H│[043;239H│[044;002H│[044;239H│[045;002H│[045;239H│[046;002H│[046;239H│[047;002H│[047;239H│[048;002H│[048;239H│[049;002H│[049;239H│[050;002H└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘[051;002H[052;002H     Use the ▲ and ▼ keys to select which entry is highlighted.                                                                                                                                                                          
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line. ESC to return previous menu.                                                                                                [005;240H [0m[30m[47m[005;003H*FaradayOS (kernel 7.3.11-300)                                                                                                                                                                                                              [0m[37m[40m[005;238H[006;003H FaradayOS (rescue mode)                                                                                                                                                                                                                    [006;238H[007;003H UEFI Firmware Settings                                                                                                                                                                                                                     [007;238H[008;003H                                                                                                                                                                                                                                            [008;238H[009;003H                                                                                                                                                                                                                                            [009;238H[010;003H                                                                                                                                                                                                                                            [010;238H[011;003H                                                                                                                                                                                                                                            [011;238H[012;003H                                                                                                                                                                                                                                            [012;238H[013;003H                                                                                                                                                                                                                                            [013;238H[014;003H                                                                                                                                                                                                                                            [014;238H[015;003H                                                                                                                                                                                                                                            [015;238H[016;003H                                                                                                                                                                                                                                            [016;238H[017;003H                                                                                                                                                                                                                                            [017;238H[018;003H                                                                                                                                                                                                                                            [018;238H[019;003H                                                                                                                                                                                                                                            [019;238H[020;003H                                                                                                                                                                                                                                            [020;238H[021;003H                                                                                                                                                                                                                                            [021;238H[022;003H                                                                                                                                                                                                                                            [022;238H[023;003H                                                                                                                                                                                                                                            [023;238H[024;003H                                                                                                                                                                                                                                            [024;238H[025;003H                                                                                                                                                                                                                                            [025;238H[026;003H                                                                                                                                                                                                                                            [026;238H[027;003H                                                                                                                                                                                                                                            [027;238H[028;003H                                                                                                                                                                                                                                            [028;238H[029;003H                                                                                                                                                                                                                                            [029;238H[030;003H                                                                                                                                                                                                                                            [030;238H[031;003H                                                                                                                                                                                                                                            [031;238H[032;003H                                                                                                                                                                                                                                            [032;238H[033;003H                                                                                                                                                                                                                                            [033;238H[034;003H                                                                                                                                                                                                                                            [034;238H[035;003H                                                                                                                                                                                                                                            [035;238H[036;003H                                                                                                                                                                                                                                            [036;238H[037;003H                                                                                                                                                                                                                                            [037;238H[038;003H                                                                                                                                                                                                                                            [038;238H[039;003H                                                                                                                                                                                                                                            [039;238H[040;003H                                                                                                                                                                                                                                            [040;238H[041;003H                                                                                                                                                                                                                                            [041;238H[042;003H                                                                                                                                                                                                                                            [042;238H[043;003H                                                                                                                                                                                                                                            [043;238H[044;003H                                                                                                                                                                                                                                            [044;238H[045;003H                                                                                                                                                                                                                                            [045;238H[046;003H                                                                                                                                                                                                                                            [046;238H[047;003H                                                                                                                                                                                                                                            [047;238H[048;003H                                                                                                                                                                                                                                            [048;238H[049;003H                                                                                                                                                                                                                                            [049;238H[049;240H [005;238H[054;001H   The highlighted entry will be executed automatically in 5s.                                                                                                                                                                                 [005;238H[22;1H   The highlighted entry will be executed automatically in 5s.                 [5;78H[054;001H   The highlighted entry will be executed automatically in 4s.                                                                                                                                                                                 [005;238H[22;1H   The highlighted entry will be executed automatically in 4s.                 [5;78H[054;001H   The highlighted entry will be executed automatically in 3s.                                                                                                                                                                                 [005;238H[22;1H   The highlighted entry will be executed automatically in 3s.                 [5;78H[054;001H   The highlighted entry will be executed automatically in 2s.                                                                                                                                                                                 [005;238H[22;1H   The highlighted entry will be executed automatically in 2s.                 [5;78H[054;001H   The highlighted entry will be executed automatically in 1s.                                                                                                                                                                                 [005;238H[22;1H   The highlighted entry will be executed automatically in 1s.                 [5;78H[054;001H   The highlighted entry will be executed automatically in 0s.                                                                                                                                                                                 [005;238H[22;1H   The highlighted entry will be executed automatically in 0s.                 [5;78H[0m[30m[40m[2J[001;001H[0m[37m[40m[?25h[H[J[1;1H[H[J[1;1H[0m[30m[40m[2J[001;001H[0m[37m[40m    Booting `FaradayOS (kernel 7.3.11-300)'Booting `FaradayOS (kernel 7.3.11-300)'
+
+
+
+[    0.000000] Linux version 7.3.11-300.fc45.x86_64 (mockbuild@3d1b4c6520604a4bb876fdd9780def7a) (gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3), GNU ld version 2.47.20260726) #1 SMP PREEMPT_DYNAMIC Wed Dec 23 15:59:35 UTC 2026
+[    0.000000] Command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=a9164cbc-8041-44e5-9c7d-194c6a582542 ro rootflags=subvol=root plymouth.ignore-serial-consoles console=tty0 console=ttyS0,115200
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff]  System RAM
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000fffff]
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000007fffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000000800000-0x0000000000807fff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x0000000000808000-0x000000000080afff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000080b000-0x000000000080bfff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x000000000080c000-0x0000000000813fff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000000814000-0x00000000008fffff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x0000000000900000-0x000000007ed3efff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000007ed3f000-0x000000007edfffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x000000007ee00000-0x000000007f8ecfff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000007f8ed000-0x000000007fb6cfff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x000000007fb6d000-0x000000007fb7efff]  ACPI data
+[    0.000000] BIOS-e820: [mem 0x000000007fb7f000-0x000000007fbfefff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x000000007fbff000-0x000000007fedbfff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000007fedc000-0x000000007ff5ffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x000000007ff60000-0x000000007fffffff]  ACPI NVS
+[    0.000000] BIOS-e820: [gap 0x0000000080000000-0x00000000dfffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000efffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000f0000000-0x00000000feffbfff]
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000ff000000-0x00000000ffbfffff]
+[    0.000000] BIOS-e820: [mem 0x00000000ffc00000-0x00000000ffffffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000027fffffff]  System RAM
+[    0.000000] BIOS-e820: [gap 0x0000000280000000-0x000000fcffffffff]
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] efi: EFI v2.7 by Ubuntu distribution of EDK II
+[    0.000000] efi: SMBIOS=0x7f983000 ACPI=0x7fb7e000 ACPI 2.0=0x7fb7e014 MEMATTR=0x7e01f018 MOKvar=0x7f97e000 RNG=0x7fb73018 
+[    0.000000] random: crng init done
+[    0.000000] efi: Remove mem147: MMIO range=[0xffc00000-0xffffffff] (4MB) from e820 map
+[    0.000000] secureboot: Secure boot disabled
+[    0.000000] DMI: SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 2025.11-3ubuntu7.4 10/08/2026
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x7fedc max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 9146391364 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000008] tsc: Detected 2596.138 MHz processor
+[    0.000452] last_pfn = 0x280000 max_arch_pfn = 0x400000000
+[    0.000655] MTRR map: 4 entries (2 fixed + 2 variable; max 18), built from 8 variable MTRRs
+[    0.000663] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.000898] last_pfn = 0x7fedc max_arch_pfn = 0x400000000
+[    0.005464] Using GB pages for direct mapping
+[    0.005699] secureboot: Secure boot disabled
+[    0.005699] RAMDISK: [mem 0x6fae0000-0x744bcfff]
+[    0.005707] ACPI: Early table checksum verification disabled
+[    0.005710] ACPI: RSDP 0x000000007FB7E014 000024 (v02 BOCHS )
+[    0.005714] ACPI: XSDT 0x000000007FB7D0E8 000054 (v01 BOCHS  BXPC     00000001      01000013)
+[    0.005720] ACPI: FACP 0x000000007FB79000 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005725] ACPI: DSDT 0x000000007FB7A000 00223B (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005727] ACPI: FACS 0x000000007FBDD000 000040
+[    0.005729] ACPI: APIC 0x000000007FB78000 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005731] ACPI: HPET 0x000000007FB77000 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005733] ACPI: MCFG 0x000000007FB76000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005735] ACPI: WAET 0x000000007FB75000 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005737] ACPI: BGRT 0x000000007FB74000 000038 (v01 INTEL  EDK2     00000002      01000013)
+[    0.005738] ACPI: Reserving FACP table memory at [mem 0x7fb79000-0x7fb790f3]
+[    0.005739] ACPI: Reserving DSDT table memory at [mem 0x7fb7a000-0x7fb7c23a]
+[    0.005740] ACPI: Reserving FACS table memory at [mem 0x7fbdd000-0x7fbdd03f]
+[    0.005741] ACPI: Reserving APIC table memory at [mem 0x7fb78000-0x7fb7808f]
+[    0.005741] ACPI: Reserving HPET table memory at [mem 0x7fb77000-0x7fb77037]
+[    0.005742] ACPI: Reserving MCFG table memory at [mem 0x7fb76000-0x7fb7603b]
+[    0.005742] ACPI: Reserving WAET table memory at [mem 0x7fb75000-0x7fb75027]
+[    0.005743] ACPI: Reserving BGRT table memory at [mem 0x7fb74000-0x7fb74037]
+[    0.006504] No NUMA configuration found
+[    0.006505] Faking a node at [mem 0x0000000000000000-0x000000027fffffff]
+[    0.006513] NODE_DATA(0) allocated [mem 0x27ffd4f80-0x27fffffff]
+[    0.007816] ACPI: PM-Timer IO Port: 0x608
+[    0.007845] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.007921] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.007923] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.007925] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.007926] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.007927] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.007928] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.007930] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.007931] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.007949] TSC deadline timer available
+[    0.007952] CPU topo: Max. logical packages:   1
+[    0.007953] CPU topo: Max. logical nodes:      1
+[    0.007953] CPU topo: Num. nodes per package:  1
+[    0.007955] CPU topo: Max. logical dies:       1
+[    0.007955] CPU topo: Max. dies per package:   1
+[    0.007959] CPU topo: Max. threads per core:   1
+[    0.007959] CPU topo: Num. cores per package:     4
+[    0.007960] CPU topo: Num. threads per package:   4
+[    0.007960] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[    0.007989] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.008021] kvm-guest: KVM setup pv remote TLB flush
+[    0.008037] kvm-guest: setup PV sched yield
+[    0.008048] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.008050] PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+[    0.008051] PM: hibernation: Registered nosave memory: [mem 0x00800000-0x00807fff]
+[    0.008052] PM: hibernation: Registered nosave memory: [mem 0x0080b000-0x0080bfff]
+[    0.008054] PM: hibernation: Registered nosave memory: [mem 0x00814000-0x008fffff]
+[    0.008055] PM: hibernation: Registered nosave memory: [mem 0x7e02b000-0x7e033fff]
+[    0.008056] PM: hibernation: Registered nosave memory: [mem 0x7ed3f000-0x7edfffff]
+[    0.008057] PM: hibernation: Registered nosave memory: [mem 0x7f8ed000-0x7fbfefff]
+[    0.008058] PM: hibernation: Registered nosave memory: [mem 0x7fedc000-0xffffffff]
+[    0.008059] [gap 0x80000000-0xdfffffff] available for PCI devices
+[    0.008060] Booting paravirtualized kernel on KVM
+[    0.008062] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.015345] Zone ranges:
+[    0.015347]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.015350]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.015351]   Normal   [mem 0x0000000100000000-0x000000027fffffff]
+[    0.015352]   Device   empty
+[    0.015353] Movable zone start for each node
+[    0.015355] Early memory node ranges
+[    0.015355]   node   0: [mem 0x0000000000001000-0x000000000009ffff]
+[    0.015356]   node   0: [mem 0x0000000000100000-0x00000000007fffff]
+[    0.015357]   node   0: [mem 0x0000000000808000-0x000000000080afff]
+[    0.015357]   node   0: [mem 0x000000000080c000-0x0000000000813fff]
+[    0.015358]   node   0: [mem 0x0000000000900000-0x000000007ed3efff]
+[    0.015358]   node   0: [mem 0x000000007ee00000-0x000000007f8ecfff]
+[    0.015359]   node   0: [mem 0x000000007fbff000-0x000000007fedbfff]
+[    0.015359]   node   0: [mem 0x0000000100000000-0x000000027fffffff]
+[    0.015361] Initmem setup node 0 [mem 0x0000000000001000-0x000000027fffffff]
+[    0.015508] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.015514] On node 0, zone DMA: 96 pages in unavailable ranges
+[    0.015515] On node 0, zone DMA: 8 pages in unavailable ranges
+[    0.015516] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.015521] On node 0, zone DMA: 236 pages in unavailable ranges
+[    0.017960] On node 0, zone DMA32: 193 pages in unavailable ranges
+[    0.017968] On node 0, zone DMA32: 786 pages in unavailable ranges
+[    0.025699] On node 0, zone Normal: 292 pages in unavailable ranges
+[    0.025726] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.025903] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u524288
+[    0.025997] kvm-guest: PV spinlocks enabled
+[    0.025999] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.026031] Kernel command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=a9164cbc-8041-44e5-9c7d-194c6a582542 ro rootflags=subvol=root plymouth.ignore-serial-consoles console=tty0 console=ttyS0,115200
+[    0.026119] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.026697] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.026987] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.027075] software IO TLB: area num 4.
+[    0.032375] Fallback order for Node 0: 0 
+[    0.032384] Built 1 zonelists, mobility grouping on.  Total pages: 2095539
+[    0.032385] Policy zone: Normal
+[    0.032581] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.043204] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.057424] ftrace: allocating 65410 entries in 256 pages
+[    0.057426] ftrace: allocated 256 pages with 1 groups
+[    0.058183] Dynamic Preempt: lazy
+[    0.058315] rcu: Preemptible hierarchical RCU implementation.
+[    0.058316] rcu: 	RCU event tracing is enabled.
+[    0.058317] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=4.
+[    0.058318] 	Trampoline variant of Tasks RCU enabled.
+[    0.058319] 	Rude variant of Tasks RCU enabled.
+[    0.058319] 	Tracing variant of Tasks RCU enabled.
+[    0.058320] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.058321] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.058328] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.058330] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.066573] NR_IRQS: 524544, nr_irqs: 456, preallocated irqs: 16
+[    0.066851] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.066868] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.066965] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.067020] Console: colour dummy device 80x25
+[    0.067023] printk: legacy console [tty0] enabled
+[    0.067342] printk: console [ttyS0] enabled
+[    0.426944] ACPI: Core revision 20260408
+[    0.429112] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.433597] APIC: Switch to symmetric I/O mode setup
+[    0.436717] x2apic enabled
+[    0.438820] APIC: Switched APIC routing to: physical x2apic
+[    0.440878] kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+[    0.443053] kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+[    0.445807] kvm-guest: setup PV IPIs
+[    0.450094] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.451974] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x256bfbe9527, max_idle_ns: 440795221458 ns
+[    0.455124] Calibrating delay loop (skipped) preset value.. 5192.27 BogoMIPS (lpj=2596138)
+[    0.456775] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.458318] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    0.459126] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    0.460144] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    0.461128] Speculative Store Bypass: Vulnerable
+[    0.462128] Speculative Return Stack Overflow: IBPB-extending microcode not applied!
+[    0.464127] Speculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.
+[    0.464130] Transient Scheduler Attacks: Vulnerable: No microcode
+[    0.466134] Spectre V2 : Mitigation: Retpolines
+[    0.467130] Speculative Return Stack Overflow: Vulnerable: Safe RET, no microcode
+[    0.468129] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.469130] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.470129] active return thunk: srso_alias_return_thunk
+[    0.471207] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.472127] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.473127] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.474126] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.475126] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+[    0.514609] pid_max: default: 32768 minimum: 301
+[    0.515273] Yama: becoming mindful.
+[    0.516136] SELinux:  Initializing.
+[    0.518530] LSM support for eBPF active
+[    0.519167] landlock: Up and running.
+[    0.520220] VFS: Disk quotas dquot_6.6.0
+[    0.521134] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.522146] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.523136] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.524250] VFS: Finished mounting rootfs on nullfs
+[    0.525599] smpboot: CPU0: AMD EPYC 9V74 80-Core Processor (family: 0x19, model: 0x11, stepping: 0x1)
+[    0.526497] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.527265] signal: max sigframe size: 1776
+[    0.528198] rcu: Hierarchical SRCU implementation.
+[    0.529140] rcu: 	Max phase no-delay instances is 400.
+[    0.530215] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.539290] NMI watchdog: Perf NMI watchdog permanently disabled
+[    0.540271] smp: Bringing up secondary CPUs ...
+[    0.541422] smpboot: x86: Booting SMP configuration:
+[    0.542146] .... node  #0, CPUs:      #1 #2 #3
+[    0.549241] smp: Brought up 1 node, 4 CPUs
+[    0.551138] smpboot: Total of 4 processors activated (20769.10 BogoMIPS)
+[    0.553253] Memory: 7970188K/8382156K available (24887K kernel code, 4824K rwdata, 19028K rodata, 5384K init, 6156K bss, 402680K reserved, 0K cma-reserved)
+[    0.554658] devtmpfs: initialized
+[    0.555265] x86/mm: Memory block size: 128MB
+[    0.557813] ACPI: PM: Registering ACPI NVS region [mem 0x00800000-0x00807fff] (32768 bytes)
+[    0.558157] ACPI: PM: Registering ACPI NVS region [mem 0x0080b000-0x0080bfff] (4096 bytes)
+[    0.559139] ACPI: PM: Registering ACPI NVS region [mem 0x00814000-0x008fffff] (966656 bytes)
+[    0.560157] ACPI: PM: Registering ACPI NVS region [mem 0x7fb7f000-0x7fbfefff] (524288 bytes)
+[    0.561148] ACPI: PM: Registering ACPI NVS region [mem 0x7ff60000-0x7fffffff] (655360 bytes)
+[    0.562247] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.563251] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.564268] xor: automatically using best checksumming function   avx       
+[    0.565815] PM: RTC time: 09:36:52, date: 2026-12-29
+[    0.566625] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.567410] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.570855] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.571189] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.572160] audit: initializing netlink subsys (disabled)
+[    0.573166] audit: type=2000 audit(1798537012.798:1): state=initialized audit_enabled=0 res=1
+[    0.592641] thermal_sys: Registered thermal governor 'fair_share'
+[    0.592646] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.593140] thermal_sys: Registered thermal governor 'step_wise'
+[    0.594138] thermal_sys: Registered thermal governor 'user_space'
+[    0.595166] cpuidle: using governor menu
+[    0.602502] efi: Freeing EFI boot services memory: 42828K
+[    0.603140] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.604427] PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+[    0.605156] PCI: Using configuration type 1 for base access
+[    0.606265] virt/tdx: TDX not supported by the host platform
+[    0.607205] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.607363] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.607363] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.607363] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.607363] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.617552] raid6: using avx2x2 recovery algorithm
+[    0.618251] fbcon: Taking over console
+[    0.618302] ACPI: Added _OSI(Module Device)
+[    0.618309] ACPI: Added _OSI(Processor Device)
+[    0.618314] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.620121] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.623163] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[    0.623575] ACPI: Interpreter enabled
+[    0.623603] ACPI: PM: (supports S0 S3 S4 S5)
+[    0.623609] ACPI: Using IOAPIC for interrupt routing
+[    0.623932] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.623942] PCI: Ignoring E820 reservations for host bridge windows
+[    0.624121] ACPI: Enabled 2 GPEs in block 00 to 3F
+[    0.628121] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.628121] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    0.628121] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR DPC]
+[    0.628121] acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+[    0.629044] PCI host bridge to bus 0000:00
+[    0.629058] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.629067] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.629075] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.629083] pci_bus 0000:00: root bus resource [mem 0x80000000-0xdfffffff window]
+[    0.629092] pci_bus 0000:00: root bus resource [mem 0xf0000000-0xfebfffff window]
+[    0.629099] pci_bus 0000:00: root bus resource [mem 0x380000000000-0x3807ffffffff window]
+[    0.629108] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.629115] acpi PNP0A08:00: OS native features: SHPCHotplug+ PCIeHotplug- PME+ AER+ DPC- LTR-
+[    0.629121] pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+[    0.629121] pci 0000:00:01.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.631121] pci 0000:00:01.0: BAR 0 [mem 0x80000000-0x83ffffff pref]
+[    0.631121] pci 0000:00:01.0: BAR 2 [mem 0x84087000-0x84087fff]
+[    0.631121] pci 0000:00:01.0: ROM [mem 0xffff0000-0xffffffff pref]
+[    0.631121] pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.632058] pci 0000:00:02.0: [1b36:000d] type 00 class 0x0c0330 PCIe Root Complex Integrated Endpoint
+[    0.632791] pci 0000:00:02.0: BAR 0 [mem 0x380000008000-0x38000000bfff 64bit]
+[    0.633121] pci 0000:00:02.0: enabling Extended Tags
+[    0.634121] pci 0000:00:03.0: [8086:2668] type 00 class 0x040300 conventional PCI endpoint
+[    0.635121] pci 0000:00:03.0: BAR 0 [mem 0x84080000-0x84083fff]
+[    0.635121] pci 0000:00:04.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.636789] pci 0000:00:04.0: BAR 0 [io  0x60e0-0x60ff]
+[    0.636835] pci 0000:00:04.0: BAR 1 [mem 0x84086000-0x84086fff]
+[    0.637007] pci 0000:00:04.0: BAR 4 [mem 0x380000000000-0x380000003fff 64bit pref]
+[    0.637050] pci 0000:00:04.0: ROM [mem 0xfff80000-0xffffffff pref]
+[    0.638121] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.639121] pci 0000:00:05.0: BAR 0 [io  0x6000-0x607f]
+[    0.639121] pci 0000:00:05.0: BAR 1 [mem 0x84085000-0x84085fff]
+[    0.639121] pci 0000:00:05.0: BAR 4 [mem 0x380000004000-0x380000007fff 64bit pref]
+[    0.640121] pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+[    0.641081] pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+[    0.641121] pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    0.641121] pci 0000:00:1f.2: BAR 4 [io  0x60c0-0x60df]
+[    0.641121] pci 0000:00:1f.2: BAR 5 [mem 0x84084000-0x84084fff]
+[    0.641121] pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+[    0.642121] pci 0000:00:1f.3: BAR 4 [io  0x6080-0x60bf]
+[    0.644121] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.644121] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.644412] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.645121] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.645121] ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+[    0.645121] ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+[    0.645121] ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+[    0.645121] ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+[    0.645121] ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+[    0.645121] ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+[    0.645121] ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+[    0.645121] ACPI: PCI: Interrupt link GSID configured for IRQ 19
+[    0.645121] ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+[    0.645121] ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+[    0.645121] ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+[    0.645121] ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+[    0.645371] iommu: Default domain type: Translated
+[    0.645371] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.646354] SCSI subsystem initialized
+[    0.647121] ACPI: bus type USB registered
+[    0.647121] usbcore: registered new interface driver usbfs
+[    0.647121] usbcore: registered new interface driver hub
+[    0.647121] usbcore: registered new device driver usb
+[    0.647121] pps_core: LinuxPPS API ver. 1 registered
+[    0.647121] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.647121] PTP clock support registered
+[    0.648121] EDAC MC: Ver: 3.0.0
+[    0.648203] efivars: Registered efivars operations
+[    0.648618] NetLabel: Initializing
+[    0.648626] NetLabel:  domain hash size = 128
+[    0.648635] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.648668] NetLabel:  unlabeled traffic allowed by default
+[    0.648682] mctp: management component transport protocol core
+[    0.648690] NET: Registered PF_MCTP protocol family
+[    0.648744] PCI: Using ACPI for IRQ routing
+[    0.797042] e820: register RAM buffer resource [mem 0x0080b000-0x008fffff]
+[    0.797074] e820: register RAM buffer resource [mem 0x00814000-0x008fffff]
+[    0.797090] e820: register RAM buffer resource [mem 0x7e02b000-0x7fffffff]
+[    0.797096] e820: register RAM buffer resource [mem 0x7ed3f000-0x7fffffff]
+[    0.797102] e820: register RAM buffer resource [mem 0x7f8ed000-0x7fffffff]
+[    0.797108] e820: register RAM buffer resource [mem 0x7fedc000-0x7fffffff]
+[    0.797296] pci 0000:00:01.0: vgaarb: setting as boot VGA device
+[    0.797296] pci 0000:00:01.0: vgaarb: bridge control possible
+[    0.797296] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.797296] vgaarb: loaded
+[    0.797388] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.797409] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.799121] clocksource: Switched to clocksource kvm-clock
+[    0.806537] acpi PNP0C01:00: Reserved [mem 0xe0000000-0xefffffff]
+[    0.806585] pnp: PnP ACPI init
+[    0.807807] pnp: PnP ACPI: found 4 devices
+[    0.818055] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.818199] NET: Registered PF_INET protocol family
+[    0.818428] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.820236] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.820318] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.820497] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.820596] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.820658] MPTCP token hash table entries: 8192 (order: 6, 196608 bytes, linear)
+[    0.820692] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.820754] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.820769] NET: Registered PF_XDP protocol family
+[    0.820780] pci 0000:00:04.0: ROM [mem 0xfff80000-0xffffffff pref]: can't claim; no compatible bridge window
+[    0.820795] pci 0000:00:04.0: ROM [mem 0x84000000-0x8407ffff pref]: assigned
+[    0.820804] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.820810] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.820816] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.820822] pci_bus 0000:00: resource 7 [mem 0x80000000-0xdfffffff window]
+[    0.820828] pci_bus 0000:00: resource 8 [mem 0xf0000000-0xfebfffff window]
+[    0.820834] pci_bus 0000:00: resource 9 [mem 0x380000000000-0x3807ffffffff window]
+[    0.821569] ACPI: \_SB_.GSIG: Enabled at IRQ 22
+[    0.823396] PCI: CLS 0 bytes, default 64
+[    0.823662] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    0.823672] software IO TLB: mapped [mem 0x0000000077ebe000-0x000000007bebe000] (64MB)
+[    0.823741] Trying to unpack rootfs image as initramfs...
+[    0.823823] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x256bfbe9527, max_idle_ns: 440795221458 ns
+[    0.837312] Initialise system trusted keyrings
+[    0.837355] Key type blacklist registered
+[    0.839587] workingset: timestamp_bits=36 (anon: 31) max_order=21 bucket_order=0 (anon: 0)
+[    0.881237] integrity: Platform Keyring initialized
+[    0.881287] integrity: Machine keyring initialized
+[    0.881708] cryptd: max_cpu_qlen set to 1000
+[    0.898544] NET: Registered PF_ALG protocol family
+[    0.898584] Key type asymmetric registered
+[    0.898592] Asymmetric key parser 'x509' registered
+[    0.899370] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    0.902347] io scheduler mq-deadline registered
+[    0.902356] io scheduler kyber registered
+[    0.902384] io scheduler bfq registered
+[    0.902517] raid6: skipped pq benchmark and selected avx2x4
+[    0.906009] atomic64_test: passed for x86-64 platform with CX8 and with SSE
+[    0.906435] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    0.906566] ACPI: button: Power Button [PWRF]
+[    0.909470] ACPI: \_SB_.GSIE: Enabled at IRQ 20
+[    0.914035] ACPI: \_SB_.GSIF: Enabled at IRQ 21
+[    0.918437] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    0.926111] 00:03: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.938196] Non-volatile memory driver v1.3
+[    0.938563] ACPI: bus type drm_connector registered
+[    0.942030] virtio_blk virtio1: 4/0/0 default/read/poll queues
+[    0.961847] virtio_blk virtio1: [vda] 134217728 512-byte logical blocks (68.7 GB/64.0 GiB)
+[    0.976855]  vda: vda1 vda2 vda3
+[    0.978851] ACPI: \_SB_.GSIA: Enabled at IRQ 16
+[    0.986302] ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+[    0.986320] ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+[    0.986331] ahci 0000:00:1f.2: flags: 64bit ncq only 
+[    0.993392] scsi host0: ahci
+[    0.994244] scsi host1: ahci
+[    0.995514] scsi host2: ahci
+[    0.998841] scsi host3: ahci
+[    0.999988] scsi host4: ahci
+[    1.000685] scsi host5: ahci
+[    1.000810] ata1: SATA max UDMA/133 abar m4096@0x84084000 port 0x84084100 irq 29 lpm-pol 1
+[    1.000840] ata2: SATA max UDMA/133 abar m4096@0x84084000 port 0x84084180 irq 29 lpm-pol 1
+[    1.001048] ata3: SATA max UDMA/133 abar m4096@0x84084000 port 0x84084200 irq 29 lpm-pol 1
+[    1.001104] ata4: SATA max UDMA/133 abar m4096@0x84084000 port 0x84084280 irq 29 lpm-pol 1
+[    1.001132] ata5: SATA max UDMA/133 abar m4096@0x84084000 port 0x84084300 irq 29 lpm-pol 1
+[    1.001157] ata6: SATA max UDMA/133 abar m4096@0x84084000 port 0x84084380 irq 29 lpm-pol 1
+[    1.001601] CAN device driver interface
+[    1.003542] xhci_hcd 0000:00:02.0: xHCI Host Controller
+[    1.003626] xhci_hcd 0000:00:02.0: new USB bus registered, assigned bus number 1
+[    1.004647] xhci_hcd 0000:00:02.0: hcc params 0x00087001 hci version 0x100 quirks 0x0000000000000010
+[    1.007562] xhci_hcd 0000:00:02.0: xHCI Host Controller
+[    1.007636] xhci_hcd 0000:00:02.0: new USB bus registered, assigned bus number 2
+[    1.007648] xhci_hcd 0000:00:02.0: Host supports USB 3.0 SuperSpeed
+[    1.007833] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+[    1.007914] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.007923] usb usb1: Product: xHCI Host Controller
+[    1.007930] usb usb1: Manufacturer: Linux 7.3.11-300.fc45.x86_64 xhci-hcd
+[    1.007938] usb usb1: SerialNumber: 0000:00:02.0
+[    1.008214] hub 1-0:1.0: USB hub found
+[    1.008347] hub 1-0:1.0: 4 ports detected
+[    1.009025] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.009089] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+[    1.009153] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.009162] usb usb2: Product: xHCI Host Controller
+[    1.009169] usb usb2: Manufacturer: Linux 7.3.11-300.fc45.x86_64 xhci-hcd
+[    1.009177] usb usb2: SerialNumber: 0000:00:02.0
+[    1.009805] hub 2-0:1.0: USB hub found
+[    1.013121] hub 2-0:1.0: 4 ports detected
+[    1.014157] usbcore: registered new interface driver usbserial_generic
+[    1.014175] usbserial: USB Serial support registered for generic
+[    1.014236] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.021371] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.021394] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.022216] mousedev: PS/2 mouse device common for all mice
+[    1.022599] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    1.026476] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    1.027982] rtc_cmos PNP0B00:00: registered as rtc0
+[    1.028353] rtc_cmos PNP0B00:00: setting system clock to 2026-12-29T09:36:53 UTC (1798537013)
+[    1.028541] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram
+[    1.028609] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    1.028629] device-mapper: uevent: version 1.0.3
+[    1.028793] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    1.029657] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    1.035348] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    1.054000] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input4
+[    1.056160] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input3
+[    1.068025] Console: switching to colour frame buffer device 240x67
+[    1.070224] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    1.070769] hid: raw HID events driver (C) Jiri Kosina
+[    1.070870] usbcore: registered new interface driver usbhid
+[    1.070884] usbhid: USB HID core driver
+[    1.071106] drop_monitor: Initializing network drop monitor service
+[    1.071319] Initializing XFRM netlink socket
+[    1.071374] NET: Registered PF_INET6 protocol family
+[    1.073618] Segment Routing with IPv6
+[    1.073635] RPL Segment Routing with IPv6
+[    1.073662] In-situ OAM (IOAM) with IPv6
+[    1.073700] mip6: Mobile IPv6
+[    1.073713] NET: Registered PF_PACKET protocol family
+[    1.073726] can: controller area network core
+[    1.073753] NET: Registered PF_CAN protocol family
+[    1.075822] IPI shorthand broadcast: enabled
+[    1.082305] sched_clock: Marking stable (703020815, 379254538)->(1395737390, -313462037)
+[    1.095671] registered taskstats version 1
+[    1.102045] Loading compiled-in X.509 certificates
+[    1.102501] alg: No test for mldsa87 (mldsa87-lib)
+[    1.103217] Loaded X.509 cert 'Fedora kernel signing key: 80d96e3bc9110eedc32128a84f20e898836eba79'
+[    1.254297] usb 1-1: new high-speed USB device number 2 using xhci_hcd
+[    1.279419] Freeing initrd memory: 75636K
+[    1.308289] Loaded X.509 cert 'Fedora IMA CA: a8a00c31663f853f9c6ff2564872e378af026b28'
+[    1.317281] ata1: SATA link down (SStatus 0 SControl 300)
+[    1.320899] Demotion targets for Node 0: null
+[    1.320941] page_owner is disabled
+[    1.320989] Key type .fscrypt registered
+[    1.320999] Key type fscrypt-provisioning registered
+[    1.322398] Btrfs loaded, zoned=yes, fsverity=yes
+[    1.322499] Key type big_key registered
+[    1.323940] ata2: SATA link down (SStatus 0 SControl 300)
+[    1.332124] ata3: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[    1.332468] ata3.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    1.332492] ata3.00: applying bridge limits
+[    1.332804] ata3.00: configured for UDMA/100
+[    1.334181] scsi 2:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    1.335511] ata6: SATA link down (SStatus 0 SControl 300)
+[    1.338681] ata5: SATA link down (SStatus 0 SControl 300)
+[    1.339501] ata4: SATA link down (SStatus 0 SControl 300)
+[    1.359780] Key type encrypted registered
+[    1.360194] ima: No TPM chip found, activating TPM-bypass!
+[    1.361003] Loading compiled-in module X.509 certificates
+[    1.362762] Loaded X.509 cert 'Fedora kernel signing key: 80d96e3bc9110eedc32128a84f20e898836eba79'
+[    1.364039] ima: Allocated hash algorithm: sha256
+[    1.368485] ima: No architecture policies found
+[    1.368812] evm: Initialising EVM extended attributes:
+[    1.369147] evm: security.selinux
+[    1.369960] evm: security.SMACK64 (disabled)
+[    1.370106] sr 2:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    1.370887] evm: security.SMACK64EXEC (disabled)
+[    1.371332] evm: security.SMACK64TRANSMUTE (disabled)
+[    1.371749] evm: security.SMACK64MMAP (disabled)
+[    1.372048] evm: security.apparmor (disabled)
+[    1.372396] evm: security.ima
+[    1.372684] evm: security.capability
+[    1.372935] evm: HMAC attrs: 0x1
+[    1.379483] alg: No test for 842 (842-scomp)
+[    1.380293] usb 1-1: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+[    1.383585] usb 1-1: New USB device strings: Mfr=1, Product=3, SerialNumber=10
+[    1.384088] usb 1-1: Product: QEMU USB Tablet
+[    1.384581] usb 1-1: Manufacturer: QEMU
+[    1.384974] usb 1-1: SerialNumber: 28754-0000:00:02.0-1
+[    1.387520] input: QEMU QEMU USB Tablet as /devices/pci0000:00/0000:00:02.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input5
+[    1.388533] hid-generic 0003:0627:0001.0001: input,hidraw0: USB HID v0.01 Mouse [QEMU QEMU USB Tablet] on usb-0000:00:02.0-1/input0
+[    1.393473] alg: No test for mldsa65 (mldsa65-lib)
+[    1.393522] alg: No test for mldsa44 (mldsa44-lib)
+[    1.423480] PM:   Magic number: 6:751:627
+[    1.428841] RAS: Correctable Errors collector initialized.
+[    1.430155] clk: Disabling unused clocks
+[    1.432902] PM: genpd: Disabling unused power domains
+[    1.463459] clocksource: Watchdog remote CPU 1 read timed out
+[    1.489841] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    1.498318] sr 2:0:0:0: Attached scsi generic sg0 type 5
+[    1.502173] Freeing unused decrypted memory: 2028K
+[    1.504334] usb 1-2: new high-speed USB device number 3 using xhci_hcd
+[    1.505111] Freeing unused kernel image (initmem) memory: 5384K
+[    1.505513] Write protecting the kernel read-only data: 47104k
+[    1.511381] Freeing unused kernel image (text/rodata gap) memory: 1736K
+[    1.512132] Freeing unused kernel image (rodata/data gap) memory: 1452K
+[    1.576778] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    1.577188] Run /init as init process
+P+q6E616D65\[    1.631527] usb 1-2: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+[    1.635493] usb 1-2: New USB device strings: Mfr=1, Product=4, SerialNumber=11
+[    1.635774] usb 1-2: Product: QEMU USB Keyboard
+[    1.636083] usb 1-2: Manufacturer: QEMU
+[    1.636399] usb 1-2: SerialNumber: 68284-0000:00:02.0-2
+[    1.641215] input: QEMU QEMU USB Keyboard as /devices/pci0000:00/0000:00:02.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/input/input6
+[    1.708582] hid-generic 0003:0627:0001.0002: input,hidraw1: USB HID v1.11 Keyboard [QEMU QEMU USB Keyboard] on usb-0000:00:02.0-2/input0
+[    1.945291] fuse: init (API version 7.46)
+[18t[    1.977269] systemd[1]: Successfully made /usr/ read-only.
+7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[    2.648884] systemd[1]: systemd 262.2-1.fc45 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[    2.649683] systemd[1]: Detected virtualization kvm.
+[0;1;39mBooting[    2.652393] systemd[1]: Detected architecture x86-64.
+ initrd of [0m[    2.652880] systemd[1]: Running in initrd.
+[38;5;208mFaradayOS v1.15a dracut-111-5.fc45 (Initramfs)[0m[0;1;39m.[0m
+[    2.665335] systemd[1]: Hostname set to <faradayos>.
+]3008;start=105a654a08464948ae78931329709adf;user=root;hostname=faradayos;machineid=fedd33a990c54a209f4341940f4bb573;bootid=a7dd148988f6469e9b7ea53aa9f20467;pid=1;pidfdid=1;comm=systemd;type=boot\[    2.792656] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[    2.863947] systemd[1]: Queued start job for default target initrd.target.
+[    2.873104] systemd[1]: Expecting device dev-disk-by\x2duuid-a9164cbc\x2d8041\x2d44e5\x2d9c7d\x2d194c6a582542.device - /dev/disk/by-uuid/a9164cbc-8041-44e5-9c7d-194c6a582542...
+         Expecting device [0;1;39mdev-disk-by\x2duu…[0m4cbc-8041-44e5-9c7d-194c6a582542...
+[[0;32m  OK  [[    2.880429] systemd[1]: Reached target initrd-usr-fs.target - Initrd /usr File System.
+0m] Reached target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
+[    2.886192] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    2.890638] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    2.895111] systemd[1]: Reached target timers.target - Timer Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[    2.899630] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[    2.905878] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[    2.911080] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[[0;32m  OK  [[    2.916504] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[    2.922005] systemd[1]: Reached target sockets.target - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[    2.928204] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+[    2.934435] systemd[1]: memstrack.service - Memstrack Anylazing Service skipped, no trigger condition checks were met.
+[    2.942152] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    2.948381] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+[    2.954038] systemd[1]: systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd) skipped, unmet condition check ConditionSecurity=measured-os
+         Starting [0;1;39msyste[    2.958298] systemd[1]: Starting systemd-vconsole-setup.service - Virtual Console Setup...
+md-vconsole-setup.service[0m - Virtual Console Setup...
+[    2.963385] systemd-journald[222]: Collecting audit messages is disabled.
+[[0;32m  OK  [[    2.968200] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[    2.979081] i2c_dev: i2c /dev entries driver
+         Starting [0;1;39msyste[    2.982442] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+md-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0[    2.997731] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[    3.005482] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[    3.017718] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[    3.024623] systemd[1]: Started systemd-journald.service - Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+         Starting [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+         Starting [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook...
+         Starting [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen...
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=b010298e613b469488dcd2f6c55799ad;user=root;hostname=faradayos;machineid=fedd33a990c54a209f4341940f4bb573;bootid=a7dd148988f6469e9b7ea53aa9f20467;pid=2081;pidfdid=12777;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=6c9d2567082945fd943cd17e5e9de3e6;type=service\P+q6E616D65\
+FaradayOS v1.15a
+Kernel 7.3.11-300.fc45.x86_64 on x86_64 (ttyS0)
+
+Activate the web console with: systemctl enable --now cockpit.socket
+
+faradayos login: root
+Password: 
+]3008;start=08b6140815174d0bb1772936a5f5e96a;user=root;hostname=faradayos;machineid=fedd33a990c54a209f4341940f4bb573;bootid=a7dd148988f6469e9b7ea53aa9f20467;pid=2081;pidfdid=12777;comm=login;targetuser=root;sessionid=1;type=session\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\[?2004h[0m[35mroot@faradayos[0m:[35m~[0m# unset command_not_found_handle; export PS1='$ ' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+[?2004l]3008;start=96928b04-151d-4a22-9271-ba358e0560b2;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\]3008;end=96928b04-151d-4a22-9271-ba358e0560b2;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ ]3008;start=ab3bef52-ebd7-4bcd-b679-ba2dea892c21;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\[    2.591491] faradayos kernel: Command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=a9164cbc-8041-44e5-9c7d-194c6a582542 ro rootflags=subvol=root plymouth.ignore-serial-conso
+[    2.593583] faradayos kernel: Kernel command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=a9164cbc-8041-44e5-9c7d-194c6a582542 ro rootflags=subvol=root plymouth.ignore-seria
+[    2.712210] faradayos dracut-cmdline[242]: Using kernel command line parameters:    BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=a9164cbc-8041-44e5-9c7d-194c6a582542 ro rootflags=
+[    3.108954] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    3.143194] faradayos systemd[1]: Received SIGRTMIN+20 from PID 355 (plymouthd).
+[    3.194853] faradayos systemd[1]: Received SIGRTMIN+20 from PID 355 (plymouthd).
+[    3.200619] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    3.201589] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    3.201842] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    3.749919] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[    3.790532] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[    5.749296] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    5.750360] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[    5.750373] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[    7.559734] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    7.647956] faradayos systemd[1]: Starting faraday-splash-boot.service - Let the FaradayOS boot animation play to the end...
+[    7.649341] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[    7.675877] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[    7.678093] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd"
+[    7.679953] faradayos systemd[1]: Received SIGRTMIN+20 from PID 355 (plymouthd).
+[    8.688677] faradayos splash-wait[669]: splash-wait: playing the boot animation (11.8 s)
+[   20.572594] faradayos systemd[1]: faraday-splash-boot.service: Deactivated successfully.
+[   20.573071] faradayos systemd[1]: Finished faraday-splash-boot.service - Let the FaradayOS boot animation play to the end.
+[   20.572093] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/systemd"
+[   20.572093] faradayos audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/systemd" 
+[   20.576394] faradayos systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   20.578892] faradayos systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   20.626398] faradayos systemd[1]: Received SIGRTMIN+21 from PID 355 (plymouthd).
+[   20.626093] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/systemd" 
+[   20.627717] faradayos systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+0
+]3008;end=ab3bef52-ebd7-4bcd-b679-ba2dea892c21;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ ]3008;start=37f7f782-0656-4840-8335-013973be5f78;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\__END31__
+]3008;end=37f7f782-0656-4840-8335-013973be5f78;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ ]3008;start=072bc30b-65f7-4d8c-8801-1143f0e8e5e8;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\SUDO-OK
+]3008;end=072bc30b-65f7-4d8c-8801-1143f0e8e5e8;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ ]3008;start=8f7517d1-d76d-40d2-b8ff-1803ee8914c5;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\__END32__
+]3008;end=8f7517d1-d76d-40d2-b8ff-1803ee8914c5;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ ]3008;start=f0b048e9-7e40-4724-ae59-9db33249eb5c;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\Enforcing
+system_u:object_r:root_t:s0 [0m[01;34m/[0m   system_u:object_r:etc_t:s0 [01;34m/etc[0m   system_u:object_r:usr_t:s0 [01;34m/usr[0m   system_u:object_r:bin_t:s0 [01;32m/usr/libexec/faraday/splash-wait[0m   system_u:object_r:usr_t:s0 /usr/share/plymouth/themes/faraday/faraday.script
+user_tmp_t files: 0
+1.15a
+-rw-------. 1 root root 195827918 Dec 29 19:35 /boot/initramfs-0-rescue-fedd33a990c54a209f4341940f4bb573.img
+-rw-------. 1 root root  77447302 Dec 29 19:35 /boot/initramfs-7.3.11-300.fc45.x86_64.img
+]3008;end=f0b048e9-7e40-4724-ae59-9db33249eb5c;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ ]3008;start=b5e80f95-9dc7-4cab-a8e5-b01707a9eeff;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\__END33__
+]3008;end=b5e80f95-9dc7-4cab-a8e5-b01707a9eeff;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ ]3008;start=ec308400-1abc-407b-a096-c82ec97a301b;type=command;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\rc=0
+]3008;end=ec308400-1abc-407b-a096-c82ec97a301b;exit=success\]3008;start=a7cba9ad-724d-451e-8604-fd2b5fdba3dd;type=shell;machineid=fedd33a990c54a209f4341940f4bb573;user=root;hostname=faradayos;bootid=a7dd1489-88f6-469e-9b7e-a53aa9f20467;pid=2138;cwd=/root\$ 
