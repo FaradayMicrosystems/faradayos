@@ -8,6 +8,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/FaradayMicrosystems/faradayos/main/fedora/fix/fix-labels.sh | bash
 # Changes only SELinux labels and the boot images; no file contents. Takes 2-5 minutes. Safe to run again.
 set -euo pipefail
+# All of it is read before anything runs, so a command that reads input cannot eat the rest when piped from curl
+main() {
 stop() { echo "STOPPED: $1"; exit 1; }
 [ "$(id -u)" -ne 0 ] || stop "run this as your normal user, not with sudo. It asks for your password itself."
 grep -q FaradayOS /usr/lib/os-release || stop "this is not a FaradayOS computer."
@@ -45,3 +47,5 @@ echo
 echo "Boot theme: $(plymouth-set-default-theme). Pictures in the boot image for $K: $N (should be 324)."
 echo "SELinux label of the theme: $(ls -Z "$TH/faraday.script" | cut -d' ' -f1)"
 echo "Done. Restart the computer: the animation plays at startup and shutdown again."
+}
+main "$@"

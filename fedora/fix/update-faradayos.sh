@@ -6,6 +6,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/FaradayMicrosystems/faradayos/main/fedora/fix/update-faradayos.sh | bash
 # Your files and settings stay. Your old Ryoku config is kept in ~/.local/state/faraday-update-backup-<date>.
 set -euo pipefail
+# All of it is read before anything runs, so a command that reads input cannot eat the rest when piped from curl
+main() {
 REF=${FARADAY_REF:-main}
 REPO=FaradayMicrosystems/faradayos
 stop() { echo "STOPPED: $1"; exit 1; }
@@ -106,3 +108,5 @@ sudo dracut -f --regenerate-all >/dev/null 2>&1 || echo "Boot image rebuild fail
 pkill -u "$USER" -f 'qs -c hub' 2>/dev/null || true
 echo
 echo "Done: FaradayOS v$OLD -> v$(cat /usr/share/faraday/version). Restart the computer to finish."
+}
+main "$@"
