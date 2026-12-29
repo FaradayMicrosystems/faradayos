@@ -107,7 +107,9 @@ try:
     install_unattended(vm)
     res["1 boot, fresh install"] = boot("1-boot-installed")
     # sudo without a password for tester, so the scripts run unattended (a person types the password once instead)
-    vm.run("echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-vmtest; chmod 440 /etc/sudoers.d/90-vmtest")
+    # (sudo -v asks anyway while the wheel rule also matches, unless verifypw=any; zz- so no later file overrides it)
+    vm.run("printf 'Defaults:tester verifypw=any\\ntester ALL=(ALL) NOPASSWD: ALL\\n' > /etc/sudoers.d/zz-vmtest; "
+           "chmod 440 /etc/sudoers.d/zz-vmtest; runuser -u tester -- sudo -n -v && echo SUDO-OK")
     labels("fresh install")
     res["old update script ran"] = as_tester("update-faradayos.sh", OLD, "update-old.log")
     labels("after old update script")
