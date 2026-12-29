@@ -16,6 +16,7 @@ Safe to run any number of times.
 import glob
 import json
 import os
+import pwd
 import re
 import shutil
 import subprocess
@@ -233,6 +234,56 @@ def qml():
                 new = re.sub(r'(function launcherLogoTextLabel\(id\) \{\s*return )String\(id\)\.toUpperCase\(\)',
                              r'\1id === "ryoku" ? "%s" : String(id).toUpperCase()' % NAME.upper(), new)
                 write_if_changed(path, new, old)
+
+
+# 2a. Settings broken after a Ryoku update (FaradayOS v1.16a, Aurora's desktop Dec 2026). Each account runs its own
+#     copy of the shell and Settings (~/.config/quickshell/<part>), laid by `ryoku materialize`. A plain dnf update
+#     brought Ryoku 2.1.0 but refreshed only quickshell/shell: quickshell/hub stayed the 2.0 copy from the first
+#     sign-in, which the 2.1.0 Ryoku.Ui library no longer fits ("Cannot assign to non-existent property def"), so
+#     nearly every Settings page stayed empty. An account whose copy is missing a file the package ships gets the
+#     config laid again, the way Ryoku's own updater does it (as that user; quickshell/ is never kept as an edit).
+STATE_REL = ".local/state/ryoku/materialized"
+
+
+def stale_accounts():
+    base = SHARE + "/config/quickshell"
+    if not os.path.isdir(base):
+        return []
+    shipped = [os.path.relpath(os.path.join(d, f), base) for d, _, fs in os.walk(base) for f in fs]
+    out = []
+    for home in glob.glob("/home/*"):
+        mine = os.path.join(home, ".config/quickshell")
+        if not os.path.isfile(os.path.join(home, STATE_REL)) or not os.path.isdir(mine):
+            continue                # never signed in to the FaradayOS desktop: its first sign-in lays it
+        if any(not os.path.exists(os.path.join(mine, rel)) for rel in shipped):
+            out.append(home)
+    return out
+
+
+def stale_configs():
+    if not shutil.which("ryoku"):
+        return
+    for home in stale_accounts():
+        st = os.stat(home)
+        try:
+            user = pwd.getpwuid(st.st_uid).pw_name
+        except KeyError:
+            continue
+        env = ["HOME=" + home, "XDG_CONFIG_HOME=" + home + "/.config", "USER=" + user, "LOGNAME=" + user,
+               "PATH=/usr/local/bin:/usr/bin:/bin"]
+        run = "/run/user/%d" % st.st_uid
+        if os.path.isdir(run):
+            env.append("XDG_RUNTIME_DIR=" + run)
+        if os.geteuid() == 0:
+            cmd = ["runuser", "-u", user, "--", "env", "-i"] + env + ["ryoku", "materialize"]
+        elif os.getuid() == st.st_uid:
+            cmd = ["ryoku", "materialize"]
+        else:
+            continue
+        r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
+        print("rebrand-ryoku: %s: Ryoku config laid again (%s)" % (home, "ok" if r.returncode == 0 else
+              "failed: " + r.stdout.decode(errors="replace").strip()[-300:]))
+        changed.append(home + "/.config/quickshell")
 
 
 # 2b. Shell helpers: notification titles, and the shortcut hint that never closed on its own (VM test, v0.93e).
@@ -583,6 +634,8 @@ def boot():
 # --check: what a person could still read as "Ryoku".
 def check():
     left = []
+    for home in stale_accounts():
+        left.append("%s: Settings/shell copy is older than the installed Ryoku (run: ryoku materialize)" % home)
     for d in CATALOG_DIRS[:1]:
         for path in glob.glob(d + "/*.json"):
             if path.endswith("/langs.json"):
@@ -684,7 +737,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, en_overlay, qml, scripts, desktop_files, store, marks, loading_cover, logos, tour_art, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, en_overlay, qml, stale_configs, scripts, desktop_files, store, marks, loading_cover, logos, tour_art, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
