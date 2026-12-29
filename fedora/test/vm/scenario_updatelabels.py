@@ -75,6 +75,7 @@ def boot(tag):
     vm.report(f"{tag}: splash journal", vm.run(
         "journalctl -b --no-pager -o short-monotonic | grep -E 'splash-wait|plymouth|faraday-splash' | cut -c1-200 | head -30; "
         "journalctl -b --no-pager | grep -c 'avc:  denied'; "
+        "getent hosts raw.githubusercontent.com || echo NO-DNS; "
         "journalctl -b --no-pager | grep 'avc:  denied' | grep -oE 'comm=\"[^\"]+\"|tcontext=[^ ]+' | sort | uniq -c | sort -rn | head -12"))
     return ok
 
@@ -92,7 +93,14 @@ def labels(tag):
         "cat /usr/share/faraday/version; ls -la /boot/initramfs-*", 600))
 
 
-def as_tester(script, ref, log, timeout=5400):
+def as_tester(script, ref, log, timeout=5400, local=False):
+    if local:  # this checkout's copy, over the test's own file server (no DNS needed: the broken labels can stop it)
+        vm.write_file(f"/home/tester/{script}", open(f"{ROOT}/fedora/fix/{script}").read())
+        cmd = (f"chown tester: /home/tester/{script} && runuser -u tester -- env HOME=/home/tester USER=tester LOGNAME=tester "
+               f"bash /home/tester/{script} < /dev/null > /root/{log} 2>&1; echo rc=$?")
+        r = vm.run(cmd, timeout)
+        vm.report(f"{script} (this checkout)", r + "\n" + vm.run(f"tail -n 40 /root/{log}"))
+        return "rc=0" in r
     cmd = (f"nm-online -q -t 90; curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /home/tester/{script} {RAW}/{ref}/fedora/fix/{script} && chown tester: /home/tester/{script} && "
            f"runuser -u tester -- env HOME=/home/tester USER=tester LOGNAME=tester FARADAY_REF={ref} "
            f"bash /home/tester/{script} < /dev/null > /root/{log} 2>&1; echo rc=$?")
@@ -116,7 +124,7 @@ try:
     labels("after old update script")
     res["2 shutdown, after old update"] = shutdown("2-shutdown-after-old-update")
     res["3 boot, after old update"] = boot("3-boot-after-old-update")
-    res["fix-labels ran"] = as_tester("fix-labels.sh", NEW, "fix-labels.log", 1800)
+    res["fix-labels ran"] = as_tester("fix-labels.sh", NEW, "fix-labels.log", 1800, local=True)
     labels("after fix-labels")
     res["4 shutdown, after fix-labels"] = shutdown("4-shutdown-after-fix")
     res["5 boot, after fix-labels"] = boot("5-boot-after-fix")
