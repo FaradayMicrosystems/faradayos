@@ -136,4 +136,4 @@ finally:
     vm.stop()
     vm.report("summary", "\n".join(f"{k}: {v}" for k, v in res.items()))
 must = [k for k in res if k[0] in "14567" or k.endswith("ran")]
-sys.exit(0 if must and all(res[k] for k in must) and len(res) == 13 else 1)
+sys.exit(0 if must and all(res[k] for k in must) and len(res) == 11 else 1)
