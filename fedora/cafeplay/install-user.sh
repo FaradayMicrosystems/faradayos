@@ -26,7 +26,7 @@ if [ -f "$here/SHA256SUMS" ]; then
   (cd "$(dirname "$tarball")" && grep " $(basename "$tarball")\$" "$here/SHA256SUMS" | sha256sum -c --quiet -)
 fi
 for lib in libmpv.so.2; do
-  ldconfig -p | grep -q "$lib" || echo "Warning: $lib is missing (install mpv-libs); CafePlay cannot play without it." >&2
+  ldconfig -p | grep "$lib" >/dev/null || echo "Warning: $lib is missing (install mpv-libs); CafePlay cannot play without it." >&2
 done
 
 stage=$(mktemp -d)
