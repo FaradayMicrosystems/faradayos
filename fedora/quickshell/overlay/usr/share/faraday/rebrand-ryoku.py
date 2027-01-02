@@ -595,6 +595,101 @@ def login_sessions():
         write_if_changed(path, new, old)
 
 
+# 7d. Lock screen and sign-in screen: FaradayOS Dusk (v1.19a), a qylock skin in /usr/share/faraday/lockscreen.
+#     Ryoku's lock (ryoku-qylock-lock) and its SDDM greeter both draw the skin named in ~/.config/qylock/theme
+#     from ~/.local/share/qylock/themes, and the greeter copy lives in /usr/share/sddm/themes/ryoku/theme.
+#     Every account (and /etc/skel) gets a link to the skin and picks it once; after that the choice in
+#     Settings > Lockscreen is kept. Ryoku's installer lays its stock Orbital skin at the greeter on updates, so
+#     a greeter showing Orbital (or an older Dusk) is switched to the current Dusk.
+LOCK_ROOT = "/usr/share/faraday/lockscreen"
+LOCK_SLUG = "faradayos/dusk"
+LOCK_SKIN = LOCK_ROOT + "/" + LOCK_SLUG
+LOCK_MARK = ".faradayos-lock-skin"
+GREETER_DIR = "/usr/share/sddm/themes/ryoku"
+GREETER_INSTALL = SHARE + "/lockscreen/qylock/sddm-host/install-greeter-theme"
+
+
+def lock_homes():
+    return ["/etc/skel"] + sorted(h for h in glob.glob("/home/*") if os.path.isdir(h) and not os.path.islink(h))
+
+
+def _mkdirs_owned(base, rel, uid, gid):
+    path = base
+    for part in rel.split("/"):
+        path = os.path.join(path, part)
+        if not os.path.isdir(path):
+            os.mkdir(path, 0o755)
+            os.lchown(path, uid, gid)
+    return path
+
+
+def lock_skin_files(home):
+    return (os.path.join(home, ".local/share/qylock/themes", LOCK_SLUG.split("/")[0]),
+            os.path.join(home, ".config/qylock/theme"), os.path.join(home, ".config/qylock", LOCK_MARK))
+
+
+def tree_differs(a, b):
+    for d, _, fs in os.walk(a):
+        for f in fs:
+            src = os.path.join(d, f)
+            if not same(src, os.path.join(b, os.path.relpath(src, a))):
+                return True
+    return False
+
+
+def greeter_needs_dusk():
+    meta = read(GREETER_DIR + "/theme/metadata.desktop")
+    if meta is None or not os.path.isfile(GREETER_DIR + "/Main.qml"):
+        return False                # no Ryoku greeter here (yet): the kickstart / Ryoku lay it first
+    if "FaradayOS Dusk" in meta:
+        return tree_differs(LOCK_SKIN, GREETER_DIR + "/theme")
+    return bool(re.search(r"^Name=clockwork\s*$", meta, flags=re.M))   # Ryoku's stock Orbital
+
+
+def lock_skin():
+    if not os.path.isfile(LOCK_SKIN + "/Main.qml"):
+        return
+    target = os.path.dirname(LOCK_SKIN)
+    for home in lock_homes():
+        st = os.stat(home)
+        uid, gid = (0, 0) if home == "/etc/skel" else (st.st_uid, st.st_gid)
+        if os.geteuid() != 0 and os.getuid() != uid:
+            continue
+        link, pref, mark = lock_skin_files(home)
+        if os.path.islink(link) or not os.path.exists(link):
+            if not os.path.islink(link) or os.readlink(link) != target:
+                _mkdirs_owned(home, ".local/share/qylock/themes", uid, gid)
+                if os.path.islink(link):
+                    os.unlink(link)
+                os.symlink(target, link)
+                os.lchown(link, uid, gid)
+                changed.append(link)
+        if not os.path.exists(mark):
+            cur = (read(pref) or "").strip()
+            _mkdirs_owned(home, ".config/qylock", uid, gid)
+            if cur in ("", "clockwork/orbital"):
+                with open(pref, "w") as f:
+                    f.write(LOCK_SLUG + "\n")
+                os.chown(pref, uid, gid)
+                changed.append(pref)
+            with open(mark, "w") as f:
+                f.write("FaradayOS chose its lock screen here once. Pick another in Settings > Lockscreen.\n")
+            os.chown(mark, uid, gid)
+        if os.geteuid() == 0 and shutil.which("restorecon") and home != "/etc/skel":
+            subprocess.run(["restorecon", "-RF", os.path.join(home, ".config/qylock"),
+                            os.path.join(home, ".local/share/qylock")], stderr=subprocess.DEVNULL, check=False)
+    if os.geteuid() == 0 and os.access(GREETER_INSTALL, os.X_OK) and greeter_needs_dusk():
+        m = re.search(r"^clock24h=(true|false)\s*$", read(GREETER_DIR + "/theme.conf") or "", flags=re.M)
+        r = subprocess.run([GREETER_INSTALL, LOCK_SKIN, GREETER_DIR, m.group(1) if m else "false"],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if r.returncode:
+            print("rebrand-ryoku: sign-in screen skin: " + r.stdout.strip()[-300:], file=sys.stderr)
+        else:
+            if shutil.which("restorecon"):
+                subprocess.run(["restorecon", "-RF", GREETER_DIR], check=False)
+            changed.append(GREETER_DIR)
+
+
 # 8. Boot: keep the FaradayOS splash and a GRUB menu with only FaradayOS entries.
 #    ryoku-desktop's update script re-themes both; undo that.
 # 7c. No "ghost" notification cards: a popup card that outlived its notification stayed at the top
@@ -634,6 +729,11 @@ def boot():
 # --check: what a person could still read as "Ryoku".
 def check():
     left = []
+    if os.path.isfile(LOCK_SKIN + "/Main.qml"):
+        if greeter_needs_dusk():
+            left.append(GREETER_DIR + ": sign-in screen still shows Ryoku's own skin, not FaradayOS Dusk")
+        if not os.path.islink(lock_skin_files("/etc/skel")[0]):
+            left.append("/etc/skel: new accounts would not get the FaradayOS lock screen")
     for home in stale_accounts():
         left.append("%s: Settings/shell copy is older than the installed Ryoku (run: ryoku materialize)" % home)
     for d in CATALOG_DIRS[:1]:
@@ -737,7 +837,7 @@ def main():
         sys.exit(check())
     if not os.path.isdir(SHARE):
         return                      # Ryoku is not installed: nothing to do
-    for step in (catalogs, en_overlay, qml, stale_configs, scripts, desktop_files, store, marks, loading_cover, logos, tour_art, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, boot):
+    for step in (catalogs, en_overlay, qml, stale_configs, scripts, desktop_files, store, marks, loading_cover, logos, tour_art, rices, niri, kde_only, quiet_wallpaper, login_sessions, ghost_popups, lock_skin, boot):
         try:
             step()
         except Exception as e:      # one failed step must not stop the others or dnf
