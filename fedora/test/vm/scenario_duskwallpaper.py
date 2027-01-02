@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FaradayOS Dusk animated desktop background (v1.20a): runs this checkout's fedora/fix/set-dusk-wallpaper.sh as
+"""FaradayOS Dusk animated desktop background (v1.21a): runs this checkout's fedora/fix/set-dusk-wallpaper.sh as
 the live user (the video is served from this checkout instead of GitHub) and takes screenshots of the desktop.
 Run with gpu virgl (the FaradayOS desktop needs 3D)."""
 import os, sys, time

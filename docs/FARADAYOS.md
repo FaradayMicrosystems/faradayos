@@ -307,7 +307,7 @@ Experimental fixes since branching: v0.81 version-bump CI check; v0.82 unattende
 | v1.17a | #59 | CafePlay preinstalled: FaradayOS's music app, a renamed Ryotunes 2 in FaradayOS colours (`fedora/cafeplay`, release `cafeplay-2.13.71-1`, workflow `cafeplay.yml`) |
 | v1.18a | #60 | SELinux labels repaired after the in-place update (`fix-labels.sh`) |
 | v1.19a | #61 | FaradayOS Dusk: own lock screen and sign-in screen (ink-wash Queensland sunset, gum trees, flying foxes, Faraday Microsystems seal) |
-| v1.20a | #62 | FaradayOS Dusk as an animated desktop background (`branding/lockscreen/faradayos-dusk.webm`, set with `fedora/fix/set-dusk-wallpaper.sh`) |
+| v1.21a | #63 | FaradayOS Dusk as an animated desktop background (`branding/lockscreen/faradayos-dusk.webm`, set with `fedora/fix/set-dusk-wallpaper.sh`) |
 
 ## 18. Legacy CachyOS build (deprecated)
 
