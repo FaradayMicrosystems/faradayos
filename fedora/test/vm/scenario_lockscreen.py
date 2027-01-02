@@ -5,7 +5,7 @@ rebrand-ryoku.py over it (so a release ISO can test a branch), then:
         after a wrong password (message) and after the right one (unlocked, lock client gone);
   sign-in: like an installed PC (login screen on, no live user): the greeter shows Dusk; wrong then right
         password signs a new user in.
-Run with gpu std (QEMU screendump works there and niri and weston both draw)."""
+Run twice: gpu std tests the sign-in screen, gpu virgl the lock screen (Ryoku needs 3D)."""
 import io, os, sys, tarfile, time
 from vmlib import VM, say
 
@@ -43,6 +43,11 @@ def lock_test():
     vm.shot("desktop before lock")
     # The live USB runs no ryoku-shell daemon ("ryoku-shell lock" answers "daemon not reachable"), so start the lock
     # launcher the daemon would start (same lock client, same skin lookup).
+    # The live USB never lays Ryoku's in-session lock for liveuser (installed PCs get it at first sign-in): lay it.
+    vm.report("lay in-session lock", vm.as_user(
+        "test -x ~/.local/share/quickshell-lockscreen/lock.sh || RYOKU_QYLOCK_USER_ONLY=1 RYOKU_QYLOCK_MODE=live "
+        "/usr/share/ryoku/lockscreen/install-qylock 2>&1 | tail -15; ls -la ~/.local/share/quickshell-lockscreen/lock.sh "
+        "~/.local/share/qylock/themes/; cat ~/.config/qylock/theme", timeout=300))
     sid = vm.run("loginctl list-sessions --no-legend | awk '$3==\"liveuser\" && $4==\"seat0\" {print $1; exit}'").strip()
     vm.report("shell daemon", vm.as_user("systemctl --user --no-pager status ryoku-shell.service 2>&1 | head -15; ls /run/user/1000/"))
     vm.as_user(f"(export XDG_SESSION_ID={sid}; ryoku-shell lock >/tmp/lock.log 2>&1 || setsid ryoku-qylock-lock >>/tmp/lock.log 2>&1 &)")
@@ -95,8 +100,12 @@ try:
     vm.login_root()
     vm.wait_desktop()
     send_checkout_files()
-    lock_test()
-    greeter_test()
+    # gpu std: no 3D, so the FaradayOS session starts KDE Plasma (desktop-session) and there is no Ryoku lock to test,
+    # but screendump shows the sign-in screen. virgl: niri + Ryoku run, screenshots come from grim.
+    if vm.gpu == "std":
+        greeter_test()
+    else:
+        lock_test()
 finally:
     vm.stop()
 for k, v in ok.items():
