@@ -1,0 +1,5 @@
+total 0
+drwxr-xr-x. 2 greta greta 60 Jan  2 15:09 .
+drwxr-xr-x. 3 greta greta 60 Jan  2 15:09 ..
+lrwxrwxrwx. 1 greta greta 39 Jan  2 15:09 faradayos -> /usr/share/faraday/lockscreen/faradayos
+faradayos/dusk
