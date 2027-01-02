@@ -80,6 +80,25 @@ bba8366123ef0fba2b05b57acc33f9395215ddc67dd30f4421ab106cb91232f6  MaterialSymbol
 3e0cb55ec6ac697b2f47609f4efdf9a016e7672b719061bc6ab57bbce6e3eea3  MaterialSymbolsOutlined.ttf
 SUMS
 
+# CafePlay, FaradayOS's music app (v1.17a): the same pinned, checksummed release the ISO installs (read from the
+# downloaded faradayos.ks, so this always matches the latest release)
+CPURL=$(sed -n 's/^CP=//p' "$S/fedora/faradayos.ks" | head -1)
+CPFILE=$(grep -o 'cafeplay-[0-9.]*-x86_64\.tar\.gz' "$S/fedora/faradayos.ks" | head -1)
+CPSUM=$(grep -oE '^echo "[0-9a-f]{64}  /tmp/cafeplay\.tar\.gz"' "$S/fedora/faradayos.ks" | grep -oE '[0-9a-f]{64}' | head -1)
+if [ -n "$CPURL" ] && [ -n "$CPFILE" ] && [ -n "$CPSUM" ]; then
+  echo "Installing CafePlay ($CPFILE)"
+  sudo dnf -y install mpv-libs yt-dlp >/dev/null || true
+  curl -fsSL --retry 5 -o "$T/cafeplay.tar.gz" "$CPURL/$CPFILE"
+  echo "$CPSUM  $T/cafeplay.tar.gz" | sha256sum -c - >/dev/null || stop "the CafePlay download is damaged. Run this again."
+  sudo tar -C / --no-same-owner -xzf "$T/cafeplay.tar.gz"
+  sudo restorecon -RF /usr 2>/dev/null || true
+  [ -e /usr/bin/ryotunes ] || sudo ln -s cafeplay /usr/bin/ryotunes
+  sudo systemctl --global enable cafeplayd.socket 2>&1 | grep -v '^Created symlink' || true
+  sudo gtk-update-icon-cache -q -f /usr/share/icons/hicolor || true
+else
+  echo "(CafePlay is not in this release yet; skipped)"
+fi
+
 step "4/7 Services"
 sudo systemctl daemon-reload
 sudo systemctl enable faraday-rebrand.service faraday-splash-boot.service faraday-splash-shutdown.service \
