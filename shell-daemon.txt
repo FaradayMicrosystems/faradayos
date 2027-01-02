@@ -1,0 +1,7 @@
+○ ryoku-shell.service - Ryoku shell daemon
+     Loaded: loaded (/home/liveuser/.config/systemd/user/ryoku-shell.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: inactive (dead)
+at-spi	cafeplay  doc			     gcr   gvfsd	   keyring	 kwin-xwayland-eis-socket.3427.lock  pipewire-0.lock	 pipewire-0-manager.lock  ryoku-bt-agent.OS3MmR  systemd  wayland-1	  xauth_VGcmXK
+bus	dconf	  drkonqi-coredump-launcher  gvfs  iceauth_IGvCbE  KSMserver__0  pipewire-0			     pipewire-0-manager  pulse			  ssh-agent.socket	 varlink  wayland-1.lock

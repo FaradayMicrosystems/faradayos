@@ -1,0 +1,2 @@
+ryoku-shell: daemon not reachable at /run/user/1000/ryoku-shell.sock (is `ryoku-shell daemon` running?)
+ryoku-qylock-lock: lock client is unavailable at /home/liveuser/.local/share/quickshell-lockscreen/lock.sh

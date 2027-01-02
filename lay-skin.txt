@@ -1,0 +1,25 @@
+/etc/skel/.local/share/qylock/themes/faradayos
+/etc/skel/.config/qylock/theme
+/home/liveuser/.local/share/qylock/themes/faradayos
+/home/liveuser/.config/qylock/theme
+/usr/share/sddm/themes/ryoku
+rebrand-ryoku: 6 files updated
+check=0
+/usr/share/sddm/themes/ryoku/theme/metadata.desktop:Name=FaradayOS Dusk
+[General]
+type=color
+color=#000000
+clock24h=false
+/etc/skel/.local/share/qylock/themes/:
+total 0
+drwxr-xr-x. 2 root root 60 Jan  2 15:19 .
+drwxr-xr-x. 3 root root 60 Jan  2 15:19 ..
+lrwxrwxrwx. 1 root root 39 Jan  2 15:19 faradayos -> /usr/share/faraday/lockscreen/faradayos
+
+/home/liveuser/.local/share/qylock/themes/:
+total 0
+drwxr-xr-x. 2 liveuser liveuser 60 Jan  2 15:19 .
+drwxr-xr-x. 3 liveuser liveuser 60 Jan  2 15:19 ..
+lrwxrwxrwx. 1 liveuser liveuser 39 Jan  2 15:19 faradayos -> /usr/share/faraday/lockscreen/faradayos
+/home/liveuser/.config/qylock/theme:faradayos/dusk
+/etc/skel/.config/qylock/theme:faradayos/dusk
