@@ -1,0 +1,9 @@
+-rwxr-xr-x. 1 liveuser liveuser 11521 Dec 29 12:34 /home/liveuser/.local/share/quickshell-lockscreen/lock.sh
+
+/home/liveuser/.local/share/qylock/themes/:
+total 0
+drwxr-xr-x. 3 liveuser liveuser 80 Jan  2 15:29 .
+drwxr-xr-x. 3 liveuser liveuser 60 Jan  2 15:29 ..
+drwxr-xr-x. 3 liveuser liveuser 60 Jan  2 15:29 clockwork
+lrwxrwxrwx. 1 liveuser liveuser 39 Jan  2 15:29 faradayos -> /usr/share/faraday/lockscreen/faradayos
+faradayos/dusk

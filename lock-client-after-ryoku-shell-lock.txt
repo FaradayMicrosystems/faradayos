@@ -1,0 +1,4 @@
+    PID COMMAND
+   7054 quickshell -p /home/liveuser/.local/share/quickshell-lockscreen/lock_shell.qml
+QS_THEME_PATH=/home/liveuser/.local/share/quickshell-lockscreen/themes_link/faradayos/dusk
+QS_THEME=faradayos/dusk

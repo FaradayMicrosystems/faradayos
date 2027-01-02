@@ -1,0 +1,19 @@
+● ryoku-shell.service - Ryoku shell daemon
+     Loaded: loaded (/home/liveuser/.config/systemd/user/ryoku-shell.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2027-01-02 15:29:41 AEST; 18s ago
+ Invocation: 5bf17024e2234cbfb2d7f6390b278dd1
+    Process: 4817 ExecStartPre=/usr/bin/ryoku-shell quit (code=exited, status=1/FAILURE)
+    Process: 4821 ExecStartPre=/usr/bin/ryoku-qylock-activate (code=exited, status=0/SUCCESS)
+    Process: 5564 ExecStartPost=/usr/bin/ryoku-power-cutover qylock-guards-stop (code=exited, status=0/SUCCESS)
+   Main PID: 5554 (ryoku-shell)
+      Tasks: 64 (limit: 9291)
+     Memory: 336.1M (peak: 352.4M)
+        CPU: 17.164s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/ryoku-shell.service
+             ├─5554 /usr/bin/ryoku-shell daemon
+at-spi	  doc	 keyring		   pipewire-0-manager	    qylock.1.proof.lock    ryoku-bt-audio-1000.watch.lock  ryoku-folders.lock	     ryoku-qylock-generation.lock  ryoku-session-guard.1.ready	 ryoku-shell.sock.lock	  varlink
+bus	  gcr	 niri.wayland-1.3335.sock  pipewire-0-manager.lock  ryogami.sock	   ryoku-caffeine.lock		   ryoku-idle-brightness     ryoku-qylock-launch.lock	   ryoku-session.id		 ryoku-wall-preview.json  wayland-1
+cafeplay  gvfs	 pipewire-0		   pulse		    ryoku		   ryoku-clip-session		   ryoku-idle-output	     ryoku-qylock-mutation.lock    ryoku-session-lifecycle.lock  ryoku-welcome-1000.lock  wayland-1.lock
+dconf	  gvfsd  pipewire-0.lock	   quickshell		    ryoku-bt-agent.kAzLgX  ryoku-eis-0			   ryoku-power-cutover.lock  ryoku-session.1.environment   ryoku-shell.sock		 systemd
