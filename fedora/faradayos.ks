@@ -345,6 +345,11 @@ gtk-update-icon-cache -q -f /usr/share/icons/hicolor || true
 # Runs again after every dnf update (etc/dnf/libdnf5-plugins/actions.d/zz-faraday-rebrand-ryoku.actions).
 FARADAY_NO_MKCONFIG=1 /usr/share/faraday/rebrand-ryoku.py
 /usr/share/faraday/rebrand-ryoku.py --check || exit 1
+# Lock screen and sign-in screen: FaradayOS Dusk (usr/share/faraday/lockscreen; rebrand-ryoku.py lays it at the
+# greeter and gives /etc/skel the link + choice, so every new account locks with it)
+grep -qx "Name=FaradayOS Dusk" /usr/share/sddm/themes/ryoku/theme/metadata.desktop || exit 1
+test -f /etc/skel/.local/share/qylock/themes/faradayos/dusk/Main.qml || exit 1
+grep -qx faradayos/dusk /etc/skel/.config/qylock/theme || exit 1
 
 # Installer starting keyboard layout (see /usr/share/glib-2.0/schemas/90_faradayos-keyboard.gschema.override)
 glib-compile-schemas /usr/share/glib-2.0/schemas

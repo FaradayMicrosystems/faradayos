@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=FaradayOS Dusk
+Description=FaradayOS Dusk: a Queensland sunset in ink, gum trees and drifting flying foxes
+Author=FaradayOS
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
