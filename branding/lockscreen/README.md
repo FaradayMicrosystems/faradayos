@@ -35,3 +35,15 @@ QT_QUICK_BACKEND=software python3 preview.py <skin dir> /tmp/out 1920 1080 lock 
 
 `preview.py` stands in for SDDM/the lock: the password `right` unlocks, anything else is refused.
 The motion lives in `Main.qml`: mist (140 s and 190 s cycles), logo glow (5.2 s), flying foxes (`launchGroup`).
+
+## Animated desktop background
+
+`faradayos-dusk.webm` is the same scene as a seamless 2-minute loop for the desktop (no clock or prompt):
+1920x1080, 30 fps, VP9, about 6 MB. Made with
+
+```
+python3 make_wallpaper.py ../../fedora/quickshell/overlay/usr/share/faraday/lockscreen/faradayos/dusk faradayos-dusk.webm
+```
+
+(needs ffmpeg with libvpx-vp9, about 12 minutes). Set it on a computer with
+`fedora/fix/set-dusk-wallpaper.sh` (update the SHA in it when the video changes). It is not in the ISO.
