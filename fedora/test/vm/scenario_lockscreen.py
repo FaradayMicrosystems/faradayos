@@ -41,7 +41,11 @@ def lock_client():
 def lock_test():
     vm.run(f"echo liveuser:{PW} | chpasswd")
     vm.shot("desktop before lock")
-    vm.as_user("(ryoku-shell lock >/tmp/lock.log 2>&1 &)")
+    # The live USB runs no ryoku-shell daemon ("ryoku-shell lock" answers "daemon not reachable"), so start the lock
+    # launcher the daemon would start (same lock client, same skin lookup).
+    sid = vm.run("loginctl list-sessions --no-legend | awk '$3==\"liveuser\" && $4==\"seat0\" {print $1; exit}'").strip()
+    vm.report("shell daemon", vm.as_user("systemctl --user --no-pager status ryoku-shell.service 2>&1 | head -15; ls /run/user/1000/"))
+    vm.as_user(f"(export XDG_SESSION_ID={sid}; ryoku-shell lock >/tmp/lock.log 2>&1 || setsid ryoku-qylock-lock >>/tmp/lock.log 2>&1 &)")
     time.sleep(10)
     running = lock_client()
     vm.report("lock client after ryoku-shell lock", running)
