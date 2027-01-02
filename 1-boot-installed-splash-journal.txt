@@ -1,0 +1,36 @@
+' TERM=dumb SYSTEMD_PAGER= PAGER=cat; bind 'set enable-bracketed-paste off'; stty -echo cols 250; dmesg -n 1
+$ [    2.208733] faradayos kernel: Command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=1a641076-8d09-494f-8d1b-d001018ca7c5 ro rootflags=subvol=root rhgb quiet plymouth.ignore-s
+[    2.210511] faradayos kernel: Kernel command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=1a641076-8d09-494f-8d1b-d001018ca7c5 ro rootflags=subvol=root rhgb quiet plymouth.i
+[    2.273549] faradayos dracut-cmdline[244]: Using kernel command line parameters:    BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=1a641076-8d09-494f-8d1b-d001018ca7c5 ro rootflags=
+[    2.605044] faradayos systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    2.619478] faradayos systemd[1]: Received SIGRTMIN+20 from PID 348 (plymouthd).
+[    2.656444] faradayos systemd[1]: Received SIGRTMIN+20 from PID 348 (plymouthd).
+[    2.752550] faradayos systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    2.753609] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    2.756112] faradayos systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    3.343940] faradayos systemd[1]: Starting plymouth-switch-root.service - Plymouth switch root service...
+[    3.382262] faradayos systemd[1]: Finished plymouth-switch-root.service - Plymouth switch root service.
+[    5.319567] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    5.320543] faradayos systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+[    5.320561] faradayos systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+[    7.027244] faradayos systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    7.225986] faradayos systemd[1]: Starting faraday-splash-boot.service - Let the FaradayOS boot animation play to the end...
+[    7.227209] faradayos systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[    7.253087] faradayos systemd[1]: Received SIGRTMIN+20 from PID 348 (plymouthd).
+[    7.254711] faradayos systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[    7.254983] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd"
+[    8.260929] faradayos splash-wait[674]: splash-wait: playing the boot animation (11.8 s)
+[   20.159214] faradayos systemd[1]: faraday-splash-boot.service: Deactivated successfully.
+[   20.159669] faradayos systemd[1]: Finished faraday-splash-boot.service - Let the FaradayOS boot animation play to the end.
+[   20.157966] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/systemd"
+[   20.158966] faradayos audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=faraday-splash-boot comm="systemd" exe="/usr/lib/systemd/systemd" 
+[   20.162869] faradayos systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   20.164333] faradayos systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[   20.199245] faradayos systemd[1]: Received SIGRTMIN+21 from PID 348 (plymouthd).
+[   20.200141] faradayos systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   20.198966] faradayos audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" hostn
+0
+2606:50c0:8003::154 raw.githubusercontent.com
+2606:50c0:8000::154 raw.githubusercontent.com
+2606:50c0:8001::154 raw.githubusercontent.com
+2606:50c0:8002::154 raw.githubusercontent.com

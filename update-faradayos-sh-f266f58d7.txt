@@ -1,0 +1,41 @@
+rc=0
+[174/180] Removing libvpl-1:2.17.0-2.fc 100% |   2.5 KiB/s |  13.0   B |  00m00s
+[175/180] Removing librabbitmq-0:0.18.1 100% | 500.0   B/s |   7.0   B |  00m00s
+[176/180] Removing kaccounts-fedora-0:0 100% |   3.4 KiB/s | 101.0   B |  00m00s
+[177/180] Removing fuzzel-0:1.15.0-1.fc 100% |   1.2 KiB/s |  19.0   B |  00m00s
+[178/180] Removing fips-provider-0:1.5. 100% | 714.0   B/s |  10.0   B |  00m00s
+[179/180] Removing enchant2-0:2.8.22-1. 100% |   1.1 KiB/s |  29.0   B |  00m00s
+[180/180] Removing 7zip-0:26.06-1.fc45. 100% |   1.0   B/s |  16.0   B |  00m13s
+>>> Running %posttrans scriptlet: memtest86+-0:9.20-1.fc45.x86_64
+>>> Finished %posttrans scriptlet: memtest86+-0:9.20-1.fc45.x86_64
+>>> Scriptlet output:
+>>> /usr/lib64/memtest86+/memtest86+.kernel-install-plugin succeeded with exit status 77, not executing remaining executables.
+>>> 
+Complete!
+Updating and loading repositories:
+Last metadata expiration check: 0:01:23 ago on 2027-01-02 08:00:28.
+Repositories loaded.
+Package "gnome-keyring-pam-51.1-1.fc45.x86_64" is already installed.
+Package "libavcodec-freeworld-9.0.3-1.fc45.x86_64" is already installed.
+
+Nothing to do.
+
+== 3/7 FaradayOS files (the same as a fresh install of v1.16a)
+MaterialSymbolsSharp.ttf: OK
+MaterialSymbolsOutlined.ttf: OK
+
+== 4/7 Services
+
+== 5/7 Your Ryoku config (Settings, bar, shell)
+Failed to connect to user scope bus via local transport: Operation not permitted (consider using --machine=<user>@.host --user to connect to bus of other user)
+materialized 3634 files -> /home/tester/.config
+seeded 36 Ryoku file(s) into this account (brand art, decor art, npm prefix)
+the default rice will be applied when the desktop starts
+Old config kept in /home/tester/.local/state/faraday-update-backup-20270102-180208
+
+== 6/7 FaradayOS branding and version
+rebrand-ryoku: 0 files updated
+
+== 7/7 Boot animation (boot image for the running kernel)
+
+Done: FaradayOS v1.15a -> v1.16a. Restart the computer to finish.
