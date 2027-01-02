@@ -1,0 +1,6 @@
+== 1/3 Downloading the Dusk background
+#################################                                         46.8%######################################################################## 100.0%
+== 2/3 Making sure video backgrounds are on
+== 3/3 Setting it on every screen
+
+Done. FaradayOS Dusk is your desktop background. To change it back, open the wallpaper picker.

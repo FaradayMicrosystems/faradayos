@@ -1,0 +1,25 @@
+ls: cannot access '/home/liveuser/Videos/Wallpapers': No such file or directory
+/home/liveuser/Pictures/Wallpapers:
+total 6160
+drwxr-xr-x. 2 liveuser liveuser      80 Jan  2 17:58 .
+drwxr-xr-x. 4 liveuser liveuser      80 Jan  2 17:58 ..
+-rw-r--r--. 1 liveuser liveuser 6279255 Jan  2 17:58 faradayos-dusk.webm
+-rw-r--r--. 1 liveuser liveuser   23094 Jan  2 17:58 farnese-atlas.webp
+
+/home/liveuser/Videos:
+total 0
+drwxr-xr-x.  2 liveuser liveuser  40 Jan  2 17:58 .
+drwx------. 14 liveuser liveuser 380 Jan  2 17:58 ..
+Starting app-org.kde.xwaylandvideobridge@autostart.service - Xwayland Video Bridge...
+app-org.kde.xwaylandvideobridge@autostart.service: Skipped due to 'exec-condition'.
+Condition check resulted in app-org.kde.xwaylandvideobridge@autostart.service - Xwayland Video Bridge being skipped.
+Starting ryogami.service - Ryogami wallpaper daemon...
+Started ryogami.service - Ryogami wallpaper daemon.
+ryogami: listening on /run/user/1000/ryogami.sock
+Stopping ryogami.service - Ryogami wallpaper daemon...
+Stopped ryogami.service - Ryogami wallpaper daemon.
+ryogami.service: Consumed 3.912s CPU time over 3.534s wall clock time, 150.8M memory peak.
+Starting ryogami.service - Ryogami wallpaper daemon...
+Started ryogami.service - Ryogami wallpaper daemon.
+ryogami: listening on /run/user/1000/ryogami.sock
+ryogami: auto-restored wallpaper: farnese-atlas.webp
